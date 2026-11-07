@@ -3,8 +3,9 @@
 import argparse
 import csv
 import json
+import hashlib
+import math
 import platform
-import random
 import subprocess
 from pathlib import Path
 
@@ -18,27 +19,27 @@ from sklearn.preprocessing import StandardScaler
 
 from ushield.opinion import opinion_from_probability
 from ushield.support import NeighborSupport
+from ushield.data import build_split, fixture, model_inputs
 
 
 def generate(seed):
-    rng = random.Random(seed)
+    records, schema = fixture(seed)
+    splits, manifest = build_split(
+        records, feature_schema=schema, held_out_subtype="ddos_beta", seed=seed,
+        generator={"name": "ushield.data.fixture", "version": 1, "seed": seed},
+    )
     partitions = {}
-    # Synthetic distributions serve only to exercise the pipeline.
-    for split, count in (("train", 100), ("calibration", 35),
-                         ("validation", 35), ("id_test", 35)):
-        rows = []
-        for label, mean in ((0, 0.0), (1, 1.0)):
-            for index in range(count):
-                features = [rng.gauss(mean, 1.0) for _ in range(3)]
-                rows.append({"id": f"{split}-{label}-{index}", "x": features,
-                             "y": label, "subtype": "known" if label else "benign"})
-        partitions[split] = rows
-    partitions["ood_attack"] = [
-        {"id": f"ood-{index}", "x": [rng.gauss(mean, 1.0) for mean in (1.2, -0.5, 0.7)],
-         "y": 1, "subtype": "held_out"}
-        for index in range(70)
-    ]
-    return partitions
+    manifest["record_metadata"] = {}
+    for split, rows in splits.items():
+        features, labels = model_inputs(rows)
+        partitions[split] = [{"id": r.record_id, "x": x, "y": y, "subtype": r.subtype}
+                             for r, x, y in zip(rows, features, labels)]
+        for r in rows:
+            manifest["record_metadata"][r.record_id] = {
+                "label": r.label, "subtype": r.subtype,
+                "group_id": r.group_id, "source": r.source,
+            }
+    return partitions, manifest
 
 
 def evaluate(rows, decisions):
@@ -67,7 +68,7 @@ def main():
     if args.output.exists():
         parser.error("output already exists; choose a new directory")
 
-    splits = generate(args.seed)
+    splits, split_manifest = generate(args.seed)
     train = splits["train"]
     calibration = splits["calibration"]
     validation = splits["validation"]
@@ -79,19 +80,22 @@ def main():
         opinion_from_probability(0.5, evidence_max * score).uncertainty
         for score in support.score([r["x"] for r in validation])
     )
-    uncertainty_threshold = validation_u[int(0.90 * (len(validation_u) - 1))]
+    uncertainty_threshold = validation_u[math.ceil(0.90 * len(validation_u)) - 1]
+    validation_coverage = sum(u <= uncertainty_threshold for u in validation_u) / len(validation_u)
     benign_test = [row for row in splits["id_test"] if row["y"] == 0]
     evaluations = {"id": splits["id_test"], "ood": benign_test + splits["ood_attack"]}
 
     models = {
-        "logistic_regression": make_pipeline(StandardScaler(), LogisticRegression()),
+        "logistic_regression": make_pipeline(StandardScaler(), LogisticRegression(random_state=args.seed)),
         "random_forest": RandomForestClassifier(n_estimators=50, random_state=args.seed, n_jobs=1),
     }
     predictions = []
     metrics = {}
     for name, model in models.items():
         model.fit([r["x"] for r in train], [r["y"] for r in train])
-        calibrated = CalibratedClassifierCV(FrozenEstimator(model), method="sigmoid")
+        # FrozenEstimator never refits the classifier on calibration. Two folds
+        # supply calibration scores with only four examples of each class here.
+        calibrated = CalibratedClassifierCV(FrozenEstimator(model), method="sigmoid", cv=2)
         calibrated.fit([r["x"] for r in calibration], [r["y"] for r in calibration])
         metrics[name] = {}
         for split, rows in evaluations.items():
@@ -121,25 +125,40 @@ def main():
     def git(*arguments):
         try:
             return subprocess.check_output(["git", *arguments], text=True,
+                                           cwd=Path(__file__).resolve().parents[1],
                                            stderr=subprocess.DEVNULL).strip()
         except (OSError, subprocess.CalledProcessError):
             return None
 
+    split_bytes = (json.dumps(split_manifest, indent=2, allow_nan=False) + "\n").encode("utf-8")
     manifest = {
+        "schema_version": 1,
         "data_mode": "synthetic_smoke_test",
-        "description": "Artificial Gaussian records generated locally; no detection claims.",
+        "description": "Shared artificial fixture with validated groups and OOD isolation; no detection claims.",
         "seed": args.seed, "python": platform.python_version(), "sklearn": sklearn.__version__,
         "git_commit": git("rev-parse", "HEAD"), "git_status_porcelain": git("status", "--porcelain"),
         "support_neighbors": 5, "support_distance_scale": support.distance_scale,
         "evidence_max": evidence_max, "prior_weight": 2.0, "base_rate": 0.5,
         "attack_threshold": 0.5, "validation_target_coverage": 0.9,
         "validation_uncertainty_threshold": uncertainty_threshold,
+        "validation_actual_coverage": validation_coverage,
+        "tie_rule": "accept entire boundary tie: uncertainty <= threshold",
+        "feature_schema": split_manifest["feature_schema"],
+        "split_manifest_sha256": hashlib.sha256(split_bytes).hexdigest(),
+        "classifier_settings": {
+            "logistic_regression": {"preprocessing": "StandardScaler fitted on train", "random_state": args.seed},
+            "random_forest": {"n_estimators": 50, "random_state": args.seed, "n_jobs": 1},
+        },
+        "calibrator": {"method": "sigmoid", "cv": 2, "fit_partition": "calibration", "base_estimator": "frozen"},
+        "fit_partition": "train", "support_reference_partition": "train",
+        "support_scale_partition": "validation", "threshold_partition": "validation",
         "ood_benign_reference": "reuses benign records from id_test",
         "split_ids": {name: [row["id"] for row in rows] for name, rows in splits.items()},
     }
     args.output.mkdir(parents=True)
-    (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    (args.output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
+    (args.output / "split_manifest.json").write_bytes(split_bytes)
+    (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    (args.output / "metrics.json").write_text(json.dumps(metrics, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     with (args.output / "predictions.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=predictions[0].keys())
         writer.writeheader()

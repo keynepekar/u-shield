@@ -9,8 +9,8 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 
 ## Pending
 
-- The opinion/support component and synthetic pipeline from PRs #1 and #2 are on `main`. The shared data API described below is ready for integration; the synthetic example still uses its original private fixture. Public label/capture verification and measured results remain pending. The offline replay from PR #4 is on `main`.
-- Local CSV audit completed for one candidate benign file and two candidate DDoS subtype files, plus two out-of-scope DoS files. The CSVs lack a label column. Folder-to-label mapping and independent capture groups require source verification. Exact repeats and invalid rows are documented in the [data inventory](../data/README.md). Public-dataset performance is **not yet measured**. Split and run manifests are pending.
+- Opinion/support, shared data and offline replay are merged. The synthetic pipeline uses the shared fixture, exports a linked split manifest and verifies evaluation membership during replay. The shared evaluator and policy-specific prediction exports remain pending.
+- The 16-file local CSV audit is complete; counts are in the [data inventory](../data/README.md). Folder-to-label mapping and independent capture groups still require verification. Public fitting/splitting remains gated; public-dataset performance is **not yet measured**.
 - Checkpoint deck and rehearsal. The October deck covers the proposal. Monday requires a 10-minute presentation with a minimal runnable system.
 
 ## Decisions
@@ -61,3 +61,26 @@ rows. There are 2,539,328 distinct valid vectors. Exactly 24 file pairs share
 vectors, all within a candidate category. Full per-file hashes, invalid IDs
 and collision counts are local; aggregate counts are in the
 [data inventory](../data/README.md#expanded-local-pilot-audit--7-november-2026).
+
+## Shared fixture and replay integration — 7 November 2026
+
+PRs #4 and #5 were reviewed and merged. The combined 28-test suite passed
+locally, and CI passed on the merged `main`. The integration now exports
+the shared split manifest, its SHA-256, record metadata, fitted-stage settings,
+the tie rule and actual validation coverage. The default run produces 76
+model/evaluation predictions. The tiny calibration partition uses two-fold
+scoring of an already frozen classifier; its preprocessing and classifier
+remain fitted only on train.
+
+Replay checks the complete predictions file before display, including the
+split digest, membership, OOD isolation, truth/subtype agreement and finite
+support. A filter/limit cannot hide a malformed later row. Legacy artifacts
+remain supported with an explicit unlinked-split notice. The CI workflow now
+also tests later PR head updates.
+
+`python -m unittest discover -s tests -v` passed 33 tests on Python 3.14.7
+in 11.953 seconds. The pipeline test compares split and prediction bytes
+between two runs and exercises the linked offline replay. These remain
+`synthetic_smoke_test` results. The example's original aggregate evaluator
+is retained until the shared evaluation package is available; the complete
+policy-comparison artifact contract is not yet implemented.

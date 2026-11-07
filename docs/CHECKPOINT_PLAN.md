@@ -27,7 +27,7 @@ The work packages in step 2 can proceed in parallel using the [artifact contract
 
 ## Handoff for a focused Codex task
 
-Give each agent one work package and the contract. Ask it to inspect current branches first, change only its component, use synthetic inputs for tests, and return its branch, changed paths, exact commands and test results. Run unit tests locally before opening a PR. CI runs automatically on PR opening, reopening or readiness and when `main` changes. After later PR commits, verify the final head with a manual run once the workflow is present on `main`.
+Give each agent one work package and the contract. Ask it to inspect current branches first, change only its component, use synthetic inputs for tests, and return its branch, changed paths, exact commands and test results. Run unit tests locally before opening a PR. CI runs automatically on PR opening, reopening, readiness and later head updates, and when `main` changes. Verify the final head's checks before merging.
 
 | Package | Copyable task |
 | --- | --- |

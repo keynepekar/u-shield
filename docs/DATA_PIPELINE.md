@@ -86,6 +86,20 @@ API does not verify a source by accepting a caller's boolean alone.
 
 ## Local public pilot audit
 
+The model example also uses this shared fixture and its split checks:
+
+```powershell
+.\.venv\Scripts\python.exe examples/synthetic_pipeline.py --output artifacts/integrated-smoke
+.\.venv\Scripts\python.exe -m ushield.replay artifacts/integrated-smoke --evaluation ood --decision ABSTAIN --limit 2
+```
+
+It exports `split_manifest.json` with included-record metadata, and links its
+SHA-256 from `manifest.json`. Replay validates the link and checks prediction
+IDs against ID test, or OOD attack plus the reused ID-test benign reference.
+The default run has 76 predictions across two models and two evaluations.
+This is a runnable integration example; shared evaluator/policy export work
+remains as described in the artifact contract.
+
 ```powershell
 .\.venv\Scripts\python.exe -m ushield.data prepare-pilot --archive ../CSV.zip --raw-root data/raw
 .\.venv\Scripts\python.exe -m ushield.data audit --raw-root data/raw --sources data/raw/pilot_sources_observed.json --output artifacts/pilot-audit

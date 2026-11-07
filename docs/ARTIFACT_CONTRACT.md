@@ -1,6 +1,14 @@
 # Run artifact contract
 
-This contract is the target for integration. The [synthetic example in PR #2](https://github.com/keynepekar/u-shield/pull/2) already emits a manifest, metrics and predictions. It currently places split IDs inside the run manifest, exports one row per model and evaluation record with the SL decision, and reports baseline metrics in aggregate. Policy-specific predictions and the split manifest below are integration work.
+This contract is the target for integration. The synthetic example now uses
+the shared data fixture and emits `split_manifest.json` with a digest linked
+from the run manifest. It retains `split_ids` for compatibility and includes
+per-record label/subtype/group/source metadata in the split manifest. Replay
+validates that linkage and the declared evaluation IDs before display.
+It still exports one row per model and evaluation record with the SL decision
+and reports baseline metrics in aggregate. Policy-specific predictions and the
+shared evaluator remain integration work; this stage does not claim the full
+policy-comparison contract is implemented.
 
 ## Inputs and partitions
 
