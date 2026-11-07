@@ -9,7 +9,7 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 
 ## Pending
 
-- Installable CPU prototype, synthetic fixture, anti-leakage tests, and a clean-install smoke run.
+- The installable opinion/support component is in [PR #1](https://github.com/keynepekar/u-shield/pull/1). [PR #2](https://github.com/keynepekar/u-shield/pull/2) runs the synthetic pipeline with two calibrated classifiers and exports 350 predictions plus a manifest and metrics for the default seed. Its eight tests passed on Python 3.12 and 3.15 in CI. The synthetic example provides a starting point for integration. The shared loader, public split validation and replay remain pending.
 - Local CSV audit completed for one candidate benign file and two candidate DDoS subtype files, plus two out-of-scope DoS files. The CSVs lack a label column. Folder-to-label mapping and independent capture groups require source verification. Exact repeats and invalid rows are documented in the [data inventory](../data/README.md). Public-dataset performance is **not yet measured**. Split and run manifests are pending.
 - Checkpoint deck and rehearsal. The October deck covers the proposal. Monday requires a 10-minute presentation with a minimal runnable system.
 
