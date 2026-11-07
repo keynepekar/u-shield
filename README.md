@@ -18,7 +18,7 @@ Develop on a short-lived branch and open a pull request against `main`. Keep dat
 
 ## Subjective Logic component
 
-This branch provides a standalone binomial opinion
+U-SHIELD provides a standalone binomial opinion
 and a small nearest-neighbor support estimator. Evidence from model scores is
 an explicit engineering hypothesis. Its uncertainty is not a measured error
 probability. The exact neighbor search scans the full reference and is intended
@@ -57,3 +57,14 @@ are not CICIoT2023 research results.
 Choose a new output path for each run. The ID benign test records are reused
 for the OOD evaluation. Model probability uses a fixed 0.5 attack threshold,
 and the SL support threshold is selected on synthetic validation data.
+
+## Offline replay
+
+Read the artifacts from a completed run and display recorded decisions, scores
+and opinions. The CLI labels synthetic data and checks the recorded provenance.
+The order shown is the order in the predictions file.
+
+```powershell
+.\.venv\Scripts\python.exe -m ushield.replay artifacts/synthetic-smoke --evaluation ood --limit 5
+.\.venv\Scripts\python.exe -m ushield.replay artifacts/synthetic-smoke --decision ABSTAIN --limit 3
+```

@@ -9,7 +9,7 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 
 ## Pending
 
-- The opinion/support component and synthetic pipeline from PRs #1 and #2 are on `main`. The shared data API described below is ready for integration; the synthetic example still uses its original private fixture. Public label/capture verification and measured results remain pending. The offline replay is in PR #4.
+- The opinion/support component and synthetic pipeline from PRs #1 and #2 are on `main`. The shared data API described below is ready for integration; the synthetic example still uses its original private fixture. Public label/capture verification and measured results remain pending. The offline replay from PR #4 is on `main`.
 - Local CSV audit completed for one candidate benign file and two candidate DDoS subtype files, plus two out-of-scope DoS files. The CSVs lack a label column. Folder-to-label mapping and independent capture groups require source verification. Exact repeats and invalid rows are documented in the [data inventory](../data/README.md). Public-dataset performance is **not yet measured**. Split and run manifests are pending.
 - Checkpoint deck and rehearsal. The October deck covers the proposal. Monday requires a 10-minute presentation with a minimal runnable system.
 
@@ -30,7 +30,7 @@ implements an opinion and a small exact-neighbor support estimator. Dataset
 integration, baselines and measured ID/OOD results remain pending. The median neighbor
 distance can be fitted on known validation data as a declared scale rule.
 
-Python 3.15.2 also passed the 7 local unit tests. GitHub-hosted CI could not start because GitHub reported an account billing or spending-limit issue. Local test commands remain available while this is resolved.
+Python 3.15.2 also passed the 7 local unit tests. GitHub-hosted CI passed on Python 3.12 and 3.15 after the initial billing issue was resolved.
 
 ## Data package check — 7 November 2026
 
