@@ -1,0 +1,212 @@
+"""Bounded CSV pilot acquisition from a local archive and disk-backed audit."""
+
+import csv
+import hashlib
+import json
+import math
+import sqlite3
+import zipfile
+from collections import Counter
+from pathlib import Path
+
+from .core import feature_hash, schema_check, sha256_file
+
+
+ARCHIVE_SHA256 = "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd"
+SOURCE_URL = "https://www.unb.ca/cic/datasets/iotdataset-2023.html"
+CATEGORIES = {
+    "Benign_Final": ("BenignTraffic", 0, "benign"),
+    "DDoS-ICMP_Flood": ("DDoS-ICMP_Flood", 1, "ICMP"),
+    "DDoS-SYN_Flood": ("DDoS-SYN_Flood", 1, "SYN"),
+    "DDoS-UDP_Flood": ("DDoS-UDP_Flood", 1, "UDP"),
+}
+
+
+def pilot_members():
+    return [(f"CSV/{folder}/{stem}{suffix}.pcap.csv", label, subtype)
+            for folder, (stem, label, subtype) in CATEGORIES.items()
+            for suffix in ("", "1", "2", "3")]
+
+
+def prepare_pilot(archive_path, raw_root):
+    """Verify the trusted archive SHA before reading/extracting 16 explicit members.
+
+    Existing files are never overwritten. Per-member hashes are local observations,
+    not a claim that the absent peer manifest has been checked.
+    """
+    digest = sha256_file(archive_path)
+    if digest != ARCHIVE_SHA256:
+        raise ValueError("archive SHA-256 mismatch; obtain a fresh copy before extraction")
+    raw_root = Path(raw_root)
+    manifest_path = raw_root / "pilot_sources_observed.json"
+    if manifest_path.exists():
+        raise FileExistsError("observed source manifest already exists")
+    sources = []
+    with zipfile.ZipFile(archive_path) as archive:
+        names = archive.namelist()
+        selected = pilot_members()
+        for member, _, _ in selected:
+            if names.count(member) != 1:
+                raise ValueError(f"missing or ambiguous archive member: {member}")
+        for member, label, subtype in selected:
+            relative = member.removeprefix("CSV/")
+            target = raw_root / relative
+            info = archive.getinfo(member)
+            # Always read through ZipFile to validate the member CRC.
+            member_digest = hashlib.sha256()
+            existing = target.exists()
+            target.parent.mkdir(parents=True, exist_ok=True)
+            writer = None if existing else target.open("xb")
+            try:
+                with archive.open(info) as source:
+                    for block in iter(lambda: source.read(1024 * 1024), b""):
+                        member_digest.update(block)
+                        if writer:
+                            writer.write(block)
+            except BaseException:
+                if writer:
+                    writer.close()
+                    target.unlink()  # Only the new file created by this call.
+                raise
+            finally:
+                if writer:
+                    writer.close()
+            checksum = member_digest.hexdigest()
+            if target.stat().st_size != info.file_size or sha256_file(target) != checksum:
+                raise ValueError(f"existing or extracted file differs from archive: {relative}")
+            sources.append({"path": relative, "archive_member": member,
+                            "sha256": checksum, "size_bytes": info.file_size,
+                            "label": label, "subtype": subtype,
+                            "label_verified": False, "group_id": None,
+                            "group_verified": False})
+            print(f"verified archive member: {relative}", flush=True)
+    manifest = {
+        "schema_version": 1, "source_url": SOURCE_URL,
+        "archive_name": Path(archive_path).name, "archive_sha256": digest,
+        "selection": "unnumbered plus parts 1, 2, 3 in each of four categories",
+        "peer_manifest_verification": "not available; local member hashes observed independently",
+        "label_status": "candidate folder mapping; official DDoS taxonomy confirmed, "
+                        "exact release folder mapping still requires evidence",
+        "capture_status": "unverified; numbered parts do not establish independence",
+        "sources": sources,
+    }
+    raw_root.mkdir(parents=True, exist_ok=True)
+    with manifest_path.open("x", encoding="utf-8") as stream:
+        json.dump(manifest, stream, indent=2, allow_nan=False)
+        stream.write("\n")
+    return manifest
+
+
+def audit_csvs(raw_root, source_manifest, output):
+    """Count valid/invalid rows, repeats and cross-file numeric-vector collisions.
+
+    No fit, split, label verification or performance measurement occurs here.
+    Only a per-file hash counter is resident in memory; the cross-file index is
+    SQLite on disk. All invalid record IDs are exported separately.
+    """
+    raw_root, output = Path(raw_root).resolve(), Path(output)
+    sources = source_manifest["sources"]
+    if not sources or len({s["path"] for s in sources}) != len(sources):
+        raise ValueError("nonempty distinct source files required")
+    resolved = []
+    for source in sources:
+        path = (raw_root / source["path"]).resolve()
+        if not path.is_relative_to(raw_root):
+            raise ValueError("source path leaves raw_root")
+        if path.stat().st_size != source["size_bytes"] or sha256_file(path) != source["sha256"]:
+            raise ValueError(f"source size/hash mismatch: {source['path']}")
+        resolved.append(path)
+    output.mkdir(parents=True, exist_ok=False)
+    connection = sqlite3.connect(output / "feature_index.sqlite")
+    connection.execute("CREATE TABLE vectors (hash BLOB, file INTEGER, n INTEGER, "
+                       "PRIMARY KEY(hash,file)) WITHOUT ROWID")
+    reports, schema = [], None
+    try:
+        with (output / "invalid_rows.csv").open("w", newline="", encoding="utf-8") as invalid:
+            writer = csv.writer(invalid)
+            writer.writerow(["source", "physical_line", "record_id", "reason"])
+            for file_id, (source, path) in enumerate(zip(sources, resolved)):
+                total, invalid_reasons, seen = 0, Counter(), Counter()
+                with path.open(newline="", encoding="utf-8-sig") as stream:
+                    reader = csv.reader(stream)
+                    header = next(reader, [])
+                    schema_check(header)
+                    if schema is None:
+                        schema = header
+                    if schema != header:
+                        raise ValueError(f"schema/order mismatch: {source['path']}")
+                    while True:
+                        line = reader.line_num + 1
+                        cells = next(reader, None)
+                        if cells is None:
+                            break
+                        total += 1
+                        reason = None
+                        if len(cells) != len(schema):
+                            reason = "column_count"
+                        else:
+                            try:
+                                values = tuple(map(float, cells))
+                                if not all(math.isfinite(v) for v in values):
+                                    reason = "non_finite"
+                            except ValueError:
+                                reason = "non_numeric"
+                        if reason:
+                            invalid_reasons[reason] += 1
+                            writer.writerow([source["path"], line,
+                                             f"{source['sha256']}:{line}", reason])
+                        else:
+                            seen[bytes.fromhex(feature_hash(values))] += 1
+                connection.executemany("INSERT INTO vectors VALUES (?,?,?)",
+                                       ((h, file_id, n) for h, n in seen.items()))
+                connection.commit()
+                bad = sum(invalid_reasons.values())
+                reports.append({**source, "rows": total, "invalid_rows": bad,
+                                "invalid_by_reason": dict(invalid_reasons),
+                                "valid_rows": total - bad,
+                                "unique_valid_vectors": len(seen),
+                                "exact_repeat_rows": total - bad - len(seen)})
+                print(f"audited {source['path']}: rows={total}, invalid={bad}, "
+                      f"repeat_rows={total - bad - len(seen)}", flush=True)
+        pair_rows = connection.execute(
+            "SELECT a.file,b.file,count(*),sum(a.n*b.n) FROM vectors a "
+            "JOIN vectors b ON a.hash=b.hash AND a.file<b.file GROUP BY a.file,b.file")
+        pairs = [{"left": sources[a]["path"], "right": sources[b]["path"],
+                  "shared_distinct_vectors": n, "matching_row_pairs": count}
+                 for a, b, n, count in pair_rows]
+        unique_global = connection.execute("SELECT count(DISTINCT hash) FROM vectors").fetchone()[0]
+        # Candidate counts only: labels are not promoted to verified by this audit.
+        conflicts = 0
+        for a, b, n, _ in connection.execute(
+                "SELECT a.file,b.file,count(*),0 FROM vectors a JOIN vectors b "
+                "ON a.hash=b.hash AND a.file<b.file GROUP BY a.file,b.file"):
+            if sources[a]["label"] != sources[b]["label"]:
+                conflicts += n
+        report = {
+            "schema_version": 1, "data_mode": "measured_public_dataset",
+            "operation": "input_audit_only", "public_dataset_performance": "not yet measured",
+            "feature_schema": schema,
+            "feature_schema_sha256": hashlib.sha256(json.dumps(schema, separators=(",", ":")).encode()).hexdigest(),
+            "feature_count": len(schema), "sources": reports,
+            "rows": sum(r["rows"] for r in reports),
+            "invalid_rows": sum(r["invalid_rows"] for r in reports),
+            "within_file_exact_repeat_rows": sum(r["exact_repeat_rows"] for r in reports),
+            "global_unique_valid_vectors": unique_global,
+            "global_exact_repeat_rows": sum(r["valid_rows"] for r in reports) - unique_global,
+            "cross_file_pairs": pairs,
+            "cross_label_shared_vector_pair_count": conflicts,
+            "candidate_held_out_scenarios": ["ICMP", "SYN", "UDP"],
+            "split_gate": {
+                "verified_capture": "refused: no verified independent capture groups",
+                "public_fit": "refused until exact folder labels and source provenance are verified",
+                "exploratory": "not constructed; requires explicit selection and verified labels; "
+                               "group feature twins and exclude all known OOD twins before fitting",
+            },
+            "source_provenance": {k: v for k, v in source_manifest.items() if k != "sources"},
+        }
+        with (output / "audit.json").open("x", encoding="utf-8") as stream:
+            json.dump(report, stream, indent=2, allow_nan=False)
+            stream.write("\n")
+        return report
+    finally:
+        connection.close()
