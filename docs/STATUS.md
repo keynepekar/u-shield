@@ -10,7 +10,7 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 ## Pending
 
 - Installable CPU prototype, synthetic fixture, anti-leakage tests, and a clean-install smoke run.
-- An initial local header and row audit covered two files supplied under `DoS-SYN_Flood/`. Both contain 39 fields per row and lack a label column. The folder name suggests a DoS category outside the binary benign/DDoS target. The pilot still needs verified benign data and at least two DDoS subtypes. Public-dataset performance is **not yet measured**. Split and run manifests are pending.
+- Local CSV audit completed for one candidate benign file and two candidate DDoS subtype files, plus two out-of-scope DoS files. The CSVs lack a label column. Folder-to-label mapping and independent capture groups require source verification. Exact repeats and invalid rows are documented in the [data inventory](../data/README.md). Public-dataset performance is **not yet measured**. Split and run manifests are pending.
 - Checkpoint deck and rehearsal. The October deck covers the proposal. Monday requires a 10-minute presentation with a minimal runnable system.
 
 ## Decisions
