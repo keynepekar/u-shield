@@ -13,3 +13,27 @@ Uncertainty-aware IoT DDoS detection using Subjective Logic. This research proto
 - [Sources consulted](docs/REFERENCES.md)
 
 Develop on a short-lived branch and open a pull request against `main`. Keep datasets, private materials, secrets, and generated model files outside Git. Each experimental PR should identify the data mode, report the commands it actually ran, and link its tests or run artifacts.
+
+## Subjective Logic component
+
+This branch provides a standalone binomial opinion
+and a small nearest-neighbor support estimator. Evidence from model scores is
+an explicit engineering hypothesis. Its uncertainty is not a measured error
+probability. The exact neighbor search scans the full reference and is intended
+for a bounded pilot, not a large-scale benchmark.
+
+With Python 3.10 or newer, create a local environment, install the project, and
+run the tests:
+
+```powershell
+py -3.15 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Fit `NeighborSupport` only on training features. Choose its distance scale on
+known validation data with `calibrate_scale`, or fix it in advance. The
+calibration uses the median distance to the kth training neighbor and fails
+if that median is zero. Multiply its support by a declared
+maximum evidence quantity and pass it with the classifier score to
+`opinion_from_probability`. Comparisons and calibration remain to be evaluated.

@@ -4,6 +4,28 @@
 
 For tabular IoT traffic records, does a measure of training-data support improve selective benign/DDoS decisions when a whole DDoS subtype is held out? An attack subtype shift is the test scenario. The prototype evaluates recorded data offline.
 
+## Evaluation flow
+
+```mermaid
+flowchart TD
+    A[Audited input and provenance] --> B[Freeze groups and held-out subtype]
+    B --> T[Train known classes]
+    B --> C[Calibration known classes]
+    B --> V[Validation known classes]
+    B --> I[ID test]
+    B --> O[Held-out subtype test]
+    T --> M[Fit transforms, classifier and support reference]
+    C --> P[Fit probability calibrator]
+    V --> S[Fix support scale and decision thresholds]
+    M --> F[Freeze model and policy]
+    P --> F
+    S --> F
+    F --> I
+    F --> O
+    I --> R[Separate ID and OOD evaluation]
+    O --> R
+```
+
 ## Partition and leakage checks
 
 1. Audit the source, CSV headers, observed labels, counts, invalid values, provenance, and exact feature-vector collisions before modeling. Define and hash a canonical feature schema. Retain only verified benign and DDoS labels for the binary target. Keep labels and provenance out of model inputs.
