@@ -1,0 +1,126 @@
+# Data loader and split contract
+
+The shared API is `ushield.data`. It uses the Python standard library and does
+not fit preprocessing, classifiers, calibration or support references.
+
+## Executable synthetic fixture
+
+From a local installation, choose a fresh output directory:
+
+```powershell
+.\.venv\Scripts\python.exe -m ushield.data fixture --output artifacts/data-fixture
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+The fixture generates 75 original artificial rows (three numeric features,
+benign plus fictional `ddos_alpha` and `ddos_beta` attacks). It deliberately
+contains a duplicate benign vector, an invalid row, and a known row identical
+to an OOD vector. The default holds out `ddos_beta`. It writes `records.csv`
+and `split_manifest.json` in `synthetic_smoke_test` mode. Both exports are
+byte-reproducible with the same seed. This fixture establishes no detection
+performance or real capture independence.
+
+The manifest accounts for all input IDs: each belongs to exactly one partition
+or one exclusion. With seed 42 there are 24 train, 8 calibration, 8 validation,
+9 ID-test and 24 OOD-attack rows, plus 2 exclusions. `records.csv` mixes features
+and metadata for interchange; do not pass the entire CSV to a model.
+
+```python
+from ushield.data import build_split, fixture, model_inputs
+
+records, schema = fixture(seed=42)
+splits, manifest = build_split(
+    records, feature_schema=schema, held_out_subtype="ddos_beta", seed=42,
+    generator={"name": "ushield.data.fixture", "version": 1, "seed": 42},
+)
+X_train, y_train = model_inputs(splits["train"])
+# Fit transforms, classifier and support only on X_train.
+# Use calibration for probability calibration and validation for thresholds.
+```
+
+`Record` fields are `record_id`, `features` (ordered numeric tuple), `label`
+(0 benign, 1 DDoS), `subtype`, `group_id`, `group_verified` and `source`.
+`model_inputs` returns only features and a separate target list. The ordered
+feature schema rejects common label/provenance column names and is hashed in
+the manifest. The declared schema is still the caller's responsibility.
+
+## Leakage policy
+
+`build_split` defaults to `verified_capture`. Missing verified groups refuse
+this mode; CSV part numbers are not capture evidence. Synthetic groups are
+declared only within the artificial fixture. For known rows, capture groups
+linked by identical vectors form a single connected component. That component
+is never broken. Known rows sharing an OOD capture are excluded.
+
+Before assignment, non-finite rows are excluded, known OOD feature twins are
+excluded, and remaining binary-label conflicts are excluded. Valid held-out
+rows enter only `ood_attack`. Known components are bucketed by their label
+sets, deterministically shuffled and allocated against 55/15/15/15 target
+ratios. Group sizes can prevent exact ratios. Insufficient groups/classes
+fail rather than falling back to a row shuffle. Every known partition must
+contain both classes. No scaler or statistical transform is fitted here.
+
+`strategy="exploratory_feature_hash"` must be explicitly requested when
+capture provenance is unavailable. It groups identical feature vectors only
+and records possible residual dependence. It makes no claim of capture-level
+generalization. The validator checks group disjointness in capture mode and
+feature/ID/OOD isolation in both modes. Identical features remain together;
+repeat rows are not automatically deleted or reweighted.
+
+Fingerprints use finite float64 numeric values in schema order and normalize
+signed zero, so `1`, `1.0` and `-0.0`/`0.0` aliases are treated numerically.
+They do not detect near duplicates; float64 is the declared numeric precision.
+
+`load_csv(path, source=relative_path, label=..., subtype=...)` returns records
+and source metadata. IDs are `source_sha256:physical_start_line`, independent
+of checkout location. Wrong column counts and schema/order mismatches refuse
+loading. Non-numeric cells become invalid rows for explicit split exclusion.
+This materializing loader is intended for bounded inputs; audit large inputs
+with the disk-backed command below. Real `source` paths and metadata remain
+outside the feature vector.
+
+A `measured_public_dataset` split additionally requires sources with verified
+label evidence and record IDs tied to source digests. Capture mode requires
+group evidence matching each source. Callers must obtain this evidence; the
+API does not verify a source by accepting a caller's boolean alone.
+
+## Local public pilot audit
+
+```powershell
+.\.venv\Scripts\python.exe -m ushield.data prepare-pilot --archive ../CSV.zip --raw-root data/raw
+.\.venv\Scripts\python.exe -m ushield.data audit --raw-root data/raw --sources data/raw/pilot_sources_observed.json --output artifacts/pilot-audit
+```
+
+The preparation command checks the fixed expected archive SHA-256 before
+extraction and selects exactly the unnumbered, 1, 2 and 3 files under
+`Benign_Final`, `DDoS-ICMP_Flood`, `DDoS-SYN_Flood`, and `DDoS-UDP_Flood`.
+`DoS-SYN_Flood` is excluded. It preserves relative names, verifies member CRC,
+size and SHA-256 and refuses to overwrite differing existing files. Matching
+existing members can be reused if no output source manifest exists. The
+observed source manifest itself is never overwritten.
+
+`pilot_sources_observed.json` records locally computed member digests. It is
+not the absent peer manifest `pilot_sources.json`; comparison with the peer
+manifest is still pending. Archive and member hashes do not verify labels,
+capture groups, retrieval date or dataset redistribution rights.
+
+The [official CIC page](https://www.unb.ca/cic/datasets/iotdataset-2023.html)
+lists ICMP/SYN/UDP flood within DDoS, describes the CSV distribution, and
+separately lists DoS. Its linked download portal returned a server error
+during this check. Exact local release folder mapping remains candidate;
+the source manifest sets `label_verified=false` and `group_verified=false`.
+No public fitting/split is claimed from this audit. Preserve these gates
+until source evidence is available, even for exploratory splitting.
+
+The audit writes `audit.json`, `invalid_rows.csv` (all invalid source IDs and
+reasons), and a disk-backed `feature_index.sqlite`. It counts valid rows,
+within-file repeats beyond each first valid vector, global repeats, and
+shared distinct vectors for every intersecting file pair. Repeats exclude
+invalid rows; cross-file pair counts are not numbers of independent captures.
+The three prospective scenarios ICMP/SYN/UDP are declared before scoring.
+No test score chooses a subtype, method or threshold. Public performance
+remains **not yet measured**.
+
+All raw, observed-manifest and generated audit/run outputs stay ignored by
+Git. Verify `git check-ignore data/raw/<file>` and the staged file list before
+committing. The source archive stays outside the Git repository.

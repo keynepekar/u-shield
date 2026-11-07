@@ -15,3 +15,40 @@ After obtaining access, save a bounded, documented CSV subset under `data/raw/`.
 Keep raw files local. Check the dataset's own terms before redistributing anything. The article's CC BY 4.0 license applies to the article.
 
 Use a separately generated and labeled `synthetic_smoke_test` fixture for integration and invariants. Values computed on it describe only the synthetic run.
+
+## Expanded local pilot audit — 7 November 2026
+
+The earlier three-file inventory above is historical. The bounded local pilot
+now audits the unnumbered and parts 1, 2 and 3 files in each of four folders:
+16 CSVs, 39 identically ordered numeric feature columns, no label column,
+4,297,179 rows before exclusions. See [reproducible commands and split
+policy](../docs/DATA_PIPELINE.md).
+
+| Candidate folder category | Rows | Invalid rows | Within-file repeat rows |
+| --- | ---: | ---: | ---: |
+| Benign_Final | 1,098,191 | 65 | 2,681 |
+| DDoS-ICMP_Flood | 1,062,467 | 8 | 535,796 |
+| DDoS-SYN_Flood | 1,070,002 | 21 | 408,109 |
+| DDoS-UDP_Flood | 1,066,519 | 16 | 502,927 |
+| Total | 4,297,179 | 110 | 1,449,513 |
+
+Among 4,297,069 valid rows there are 2,539,328 distinct numeric feature
+vectors and 1,757,741 repetitions globally, including repeats crossing files.
+Exactly 24 file pairs share vectors, all within the same candidate category;
+no cross-category feature collisions were observed in this selected subset.
+Within-file and global repeat counts are different quantities and must not
+be added together. Invalid rows are excluded from duplicate counts.
+
+The archive SHA-256 matched
+`e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd`
+before extraction. Member CRCs, sizes and SHA-256 hashes were checked;
+an observed source manifest and the full audit remain local and ignored.
+The peer `pilot_sources.json` was unavailable, so no comparison against
+that manifest is claimed. The archive remains outside the repository.
+
+Folder labels are still candidates pending exact release mapping evidence.
+Capture independence is unverified. Current sources therefore refuse
+verified-capture splitting, and even an exploratory feature-group split
+requires verified labels first. ICMP, SYN and UDP are declared as the three
+candidate held-out scenarios before any performance scoring. No public
+fitting or performance evaluation occurred; performance is **not yet measured**.

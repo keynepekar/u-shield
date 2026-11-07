@@ -9,6 +9,7 @@ Uncertainty-aware IoT DDoS detection using Subjective Logic. This research proto
 - [Run artifact contract](docs/ARTIFACT_CONTRACT.md)
 - [Research protocol](docs/RESEARCH_PROTOCOL.md)
 - [Data acquisition and provenance](data/README.md)
+- [Executable fixture, loader and split checks](docs/DATA_PIPELINE.md)
 - [Ethics and attribution](docs/ETHICS_AND_ATTRIBUTION.md)
 - [Agent and contributor instructions](AGENTS.md)
 - [Sources consulted](docs/REFERENCES.md)
