@@ -1,26 +1,37 @@
-# Checkpoint plan
+# Integration plan
 
-## By Monday 9 November
+## Checkpoint on Monday 9 November
 
-Run one small end-to-end CPU experiment, then rehearse the 10-minute checkpoint. Start the data fixture, SL invariants, and metric tests in parallel. Agree on the contracts below before integrating models and replay. Responsibilities are proposed.
+Demonstrate one offline CPU run from a clean installation. Show where data came from, how the held-out subtype was isolated, and what happens when the detector abstains. The synthetic run is the fallback if public-data provenance or splits are still under review.
 
-| Package | Proposed lead | Acceptance check |
-| --- | --- | --- |
-| A. Data and splits | Robin | Deterministic synthetic fixture and schema contract. Audit an official CSV batch if obtainable. Produce the manifest and tests for group/hash overlap and held-out subtype leakage |
-| B. Subjective Logic | Keyne | Test binomial opinions and support-based evidence. Integrate SL and the baseline outputs into the first reproducible ID/OOD run |
-| C. Fit and evaluate | Vignesh | Train logistic regression and a small random forest. Freeze calibration and thresholds, test abstention metrics, and produce prediction and evaluation artifacts for Keyne to integrate with SL |
-| D. Packaging and replay | Arthur | Verify a clean install and test run. Replay real pipeline outputs in a CLI with provenance, scores, opinions, decisions and abstentions. Prepare and rehearse the checkpoint deck |
+| Order | Lead | Work package | Acceptance |
+| --- | --- | --- | --- |
+| 1 | Keyne | Review and integrate the opinion/support component in PR #1 | Check the exact PR head on Python 3.12 and 3.15. Merge after review, then retarget PR #2 to `main`. Preserve the dependency until PR #1 is integrated |
+| 2 | Robin | Build the loader and split manifest in `src/ushield/data/` | Generate a fixture without external files. Reject group overlap, cross-partition feature twins and any held-out subtype in a fitting partition. Document the exact inputs and exclusions for the public pilot |
+| 2 | Vignesh | Implement calibrated baselines and policy evaluation under `src/ushield/evaluation/` | Use the same records and model scores for all rejection policies. Assert the denominator and tie behavior with hand-computable examples. Return metrics that can be recomputed from exported predictions |
+| 2 | Arthur | Build the offline replay and prepare the checkpoint slides | Read a supplied artifact directory, validate its provenance and present actual decisions and abstentions. Rehearse the deck with the synthetic run |
+| 3 | Keyne with the team | Integrate PR #2 with the canonical data, evaluator and replay | Keep one executable smoke entry point. Run the fixture from a clean checkout, verify the manifest, rerun with the same seed, and replay the generated outputs |
+| 4 | Robin and Vignesh | Freeze and run the public pilot if provenance permits | Label independent-capture or exploratory evidence accurately. Record the split policy and thresholds before evaluating. Keep public performance `not yet measured` until a run passes those gates |
 
-Use `record_id`, numeric features, and separate label/subtype/group metadata at the data boundary. Store `record_id`, split, score, opinion, and decision in prediction output. The evaluator joins truth by ID. The CLI reads the same outputs used for metrics and fails if required provenance is missing.
+The work packages in step 2 can proceed in parallel using the [artifact contract](ARTIFACT_CONTRACT.md). The proposed paths define ownership for new code. Reuse equivalent modules if a teammate has already published them. PR #2 currently supplies an end-to-end example with its own fixture and evaluator. Adapt it as the integration entry point as those components land.
 
-**Release gate.** A fresh clone can run the synthetic fixture from data through decisions and metrics with tests. If a suitable public pilot batch is unavailable, label the run `synthetic_smoke_test` and mark every public-dataset metric **not yet measured**. UI and fusion are follow-ups after the CLI works.
+**Demo gate.** A clean clone installs and runs the fixture on CPU. One command creates the artifact directory, and the replay uses that directory directly. The manifest identifies the source, mode, seed, commit, partitions and frozen settings. A second run reproduces the split and predictions in the same environment. Display a missing or undefined metric explicitly. Show one accepted decision and one abstention with their scores and opinion masses.
 
-**Oral, 10 minutes.** Question and hypothesis (1 min), split and leakage controls (2 min), evidence and abstention (2 min), offline demo (3 min), actual results or smoke scope and limitations (2 min). Update the proposal material with the status as rehearsed.
+**Oral, 10 minutes.** Research question (1 min), leakage controls (2 min), evidence and abstention (2 min), offline replay (3 min), measured results or synthetic scope and limitations (2 min).
 
 ## By 23 November
 
-- 10–15 November: audit a public pilot, freeze a multi-subtype evaluation, and produce matched comparisons and support ablations.
-- 16–20 November: analyze failures and build figures from recorded runs. Add a thin local interface if it shares the tested CLI pipeline.
-- 21–22 November: freeze, reproduce in a clean environment, and rehearse offline. Final format is 7 minutes of presentation, 5 minutes of demo, and 5 minutes of Q&A.
+- 10–15 November: verify provenance, freeze one public pilot, and run paired ID/OOD comparisons for each feasible held-out subtype. Record support and margin controls. Treat a record-level split as exploratory.
+- 16–20 November: analyze failures and produce figures from committed code and traceable run artifacts. Prioritize risk–coverage and a paired ID/OOD table with class counts. Add a local interface only if the replay benefits from it.
+- 21–22 November: freeze, reproduce from a clean environment, and rehearse offline. Final format is 7 minutes of presentation, 5 minutes of demo and 5 minutes of Q&A.
 
-For an agent handoff, provide one package, its target paths, input/output contract and acceptance check. Require exact commands and logs. Integrate changes after review on one branch per package.
+## Handoff for a focused Codex task
+
+Give each agent one work package and the contract. Ask it to inspect current branches first, change only its component, use synthetic inputs for tests, and return its branch, changed paths, exact commands and test results. Run unit tests locally before opening a PR. CI runs automatically on PR opening, reopening or readiness and when `main` changes. After later PR commits, verify the final head with a manual run once the workflow is present on `main`.
+
+| Package | Copyable task |
+| --- | --- |
+| Data | Implement the loader and split checks. Use a small fixture with an exact duplicate, an invalid row, and a held-out subtype. Test that these cases are handled as specified in the contract. Return a split manifest and example command |
+| Evaluation | Implement the fixed-decision policy comparison and metrics. Use identical test rows and scores. Test zero coverage, missing classes and score ties. Return a table by evaluation set and policy |
+| Replay | Read an existing run directory. Show its mode, model, decision, probability and opinion masses. Test missing fields and ensure no retraining or network activity. Return one offline replay command |
+| Integration | Replace duplicated fixture and metric logic in the example with shared modules as they land. Verify one clean run and a reproducibility rerun. Report any contract differences before changing producer or consumer interfaces |

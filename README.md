@@ -5,7 +5,8 @@ Uncertainty-aware IoT DDoS detection using Subjective Logic. This research proto
 **Status on 7 November 2026:** repository bootstrap and protocol draft. Public-dataset performance: **not yet measured**.
 
 - [Project status](docs/STATUS.md)
-- [Checkpoint and team work packages](docs/CHECKPOINT_PLAN.md)
+- [Integration plan and team work packages](docs/CHECKPOINT_PLAN.md)
+- [Run artifact contract](docs/ARTIFACT_CONTRACT.md)
 - [Research protocol](docs/RESEARCH_PROTOCOL.md)
 - [Data acquisition and provenance](data/README.md)
 - [Ethics and attribution](docs/ETHICS_AND_ATTRIBUTION.md)
