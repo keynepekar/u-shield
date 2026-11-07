@@ -1,0 +1,30 @@
+# Local inputs and generated experiment artifacts
+/_local-research/
+/data/raw/
+/data/processed/
+/artifacts/
+/results/
+*.pcap
+*.pcapng
+*.parquet
+*.zip
+*.7z
+*.pdf
+*.pptx
+*.joblib
+*.pkl
+*.env
+.env.*
+# Python and local editors
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
+.idea/
+.vscode/
