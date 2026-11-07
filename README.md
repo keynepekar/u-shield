@@ -37,3 +37,21 @@ calibration uses the median distance to the kth training neighbor and fails
 if that median is zero. Multiply its support by a declared
 maximum evidence quantity and pass it with the classifier score to
 `opinion_from_probability`. Comparisons and calibration remain to be evaluated.
+
+
+## Synthetic pipeline smoke test
+
+This generates artificial records and runs two fitted and calibrated CPU models,
+Subjective Logic and an abstention policy. It writes a run manifest, calculated
+predictions and evaluation metrics. These artifacts exercise the pipeline and
+are not CICIoT2023 research results.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[smoke]"
+.\.venv\Scripts\python.exe examples/synthetic_pipeline.py --output artifacts/synthetic-smoke
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Choose a new output path for each run. The ID benign test records are reused
+for the OOD evaluation. Model probability uses a fixed 0.5 attack threshold,
+and the SL support threshold is selected on synthetic validation data.
