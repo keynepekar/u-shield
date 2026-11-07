@@ -6,14 +6,14 @@ Demonstrate one offline CPU run from a clean installation. Show where data came 
 
 | Order | Lead | Work package | Acceptance |
 | --- | --- | --- | --- |
-| 1 | Keyne | Review and integrate the opinion/support component in PR #1 | Check the exact PR head on Python 3.12 and 3.15. Merge after review, then retarget PR #2 to `main`. Preserve the dependency until PR #1 is integrated |
+| 1 | Keyne | Establish the opinion/support component and synthetic smoke example on `main` | PRs #1 and #2 must pass their Python 3.12 and 3.15 checks. The example must run from a clean installation and export its manifest, predictions and metrics |
 | 2 | Robin | Build the loader and split manifest in `src/ushield/data/` | Generate a fixture without external files. Reject group overlap, cross-partition feature twins and any held-out subtype in a fitting partition. Document the exact inputs and exclusions for the public pilot |
 | 2 | Vignesh | Implement calibrated baselines and policy evaluation under `src/ushield/evaluation/` | Use the same records and model scores for all rejection policies. Assert the denominator and tie behavior with hand-computable examples. Return metrics that can be recomputed from exported predictions |
 | 2 | Arthur | Build the offline replay and prepare the checkpoint slides | Read a supplied artifact directory, validate its provenance and present actual decisions and abstentions. Rehearse the deck with the synthetic run |
-| 3 | Keyne with the team | Integrate PR #2 with the canonical data, evaluator and replay | Keep one executable smoke entry point. Run the fixture from a clean checkout, verify the manifest, rerun with the same seed, and replay the generated outputs |
+| 3 | Keyne with the team | Connect the synthetic example to the shared data, evaluator and replay modules | Keep one executable smoke entry point. Run the fixture from a clean checkout, verify the manifest, rerun with the same seed, and replay the generated outputs |
 | 4 | Robin and Vignesh | Freeze and run the public pilot if provenance permits | Label independent-capture or exploratory evidence accurately. Record the split policy and thresholds before evaluating. Keep public performance `not yet measured` until a run passes those gates |
 
-The work packages in step 2 can proceed in parallel using the [artifact contract](ARTIFACT_CONTRACT.md). The proposed paths define ownership for new code. Reuse equivalent modules if a teammate has already published them. PR #2 currently supplies an end-to-end example with its own fixture and evaluator. Adapt it as the integration entry point as those components land.
+The work packages in step 2 can proceed in parallel using the [artifact contract](ARTIFACT_CONTRACT.md). The proposed paths define ownership for new code. Reuse equivalent modules if a teammate has already published them. The synthetic pipeline supplies an end-to-end example with its own fixture and evaluator. Adapt it as the integration entry point as those components land.
 
 **Demo gate.** A clean clone installs and runs the fixture on CPU. One command creates the artifact directory, and the replay uses that directory directly. The manifest identifies the source, mode, seed, commit, partitions and frozen settings. A second run reproduces the split and predictions in the same environment. Display a missing or undefined metric explicitly. Show one accepted decision and one abstention with their scores and opinion masses.
 
