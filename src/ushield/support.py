@@ -1,6 +1,8 @@
 """Train-only nearest-neighbor support for small CPU pilot datasets."""
 
+import heapq
 import math
+import statistics
 from collections.abc import Sequence
 
 
@@ -49,7 +51,8 @@ class NeighborSupport:
         self._reference = reference
         return self
 
-    def score(self, rows: Sequence[Sequence[float]]) -> list[float]:
+    def distances(self, rows: Sequence[Sequence[float]]) -> list[float]:
+        """Return each row's distance to its kth training neighbor."""
         if self._reference is None:
             raise ValueError("fit must be called on training rows first")
         rows = self._rows(rows)
@@ -59,9 +62,27 @@ class NeighborSupport:
         for row in rows:
             normalized = tuple((v - mean) / scale for v, mean, scale in
                                zip(row, self._means, self._scales))
-            distances = sorted(
-                math.dist(normalized, reference) for reference in self._reference
-            )
-            distance = distances[self.neighbors - 1]
-            result.append(math.exp(-distance / self.distance_scale))
+            if not all(math.isfinite(value) for value in normalized):
+                raise ValueError("normalized features must be finite")
+            distances = (math.dist(normalized, reference) for reference in self._reference)
+            distance = heapq.nsmallest(self.neighbors, distances)[-1]
+            if not math.isfinite(distance):
+                raise ValueError("neighbor distance must be finite")
+            result.append(distance)
         return result
+
+    def score(self, rows: Sequence[Sequence[float]]) -> list[float]:
+        return [math.exp(-distance / self.distance_scale)
+                for distance in self.distances(rows)]
+
+    def calibrate_scale(self, validation_rows: Sequence[Sequence[float]]) -> float:
+        """Set the scale to the median kth-neighbor distance on known validation.
+
+        A zero median has no usable distance scale and requires a different
+        predeclared rule or a different validation set.
+        """
+        scale = statistics.median(self.distances(validation_rows))
+        if not math.isfinite(scale) or scale <= 0:
+            raise ValueError("validation median distance must be positive")
+        self.distance_scale = scale
+        return scale

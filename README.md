@@ -16,7 +16,7 @@ Develop on a short-lived branch and open a pull request against `main`. Keep dat
 
 ## Subjective Logic component
 
-The `feature/subjective-logic` branch introduces a standalone binomial opinion
+This branch provides a standalone binomial opinion
 and a small nearest-neighbor support estimator. Evidence from model scores is
 an explicit engineering hypothesis. Its uncertainty is not a measured error
 probability. The exact neighbor search scans the full reference and is intended
@@ -32,6 +32,8 @@ py -3.12 -m venv .venv
 ```
 
 Fit `NeighborSupport` only on training features. Choose its distance scale on
-known validation data or fix it in advance. Multiply its support by a declared
+known validation data with `calibrate_scale`, or fix it in advance. The
+calibration uses the median distance to the kth training neighbor and fails
+if that median is zero. Multiply its support by a declared
 maximum evidence quantity and pass it with the classifier score to
 `opinion_from_probability`. Comparisons and calibration remain to be evaluated.

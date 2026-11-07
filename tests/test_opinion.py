@@ -51,6 +51,15 @@ class SupportTests(unittest.TestCase):
         self.assertGreater(opinions[1].uncertainty, opinions[0].uncertainty)
         self.assertEqual(support.score([[1]])[0], near)
 
+    def test_validation_scale_and_unusable_scale(self):
+        support = NeighborSupport(neighbors=1).fit([[0], [2]])
+        scale = support.calibrate_scale([[1], [1.5]])
+        self.assertAlmostEqual(scale, 0.75)
+        self.assertAlmostEqual(support.score([[1]])[0], math.exp(-1 / scale))
+        with self.assertRaises(ValueError):
+            support.calibrate_scale([[0], [2]])
+        self.assertEqual(support.distance_scale, scale)
+
     def test_validation(self):
         with self.assertRaises(ValueError):
             NeighborSupport().score([[1]])

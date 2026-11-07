@@ -25,7 +25,7 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 
 On branch `feature/subjective-logic`, a Python 3.12 virtual environment was
 created and `python -m pip install -e .` completed. The command
-`python -m unittest discover -s tests -v` passed 6 tests. The component
+`python -m unittest discover -s tests -v` passed 7 tests. The component
 implements an opinion and a small exact-neighbor support estimator. Dataset
-integration, validation-based scale selection, baselines and measured ID/OOD
-results remain pending.
+integration, baselines and measured ID/OOD results remain pending. The median neighbor
+distance can be fitted on known validation data as a declared scale rule.
