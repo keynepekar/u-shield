@@ -45,7 +45,9 @@ maximum evidence quantity and pass it with the classifier score to
 
 This generates artificial records and runs two fitted and calibrated CPU models,
 Subjective Logic and an abstention policy. It writes a run manifest, calculated
-predictions and evaluation metrics. These artifacts exercise the pipeline and
+predictions, evaluation metrics and a checksummed split manifest from the shared
+`ushield.data` fixture. It exports 76 model/evaluation rows with seed 42.
+These artifacts exercise the pipeline and
 are not CICIoT2023 research results.
 
 ```powershell
@@ -57,12 +59,19 @@ are not CICIoT2023 research results.
 Choose a new output path for each run. The ID benign test records are reused
 for the OOD evaluation. Model probability uses a fixed 0.5 attack threshold,
 and the SL support threshold is selected on synthetic validation data.
+The threshold accepts the entire boundary tie and records actual validation
+coverage. The tiny fixture uses two-fold scoring of a frozen classifier for
+sigmoid calibration on the separate calibration partition. No base model is
+refitted on that partition.
 
 ## Offline replay
 
 Read the artifacts from a completed run and display recorded decisions, scores
 and opinions. The CLI labels synthetic data and checks the recorded provenance.
 The order shown is the order in the predictions file.
+New runs verify the split digest, partition IDs and truth/subtype metadata
+before displaying any row, even with a filter or limit. Older smoke artifacts
+remain readable and explicitly report that split membership was not checked.
 
 ```powershell
 .\.venv\Scripts\python.exe -m ushield.replay artifacts/synthetic-smoke --evaluation ood --limit 5

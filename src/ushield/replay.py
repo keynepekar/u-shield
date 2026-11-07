@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import hashlib
 import math
 from pathlib import Path
 
@@ -24,11 +25,68 @@ def _manifest(directory):
     return manifest
 
 
-def _read_rows(directory, filters, limit):
+def _split_manifest(directory, manifest):
+    """Check linked v1 runs; retain compatibility with the original smoke artifacts."""
+    if "schema_version" not in manifest and "split_manifest_sha256" not in manifest:
+        return None
+    if manifest.get("schema_version") != 1:
+        raise ValueError("unsupported run schema_version")
+    raw = (directory / "split_manifest.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != manifest.get("split_manifest_sha256"):
+        raise ValueError("split manifest SHA-256 mismatch")
+    split = json.loads(raw)
+    if not isinstance(split, dict) or split.get("schema_version") != 1:
+        raise ValueError("unsupported split schema_version")
+    if any(split.get(k) != manifest.get(k) for k in ("data_mode", "seed", "feature_schema")):
+        raise ValueError("run and split provenance disagree")
+    membership = split.get("membership")
+    required = {"train", "calibration", "validation", "id_test", "ood_attack"}
+    if not isinstance(membership, dict) or set(membership) != required:
+        raise ValueError("split must declare all five partitions")
+    if manifest.get("split_ids") != membership:
+        raise ValueError("run and split membership disagree")
+    seen = set()
+    for ids in membership.values():
+        if (not isinstance(ids, list) or not ids
+                or any(not isinstance(rid, str) or not rid for rid in ids)
+                or len(set(ids)) != len(ids) or seen.intersection(ids)):
+            raise ValueError("invalid or overlapping split membership")
+        seen.update(ids)
+    metadata = split.get("record_metadata")
+    if not isinstance(metadata, dict) or set(metadata) != seen:
+        raise ValueError("split must record metadata for every included ID")
+    for partition, ids in membership.items():
+        labels = set()
+        for rid in ids:
+            row = metadata[rid]
+            if (not isinstance(row, dict) or type(row.get("label")) is not int
+                    or row["label"] not in (0, 1) or not row.get("subtype")):
+                raise ValueError("invalid record metadata")
+            if ((row["subtype"] == split.get("held_out_subtype")) != (partition == "ood_attack")
+                    or (partition == "ood_attack" and row["label"] != 1)):
+                raise ValueError("held-out subtype isolation violated")
+            labels.add(row["label"])
+        if partition != "ood_attack" and labels != {0, 1}:
+            raise ValueError("known partitions require both classes")
+    return split
+
+
+def _read_rows(directory, filters, limit, split=None):
     selected = []
     seen = set()
+    allowed_evaluations = None
+    if split is not None:
+        membership, metadata = split["membership"], split["record_metadata"]
+        known_test = set(membership["id_test"])
+        allowed_evaluations = {
+            "id": known_test,
+            "ood": {rid for rid in known_test if metadata[rid]["label"] == 0}
+                   | set(membership["ood_attack"]),
+        }
     with (directory / "predictions.csv").open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
+        if len(set(reader.fieldnames or ())) != len(reader.fieldnames or ()):
+            raise ValueError("predictions.csv has duplicate column names")
         missing = REQUIRED_COLUMNS - set(reader.fieldnames or ())
         if missing:
             raise ValueError(f"predictions.csv is missing columns: {', '.join(sorted(missing))}")
@@ -41,11 +99,19 @@ def _read_rows(directory, filters, limit):
                 raise ValueError(f"invalid or duplicate prediction at CSV line {reader.line_num}")
             seen.add(key)
             try:
+                if split is not None:
+                    if row["record_id"] not in allowed_evaluations[row["evaluation"]]:
+                        raise ValueError("record_id is not in the declared evaluation partition")
+                    expected = metadata[row["record_id"]]
+                    if row.get("truth") != str(expected["label"]) or row.get("subtype") != expected["subtype"]:
+                        raise ValueError("prediction truth/subtype differs from split metadata")
                 if row.get("truth") not in (None, "", "0", "1"):
                     raise ValueError("truth must be a binary label")
                 probability = float(row["probability"])
                 if not 0 <= probability <= 1:
                     raise ValueError("probability must be in [0, 1]")
+                if row.get("support") and not 0 <= float(row["support"]) <= 1:
+                    raise ValueError("support must be finite and in [0, 1]")
                 masses = [row.get(field) or "" for field in OPINION_FIELDS]
                 opinion = BinomialOpinion(*(float(value) for value in masses)) if any(masses) else None
                 if row.get("projected_probability"):
@@ -79,12 +145,15 @@ def main():
                if getattr(args, field) is not None}
     try:
         manifest = _manifest(args.run_directory)
-        rows = _read_rows(args.run_directory, filters, args.limit)
+        split = _split_manifest(args.run_directory, manifest)
+        rows = _read_rows(args.run_directory, filters, args.limit, split)
     except (OSError, ValueError, csv.Error) as error:
         parser.error(str(error))
 
     print("OFFLINE DATASET REPLAY")
     print(f"mode={manifest['data_mode']} commit={manifest['git_commit']} seed={manifest['seed']}")
+    print("split_integrity=verified" if split is not None else
+          "split_integrity=unlinked legacy artifact; membership not checked")
     for row, probability, opinion in rows:
         policy = f" policy={row['policy']}" if row.get("policy") else ""
         print(f"{row['record_id']} model={row['model']} evaluation={row['evaluation']}{policy} "
