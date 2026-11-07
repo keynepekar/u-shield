@@ -20,3 +20,12 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 | Choose the exact CSV release and withheld subtype after schema and label-count audit | Determines whether the pilot has sufficient benign and attack records and whether a credible capture-based split exists |
 | Freeze coverage target and false-alert budget before opening test results | Controls comparisons and separates a validation target from realized test performance |
 | Confirm roster, GitHub accounts and code licensing | The proposal cover and master brief list different team sizes. Confirm presentation credits and private-repository access before sharing. Choose a project license before any external reuse |
+
+## Local component check — 7 November 2026
+
+On branch `feature/subjective-logic`, a Python 3.12 virtual environment was
+created and `python -m pip install -e .` completed. The command
+`python -m unittest discover -s tests -v` passed 6 tests. The component
+implements an opinion and a small exact-neighbor support estimator. Dataset
+integration, validation-based scale selection, baselines and measured ID/OOD
+results remain pending.
