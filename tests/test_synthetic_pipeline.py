@@ -17,6 +17,14 @@ class SyntheticPipelineTests(unittest.TestCase):
             for output in (first, second):
                 subprocess.run([sys.executable, str(script), "--output", str(output)],
                                check=True, capture_output=True, text=True)
+            replay = subprocess.run(
+                [sys.executable, "-m", "ushield.replay", str(first),
+                 "--evaluation", "ood", "--decision", "ABSTAIN", "--limit", "1"],
+                check=True, capture_output=True, text=True,
+            )
+            self.assertIn("OFFLINE DATASET REPLAY", replay.stdout)
+            self.assertIn("mode=synthetic_smoke_test", replay.stdout)
+            self.assertEqual(replay.stdout.count("decision=ABSTAIN"), 1)
             self.assertEqual((first / "predictions.csv").read_bytes(),
                              (second / "predictions.csv").read_bytes())
             manifest = json.loads((first / "manifest.json").read_text(encoding="utf-8"))
