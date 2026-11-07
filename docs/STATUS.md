@@ -29,3 +29,5 @@ created and `python -m pip install -e .` completed. The command
 implements an opinion and a small exact-neighbor support estimator. Dataset
 integration, baselines and measured ID/OOD results remain pending. The median neighbor
 distance can be fitted on known validation data as a declared scale rule.
+
+Python 3.15.2 also passed the 7 local unit tests. GitHub-hosted CI could not start because GitHub reported an account billing or spending-limit issue. Local test commands remain available while this is resolved.

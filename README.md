@@ -26,7 +26,7 @@ With Python 3.10 or newer, create a local environment, install the project, and
 run the tests:
 
 ```powershell
-py -3.12 -m venv .venv
+py -3.15 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
