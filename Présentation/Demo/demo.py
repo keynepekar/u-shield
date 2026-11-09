@@ -104,6 +104,7 @@ def render(predictions, public=False):
         title = "Same attack score, different verdicts"
         intro = '<p class="intro">Alpha was represented in training. Beta was held out until testing.</p>'
         footer = "<footer>Synthetic smoke test · Recorded predictions · Random Forest · Seed 42 · b + d + u = 1 · SL projection = b + 0.5u</footer>"
+    page_class = ' class="public-demo"' if public else ""
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -131,15 +132,19 @@ svg {{display:block;width:100%;height:clamp(160px,31vh,270px);margin:5px auto}}
 .metrics {{border-top:1px solid #dce8e0;margin-top:13px;padding-top:8px;display:grid;gap:4px}}
 .metrics span {{display:flex;gap:8px;align-items:baseline}} .metrics b {{font-size:18px}}
 footer {{margin:9px 0;color:#486358;font-size:14px}}
+.public-demo {{min-height:100vh;display:flex;flex-direction:column}}
+.public-demo main {{margin:auto;padding:24px 0}}
+.public-demo h1 {{text-align:center;margin:0 0 24px}}
 @media(max-width:950px) {{.cards {{grid-template-columns:1fr}}}}
 </style>
+<body{page_class}>
 <main>
   {kicker}
   <h1>{title}</h1>
   {intro}
   <div class="cards">{benign}{attack}{abstain}</div>
   {footer}
-</main></html>"""
+</main></body></html>"""
 
 
 def main():
