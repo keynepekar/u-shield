@@ -9,7 +9,7 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 
 ## Pending
 
-- Opinion/support, shared data and offline replay are merged. The synthetic pipeline uses the shared fixture, exports a linked split manifest and verifies evaluation membership during replay. The shared evaluator and policy-specific prediction exports remain pending.
+- Opinion/support, shared data and offline replay are merged. The synthetic pipeline uses the shared fixture, exports a linked split manifest and verifies evaluation membership during replay. Calibrated baselines, the shared evaluator and policy-specific prediction exports are on branch `eval/baselines-and-metrics` (see below).
 - The 16-file local CSV audit is complete; counts are in the [data inventory](../data/README.md). Folder-to-label mapping and independent capture groups still require verification. Public fitting/splitting remains gated; public-dataset performance is **not yet measured**.
 - Checkpoint deck and rehearsal. The October deck covers the proposal. Monday requires a 10-minute presentation with a minimal runnable system.
 
@@ -84,3 +84,28 @@ between two runs and exercises the linked offline replay. These remain
 `synthetic_smoke_test` results. The example's original aggregate evaluator
 is retained until the shared evaluation package is available; the complete
 policy-comparison artifact contract is not yet implemented.
+
+## Baselines and policy evaluation — 9 November 2026
+
+Branch `eval/baselines-and-metrics` adds `ushield.evaluation`: selective
+metrics with explicit undefined rates, validation-frozen attack and rejection
+thresholds with whole-tie acceptance, calibrated logistic regression and
+random forest baselines, and an offline evaluator that recomputes metrics from
+`predictions.csv` joined to the split manifest by `record_id`. See
+[evaluation notes](EVALUATION.md).
+
+The synthetic example now exports 380 rows: two models, five policies
+(`no_rejection`, `margin`, `sl_fixed_evidence`, `sl_support`,
+`support_distance`) and the ID/OOD evaluations. All policies share each
+model's calibrated score and binary decision. Thresholds and their digest are
+recorded before test scoring.
+
+On Python 3.12.10 with scikit-learn 1.9.1 (Windows),
+`python -m unittest discover -s tests -v` passed 51 tests. `python -m
+ushield.evaluation <run>` reported that `metrics.json` matches the
+recomputation, and replay displayed the policy-specific rows. The SL
+uncertainty computed through the opinion varies by a few ulps with the
+probability, so rejection ranks on the exact `W / (N + W)`; the fixed-evidence
+control is then one accepted tie, and `sl_support` and `support_distance`
+withhold the same rows. These are `synthetic_smoke_test` outputs; public
+performance is **not yet measured**.

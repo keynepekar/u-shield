@@ -10,6 +10,7 @@ Uncertainty-aware IoT DDoS detection using Subjective Logic. This research proto
 - [Research protocol](docs/RESEARCH_PROTOCOL.md)
 - [Data acquisition and provenance](data/README.md)
 - [Executable fixture, loader and split checks](docs/DATA_PIPELINE.md)
+- [Baselines, rejection policies and metrics](docs/EVALUATION.md)
 - [Ethics and attribution](docs/ETHICS_AND_ATTRIBUTION.md)
 - [Agent and contributor instructions](AGENTS.md)
 - [Sources consulted](docs/REFERENCES.md)
@@ -43,12 +44,12 @@ maximum evidence quantity and pass it with the classifier score to
 
 ## Synthetic pipeline smoke test
 
-This generates artificial records and runs two fitted and calibrated CPU models,
-Subjective Logic and an abstention policy. It writes a run manifest, calculated
-predictions, evaluation metrics and a checksummed split manifest from the shared
-`ushield.data` fixture. It exports 76 model/evaluation rows with seed 42.
-These artifacts exercise the pipeline and
-are not CICIoT2023 research results.
+This generates artificial records and runs two fitted and calibrated CPU models
+and five rejection policies that share each model's score and binary decision.
+It writes a run manifest, calculated predictions, evaluation metrics and a
+checksummed split manifest from the shared `ushield.data` fixture. It exports
+380 model/policy/evaluation rows with seed 42. These artifacts exercise the
+pipeline and are not CICIoT2023 research results.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -e ".[smoke]"
@@ -57,12 +58,25 @@ are not CICIoT2023 research results.
 ```
 
 Choose a new output path for each run. The ID benign test records are reused
-for the OOD evaluation. Model probability uses a fixed 0.5 attack threshold,
-and the SL support threshold is selected on synthetic validation data.
-The threshold accepts the entire boundary tie and records actual validation
-coverage. The tiny fixture uses two-fold scoring of a frozen classifier for
+for the OOD evaluation. The attack threshold and every rejection threshold are
+selected on synthetic validation data and frozen, with their digest, before
+test rows are scored. Each threshold accepts the entire boundary tie and
+records actual validation coverage. With 8 validation rows, the 90% target
+needs all 8, so validation coverage is 1.0 for every policy. The tiny fixture uses two-fold scoring of a frozen classifier for
 sigmoid calibration on the separate calibration partition. No base model is
 refitted on that partition.
+
+## Policy evaluation
+
+`ushield.evaluation` provides the shared metrics, validation-frozen policies and
+calibrated baselines (see the [evaluation notes](docs/EVALUATION.md)). Its CLI
+recomputes every metric from `predictions.csv`, joining truth to
+`split_manifest.json` by `record_id`, and fails if `metrics.json` differs.
+
+```powershell
+.\.venv\Scripts\python.exe -m ushield.evaluation artifacts/synthetic-smoke
+.\.venv\Scripts\python.exe -m ushield.evaluation artifacts/synthetic-smoke --curves artifacts/synthetic-smoke-curves.csv
+```
 
 ## Offline replay
 
@@ -76,4 +90,5 @@ remain readable and explicitly report that split membership was not checked.
 ```powershell
 .\.venv\Scripts\python.exe -m ushield.replay artifacts/synthetic-smoke --evaluation ood --limit 5
 .\.venv\Scripts\python.exe -m ushield.replay artifacts/synthetic-smoke --decision ABSTAIN --limit 3
+.\.venv\Scripts\python.exe -m ushield.replay artifacts/synthetic-smoke --evaluation ood --decision ABSTAIN --limit 2
 ```

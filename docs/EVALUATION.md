@@ -1,0 +1,92 @@
+# Baselines, rejection policies and metrics
+
+The shared package is `ushield.evaluation`. `metrics`, `policies` and
+`evaluate` use the standard library only; `ushield.evaluation.baselines`
+needs the `smoke` extra (scikit-learn). The synthetic example is the
+reference caller.
+
+## Fitting order
+
+1. `baselines.fit_calibrated` fits logistic regression (with a `StandardScaler`)
+   or a 50-tree random forest on `train` only, then a sigmoid calibrator on
+   `calibration` through a `FrozenEstimator`; the base model is never refitted.
+2. `policies.select_attack_threshold` fixes the operating threshold on known
+   `validation` rows: it maximizes balanced accuracy over 0.5 and midpoints of
+   distinct validation probabilities, then prefers the candidate closest to
+   0.5, then the lower one. Decision: `ATTACK` if `p >= threshold`.
+3. `policies.fit_rejection_threshold` fixes each rejection cutoff on the same
+   validation rows for a common coverage target (90% for the smoke run). Rows
+   are accepted when `rejection_score <= threshold`; the whole boundary tie is
+   accepted and the achieved coverage and tie size are recorded.
+4. All thresholds are written to `manifest.json` under `frozen_policies`, with
+   `frozen_policies_sha256`, before any test row is scored. The held-out
+   subtype never enters steps 1–3.
+
+## Policies
+
+Every policy uses the same calibrated probability and the same binary
+decision; a policy only withholds rows. Larger rejection scores are withheld
+first.
+
+| Policy | Rejection score | Exported opinion |
+| --- | --- | --- |
+| `no_rejection` | none | no |
+| `margin` | `-abs(p - attack_threshold)` | no |
+| `sl_fixed_evidence` | `W / (N + W)` with fixed `N` | yes |
+| `sl_support` | `W / (N·support + W)` | yes |
+| `support_distance` | kth-neighbor distance to train | no |
+
+The SL scores use the exact form of the uncertainty mass. Computed through
+`opinion_from_probability`, the same mass differs by a few ulps between
+probabilities (`N·p + N·(1-p)` is not always `N` in floating point), which would
+let numeric noise select rows at a tie. The exported masses still come from
+`opinion_from_probability`. With a fixed `N` the score is one constant tie, so
+the control accepts everything; the tie size is recorded. `support_distance` is
+the equivalence check for `sl_support`: the mapping is monotone, so their
+accepted sets must match.
+
+## Prediction rows and metrics
+
+`predictions.csv` has one row per `(model, policy, evaluation, record_id)`
+with `truth`, `subtype`, `probability`, `attack_threshold`, `base_decision`,
+`rejection_score`, `decision`, plus `support`/`distance` and opinion masses
+when the policy uses them (empty otherwise).
+
+`evaluate.evaluate_predictions` joins truth by `record_id` from the split
+manifest. It rejects duplicate keys, unknown IDs, IDs outside the declared
+evaluation, disagreeing truth, missing fields, non-finite or out-of-range
+probabilities, and any policy whose record IDs or probabilities differ from
+another policy of the same model and evaluation.
+
+`metrics.selective_metrics` returns counts (`total`, `benign`, `attacks`,
+`accepted`, `abstained`, `accepted_errors`, `false_alerts`, `missed_attacks`,
+`detected_attacks`, `benign_abstentions`, `attack_abstentions`) and rates:
+
+| Rate | Numerator / denominator |
+| --- | --- |
+| `coverage` | accepted / total |
+| `selective_risk` | accepted errors / accepted |
+| `benign_fpr` | false alerts / all benign |
+| `attack_recall` | detected attacks / all attacks |
+| `benign_abstention_rate`, `attack_abstention_rate` | abstentions / class total |
+
+A zero denominator gives `null` and a reason in `undefined`. `metrics.json`
+is `{"schema_version", "data_mode", "source", "results": {model: {policy:
+{evaluation: metrics}}}}`. `metrics.risk_coverage_curve` gives descriptive
+points from frozen decisions; it must not be used to pick test thresholds.
+
+## Commands
+
+```powershell
+.\.venv\Scripts\python.exe examples/synthetic_pipeline.py --output artifacts/eval-smoke
+.\.venv\Scripts\python.exe -m ushield.evaluation artifacts/eval-smoke --curves artifacts/eval-smoke-curves.csv
+.\.venv\Scripts\python.exe -m ushield.replay artifacts/eval-smoke --evaluation ood --decision ABSTAIN --limit 2
+```
+
+## Not yet done
+
+- Decisions from the SL projected probability as a separate comparison.
+- A public-pilot driver: it needs Robin's validated split manifest and
+  verified labels. Public performance remains **not yet measured**.
+- On the 8-row synthetic validation partition, the 90% target requires every
+  row, so all validation coverages are 1.0; this says nothing about public data.

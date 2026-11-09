@@ -10,16 +10,26 @@ import subprocess
 from pathlib import Path
 
 import sklearn
-from sklearn.calibration import CalibratedClassifierCV
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.frozen import FrozenEstimator
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 
+from ushield.data import build_split, fixture, model_inputs
+from ushield.evaluation import (ATTACK_THRESHOLD_RULE, POLICIES, TIE_RULE, apply_rejection,
+                                binary_decisions, evaluate_predictions, evaluation_ids,
+                                fit_rejection_threshold, margin_rejection_scores,
+                                metrics_document, select_attack_threshold,
+                                sl_uncertainty_scores, truth_by_id)
+from ushield.evaluation.baselines import (MODELS, attack_probabilities, baseline_settings,
+                                          fit_calibrated)
 from ushield.opinion import opinion_from_probability
 from ushield.support import NeighborSupport
-from ushield.data import build_split, fixture, model_inputs
+
+# Laboratory settings declared before any test row is scored.
+EVIDENCE_MAX = 10.0
+PRIOR_WEIGHT = 2.0
+BASE_RATE = 0.5
+TARGET_COVERAGE = 0.90
+SUPPORT_NEIGHBORS = 5
+OPINION_POLICIES = ("sl_fixed_evidence", "sl_support")
+SUPPORT_POLICIES = ("sl_support", "support_distance")
 
 
 def generate(seed):
@@ -42,21 +52,19 @@ def generate(seed):
     return partitions, manifest
 
 
-def evaluate(rows, decisions):
-    accepted = [(row, decision) for row, decision in zip(rows, decisions)
-                if decision != "ABSTAIN"]
-    benign = [i for i, row in enumerate(rows) if row["y"] == 0]
-    attacks = [i for i, row in enumerate(rows) if row["y"] == 1]
-    return {
-        "records": len(rows),
-        "coverage": len(accepted) / len(rows),
-        "selective_risk": (sum(row["y"] != (decision == "ATTACK")
-                               for row, decision in accepted) / len(accepted)
-                           if accepted else None),
-        "benign_fpr": sum(decisions[i] == "ATTACK" for i in benign) / len(benign),
-        "attack_recall": sum(decisions[i] == "ATTACK" for i in attacks) / len(attacks),
-        "attack_abstention": sum(decisions[i] == "ABSTAIN" for i in attacks) / len(attacks),
-    }
+def evidence(policy, supports):
+    return [EVIDENCE_MAX * (s if policy == "sl_support" else 1.0) for s in supports]
+
+
+def rejection_scores(policy, probabilities, attack_threshold, supports, distances):
+    """Larger scores are withheld first. All policies share one binary decision."""
+    if policy == "margin":
+        return margin_rejection_scores(probabilities, attack_threshold)
+    if policy in OPINION_POLICIES:
+        return sl_uncertainty_scores(evidence(policy, supports), prior_weight=PRIOR_WEIGHT)
+    if policy == "support_distance":
+        return list(distances)
+    raise ValueError(f"policy {policy!r} has no rejection score")
 
 
 def main():
@@ -69,58 +77,75 @@ def main():
         parser.error("output already exists; choose a new directory")
 
     splits, split_manifest = generate(args.seed)
-    train = splits["train"]
-    calibration = splits["calibration"]
-    validation = splits["validation"]
-    support = NeighborSupport(neighbors=5).fit([r["x"] for r in train])
-    support.calibrate_scale([r["x"] for r in validation])
-    # A laboratory mapping and validation coverage target, fixed before test.
-    evidence_max = 10.0
-    validation_u = sorted(
-        opinion_from_probability(0.5, evidence_max * score).uncertainty
-        for score in support.score([r["x"] for r in validation])
-    )
-    uncertainty_threshold = validation_u[math.ceil(0.90 * len(validation_u)) - 1]
-    validation_coverage = sum(u <= uncertainty_threshold for u in validation_u) / len(validation_u)
+    xs = {name: [r["x"] for r in rows] for name, rows in splits.items()}
+    ys = {name: [r["y"] for r in rows] for name, rows in splits.items()}
+
+    # Fit on train, calibrate on calibration, freeze every threshold on validation.
+    support = NeighborSupport(neighbors=SUPPORT_NEIGHBORS).fit(xs["train"])
+    support.calibrate_scale(xs["validation"])
+    validation_distances = support.distances(xs["validation"])
+    validation_supports = support.score(xs["validation"])
+    models, frozen = {}, {}
+    for name in MODELS:
+        models[name] = fit_calibrated(name, xs["train"], ys["train"], xs["calibration"],
+                                      ys["calibration"], seed=args.seed)
+        probabilities = attack_probabilities(models[name], xs["validation"])
+        operating = select_attack_threshold(probabilities, ys["validation"])
+        threshold = operating["attack_threshold"]
+        policies = {"no_rejection": {"threshold": None, "actual_coverage": 1.0}}
+        for policy in POLICIES[1:]:
+            policies[policy] = fit_rejection_threshold(
+                rejection_scores(policy, probabilities, threshold, validation_supports,
+                                 validation_distances), TARGET_COVERAGE)
+        frozen[name] = {"attack_threshold": threshold, "operating_point": operating,
+                        "policies": policies}
+    frozen_bytes = json.dumps(frozen, sort_keys=True, allow_nan=False).encode("utf-8")
+
+    # Score test rows only after the configuration above is frozen.
     benign_test = [row for row in splits["id_test"] if row["y"] == 0]
     evaluations = {"id": splits["id_test"], "ood": benign_test + splits["ood_attack"]}
-
-    models = {
-        "logistic_regression": make_pipeline(StandardScaler(), LogisticRegression(random_state=args.seed)),
-        "random_forest": RandomForestClassifier(n_estimators=50, random_state=args.seed, n_jobs=1),
-    }
     predictions = []
-    metrics = {}
     for name, model in models.items():
-        model.fit([r["x"] for r in train], [r["y"] for r in train])
-        # FrozenEstimator never refits the classifier on calibration. Two folds
-        # supply calibration scores with only four examples of each class here.
-        calibrated = CalibratedClassifierCV(FrozenEstimator(model), method="sigmoid", cv=2)
-        calibrated.fit([r["x"] for r in calibration], [r["y"] for r in calibration])
-        metrics[name] = {}
+        threshold = frozen[name]["attack_threshold"]
         for split, rows in evaluations.items():
-            probabilities = calibrated.predict_proba([r["x"] for r in rows])[:, 1]
-            supports = support.score([r["x"] for r in rows])
-            no_rejection, selective = [], []
-            for row, probability, support_score in zip(rows, probabilities, supports):
-                opinion = opinion_from_probability(float(probability), evidence_max * support_score)
-                decision = "ATTACK" if probability >= 0.5 else "BENIGN"
-                selected = "ABSTAIN" if opinion.uncertainty > uncertainty_threshold else decision
-                no_rejection.append(decision)
-                selective.append(selected)
-                predictions.append({
-                    "model": name, "evaluation": split, "record_id": row["id"],
-                    "truth": row["y"], "subtype": row["subtype"],
-                    "probability": float(probability), "support": support_score,
-                    "belief": opinion.belief, "disbelief": opinion.disbelief,
-                    "uncertainty": opinion.uncertainty, "base_rate": opinion.base_rate,
-                    "projected_probability": opinion.projected_probability(),
-                    "decision": selected,
-                })
-            metrics[name][split] = {
-                "baseline": evaluate(rows, no_rejection),
-                "support_abstention": evaluate(rows, selective),
-            }
+            x = [r["x"] for r in rows]
+            probabilities = attack_probabilities(model, x)
+            distances = support.distances(x)
+            supports = support.score(x)
+            base = binary_decisions(probabilities, threshold)
+            for policy in POLICIES:
+                if policy == "no_rejection":
+                    scores, decisions = [None] * len(rows), base
+                else:
+                    scores = rejection_scores(policy, probabilities, threshold, supports, distances)
+                    decisions = apply_rejection(base, scores,
+                                                frozen[name]["policies"][policy]["threshold"])
+                weights = evidence(policy, supports)
+                for i, row in enumerate(rows):
+                    output = {
+                        "model": name, "policy": policy, "evaluation": split,
+                        "record_id": row["id"], "truth": row["y"], "subtype": row["subtype"],
+                        "probability": probabilities[i], "attack_threshold": threshold,
+                        "base_decision": base[i], "rejection_score": scores[i],
+                        "support": supports[i] if policy in SUPPORT_POLICIES else None,
+                        "distance": distances[i] if policy in SUPPORT_POLICIES else None,
+                        "belief": None, "disbelief": None, "uncertainty": None,
+                        "base_rate": None, "projected_probability": None,
+                        "decision": decisions[i],
+                    }
+                    if policy in OPINION_POLICIES:
+                        opinion = opinion_from_probability(probabilities[i], weights[i],
+                                                           prior_weight=PRIOR_WEIGHT,
+                                                           base_rate=BASE_RATE)
+                        output.update(belief=opinion.belief, disbelief=opinion.disbelief,
+                                      uncertainty=opinion.uncertainty,
+                                      base_rate=opinion.base_rate,
+                                      projected_probability=opinion.projected_probability())
+                    predictions.append(output)
+
+    truths = truth_by_id(split_manifest)
+    results = evaluate_predictions(predictions, truths,
+                                   allowed_ids=evaluation_ids(split_manifest, truths))
 
     def git(*arguments):
         try:
@@ -131,25 +156,31 @@ def main():
             return None
 
     split_bytes = (json.dumps(split_manifest, indent=2, allow_nan=False) + "\n").encode("utf-8")
+    sl_support = frozen[MODELS[0]]["policies"]["sl_support"]
     manifest = {
         "schema_version": 1,
         "data_mode": "synthetic_smoke_test",
         "description": "Shared artificial fixture with validated groups and OOD isolation; no detection claims.",
         "seed": args.seed, "python": platform.python_version(), "sklearn": sklearn.__version__,
         "git_commit": git("rev-parse", "HEAD"), "git_status_porcelain": git("status", "--porcelain"),
-        "support_neighbors": 5, "support_distance_scale": support.distance_scale,
-        "evidence_max": evidence_max, "prior_weight": 2.0, "base_rate": 0.5,
-        "attack_threshold": 0.5, "validation_target_coverage": 0.9,
-        "validation_uncertainty_threshold": uncertainty_threshold,
-        "validation_actual_coverage": validation_coverage,
-        "tie_rule": "accept entire boundary tie: uncertainty <= threshold",
+        "support_neighbors": SUPPORT_NEIGHBORS, "support_distance_scale": support.distance_scale,
+        "evidence_max": EVIDENCE_MAX, "prior_weight": PRIOR_WEIGHT, "base_rate": BASE_RATE,
+        "policies": list(POLICIES),
+        "attack_threshold_rule": ATTACK_THRESHOLD_RULE,
+        "validation_target_coverage": TARGET_COVERAGE,
+        # Support uncertainty is model-independent; kept for earlier readers.
+        "validation_uncertainty_threshold": sl_support["threshold"],
+        "validation_actual_coverage": sl_support["actual_coverage"],
+        "tie_rule": TIE_RULE,
+        "rejection_score_note": "SL policies rank on exact u = W / (N + W); exported opinion "
+                                "masses come from opinion_from_probability",
+        "frozen_policies": frozen,
+        "frozen_policies_sha256": hashlib.sha256(frozen_bytes).hexdigest(),
         "feature_schema": split_manifest["feature_schema"],
         "split_manifest_sha256": hashlib.sha256(split_bytes).hexdigest(),
-        "classifier_settings": {
-            "logistic_regression": {"preprocessing": "StandardScaler fitted on train", "random_state": args.seed},
-            "random_forest": {"n_estimators": 50, "random_state": args.seed, "n_jobs": 1},
-        },
-        "calibrator": {"method": "sigmoid", "cv": 2, "fit_partition": "calibration", "base_estimator": "frozen"},
+        "classifier_settings": {k: v for k, v in baseline_settings(args.seed).items()
+                                if k in MODELS},
+        "calibrator": baseline_settings(args.seed)["calibrator"],
         "fit_partition": "train", "support_reference_partition": "train",
         "support_scale_partition": "validation", "threshold_partition": "validation",
         "ood_benign_reference": "reuses benign records from id_test",
@@ -158,7 +189,9 @@ def main():
     args.output.mkdir(parents=True)
     (args.output / "split_manifest.json").write_bytes(split_bytes)
     (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    (args.output / "metrics.json").write_text(json.dumps(metrics, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    (args.output / "metrics.json").write_text(
+        json.dumps(metrics_document(manifest, results), indent=2, allow_nan=False) + "\n",
+        encoding="utf-8")
     with (args.output / "predictions.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=predictions[0].keys())
         writer.writeheader()

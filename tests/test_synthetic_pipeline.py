@@ -51,15 +51,56 @@ class SyntheticPipelineTests(unittest.TestCase):
             self.assertTrue(all(row["evaluation"] == "ood" for row in held_out))
             self.assertTrue(all(row["record_id"] not in {"invalid-row", "known-ood-twin"}
                                 for row in rows))
+            opinion_rows = [row for row in rows if row["uncertainty"]]
+            self.assertTrue(opinion_rows)
             self.assertTrue(all(abs(float(row["belief"]) + float(row["disbelief"])
                                     + float(row["uncertainty"]) - 1) < 1e-12
-                                for row in rows))
+                                for row in opinion_rows))
+            policies = manifest["policies"]
+            self.assertEqual(len(rows), len({(r["model"], r["policy"], r["evaluation"],
+                                              r["record_id"]) for r in rows}))
             for model in ("logistic_regression", "random_forest"):
                 benign_id = {r["record_id"] for r in rows if r["model"] == model
                              and r["evaluation"] == "id" and r["truth"] == "0"}
                 benign_ood = {r["record_id"] for r in rows if r["model"] == model
                               and r["evaluation"] == "ood" and r["truth"] == "0"}
                 self.assertEqual(benign_id, benign_ood)
+                for evaluation in ("id", "ood"):
+                    by_policy = {policy: {r["record_id"]: r for r in rows if r["model"] == model
+                                          and r["evaluation"] == evaluation
+                                          and r["policy"] == policy} for policy in policies}
+                    reference = by_policy["no_rejection"]
+                    for policy, records in by_policy.items():
+                        # Same records, calibrated scores and binary decision for every policy.
+                        self.assertEqual(set(records), set(reference))
+                        for rid, row in records.items():
+                            self.assertEqual(row["probability"], reference[rid]["probability"])
+                            self.assertEqual(row["base_decision"], reference[rid]["decision"])
+                            self.assertIn(row["decision"], ("ABSTAIN", row["base_decision"]))
+                    # Fixed evidence has one constant uncertainty: a single accepted tie.
+                    self.assertTrue(all(r["decision"] != "ABSTAIN"
+                                        for r in by_policy["sl_fixed_evidence"].values()))
+                    # Support uncertainty is monotone in distance: identical accepted sets.
+                    self.assertEqual(
+                        {rid for rid, r in by_policy["sl_support"].items() if r["decision"] == "ABSTAIN"},
+                        {rid for rid, r in by_policy["support_distance"].items() if r["decision"] == "ABSTAIN"})
+                frozen = manifest["frozen_policies"][model]
+                self.assertEqual(frozen["policies"]["sl_fixed_evidence"]["boundary_tie"],
+                                 len(split_manifest["membership"]["validation"]))
+                for policy in policies[1:]:
+                    self.assertGreaterEqual(frozen["policies"][policy]["actual_coverage"], 0.90)
+
+            evaluation = subprocess.run(
+                [sys.executable, "-m", "ushield.evaluation", str(first),
+                 "--curves", str(Path(directory) / "curves.csv")],
+                check=True, capture_output=True, text=True)
+            self.assertIn("SYNTHETIC SMOKE TEST", evaluation.stdout)
+            self.assertIn("metrics.json: matches recomputation", evaluation.stdout)
+            metrics = json.loads((first / "metrics.json").read_text(encoding="utf-8"))
+            self.assertEqual(set(metrics["results"]["random_forest"]), set(policies))
+            self.assertTrue((Path(directory) / "curves.csv").read_text(encoding="utf-8"))
+            self.assertEqual((first / "metrics.json").read_bytes(),
+                             (second / "metrics.json").read_bytes())
 
 
 if __name__ == "__main__":

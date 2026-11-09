@@ -5,10 +5,11 @@ the shared data fixture and emits `split_manifest.json` with a digest linked
 from the run manifest. It retains `split_ids` for compatibility and includes
 per-record label/subtype/group/source metadata in the split manifest. Replay
 validates that linkage and the declared evaluation IDs before display.
-It still exports one row per model and evaluation record with the SL decision
-and reports baseline metrics in aggregate. Policy-specific predictions and the
-shared evaluator remain integration work; this stage does not claim the full
-policy-comparison contract is implemented.
+It exports one row per `(model, policy, evaluation, record_id)` for the five
+policies below, and `metrics.json` is produced by the shared evaluator
+`ushield.evaluation` from those rows. `python -m ushield.evaluation <run>`
+recomputes it. The projected-probability decision comparison is not yet
+implemented.
 
 ## Inputs and partitions
 
@@ -33,4 +34,4 @@ Use `artifacts/<run_id>/` for local outputs. Exporters must reject duplicate key
 
 Fit preprocessing, classifier and support reference on train. Fit the probability calibrator on calibration. Choose the operating threshold, support scale and rejection cutoffs using known validation or predeclare them. Record every choice before evaluating test. For rejection, use a common validation coverage target (90% for the smoke run). Accept the entire boundary tie and record achieved coverage. If the fixed-evidence control has one constant uncertainty, report the tie explicitly.
 
-Compare no rejection, classifier margin rejection, fixed-evidence SL, and support-based SL with the same calibrated score and binary decision. A direct distance rejection policy is an equivalence check for support-based uncertainty under the current mapping. Changing the decision to use the projected probability is a separate comparison. Report test coverage and selective risk, false-positive rate over all benign rows, recall over all attacks, and class-wise abstention. Use curves from the frozen scores to compare at shared descriptive coverage, without tuning test thresholds for deployment.
+Compare no rejection, classifier margin rejection, fixed-evidence SL, and support-based SL with the same calibrated score and binary decision. The exported policy names are `no_rejection`, `margin`, `sl_fixed_evidence`, `sl_support` and `support_distance`. A direct distance rejection policy is an equivalence check for support-based uncertainty under the current mapping. Changing the decision to use the projected probability is a separate comparison. Report test coverage and selective risk, false-positive rate over all benign rows, recall over all attacks, and class-wise abstention. Use curves from the frozen scores to compare at shared descriptive coverage, without tuning test thresholds for deployment.

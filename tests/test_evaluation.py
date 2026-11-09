@@ -1,0 +1,231 @@
+import csv
+import importlib.util
+import json
+import math
+import tempfile
+import unittest
+from pathlib import Path
+
+from ushield.data import build_split, fixture, model_inputs
+from ushield.evaluation import (apply_rejection, binary_decisions, evaluate_predictions,
+                                evaluation_ids, fit_rejection_threshold,
+                                margin_rejection_scores, risk_coverage_curve,
+                                select_attack_threshold, selective_metrics,
+                                sl_uncertainty_scores, truth_by_id)
+from ushield.evaluation.evaluate import check_metrics_file, metrics_document
+from ushield.opinion import opinion_from_probability
+
+
+class MetricTests(unittest.TestCase):
+    def test_hand_computed_table(self):
+        # benign: correct, false alert, abstain; attack: detected, missed, abstain
+        m = selective_metrics([0, 0, 0, 1, 1, 1],
+                              ["BENIGN", "ATTACK", "ABSTAIN", "ATTACK", "BENIGN", "ABSTAIN"])
+        self.assertEqual(m["counts"], {
+            "total": 6, "benign": 3, "attacks": 3, "accepted": 4, "abstained": 2,
+            "accepted_errors": 2, "false_alerts": 1, "missed_attacks": 1,
+            "detected_attacks": 1, "benign_abstentions": 1, "attack_abstentions": 1})
+        self.assertEqual(m["rates"]["coverage"], 4 / 6)
+        self.assertEqual(m["rates"]["selective_risk"], 0.5)
+        # FPR and recall keep abstained rows in their denominators.
+        self.assertEqual(m["rates"]["benign_fpr"], 1 / 3)
+        self.assertEqual(m["rates"]["attack_recall"], 1 / 3)
+        self.assertEqual(m["rates"]["benign_abstention_rate"], 1 / 3)
+        self.assertEqual(m["rates"]["attack_abstention_rate"], 1 / 3)
+        self.assertEqual(m["undefined"], {})
+
+    def test_zero_coverage_has_explicit_undefined_risk(self):
+        m = selective_metrics([0, 1], ["ABSTAIN", "ABSTAIN"])
+        self.assertEqual(m["rates"]["coverage"], 0.0)
+        self.assertIsNone(m["rates"]["selective_risk"])
+        self.assertIn("zero coverage", m["undefined"]["selective_risk"])
+        self.assertEqual(m["rates"]["benign_fpr"], 0.0)
+        self.assertEqual(m["rates"]["attack_recall"], 0.0)
+        json.dumps(m, allow_nan=False)
+
+    def test_missing_classes(self):
+        no_attacks = selective_metrics([0, 0], ["BENIGN", "ATTACK"])
+        for rate in ("attack_recall", "attack_abstention_rate"):
+            self.assertIsNone(no_attacks["rates"][rate])
+            self.assertEqual(no_attacks["undefined"][rate], "no attack records")
+        self.assertEqual(no_attacks["rates"]["benign_fpr"], 0.5)
+        no_benign = selective_metrics([1], ["ATTACK"])
+        self.assertIsNone(no_benign["rates"]["benign_fpr"])
+        self.assertEqual(no_benign["undefined"]["benign_fpr"], "no benign records")
+
+    def test_invalid_inputs(self):
+        for truths, decisions in (([], []), ([0], []), ([True], ["BENIGN"]),
+                                  ([2], ["BENIGN"]), (["1"], ["ATTACK"]),
+                                  ([0], ["attack"])):
+            with self.assertRaises(ValueError):
+                selective_metrics(truths, decisions)
+
+    def test_risk_coverage_curve_keeps_ties_together(self):
+        truths = [0, 1, 0, 1]
+        decisions = ["BENIGN", "BENIGN", "ATTACK", "ATTACK"]  # errors at rows 1 and 2
+        points = risk_coverage_curve(truths, decisions, [0.1, 0.5, 0.5, 0.9])
+        self.assertEqual([(p["accepted"], p["selective_risk"]) for p in points],
+                         [(1, 0.0), (3, 2 / 3), (4, 0.5)])
+        with self.assertRaises(ValueError):
+            risk_coverage_curve(truths, ["ABSTAIN"] * 4, [0, 0, 0, 0])
+        with self.assertRaises(ValueError):
+            risk_coverage_curve(truths, decisions, [0, 0, math.nan, 0])
+
+
+class PolicyTests(unittest.TestCase):
+    def test_threshold_accepts_whole_boundary_tie(self):
+        fitted = fit_rejection_threshold([0.9, 0.2, 0.2, 0.1, 0.2], 0.5)
+        self.assertEqual(fitted["threshold"], 0.2)
+        self.assertEqual(fitted["accepted"], 4)
+        self.assertEqual(fitted["actual_coverage"], 0.8)
+        self.assertEqual(fitted["boundary_tie"], 3)
+        self.assertEqual(fit_rejection_threshold([3, 1, 2], 1.0)["threshold"], 3)
+
+    def test_exact_target_is_not_inflated_by_float_error(self):
+        fitted = fit_rejection_threshold(list(range(10)), 0.9)
+        self.assertEqual((fitted["threshold"], fitted["accepted"]), (8, 9))
+
+    def test_constant_scores_are_one_tie(self):
+        fitted = fit_rejection_threshold([0.25] * 7, 0.5)
+        self.assertEqual((fitted["actual_coverage"], fitted["boundary_tie"]), (1.0, 7))
+
+    def test_invalid_threshold_inputs(self):
+        for scores, target in (([], 0.9), ([0.1, math.inf], 0.9), ([0.1], 0),
+                               ([0.1], 1.5), ([0.1], math.nan)):
+            with self.assertRaises(ValueError):
+                fit_rejection_threshold(scores, target)
+
+    def test_apply_rejection_keeps_binary_decision(self):
+        self.assertEqual(apply_rejection(["ATTACK", "BENIGN", "ATTACK"], [0.1, 0.2, 0.3], 0.2),
+                         ["ATTACK", "BENIGN", "ABSTAIN"])
+        with self.assertRaises(ValueError):
+            apply_rejection(["ABSTAIN"], [0.0], 1.0)
+        with self.assertRaises(ValueError):
+            apply_rejection(["ATTACK", "BENIGN"], [0.1], 1.0)
+
+    def test_binary_decision_and_margin_tie_at_threshold(self):
+        self.assertEqual(binary_decisions([0.49, 0.5, 0.51], 0.5), ["BENIGN", "ATTACK", "ATTACK"])
+        scores = margin_rejection_scores([0.5, 0.9, 0.1, 0.6], 0.5)
+        self.assertEqual(scores[0], 0.0)  # on the threshold: withheld first
+        self.assertEqual(scores[1], scores[2])  # symmetric margins tie
+        self.assertEqual(max(range(4), key=scores.__getitem__), 0)
+        with self.assertRaises(ValueError):
+            binary_decisions([1.2], 0.5)
+
+    def test_attack_threshold_on_validation(self):
+        # 0.5 separates perfectly and is preferred among equal candidates.
+        chosen = select_attack_threshold([0.1, 0.2, 0.8, 0.9], [0, 0, 1, 1])
+        self.assertEqual(chosen["attack_threshold"], 0.5)
+        self.assertEqual(chosen["validation_balanced_accuracy"], 1.0)
+        # Shifted scores: only a midpoint between 0.7 and 0.8 separates.
+        shifted = select_attack_threshold([0.6, 0.7, 0.8, 0.9], [0, 0, 1, 1])
+        self.assertAlmostEqual(shifted["attack_threshold"], 0.75)
+        with self.assertRaises(ValueError):
+            select_attack_threshold([0.1, 0.2], [0, 0])
+        with self.assertRaises(ValueError):
+            select_attack_threshold([0.1, 0.9], [0, True])
+
+    def test_sl_uncertainty_is_exact_and_matches_opinions(self):
+        probabilities = [0.013, 0.37, 0.5, 0.91, 0.999]
+        fixed = sl_uncertainty_scores([10.0] * len(probabilities))
+        self.assertEqual(len(set(fixed)), 1)
+        for p in probabilities:
+            self.assertAlmostEqual(opinion_from_probability(p, 10.0).uncertainty, fixed[0],
+                                   places=12)
+        supports = [0.0, 0.2, 0.5, 1.0]
+        ranked = sl_uncertainty_scores([10 * s for s in supports])
+        self.assertEqual(ranked, sorted(ranked, reverse=True))
+        self.assertEqual(ranked[0], 1.0)  # zero evidence is vacuous
+        with self.assertRaises(ValueError):
+            sl_uncertainty_scores([-1.0])
+
+
+class EvaluatorTests(unittest.TestCase):
+    def setUp(self):
+        self.truths = {"b1": 0, "b2": 0, "a1": 1, "ood": 1}
+        self.allowed = {"id": {"b1", "b2", "a1"}, "ood": {"b1", "b2", "ood"}}
+
+    def rows(self):
+        rows = []
+        for policy, decisions in (("no_rejection", ["BENIGN", "ATTACK", "ATTACK"]),
+                                  ("margin", ["BENIGN", "ABSTAIN", "ATTACK"])):
+            for rid, probability, decision in zip(("b1", "b2", "a1"), (0.1, 0.5, 0.9), decisions):
+                rows.append({"model": "m", "policy": policy, "evaluation": "id",
+                             "record_id": rid, "truth": str(self.truths[rid]),
+                             "probability": str(probability), "decision": decision})
+        return rows
+
+    def test_recomputes_by_model_policy_and_evaluation(self):
+        results = evaluate_predictions(self.rows(), self.truths, allowed_ids=self.allowed)
+        self.assertEqual(results["m"]["no_rejection"]["id"]["counts"]["false_alerts"], 1)
+        margin = results["m"]["margin"]["id"]
+        self.assertEqual(margin["rates"]["coverage"], 2 / 3)
+        self.assertEqual(margin["rates"]["selective_risk"], 0.0)
+        self.assertEqual(margin["rates"]["benign_fpr"], 0.0)
+
+    def test_rejects_invalid_or_inconsistent_rows(self):
+        corruptions = [
+            lambda rows: rows.append(dict(rows[0])),                      # duplicate key
+            lambda rows: rows[0].update(record_id="unknown"),             # unknown ID
+            lambda rows: rows[0].update(record_id="ood"),                 # outside evaluation
+            lambda rows: rows[0].update(truth="1"),                       # truth disagreement
+            lambda rows: rows[0].update(probability="nan"),               # non-finite score
+            lambda rows: rows[0].update(probability="1.5"),               # out of range
+            lambda rows: rows[0].update(decision="MAYBE"),                # bad decision
+            lambda rows: rows[0].update(policy=""),                       # missing field
+            lambda rows: rows[4].update(probability="0.6"),               # policy score differs
+            lambda rows: rows.pop(),                                      # policy ID sets differ
+        ]
+        for corrupt in corruptions:
+            rows = self.rows()
+            corrupt(rows)
+            with self.assertRaises(ValueError):
+                evaluate_predictions(rows, self.truths, allowed_ids=self.allowed)
+
+    def test_metrics_file_check(self):
+        results = evaluate_predictions(self.rows(), self.truths)
+        manifest = {"data_mode": "synthetic_smoke_test"}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            (path / "metrics.json").write_text(json.dumps(metrics_document(manifest, results)))
+            check_metrics_file(path, results)
+            tampered = json.loads(json.dumps(metrics_document(manifest, results)))
+            tampered["results"]["m"]["margin"]["id"]["rates"]["coverage"] = 1.0
+            (path / "metrics.json").write_text(json.dumps(tampered))
+            with self.assertRaisesRegex(ValueError, "differs"):
+                check_metrics_file(path, results)
+
+    def test_evaluation_ids_reuse_only_id_test_benign(self):
+        split = {"membership": {"id_test": ["b", "a"], "ood_attack": ["o"]},
+                 "record_metadata": {"b": {"label": 0}, "a": {"label": 1}, "o": {"label": 1}}}
+        self.assertEqual(evaluation_ids(split), {"id": {"a", "b"}, "ood": {"b", "o"}})
+        split["record_metadata"]["a"]["label"] = True
+        with self.assertRaises(ValueError):
+            truth_by_id(split)
+
+
+@unittest.skipUnless(importlib.util.find_spec("sklearn"), "install the smoke extra")
+class BaselineTests(unittest.TestCase):
+    def test_calibrated_baselines_on_fixture(self):
+        from ushield.evaluation.baselines import MODELS, attack_probabilities, fit_calibrated
+
+        records, schema = fixture(42)
+        splits, _ = build_split(records, feature_schema=schema, held_out_subtype="ddos_beta",
+                                seed=42)
+        (train_x, train_y), (cal_x, cal_y), (val_x, _) = (
+            model_inputs(splits[p]) for p in ("train", "calibration", "validation"))
+        for name in MODELS:
+            first = fit_calibrated(name, train_x, train_y, cal_x, cal_y, seed=42)
+            second = fit_calibrated(name, train_x, train_y, cal_x, cal_y, seed=42)
+            p = attack_probabilities(first, val_x)
+            self.assertEqual(p, attack_probabilities(second, val_x))
+            self.assertTrue(all(math.isfinite(v) and 0 <= v <= 1 for v in p))
+            # The base estimator was fitted on train and never refitted on calibration.
+            base = first.calibrated_classifiers_[0].estimator.estimator
+            self.assertEqual(base.n_features_in_, len(schema))
+        with self.assertRaisesRegex(ValueError, "both classes"):
+            fit_calibrated(MODELS[0], train_x, [0] * len(train_y), cal_x, cal_y, seed=42)
+
+
+if __name__ == "__main__":
+    unittest.main()
