@@ -51,6 +51,9 @@ class SyntheticPipelineTests(unittest.TestCase):
             self.assertTrue(all(row["evaluation"] == "ood" for row in held_out))
             self.assertTrue(all(row["record_id"] not in {"invalid-row", "known-ood-twin"}
                                 for row in rows))
+            partition_of = {rid: p for p, ids in split_manifest["membership"].items() for rid in ids}
+            self.assertTrue(all(row["split"] == partition_of[row["record_id"]] for row in rows))
+            self.assertEqual({row["split"] for row in rows}, {"id_test", "ood_attack"})
             opinion_rows = [row for row in rows if row["uncertainty"]]
             self.assertTrue(opinion_rows)
             self.assertTrue(all(abs(float(row["belief"]) + float(row["disbelief"])

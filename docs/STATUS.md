@@ -85,6 +85,17 @@ between two runs and exercises the linked offline replay. These remain
 is retained until the shared evaluation package is available; the complete
 policy-comparison artifact contract is not yet implemented.
 
+## Peer manifest check — 9 November 2026
+
+On a second machine (Windows, Python 3.12.10), the peer copy of `CSV.zip`
+matched the expected SHA-256. `python -m ushield.data prepare-pilot --archive
+../CSV.zip --raw-root data/raw` verified and extracted 16 members; `git
+check-ignore` matched all 17 files under `data/raw/`. The observed member
+hashes, sizes and labels agree with the peer `pilot_sources.json`, and `python
+-m ushield.data audit ... --output artifacts/pilot-audit` (3 min 31 s)
+reproduced every peer count, including the 24 cross-file pairs. Labels and
+capture groups are still unverified, so no public split or fit was attempted.
+
 ## Baselines and policy evaluation — 9 November 2026
 
 Branch `eval/baselines-and-metrics` adds `ushield.evaluation`: selective
@@ -94,14 +105,15 @@ random forest baselines, and an offline evaluator that recomputes metrics from
 `predictions.csv` joined to the split manifest by `record_id`. See
 [evaluation notes](EVALUATION.md).
 
-The synthetic example now exports 380 rows: two models, five policies
+The synthetic example now exports 380 rows, each with its `split` partition: two models, five policies
 (`no_rejection`, `margin`, `sl_fixed_evidence`, `sl_support`,
 `support_distance`) and the ID/OOD evaluations. All policies share each
 model's calibrated score and binary decision. Thresholds and their digest are
 recorded before test scoring.
 
 On Python 3.12.10 with scikit-learn 1.9.1 (Windows),
-`python -m unittest discover -s tests -v` passed 51 tests. `python -m
+`python -m unittest discover -s tests -v` passed 51 tests after the `split`
+column was added. `python -m
 ushield.evaluation <run>` reported that `metrics.json` matches the
 recomputation, and replay displayed the policy-specific rows. The SL
 uncertainty computed through the opinion varies by a few ulps with the

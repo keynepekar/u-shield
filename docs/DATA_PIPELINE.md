@@ -114,8 +114,11 @@ existing members can be reused if no output source manifest exists. The
 observed source manifest itself is never overwritten.
 
 `pilot_sources_observed.json` records locally computed member digests. It is
-not the absent peer manifest `pilot_sources.json`; comparison with the peer
-manifest is still pending. Archive and member hashes do not verify labels,
+not the peer manifest `pilot_sources.json`. On 9 November the two were compared
+on a second machine: archive digest, member paths, sizes, SHA-256 and labels
+agree for all 16 files (see [data inventory](../data/README.md#peer-manifest-comparison--9-november-2026)).
+Subtype names differ: the peer uses folder names (`DDoS-ICMP_Flood`), the code
+uses `ICMP`, `SYN`, `UDP`. Archive and member hashes do not verify labels,
 capture groups, retrieval date or dataset redistribution rights.
 
 The [official CIC page](https://www.unb.ca/cic/datasets/iotdataset-2023.html)

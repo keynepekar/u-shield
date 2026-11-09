@@ -34,7 +34,12 @@ def evaluation_ids(split_manifest, truths=None):
             "ood": {rid for rid in id_test if truths[rid] == 0} | set(membership["ood_attack"])}
 
 
-def evaluate_predictions(rows, truths, *, allowed_ids=None):
+def partition_by_id(split_manifest):
+    return {rid: partition for partition, ids in split_manifest["membership"].items()
+            for rid in ids}
+
+
+def evaluate_predictions(rows, truths, *, allowed_ids=None, partitions=None):
     """Return ``{model: {policy: {evaluation: selective_metrics}}}``.
 
     Rejects missing fields, duplicate ``(model, policy, evaluation, record_id)``
@@ -57,6 +62,9 @@ def evaluate_predictions(rows, truths, *, allowed_ids=None):
                              f"{row['evaluation']!r}")
         if row.get("truth") not in (None, "") and str(row["truth"]) != str(truths[record_id]):
             raise ValueError(f"prediction {line}: truth differs from the split manifest")
+        if (partitions is not None and row.get("split") not in (None, "")
+                and row["split"] != partitions.get(record_id)):
+            raise ValueError(f"prediction {line}: split differs from the split manifest")
         probability = float(row["probability"])
         if not math.isfinite(probability) or not 0 <= probability <= 1:
             raise ValueError(f"prediction {line}: probability must be finite and in [0, 1]")
@@ -117,7 +125,8 @@ def load_run(directory):
 def recompute(directory):
     manifest, split, rows = load_run(directory)
     truths = truth_by_id(split)
-    return manifest, evaluate_predictions(rows, truths, allowed_ids=evaluation_ids(split, truths))
+    return manifest, evaluate_predictions(rows, truths, allowed_ids=evaluation_ids(split, truths),
+                                          partitions=partition_by_id(split))
 
 
 def format_table(results):

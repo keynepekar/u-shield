@@ -48,13 +48,14 @@ accepted sets must match.
 ## Prediction rows and metrics
 
 `predictions.csv` has one row per `(model, policy, evaluation, record_id)`
-with `truth`, `subtype`, `probability`, `attack_threshold`, `base_decision`,
+with `split` (the record's partition: `id_test` or `ood_attack`), `truth`,
+`subtype`, `probability`, `attack_threshold`, `base_decision`,
 `rejection_score`, `decision`, plus `support`/`distance` and opinion masses
 when the policy uses them (empty otherwise).
 
 `evaluate.evaluate_predictions` joins truth by `record_id` from the split
 manifest. It rejects duplicate keys, unknown IDs, IDs outside the declared
-evaluation, disagreeing truth, missing fields, non-finite or out-of-range
+evaluation, disagreeing truth or `split`, missing fields, non-finite or out-of-range
 probabilities, and any policy whose record IDs or probabilities differ from
 another policy of the same model and evaluation.
 
@@ -90,3 +91,32 @@ points from frozen decisions; it must not be used to pick test thresholds.
   verified labels. Public performance remains **not yet measured**.
 - On the 8-row synthetic validation partition, the 90% target requires every
   row, so all validation coverages are 1.0; this says nothing about public data.
+
+## Handoff to integration
+
+Branch `eval/baselines-and-metrics`; the run manifest records the exact commit.
+Mode: `synthetic_smoke_test`. Commands actually run on 9 November (Windows,
+Python 3.12.10, scikit-learn 1.9.1):
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe examples/synthetic_pipeline.py --output artifacts/eval-smoke
+.\.venv\Scripts\python.exe -m ushield.evaluation artifacts/eval-smoke --curves artifacts/eval-smoke-curves.csv
+.\.venv\Scripts\python.exe -m ushield.replay artifacts/eval-smoke --evaluation ood --decision ABSTAIN --limit 2
+```
+
+Outputs: 380 prediction rows, `metrics.json` identical to the recomputation,
+replay with `split_integrity=verified`. Artifact format: the run directory of
+the [contract](ARTIFACT_CONTRACT.md) plus the prediction columns and
+`metrics.json` layout above; thresholds are in `manifest.json` under
+`frozen_policies`.
+
+To agree with the team before the public pilot:
+
+- Field names: `split`, `truth`, `probability`, `decision`, `policy`, `evaluation`.
+- Subtype names: `pilot_sources.json` uses folder names (`DDoS-ICMP_Flood`),
+  `ushield.data.audit` uses `ICMP`/`SYN`/`UDP`. Pick one before splitting.
+- SL uncertainty: `opinion_from_probability` returns `u` that varies by a few
+  ulps with `p`; policies rank on exact `W / (N + W)` (see Policies).
+- A public driver will reuse this package once the split manifest and label
+  evidence pass the gates in [the data pipeline](DATA_PIPELINE.md).

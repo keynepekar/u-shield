@@ -144,6 +144,7 @@ class EvaluatorTests(unittest.TestCase):
     def setUp(self):
         self.truths = {"b1": 0, "b2": 0, "a1": 1, "ood": 1}
         self.allowed = {"id": {"b1", "b2", "a1"}, "ood": {"b1", "b2", "ood"}}
+        self.partitions = {"b1": "id_test", "b2": "id_test", "a1": "id_test", "ood": "ood_attack"}
 
     def rows(self):
         rows = []
@@ -151,7 +152,8 @@ class EvaluatorTests(unittest.TestCase):
                                   ("margin", ["BENIGN", "ABSTAIN", "ATTACK"])):
             for rid, probability, decision in zip(("b1", "b2", "a1"), (0.1, 0.5, 0.9), decisions):
                 rows.append({"model": "m", "policy": policy, "evaluation": "id",
-                             "record_id": rid, "truth": str(self.truths[rid]),
+                             "record_id": rid, "split": "id_test",
+                             "truth": str(self.truths[rid]),
                              "probability": str(probability), "decision": decision})
         return rows
 
@@ -175,12 +177,14 @@ class EvaluatorTests(unittest.TestCase):
             lambda rows: rows[0].update(policy=""),                       # missing field
             lambda rows: rows[4].update(probability="0.6"),               # policy score differs
             lambda rows: rows.pop(),                                      # policy ID sets differ
+            lambda rows: rows[0].update(split="ood_attack"),              # wrong partition
         ]
         for corrupt in corruptions:
             rows = self.rows()
             corrupt(rows)
             with self.assertRaises(ValueError):
-                evaluate_predictions(rows, self.truths, allowed_ids=self.allowed)
+                evaluate_predictions(rows, self.truths, allowed_ids=self.allowed,
+                                     partitions=self.partitions)
 
     def test_metrics_file_check(self):
         results = evaluate_predictions(self.rows(), self.truths)

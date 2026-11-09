@@ -15,7 +15,7 @@ from ushield.data import build_split, fixture, model_inputs
 from ushield.evaluation import (ATTACK_THRESHOLD_RULE, POLICIES, TIE_RULE, apply_rejection,
                                 binary_decisions, evaluate_predictions, evaluation_ids,
                                 fit_rejection_threshold, margin_rejection_scores,
-                                metrics_document, select_attack_threshold,
+                                metrics_document, partition_by_id, select_attack_threshold,
                                 sl_uncertainty_scores, truth_by_id)
 from ushield.evaluation.baselines import (MODELS, attack_probabilities, baseline_settings,
                                           fit_calibrated)
@@ -102,6 +102,7 @@ def main():
     frozen_bytes = json.dumps(frozen, sort_keys=True, allow_nan=False).encode("utf-8")
 
     # Score test rows only after the configuration above is frozen.
+    partition_of = {row["id"]: name for name, rows in splits.items() for row in rows}
     benign_test = [row for row in splits["id_test"] if row["y"] == 0]
     evaluations = {"id": splits["id_test"], "ood": benign_test + splits["ood_attack"]}
     predictions = []
@@ -124,7 +125,8 @@ def main():
                 for i, row in enumerate(rows):
                     output = {
                         "model": name, "policy": policy, "evaluation": split,
-                        "record_id": row["id"], "truth": row["y"], "subtype": row["subtype"],
+                        "record_id": row["id"], "split": partition_of[row["id"]],
+                        "truth": row["y"], "subtype": row["subtype"],
                         "probability": probabilities[i], "attack_threshold": threshold,
                         "base_decision": base[i], "rejection_score": scores[i],
                         "support": supports[i] if policy in SUPPORT_POLICIES else None,
@@ -145,7 +147,8 @@ def main():
 
     truths = truth_by_id(split_manifest)
     results = evaluate_predictions(predictions, truths,
-                                   allowed_ids=evaluation_ids(split_manifest, truths))
+                                   allowed_ids=evaluation_ids(split_manifest, truths),
+                                   partitions=partition_by_id(split_manifest))
 
     def git(*arguments):
         try:
