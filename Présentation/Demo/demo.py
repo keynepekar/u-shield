@@ -9,7 +9,7 @@ import tempfile
 import webbrowser
 
 ROOT = Path(__file__).resolve().parent
-VERTICES = ((355, 240), (65, 240), (210, 24))  # b, d, u
+VERTICES = ((355, 276), (65, 276), (210, 276 - 145 * math.sqrt(3)))  # b, d, u
 COLORS = ("#14694d", "#176e8b", "#ab431d")
 LABELS = ("Belief in attack", "Belief in benign", "Uncertainty")
 
@@ -41,15 +41,16 @@ def triangle(masses):
                     for i in range(3) for step in range(1, 4))
     lines = "".join(mass_line(i, mass, COLORS[i], "5 5") for i, mass in enumerate(masses))
     x, y = point(masses)
+    outline = " ".join(f"{vx},{vy}" for vx, vy in VERTICES)
     return f"""
-    <svg viewBox="0 0 420 270" role="img" aria-label="Subjective Logic opinion triangle">
-      <path d="M65 240 L210 24 L355 240 Z" fill="#eef7f1" stroke="#829d8e" stroke-width="2"/>
+    <svg viewBox="0 0 420 305" role="img" aria-label="Subjective Logic opinion triangle">
+      <polygon points="{outline}" fill="#eef7f1" stroke="#829d8e" stroke-width="2"/>
       {guide}{lines}
       <circle cx="{x:.2f}" cy="{y:.2f}" r="7" fill="#15362b" stroke="white" stroke-width="2"/>
       <g font-size="17" font-weight="700" text-anchor="middle">
         <text x="210" y="17" fill="{COLORS[2]}">u = 1</text>
-        <text x="65" y="263" fill="{COLORS[1]}">d = 1</text>
-        <text x="355" y="263" fill="{COLORS[0]}">b = 1</text>
+        <text x="65" y="299" fill="{COLORS[1]}">d = 1</text>
+        <text x="355" y="299" fill="{COLORS[0]}">b = 1</text>
       </g>
     </svg>"""
 
@@ -90,21 +91,19 @@ def render(predictions, public=False):
                 }
             )
         }
-    benign = card(rows["benign"], "Benign", "Normal traffic · ID test")
+    benign = card(rows["benign"], "Benign", "Normal traffic (ID test)")
     if public:
-        attack = card(rows["SYN"], "SYN flood", "Known subtype · ID test")
-        abstain = card(rows["ICMP"], "ICMP flood", "Held-out subtype · OOD test")
-        mode = "CICIoT2023 PUBLIC DATA"
+        attack = card(rows["SYN"], "SYN flood", "Known subtype (ID test)")
+        abstain = card(rows["ICMP"], "ICMP flood", "Held-out subtype (OOD test)")
         title = "Three verdicts on CICIoT2023"
-        intro = "SYN was represented in training. ICMP was held out until testing."
-        provenance = "Exploratory pilot · file-disjoint split · capture independence unverified"
+        kicker = intro = footer = ""
     else:
-        attack = card(rows["ddos_alpha"], "Alpha", "Known subtype · ID test")
-        abstain = card(rows["ddos_beta"], "Beta", "Held-out subtype · OOD test")
-        mode = "SYNTHETIC DATA"
+        attack = card(rows["ddos_alpha"], "Alpha", "Known subtype (ID test)")
+        abstain = card(rows["ddos_beta"], "Beta", "Held-out subtype (OOD test)")
+        kicker = '<div class="kicker">U-SHIELD · OFFLINE REPLAY · SYNTHETIC DATA</div>'
         title = "Same attack score, different verdicts"
-        intro = "Alpha was represented in training. Beta was held out until testing."
-        provenance = "Synthetic smoke test"
+        intro = '<p class="intro">Alpha was represented in training. Beta was held out until testing.</p>'
+        footer = "<footer>Synthetic smoke test · Recorded predictions · Random Forest · Seed 42 · b + d + u = 1 · SL projection = b + 0.5u</footer>"
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -129,17 +128,17 @@ svg {{display:block;width:100%;height:clamp(160px,31vh,270px);margin:5px auto}}
 .track {{height:6px;background:#dce8e0;border-radius:10px;position:relative;margin:3px 5px}}
 .fill {{height:100%;width:var(--value);background:var(--color);border-radius:10px}}
 .dot {{position:absolute;top:50%;left:var(--value);transform:translate(-50%,-50%);width:13px;height:13px;background:var(--color);border:2px solid white;border-radius:50%}}
-.metrics {{border-top:1px solid #dce8e0;margin-top:13px;padding-top:8px;flex-wrap:wrap}}
+.metrics {{border-top:1px solid #dce8e0;margin-top:13px;padding-top:8px;display:grid;gap:4px}}
 .metrics span {{display:flex;gap:8px;align-items:baseline}} .metrics b {{font-size:18px}}
 footer {{margin:9px 0;color:#486358;font-size:14px}}
 @media(max-width:950px) {{.cards {{grid-template-columns:1fr}}}}
 </style>
 <main>
-  <div class="kicker">U-SHIELD · OFFLINE REPLAY · {mode}</div>
+  {kicker}
   <h1>{title}</h1>
-  <p class="intro">{intro}</p>
+  {intro}
   <div class="cards">{benign}{attack}{abstain}</div>
-  <footer>{provenance} · Recorded predictions · Random Forest · Seed 42 · b + d + u = 1 · SL projection = b + 0.5u</footer>
+  {footer}
 </main></html>"""
 
 
