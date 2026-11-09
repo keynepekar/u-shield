@@ -1,0 +1,179 @@
+"""Render three recorded synthetic opinions in a local browser."""
+import argparse
+import csv
+import math
+from pathlib import Path
+import os
+import subprocess
+import tempfile
+import webbrowser
+
+ROOT = Path(__file__).resolve().parent
+VERTICES = ((355, 240), (65, 240), (210, 24))  # b, d, u
+COLORS = ("#14694d", "#176e8b", "#ab431d")
+LABELS = ("Belief in attack", "Belief in benign", "Uncertainty")
+
+
+def point(masses):
+    return tuple(sum(mass * vertex[axis] for mass, vertex in zip(masses, VERTICES))
+                 for axis in range(2))
+
+
+def coordinates(masses):
+    x, y = point(masses)
+    return f"{x:.2f},{y:.2f}"
+
+
+def mass_line(index, value, color, dash):
+    endpoints = []
+    for other in range(3):
+        if other != index:
+            weights = [0.0, 0.0, 0.0]
+            weights[index] = value
+            weights[other] = 1 - value
+            endpoints.append(coordinates(weights))
+    return (f'<polyline points="{" ".join(endpoints)}" fill="none" stroke="{color}" '
+            f'stroke-width="1.8" stroke-dasharray="{dash}" />')
+
+
+def triangle(masses):
+    guide = "".join(mass_line(i, step / 4, "#dbe8e1", "0")
+                    for i in range(3) for step in range(1, 4))
+    lines = "".join(mass_line(i, mass, COLORS[i], "5 5") for i, mass in enumerate(masses))
+    x, y = point(masses)
+    return f"""
+    <svg viewBox="0 0 420 270" role="img" aria-label="Subjective Logic opinion triangle">
+      <path d="M65 240 L210 24 L355 240 Z" fill="#eef7f1" stroke="#829d8e" stroke-width="2"/>
+      {guide}{lines}
+      <circle cx="{x:.2f}" cy="{y:.2f}" r="7" fill="#15362b" stroke="white" stroke-width="2"/>
+      <g font-size="17" font-weight="700" text-anchor="middle">
+        <text x="210" y="17" fill="{COLORS[2]}">u = 1</text>
+        <text x="65" y="263" fill="{COLORS[1]}">d = 1</text>
+        <text x="355" y="263" fill="{COLORS[0]}">b = 1</text>
+      </g>
+    </svg>"""
+
+
+def card(row, name, subtitle):
+    masses = tuple(float(row[key]) for key in ("belief", "disbelief", "uncertainty"))
+    if not all(0 <= value <= 1 for value in masses) or not math.isclose(sum(masses), 1):
+        raise ValueError(f"Invalid masses for {name}")
+    projected = float(row["projected_probability"])
+    if not math.isclose(projected, masses[0] + float(row["base_rate"]) * masses[2]):
+        raise ValueError(f"Invalid projected probability for {name}")
+    meters = "".join(
+        f'<div class="meter" style="--color:{color};--value:{mass:.5%}">'
+        f'<div class="meter-label"><span><b>{symbol}</b> {label}</span><strong>{mass:.2%}</strong></div>'
+        f'<div class="track"><div class="fill"></div><div class="dot"></div></div></div>'
+        for symbol, label, mass, color in zip("bdu", LABELS, masses, COLORS)
+    )
+    decision = row["decision"]
+    return f"""
+    <section class="card {decision.lower()}">
+      <header><div><h2>{name}</h2><p>{subtitle}</p></div><span class="badge">{decision}</span></header>
+      {triangle(masses)}
+      <div class="meters">{meters}</div>
+      <div class="metrics"><span>Forest attack score <b>{float(row["probability"]):.2%}</b></span>
+      <span>SL projection <b>{projected:.2%}</b></span></div>
+    </section>"""
+
+
+def render(predictions, public=False):
+    with predictions.open(encoding="utf-8-sig", newline="") as source:
+        rows = {
+            row["subtype"]: row
+            for row in csv.DictReader(source)
+            if public or (
+                row["model"] == "random_forest"
+                and (row["evaluation"], row["record_id"]) in {
+                    ("id", "benign-0-0"), ("id", "ddos_alpha-1-0"), ("ood", "ddos_beta-0-0")
+                }
+            )
+        }
+    benign = card(rows["benign"], "Benign", "Normal traffic · ID test")
+    if public:
+        attack = card(rows["SYN"], "SYN flood", "Known subtype · ID test")
+        abstain = card(rows["ICMP"], "ICMP flood", "Held-out subtype · OOD test")
+        mode = "CICIoT2023 PUBLIC DATA"
+        title = "Three verdicts on CICIoT2023"
+        intro = "SYN was represented in training. ICMP was held out until testing."
+        provenance = "Exploratory pilot · file-disjoint split · capture independence unverified"
+    else:
+        attack = card(rows["ddos_alpha"], "Alpha", "Known subtype · ID test")
+        abstain = card(rows["ddos_beta"], "Beta", "Held-out subtype · OOD test")
+        mode = "SYNTHETIC DATA"
+        title = "Same attack score, different verdicts"
+        intro = "Alpha was represented in training. Beta was held out until testing."
+        provenance = "Synthetic smoke test"
+    return f"""<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U-SHIELD · Subjective Logic replay</title>
+<style>
+* {{box-sizing:border-box}}
+body {{margin:0;background:#edf4ef;color:#19342a;font:16px/1.4 system-ui,sans-serif}}
+main {{width:min(1260px,96%);margin:18px auto}}
+h1 {{font-size:clamp(25px,4vw,43px);letter-spacing:-.045em;margin:1px 0}}
+h2 {{font-size:26px;margin:0}} p {{margin:2px 0}}
+.kicker {{font-size:13px;font-weight:750;letter-spacing:.12em;color:#46675a}}
+.intro {{margin:0 0 12px;color:#486358}}
+.cards {{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.card {{background:#fff;border:1px solid #cadbd0;border-radius:18px;padding:14px 20px}}
+header,.meter-label,.metrics {{display:flex;align-items:center;justify-content:space-between;gap:10px}}
+header p {{color:#486358}} .badge {{font-weight:800;border-radius:20px;padding:5px 11px;background:#dcefe2}}
+.benign .badge {{background:#deeff5;color:#18576a}}
+.abstain .badge {{background:#f9e6d8;color:#873714}}
+svg {{display:block;width:100%;height:clamp(160px,31vh,270px);margin:5px auto}}
+.meters {{display:grid;gap:8px}}
+.meter-label {{font-size:15px}} .meter-label b,.meter-label strong {{color:var(--color)}}
+.track {{height:6px;background:#dce8e0;border-radius:10px;position:relative;margin:3px 5px}}
+.fill {{height:100%;width:var(--value);background:var(--color);border-radius:10px}}
+.dot {{position:absolute;top:50%;left:var(--value);transform:translate(-50%,-50%);width:13px;height:13px;background:var(--color);border:2px solid white;border-radius:50%}}
+.metrics {{border-top:1px solid #dce8e0;margin-top:13px;padding-top:8px;flex-wrap:wrap}}
+.metrics span {{display:flex;gap:8px;align-items:baseline}} .metrics b {{font-size:18px}}
+footer {{margin:9px 0;color:#486358;font-size:14px}}
+@media(max-width:950px) {{.cards {{grid-template-columns:1fr}}}}
+</style>
+<main>
+  <div class="kicker">U-SHIELD · OFFLINE REPLAY · {mode}</div>
+  <h1>{title}</h1>
+  <p class="intro">{intro}</p>
+  <div class="cards">{benign}{attack}{abstain}</div>
+  <footer>{provenance} · Recorded predictions · Random Forest · Seed 42 · b + d + u = 1 · SL projection = b + 0.5u</footer>
+</main></html>"""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--recalculate", action="store_true", help="fit models and replay a fresh run")
+    modes.add_argument("--public", action="store_true", help="replay three CICIoT2023 predictions")
+    parser.add_argument("--repo", type=Path, default=ROOT.parent.parent)
+    parser.add_argument("--render-only", action="store_true")
+    args = parser.parse_args()
+    predictions = ROOT / ("public-demo.csv" if args.public else "predictions.csv")
+    if args.recalculate:
+        import sys
+
+        repo = args.repo.resolve()
+        pipeline = repo / "examples" / "synthetic_pipeline.py"
+        if not pipeline.is_file():
+            parser.error("pass --repo with the path of an up-to-date U-SHIELD clone")
+        output = Path(tempfile.mkdtemp(prefix="ushield-demo-")) / "run"
+        env = {**os.environ, "PYTHONPATH": str(repo / "src")}
+        subprocess.run([sys.executable, str(pipeline), "--seed", "42", "--output", str(output)],
+                       cwd=repo, env=env, check=True)
+        predictions = output / "predictions.csv"
+
+    filename = "U-SHIELD - CICIoT2023.html" if args.public else "U-SHIELD - Synthetic.html"
+    page = Path(tempfile.gettempdir()) / filename
+    page.write_text(render(predictions, public=args.public), encoding="utf-8")
+    print(page)
+    if not args.render_only and not webbrowser.open(page.as_uri()):
+        raise SystemExit(f"Open this file in your browser: {page}")
+
+
+if __name__ == "__main__":
+    main()
+
+
