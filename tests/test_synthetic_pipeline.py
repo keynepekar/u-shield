@@ -32,6 +32,7 @@ class SyntheticPipelineTests(unittest.TestCase):
                              (second / "split_manifest.json").read_bytes())
             manifest = json.loads((first / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["data_mode"], "synthetic_smoke_test")
+            self.assertTrue(manifest["equivalence_check"]["sl_support_matches_support_distance"])
             self.assertEqual(hashlib.sha256((first / "split_manifest.json").read_bytes()).hexdigest(),
                              manifest["split_manifest_sha256"])
             split_manifest = json.loads((first / "split_manifest.json").read_text(encoding="utf-8"))

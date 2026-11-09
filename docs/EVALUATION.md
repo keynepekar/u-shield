@@ -1,9 +1,10 @@
 # Baselines, rejection policies and metrics
 
 The shared package is `ushield.evaluation`. `metrics`, `policies` and
-`evaluate` use the standard library only; `ushield.evaluation.baselines`
-needs the `smoke` extra (scikit-learn). The synthetic example is the
-reference caller.
+`evaluate` use the standard library only; `ushield.evaluation.baselines` and
+`ushield.evaluation.run` need the `smoke` extra (scikit-learn).
+`run.run_policies` is the single run entry point used by both the synthetic
+example and the [public pilot](PUBLIC_PILOT.md).
 
 ## Fitting order
 
@@ -32,18 +33,28 @@ first.
 | --- | --- | --- |
 | `no_rejection` | none | no |
 | `margin` | `-abs(p - attack_threshold)` | no |
-| `sl_fixed_evidence` | `W / (N + W)` with fixed `N` | yes |
-| `sl_support` | `W / (N·support + W)` | yes |
+| `sl_fixed_evidence` | `log(u / (1-u)) = log W - log N`, fixed `N` | yes |
+| `sl_support` | `log W - (log N_max - d / scale)` | yes |
 | `support_distance` | kth-neighbor distance to train | no |
 
-The SL scores use the exact form of the uncertainty mass. Computed through
-`opinion_from_probability`, the same mass differs by a few ulps between
-probabilities (`N·p + N·(1-p)` is not always `N` in floating point), which would
-let numeric noise select rows at a tie. The exported masses still come from
-`opinion_from_probability`. With a fixed `N` the score is one constant tie, so
-the control accepts everything; the tie size is recorded. `support_distance` is
-the equivalence check for `sl_support`: the mapping is monotone, so their
-accepted sets must match.
+The SL policies rank on the log-odds of the uncertainty mass `u = W / (N + W)`,
+a strictly increasing function of `u`, so they select the same rows as a
+threshold on exact `u`. Two floating-point failures made ranking on `u` itself
+unsafe:
+
+- through `opinion_from_probability`, `u` differs by a few ulps between
+  probabilities (`N·p + N·(1-p)` is not always `N`), splitting a fixed tie;
+- with support evidence `N = N_max·exp(-d / scale)`, `u` rounds to exactly 1.0
+  once `d / scale` reaches a few dozen. On the public pilot the validation
+  scale is 0.02–0.07, so hundreds of validation rows shared `u = 1.0`, the
+  whole-tie rule accepted all of them, and `sl_support` diverged from
+  `support_distance`.
+
+The log-odds is computed from the distance (`log N = log N_max - d / scale`) and
+never saturates. The exported masses still come from `opinion_from_probability`.
+With a fixed `N` the score is one constant tie, so the control accepts
+everything; the tie size is recorded. `support_distance` is the equivalence
+check for `sl_support`; each run records `equivalence_check` in its manifest.
 
 ## Prediction rows and metrics
 
@@ -87,15 +98,16 @@ points from frozen decisions; it must not be used to pick test thresholds.
 ## Not yet done
 
 - Decisions from the SL projected probability as a separate comparison.
-- A public-pilot driver: it needs Robin's validated split manifest and
-  verified labels. Public performance remains **not yet measured**.
+- A capture-level public split: capture groups are unverified, so the
+  [public pilot](PUBLIC_PILOT.md) is record-level and exploratory.
 - On the 8-row synthetic validation partition, the 90% target requires every
   row, so all validation coverages are 1.0; this says nothing about public data.
 
 ## Handoff to integration
 
 Branch `eval/baselines-and-metrics`; the run manifest records the exact commit.
-Mode: `synthetic_smoke_test`. Commands actually run on 9 November (Windows,
+Synthetic mode: `synthetic_smoke_test`; the public pilot is documented in
+[its own page](PUBLIC_PILOT.md). Commands actually run on 9 November (Windows,
 Python 3.12.10, scikit-learn 1.9.1):
 
 ```powershell
@@ -111,12 +123,11 @@ the [contract](ARTIFACT_CONTRACT.md) plus the prediction columns and
 `metrics.json` layout above; thresholds are in `manifest.json` under
 `frozen_policies`.
 
-To agree with the team before the public pilot:
+To review with the team:
 
 - Field names: `split`, `truth`, `probability`, `decision`, `policy`, `evaluation`.
 - Subtype names: `pilot_sources.json` uses folder names (`DDoS-ICMP_Flood`),
-  `ushield.data.audit` uses `ICMP`/`SYN`/`UDP`. Pick one before splitting.
-- SL uncertainty: `opinion_from_probability` returns `u` that varies by a few
-  ulps with `p`; policies rank on exact `W / (N + W)` (see Policies).
-- A public driver will reuse this package once the split manifest and label
-  evidence pass the gates in [the data pipeline](DATA_PIPELINE.md).
+  `ushield.data.audit` and the pilot use `ICMP`/`SYN`/`UDP`.
+- SL ranking uses the log-odds of `u` (see Policies). The median-distance scale
+  rule makes support vanish for most OOD rows on the public pilot; whether to
+  keep that rule is an SL design decision.

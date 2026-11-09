@@ -70,3 +70,13 @@ The two manifests name subtypes differently (`DDoS-ICMP_Flood` versus `ICMP`).
 This comparison confirms the bytes, not the labels or capture independence:
 folder labels remain candidates, the split gates are unchanged and public
 performance is **not yet measured**.
+
+## Label consistency check — 9 November 2026
+
+`README_CSV.pdf` in the archive describes a merged layout with a `label`
+column and does not document the per-attack folders used here. Folder labels
+were instead checked on 1,000 sampled rows per file: ICMP, SYN-flag and UDP
+indicator means are 0.997, 0.985 and 0.996 in their own flood folders, below
+0.003 in the other flood folders, and at most 0.146 in benign. The
+[exploratory pilot](../docs/PUBLIC_PILOT.md) records this as its label
+evidence. Capture independence remains unverified.

@@ -84,6 +84,20 @@ label evidence and record IDs tied to source digests. Capture mode requires
 group evidence matching each source. Callers must obtain this evidence; the
 API does not verify a source by accepting a caller's boolean alone.
 
+## Bounded public sample and label check
+
+`sample_csv(path, source=..., label=..., subtype=..., size=..., seed=...)`
+streams a CSV without materializing it and keeps the `size` rows with the
+smallest `SHA-256(seed:file_sha:line)`. IDs match `load_csv`; invalid rows can
+be sampled and are excluded by `build_split`. `expected_sha256` and
+`expected_schema` refuse a changed file.
+
+`ushield.data.audit.label_consistency` checks folder-derived labels against
+the ICMP, `syn_flag_number` and UDP indicator means and raises on a swapped or
+mixed folder. It is the label evidence used by the
+[exploratory public pilot](PUBLIC_PILOT.md), together with the archive digest;
+it does not replace an official per-row label.
+
 ## Local public pilot audit
 
 The model example also uses this shared fixture and its split checks:

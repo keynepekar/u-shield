@@ -10,7 +10,7 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 ## Pending
 
 - Opinion/support, shared data and offline replay are merged. The synthetic pipeline uses the shared fixture, exports a linked split manifest and verifies evaluation membership during replay. Calibrated baselines, the shared evaluator and policy-specific prediction exports are on branch `eval/baselines-and-metrics` (see below).
-- The 16-file local CSV audit is complete; counts are in the [data inventory](../data/README.md). Folder-to-label mapping and independent capture groups still require verification. Public fitting/splitting remains gated; public-dataset performance is **not yet measured**.
+- The 16-file local CSV audit is complete; counts are in the [data inventory](../data/README.md). Folder labels passed a protocol consistency check on 9 November; independent capture groups still require verification. An exploratory record-level pilot ran on a bounded sample; capture-level benchmark performance is **not yet measured**.
 - Checkpoint deck and rehearsal. The October deck covers the proposal. Monday requires a 10-minute presentation with a minimal runnable system.
 
 ## Decisions
@@ -84,6 +84,25 @@ between two runs and exercises the linked offline replay. These remain
 `synthetic_smoke_test` results. The example's original aggregate evaluator
 is retained until the shared evaluation package is available; the complete
 policy-comparison artifact contract is not yet implemented.
+
+## Exploratory public pilot — 9 November 2026
+
+`examples/public_pilot.py` ran the first traceable public-data evaluation:
+1,000 deterministic rows per pilot CSV, folder labels checked against ICMP,
+SYN-flag and UDP indicators (all passed), an exploratory feature-hash split and
+three scenarios holding out ICMP, SYN and UDP. Each scenario took about one
+minute on CPU, reran byte-identically and matched the evaluator's
+recomputation. Results and limitations are in [the pilot notes](PUBLIC_PILOT.md).
+
+Labels remain folder-derived (the archive README does not document the
+folders) and capture groups unverified, so these are exploratory pilot
+measurements, not CICIoT2023 benchmark performance. This run was done by the
+evaluation package and still needs review by the data package.
+
+The pilot exposed a numeric issue: with the validation-median scale
+(0.02–0.07), support underflows and `u` rounds to 1.0 for hundreds of rows,
+which broke the whole-tie rule. SL policies now rank on the log-odds of `u`.
+`python -m unittest discover -s tests -v` passed 55 tests.
 
 ## Peer manifest check — 9 November 2026
 

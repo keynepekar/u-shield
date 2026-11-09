@@ -22,6 +22,40 @@ CATEGORIES = {
 }
 
 
+INDICATORS = ("ICMP", "syn_flag_number", "UDP")
+# Each flood subtype must be dominated by its own protocol indicator and not the others.
+SIGNATURE = {"ICMP": "ICMP", "SYN": "syn_flag_number", "UDP": "UDP"}
+DOMINANT, ABSENT = 0.9, 0.1
+
+
+def label_consistency(records_by_subtype, schema):
+    """Check candidate folder labels against flood protocol indicators.
+
+    Uses mean ICMP, SYN-flag and UDP indicators over valid rows of each
+    candidate subtype. This is consistency evidence for folder-derived labels,
+    not an official per-row label. Raises if any subtype fails.
+    """
+    index = {name: schema.index(name) for name in INDICATORS}
+    table, failures = {}, []
+    for subtype, records in sorted(records_by_subtype.items()):
+        valid = [r for r in records if all(v == v and abs(v) != float("inf") for v in r.features)]
+        if not valid:
+            raise ValueError(f"no valid sampled rows for {subtype}")
+        means = {name: sum(r.features[i] for r in valid) / len(valid) for name, i in index.items()}
+        table[subtype] = {"valid_rows": len(valid), "means": means}
+        expected = SIGNATURE.get(subtype)
+        for name, mean in means.items():
+            if name == expected and mean < DOMINANT:
+                failures.append(f"{subtype}: {name} mean {mean:.3f} < {DOMINANT}")
+            if name != expected and mean >= (ABSENT if expected else DOMINANT):
+                failures.append(f"{subtype}: unexpected {name} mean {mean:.3f}")
+    if failures:
+        raise ValueError("folder labels fail the protocol consistency check: " + "; ".join(failures))
+    return {"rule": f"own flood indicator mean >= {DOMINANT}, other flood indicators < {ABSENT}; "
+                    f"benign has no indicator >= {DOMINANT}",
+            "indicators": list(INDICATORS), "by_subtype": table, "passed": True}
+
+
 def pilot_members():
     return [(f"CSV/{folder}/{stem}{suffix}.pcap.csv", label, subtype)
             for folder, (stem, label, subtype) in CATEGORIES.items()

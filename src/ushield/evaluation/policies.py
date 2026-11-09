@@ -75,20 +75,25 @@ def margin_rejection_scores(probabilities, attack_threshold):
     return [-abs(p - threshold) for p in _probabilities(probabilities)]
 
 
-def sl_uncertainty_scores(evidence, *, prior_weight=2.0):
-    """Exact SL uncertainty ``W / (N + W)`` used to rank rows for rejection.
+def sl_uncertainty_log_odds(log_evidence, *, prior_weight=2.0):
+    """Rank rows by ``log(u / (1 - u)) = log(W) - log(N)`` for rejection.
 
-    Under ``opinion_from_probability`` the uncertainty mass does not depend on
-    the probability, but the floating-point opinion can differ by a few ulps
-    between probabilities (N*p + N*(1-p) != N). Ranking on the exact form keeps
-    a fixed-evidence control as one true tie and makes support uncertainty an
-    exact monotone function of support, independent of the score.
+    The SL uncertainty mass is ``u = W / (N + W)``; its log-odds is a strictly
+    increasing function of ``u``, so thresholds select the same rows as a
+    threshold on exact ``u``. Two floating-point failures are avoided:
+
+    - through ``opinion_from_probability``, ``u`` differs by a few ulps between
+      probabilities (``N*p + N*(1-p) != N``), splitting a fixed-evidence tie;
+    - with ``N = N_max * exp(-d / scale)``, ``u`` rounds to exactly 1.0 once
+      ``d / scale`` is a few dozen, so distinct supports collapse into one tie.
+
+    Pass ``log(N)`` directly, e.g. ``log(N_max) - d / scale`` for support.
     """
-    evidence = _finite(evidence, "evidence")
+    log_evidence = _finite(log_evidence, "log evidence")
     prior_weight = _finite([prior_weight], "prior_weight")[0]
-    if prior_weight <= 0 or any(e < 0 for e in evidence):
-        raise ValueError("evidence must be non-negative and prior weight positive")
-    return [prior_weight / (e + prior_weight) for e in evidence]
+    if prior_weight <= 0:
+        raise ValueError("prior weight must be positive")
+    return [math.log(prior_weight) - value for value in log_evidence]
 
 
 def fit_rejection_threshold(scores, target_coverage):

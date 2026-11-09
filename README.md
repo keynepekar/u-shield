@@ -2,7 +2,7 @@
 
 Uncertainty-aware IoT DDoS detection using Subjective Logic. This research prototype asks whether a detector can use evidence support to decide when to abstain on traffic from attack subtypes withheld from training.
 
-**Status on 7 November 2026:** repository bootstrap and protocol draft. Public-dataset performance: **not yet measured**.
+**Status on 9 November 2026:** synthetic smoke test, shared evaluator and an exploratory record-level CICIoT2023 pilot on a 16,000-row sample ([pilot notes](docs/PUBLIC_PILOT.md)). Capture-level benchmark performance: **not yet measured**.
 
 - [Project status](docs/STATUS.md)
 - [Integration plan and team work packages](docs/CHECKPOINT_PLAN.md)
@@ -11,6 +11,7 @@ Uncertainty-aware IoT DDoS detection using Subjective Logic. This research proto
 - [Data acquisition and provenance](data/README.md)
 - [Executable fixture, loader and split checks](docs/DATA_PIPELINE.md)
 - [Baselines, rejection policies and metrics](docs/EVALUATION.md)
+- [Exploratory CICIoT2023 pilot](docs/PUBLIC_PILOT.md)
 - [Ethics and attribution](docs/ETHICS_AND_ATTRIBUTION.md)
 - [Agent and contributor instructions](AGENTS.md)
 - [Sources consulted](docs/REFERENCES.md)
@@ -76,6 +77,19 @@ recomputes every metric from `predictions.csv`, joining truth to
 ```powershell
 .\.venv\Scripts\python.exe -m ushield.evaluation artifacts/synthetic-smoke
 .\.venv\Scripts\python.exe -m ushield.evaluation artifacts/synthetic-smoke --curves artifacts/synthetic-smoke-curves.csv
+```
+
+## Exploratory public pilot
+
+With the 16 pilot CSVs prepared under `data/raw/`, one command samples 1,000
+rows per file, checks folder labels against protocol features, builds an
+exploratory record-level split with one DDoS flood held out and runs the same
+policy evaluation. Results and limitations are in the
+[pilot notes](docs/PUBLIC_PILOT.md); they are not benchmark results.
+
+```powershell
+.\.venv\Scripts\python.exe examples/public_pilot.py --held-out ICMP --output artifacts/pilot-icmp
+.\.venv\Scripts\python.exe -m ushield.evaluation artifacts/pilot-icmp
 ```
 
 ## Offline replay

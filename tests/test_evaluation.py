@@ -11,7 +11,7 @@ from ushield.evaluation import (apply_rejection, binary_decisions, evaluate_pred
                                 evaluation_ids, fit_rejection_threshold,
                                 margin_rejection_scores, risk_coverage_curve,
                                 select_attack_threshold, selective_metrics,
-                                sl_uncertainty_scores, truth_by_id)
+                                sl_uncertainty_log_odds, truth_by_id)
 from ushield.evaluation.evaluate import check_metrics_file, metrics_document
 from ushield.opinion import opinion_from_probability
 
@@ -125,19 +125,26 @@ class PolicyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             select_attack_threshold([0.1, 0.9], [0, True])
 
-    def test_sl_uncertainty_is_exact_and_matches_opinions(self):
+    def test_sl_log_odds_matches_opinions_and_never_saturates(self):
         probabilities = [0.013, 0.37, 0.5, 0.91, 0.999]
-        fixed = sl_uncertainty_scores([10.0] * len(probabilities))
-        self.assertEqual(len(set(fixed)), 1)
+        fixed = sl_uncertainty_log_odds([math.log(10.0)] * len(probabilities))
+        self.assertEqual(len(set(fixed)), 1)  # one true tie for fixed evidence
         for p in probabilities:
-            self.assertAlmostEqual(opinion_from_probability(p, 10.0).uncertainty, fixed[0],
-                                   places=12)
-        supports = [0.0, 0.2, 0.5, 1.0]
-        ranked = sl_uncertainty_scores([10 * s for s in supports])
-        self.assertEqual(ranked, sorted(ranked, reverse=True))
-        self.assertEqual(ranked[0], 1.0)  # zero evidence is vacuous
+            u = opinion_from_probability(p, 10.0).uncertainty
+            self.assertAlmostEqual(math.log(u / (1 - u)), fixed[0], places=10)
+        # Support evidence N = 10 * exp(-d): u rounds to 1.0 for the far rows,
+        # but their log-odds stay distinct and ordered by distance.
+        distances = [0.5, 2.0, 40.0, 60.0, 900.0]
+        saturated = [opinion_from_probability(0.5, 10 * math.exp(-d)).uncertainty
+                     for d in distances]
+        self.assertEqual(saturated[-3:], [1.0, 1.0, 1.0])
+        ranked = sl_uncertainty_log_odds([math.log(10.0) - d for d in distances])
+        self.assertEqual(ranked, sorted(ranked))
+        self.assertEqual(len(set(ranked)), len(distances))
         with self.assertRaises(ValueError):
-            sl_uncertainty_scores([-1.0])
+            sl_uncertainty_log_odds([math.inf])
+        with self.assertRaises(ValueError):
+            sl_uncertainty_log_odds([0.0], prior_weight=0)
 
 
 class EvaluatorTests(unittest.TestCase):

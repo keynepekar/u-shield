@@ -2,6 +2,7 @@
 
 import csv
 import hashlib
+import heapq
 import json
 import math
 import random
@@ -83,6 +84,58 @@ def load_csv(path, *, source, label, subtype, group_id=None, group_verified=Fals
     return rows, {"path": source, "sha256": digest, "size_bytes": Path(path).stat().st_size,
                   "feature_schema": names, "label": label, "subtype": subtype,
                   "group_id": group_id, "group_verified": group_verified}
+
+
+def sample_csv(path, *, source, label, subtype, size, seed, expected_schema=None,
+               expected_sha256=None):
+    """Deterministic uniform sample of physical rows, streamed from disk.
+
+    Each row is ranked by SHA-256 of ``seed:file_sha:line`` and the ``size``
+    smallest ranks are kept, so the sample depends only on the file bytes and
+    the seed. IDs match ``load_csv`` (``file_sha:physical_line``). Invalid rows
+    can be sampled; they become NaN records for explicit split exclusion.
+    """
+    if isinstance(size, bool) or not isinstance(size, int) or size < 1:
+        raise ValueError("sample size must be a positive integer")
+    digest = sha256_file(path)
+    if expected_sha256 is not None and digest != expected_sha256:
+        raise ValueError(f"source SHA-256 mismatch: {source}")
+    kept, total = [], 0  # max-heap on rank via negation
+    with Path(path).open(newline="", encoding="utf-8-sig") as stream:
+        reader = csv.reader(stream)
+        names = next(reader, [])
+        schema_check(names)
+        if expected_schema is not None and list(expected_schema) != names:
+            raise ValueError("feature schema/order differs from declared schema")
+        while True:
+            line = reader.line_num + 1
+            cells = next(reader, None)
+            if cells is None:
+                break
+            if len(cells) != len(names):
+                raise ValueError(f"wrong column count at {source}:{line}")
+            total += 1
+            rank = hashlib.sha256(f"{seed}:{digest}:{line}".encode()).digest()
+            if len(kept) < size:
+                heapq.heappush(kept, (_negate(rank), line, cells))
+            elif rank < _negate(kept[0][0]):
+                heapq.heapreplace(kept, (_negate(rank), line, cells))
+    records = []
+    for _, line, cells in sorted(kept, key=lambda item: item[1]):
+        try:
+            values = tuple(map(float, cells))
+        except ValueError:
+            values = (math.nan,) * len(names)
+        records.append(Record(f"{digest}:{line}", values, label, subtype, None, False, source))
+    return records, {"path": source, "sha256": digest, "size_bytes": Path(path).stat().st_size,
+                     "feature_schema": names, "label": label, "subtype": subtype,
+                     "rows_total": total, "rows_sampled": len(records),
+                     "sampling": {"method": "smallest SHA-256(seed:file_sha:line) ranks",
+                                  "seed": seed, "requested": size}}
+
+
+def _negate(rank):
+    return bytes(255 - b for b in rank)
 
 
 def model_inputs(records):
