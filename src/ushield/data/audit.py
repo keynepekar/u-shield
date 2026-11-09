@@ -28,6 +28,21 @@ SIGNATURE = {"ICMP": "ICMP", "SYN": "syn_flag_number", "UDP": "UDP"}
 DOMINANT, ABSENT = 0.9, 0.1
 
 
+RULE = (f"own flood indicator mean >= {DOMINANT}, other flood indicators < {ABSENT}; "
+        f"benign has no indicator >= {DOMINANT}")
+
+
+def _indicator_failures(name, subtype, means):
+    expected = SIGNATURE.get(subtype)
+    failures = []
+    for indicator, mean in means.items():
+        if indicator == expected and mean < DOMINANT:
+            failures.append(f"{name}: {indicator} mean {mean:.3f} < {DOMINANT}")
+        if indicator != expected and mean >= (ABSENT if expected else DOMINANT):
+            failures.append(f"{name}: unexpected {indicator} mean {mean:.3f}")
+    return failures
+
+
 def label_consistency(records_by_subtype, schema):
     """Check candidate folder labels against flood protocol indicators.
 
@@ -38,22 +53,58 @@ def label_consistency(records_by_subtype, schema):
     index = {name: schema.index(name) for name in INDICATORS}
     table, failures = {}, []
     for subtype, records in sorted(records_by_subtype.items()):
-        valid = [r for r in records if all(v == v and abs(v) != float("inf") for v in r.features)]
+        valid = [r for r in records if all(math.isfinite(v) for v in r.features)]
         if not valid:
             raise ValueError(f"no valid sampled rows for {subtype}")
         means = {name: sum(r.features[i] for r in valid) / len(valid) for name, i in index.items()}
         table[subtype] = {"valid_rows": len(valid), "means": means}
-        expected = SIGNATURE.get(subtype)
-        for name, mean in means.items():
-            if name == expected and mean < DOMINANT:
-                failures.append(f"{subtype}: {name} mean {mean:.3f} < {DOMINANT}")
-            if name != expected and mean >= (ABSENT if expected else DOMINANT):
-                failures.append(f"{subtype}: unexpected {name} mean {mean:.3f}")
+        failures += _indicator_failures(subtype, subtype, means)
     if failures:
         raise ValueError("folder labels fail the protocol consistency check: " + "; ".join(failures))
-    return {"rule": f"own flood indicator mean >= {DOMINANT}, other flood indicators < {ABSENT}; "
-                    f"benign has no indicator >= {DOMINANT}",
-            "indicators": list(INDICATORS), "by_subtype": table, "passed": True}
+    return {"rule": RULE, "indicators": list(INDICATORS), "by_subtype": table, "passed": True}
+
+
+def file_label_consistency(raw_root, sources):
+    """Apply the same rule to every complete source file, streamed from disk.
+
+    Each file is checked on all of its valid rows after its size and SHA-256
+    match the source manifest. Returns a report; ``passed`` is False and
+    ``failures`` lists each file that does not match its candidate subtype.
+    """
+    raw_root = Path(raw_root)
+    files, failures = [], []
+    for source in sources:
+        path = raw_root / source["path"]
+        if path.stat().st_size != source["size_bytes"] or sha256_file(path) != source["sha256"]:
+            raise ValueError(f"source size/hash mismatch: {source['path']}")
+        sums, valid, invalid = None, 0, 0
+        with path.open(newline="", encoding="utf-8-sig") as stream:
+            reader = csv.reader(stream)
+            header = next(reader, [])
+            index = {name: header.index(name) for name in INDICATORS}
+            sums = dict.fromkeys(INDICATORS, 0.0)
+            for cells in reader:
+                try:
+                    values = [float(cell) for cell in cells]
+                except ValueError:
+                    invalid += 1
+                    continue
+                if len(values) != len(header) or not all(math.isfinite(v) for v in values):
+                    invalid += 1
+                    continue
+                valid += 1
+                for name, i in index.items():
+                    sums[name] += values[i]
+        if not valid:
+            raise ValueError(f"no valid rows in {source['path']}")
+        means = {name: total / valid for name, total in sums.items()}
+        problems = _indicator_failures(source["path"], source["subtype"], means)
+        failures += problems
+        files.append({"path": source["path"], "subtype": source["subtype"], "valid_rows": valid,
+                      "invalid_rows": invalid, "means": means, "passed": not problems})
+        print(f"label check {source['path']}: {'ok' if not problems else 'FAILED'}", flush=True)
+    return {"rule": RULE, "indicators": list(INDICATORS), "scope": "all valid rows of each file",
+            "files": files, "failures": failures, "passed": not failures}
 
 
 def pilot_members():

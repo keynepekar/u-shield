@@ -85,6 +85,17 @@ between two runs and exercises the linked offline replay. These remain
 is retained until the shared evaluation package is available; the complete
 policy-comparison artifact contract is not yet implemented.
 
+## Pilot review — 9 November 2026
+
+The [review](PILOT_REVIEW.md) checked folder labels on all 4,297,069 valid rows
+(all 16 files pass), showed that a whole-file split keeping identical vectors
+together is infeasible, added an `exploratory_file_disjoint` strategy, and
+re-checked 18 runs (3 floods × 2 split strategies × seeds 42–44) from raw bytes
+with zero violations. Several seed-42 statements were not robust and were
+corrected in the pilot notes. The support scale is now the validation 90th
+percentile: it changed none of 1,287,320 decisions and made benign opinions
+informative again. `python -m unittest discover -s tests -v` passed 60 tests.
+
 ## Exploratory public pilot — 9 November 2026
 
 `examples/public_pilot.py` ran the first traceable public-data evaluation:

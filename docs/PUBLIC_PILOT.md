@@ -5,6 +5,9 @@ record-level pilot** on a bounded sample, not a benchmark: labels come from
 archive folder names checked for protocol consistency, capture independence is
 unverified, and partitions may share captures. Each run directory is labelled
 `measured_public_dataset` and lists these limitations in `manifest.json`.
+The [review](PILOT_REVIEW.md) checks the labels on the complete files,
+re-checks the splits independently, adds a file-disjoint split and three seeds,
+and corrects single-seed statements made in the first version of this page.
 
 ## Inputs and labels
 
@@ -36,8 +39,9 @@ an official per-row label.
 
 `ushield.data.sample_csv` streams each file and keeps the 1,000 rows with the
 smallest `SHA-256(seed:file_sha:line)`, a uniform sample fixed by the file
-bytes and the seed. Record IDs match `load_csv` (`file_sha:line`). The 16,000
-rows are split with `strategy="exploratory_feature_hash"`: identical feature
+bytes and the seed. Record IDs match `load_csv` (`file_sha:line`). By default
+(`--split feature-hash`) the 16,000 rows are split with
+`strategy="exploratory_feature_hash"`: identical feature
 vectors stay in one partition, the held-out subtype goes only to `ood_attack`,
 and known rows identical to an OOD vector would be excluded (none were; no
 sampled row was invalid).
@@ -67,12 +71,17 @@ From a checkout with `data/raw/` prepared (about one minute per scenario on CPU)
 .\.venv\Scripts\python.exe -m ushield.replay artifacts/pilot-icmp --evaluation ood --decision ABSTAIN --limit 2
 ```
 
-A rerun with the same seed reproduced `split_manifest.json`, `predictions.csv`
+The three pilot runs above, rerun after the scale change, kept identical
+decisions and metrics. A rerun with the same seed reproduced `split_manifest.json`, `predictions.csv`
 and `metrics.json` byte for byte. Each `metrics.json` matched the evaluator's
 recomputation, and `sl_support` and `support_distance` made identical decisions
 in all three scenarios.
 
-## Results
+## Results (seed 42, record-level split)
+
+These tables are one seed. Several cells vary strongly with the seed; see the
+[review](PILOT_REVIEW.md#seed-and-split-sensitivity) for three seeds and a
+file-disjoint split before drawing conclusions.
 
 ID is `id_test` (600 benign, 1,200 known-flood attacks). OOD is 600 benign plus
 4,000 held-out-flood attacks. Coverage is on test with thresholds frozen on
@@ -117,28 +126,29 @@ tie). ID benign FPR is 0.000 and ID selective risk at most 0.001 everywhere.
 
 ## Reading the pilot
 
-- Known floods are almost perfectly separated (ID recall ≥ 0.999 without
-  rejection, benign FPR 0).
-  With a record-level split and heavy within-file repetition, this is likely
-  optimistic.
-- Without rejection, the outcome on an unseen flood depends on the model:
-  logistic regression labels every ICMP and UDP flood row benign (OOD recall
-  0, risk 0.87), while the random forest flags all of them as attacks.
-- Support-based SL abstains on every held-out attack row in all three
-  scenarios. That turns logistic regression's silent misses into abstentions,
-  but it also withholds the random forest's correct detections, so OOD recall
-  is 0 under `sl_support` and `margin` except for LR margin on SYN.
-- The cost is on benign traffic: 27–28% of benign test rows abstain under
-  `sl_support` against a 10% validation budget. The benign test rows are less
-  supported by train than validation suggested.
-- Margin rejection on the random forest abstains on all held-out attacks
-  while withholding only 1.5–3.2% of benign rows. On logistic regression it
-  abstains on 98–100% of ICMP and UDP held-out attacks but keeps the correct
-  SYN detections.
-- The validation-median distance scale is 0.02–0.07 in feature-standardized
-  units, so `exp(-d / scale)` is effectively zero for most OOD rows: their
-  opinions are vacuous (`u ≈ 1`). The SL policies rank on log-odds to stay
-  well defined (see [evaluation notes](EVALUATION.md)).
+Statements below hold over the three seeds and both split strategies of the
+[review](PILOT_REVIEW.md) unless marked as seed 42 only.
+
+- Known floods are almost perfectly separated without rejection (ID recall
+  ≥ 0.998, benign FPR ≤ 0.001), also when test files are unseen.
+- Without rejection, the outcome on an unseen flood depends on the model. The
+  random forest flags held-out floods as attacks (recall ≥ 0.97). Logistic
+  regression detects held-out SYN and misses held-out ICMP (recall ≤ 0.105);
+  on held-out UDP it misses everything with seed 42 but ranges from 0 to 0.999
+  over seeds.
+- Support-based SL abstains on every held-out ICMP and SYN row, and on every
+  held-out UDP row on record-level splits (3–100% on file-disjoint splits). That
+  turns logistic regression's silent misses into abstentions, but it also
+  withholds the random forest's correct detections.
+- The cost is on benign traffic: 24–29% of benign test rows abstain under
+  `sl_support` on record-level splits (6–49% on file-disjoint splits) against
+  a 10% validation budget.
+- Seed 42 only: margin rejection on the random forest abstains on all held-out
+  attacks while withholding 1.5–3.2% of benign rows. Over seeds, its held-out
+  ICMP recall ranges from 0 to 0.99.
+- The distance scale does not change any decision. Its first rule (validation
+  median, 0.02–0.07) made most benign opinions vacuous; runs now use the
+  validation 90th percentile (see [review](PILOT_REVIEW.md#distance-scale)).
 
 These are exploratory pilot measurements on a 16,000-row sample with
 folder-derived labels and possible residual dependence between partitions.
@@ -148,6 +158,6 @@ They should not be quoted as CICIoT2023 benchmark performance.
 
 - Verified capture groups for a capture-level split (needs evidence beyond
   file part numbers).
-- Larger samples and several seeds to report variability.
-- Review of the label evidence and split by the data work package.
+- Larger samples and more seeds to bound variability.
+- A review independent of the author of the pilot.
 - Decisions from the SL projected probability as a separate comparison.

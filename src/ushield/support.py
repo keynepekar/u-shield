@@ -75,14 +75,24 @@ class NeighborSupport:
         return [math.exp(-distance / self.distance_scale)
                 for distance in self.distances(rows)]
 
-    def calibrate_scale(self, validation_rows: Sequence[Sequence[float]]) -> float:
-        """Set the scale to the median kth-neighbor distance on known validation.
+    def calibrate_scale(self, validation_rows: Sequence[Sequence[float]], *,
+                        quantile: float = 0.5) -> float:
+        """Set the scale to a quantile of kth-neighbor distances on known validation.
 
-        A zero median has no usable distance scale and requires a different
-        predeclared rule or a different validation set.
+        The default is the median. Another quantile uses the nearest-rank value
+        ``sorted(distances)[ceil(quantile * n) - 1]``. A zero scale has no usable
+        distance scale and requires a different predeclared rule or validation set.
         """
-        scale = statistics.median(self.distances(validation_rows))
+        distances = self.distances(validation_rows)
+        quantile = float(quantile)
+        if not 0 < quantile <= 1:
+            raise ValueError("quantile must be in (0, 1]")
+        if quantile == 0.5:
+            scale = statistics.median(distances)
+        else:
+            ordered = sorted(distances)
+            scale = ordered[max(1, math.ceil(round(quantile * len(ordered), 9))) - 1]
         if not math.isfinite(scale) or scale <= 0:
-            raise ValueError("validation median distance must be positive")
+            raise ValueError("validation distance scale must be positive")
         self.distance_scale = scale
         return scale

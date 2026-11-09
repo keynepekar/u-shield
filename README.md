@@ -11,7 +11,7 @@ Uncertainty-aware IoT DDoS detection using Subjective Logic. This research proto
 - [Data acquisition and provenance](data/README.md)
 - [Executable fixture, loader and split checks](docs/DATA_PIPELINE.md)
 - [Baselines, rejection policies and metrics](docs/EVALUATION.md)
-- [Exploratory CICIoT2023 pilot](docs/PUBLIC_PILOT.md)
+- [Exploratory CICIoT2023 pilot](docs/PUBLIC_PILOT.md) and its [review](docs/PILOT_REVIEW.md)
 - [Ethics and attribution](docs/ETHICS_AND_ATTRIBUTION.md)
 - [Agent and contributor instructions](AGENTS.md)
 - [Sources consulted](docs/REFERENCES.md)
@@ -37,8 +37,8 @@ py -3.15 -m venv .venv
 
 Fit `NeighborSupport` only on training features. Choose its distance scale on
 known validation data with `calibrate_scale`, or fix it in advance. The
-calibration uses the median distance to the kth training neighbor and fails
-if that median is zero. Multiply its support by a declared
+calibration uses a quantile of the distance to the kth training neighbor (the
+median by default; the evaluation runs use 0.9) and fails if it is zero. Multiply its support by a declared
 maximum evidence quantity and pass it with the classifier score to
 `opinion_from_probability`. Comparisons and calibration remain to be evaluated.
 

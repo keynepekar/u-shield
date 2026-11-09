@@ -147,6 +147,23 @@ class PolicyTests(unittest.TestCase):
             sl_uncertainty_log_odds([0.0], prior_weight=0)
 
 
+    def test_support_rejection_is_invariant_to_distance_scale(self):
+        # With a fixed evidence cap, log-odds of u is affine in distance for any
+        # positive scale: the frozen rejection set equals distance rejection.
+        validation = [0.1, 0.4, 0.4, 0.9, 1.5, 3.0, 7.0, 20.0, 80.0, 600.0]
+        test = [0.05, 0.4, 0.95, 2.0, 50.0, 700.0, 3.0, 0.4]
+        base = ["ATTACK", "BENIGN"] * 4
+
+        def decisions(scores_for):
+            fitted = fit_rejection_threshold(scores_for(validation), 0.9)
+            return apply_rejection(base, scores_for(test), fitted["threshold"])
+
+        by_distance = decisions(lambda ds: ds)
+        for scale in (0.02, 0.4, 1.0, 37.0, 1e4):
+            by_sl = decisions(lambda ds, s=scale: sl_uncertainty_log_odds(
+                [math.log(10.0) - d / s for d in ds]))
+            self.assertEqual(by_sl, by_distance, scale)
+
 class EvaluatorTests(unittest.TestCase):
     def setUp(self):
         self.truths = {"b1": 0, "b2": 0, "a1": 1, "ood": 1}

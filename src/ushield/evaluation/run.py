@@ -31,6 +31,10 @@ PRIOR_WEIGHT = 2.0
 BASE_RATE = 0.5
 TARGET_COVERAGE = 0.90
 SUPPORT_NEIGHBORS = 5
+# Scale at the validation quantile matching the coverage target: rows at the
+# support-policy acceptance boundary get support exp(-1). The median let flood
+# repetition shrink the scale until most benign opinions were vacuous.
+SUPPORT_SCALE_QUANTILE = TARGET_COVERAGE
 OPINION_POLICIES = ("sl_fixed_evidence", "sl_support")
 SUPPORT_POLICIES = ("sl_support", "support_distance")
 
@@ -84,7 +88,7 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
 
     # Fit on train, calibrate on calibration, freeze every threshold on validation.
     support = NeighborSupport(neighbors=SUPPORT_NEIGHBORS).fit(xs["train"])
-    support.calibrate_scale(xs["validation"])
+    support.calibrate_scale(xs["validation"], quantile=SUPPORT_SCALE_QUANTILE)
 
     def support_features(rows):
         distances = support.distances(rows)
@@ -172,6 +176,8 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
         "git_commit": _git("rev-parse", "HEAD"),
         "git_status_porcelain": _git("status", "--porcelain"),
         "support_neighbors": SUPPORT_NEIGHBORS, "support_distance_scale": support.distance_scale,
+        "support_scale_rule": f"validation kth-neighbor distance quantile {SUPPORT_SCALE_QUANTILE} "
+                              "(nearest rank)",
         "evidence_max": EVIDENCE_MAX, "prior_weight": PRIOR_WEIGHT, "base_rate": BASE_RATE,
         "policies": list(POLICIES),
         "attack_threshold_rule": ATTACK_THRESHOLD_RULE,

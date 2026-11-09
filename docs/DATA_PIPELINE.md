@@ -60,6 +60,12 @@ ratios. Group sizes can prevent exact ratios. Insufficient groups/classes
 fail rather than falling back to a row shuffle. Every known partition must
 contain both classes. No scaler or statistical transform is fitted here.
 
+`strategy="exploratory_file_disjoint"` keeps each known source file whole in
+one partition (files of each subtype shuffled with the seed and dealt to train,
+calibration, validation and ID test) and excludes every vector found in two
+known files as `cross_file_feature_twin`. It needs at least four files per
+known class and makes no claim that files are independent captures.
+
 `strategy="exploratory_feature_hash"` must be explicitly requested when
 capture provenance is unavailable. It groups identical feature vectors only
 and records possible residual dependence. It makes no claim of capture-level

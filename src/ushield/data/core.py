@@ -13,6 +13,7 @@ from pathlib import Path
 
 
 PARTITIONS = ("train", "calibration", "validation", "id_test", "ood_attack")
+STRATEGIES = ("verified_capture", "exploratory_feature_hash", "exploratory_file_disjoint")
 RESERVED = {"record_id", "label", "truth", "subtype", "split", "group_id",
             "source", "source_file", "provenance", "capture_id", "y", "id"}
 
@@ -180,7 +181,7 @@ def build_split(records, *, feature_schema, held_out_subtype, seed=42,
     """
     records = list(records)
     _check_records(records, feature_schema)
-    if strategy not in ("verified_capture", "exploratory_feature_hash"):
+    if strategy not in STRATEGIES:
         raise ValueError("unknown group strategy")
     if data_mode not in ("synthetic_smoke_test", "measured_public_dataset"):
         raise ValueError("unknown data mode")
@@ -216,6 +217,11 @@ def build_split(records, *, feature_schema, held_out_subtype, seed=42,
     for r in valid:
         labels[hashes[r.record_id]].add(r.label)
     conflicts = {h for h, ys in labels.items() if len(ys) > 1}
+    # File-disjoint mode: a vector seen in two known files would cross partitions.
+    known_files = defaultdict(set)
+    for r in valid:
+        if r.subtype != held_out_subtype:
+            known_files[hashes[r.record_id]].add(r.source)
     # Keep OOD rows even if a known label conflicts; exclude their known twins.
     known = []
     for r in valid:
@@ -225,7 +231,9 @@ def build_split(records, *, feature_schema, held_out_subtype, seed=42,
         reason = ("held_out_feature_collision" if h in held_hashes else
                   "label_conflict" if h in conflicts else
                   "held_out_capture_group" if strategy == "verified_capture"
-                  and r.group_id in held_groups else None)
+                  and r.group_id in held_groups else
+                  "cross_file_feature_twin" if strategy == "exploratory_file_disjoint"
+                  and len(known_files[h]) > 1 else None)
         if reason:
             exclusions.append({"record_id": r.record_id, "reason": reason})
         else:
@@ -258,6 +266,21 @@ def build_split(records, *, feature_schema, held_out_subtype, seed=42,
     rng = random.Random(seed)
     targets = (0.55, 0.15, 0.15, 0.15)
     allocated = [Counter() for _ in range(4)]
+    if strategy == "exploratory_file_disjoint":
+        # Each known file goes whole to one partition: per subtype, files are
+        # shuffled with the seed and dealt to train, calibration, validation, id_test.
+        buckets = {}
+        files = defaultdict(set)
+        for r in known:
+            files[r.subtype].add(r.source)
+        partition_of = {}
+        for subtype in sorted(files):
+            ordered = sorted(files[subtype])
+            rng.shuffle(ordered)
+            for index, source in enumerate(ordered):
+                partition_of[source] = PARTITIONS[index % 4]
+        for r in known:
+            splits[partition_of[r.source]].append(r)
     # Place mixed-class components first, then fill missing classes globally.
     # Resetting class coverage per bucket could refuse a feasible mixed split.
     for signature in sorted(buckets, key=lambda s: (-len(s), s)):
@@ -272,8 +295,16 @@ def build_split(records, *, feature_schema, held_out_subtype, seed=42,
     splits["ood_attack"] = held
     for rows in splits.values():
         rows.sort(key=lambda r: r.record_id)
-    validate_split(splits, held_out_subtype=held_out_subtype,
-                   feature_schema=feature_schema, strategy=strategy)
+    validate_split(splits, held_out_subtype=held_out_subtype, feature_schema=feature_schema,
+                   strategy="exploratory_feature_hash" if strategy == "exploratory_file_disjoint"
+                   else strategy)
+    if strategy == "exploratory_file_disjoint":
+        homes = defaultdict(set)
+        for partition, rows in splits.items():
+            for r in rows:
+                homes[r.source].add(partition)
+        if any(len(partitions) != 1 for partitions in homes.values()):
+            raise ValueError("a source file crosses partitions")
     schema_digest = hashlib.sha256(json.dumps(list(feature_schema),
                                   separators=(",", ":")).encode()).hexdigest()
     manifest = {
@@ -281,10 +312,15 @@ def build_split(records, *, feature_schema, held_out_subtype, seed=42,
         "feature_schema": list(feature_schema), "feature_schema_sha256": schema_digest,
         "group_strategy": strategy, "held_out_subtype": held_out_subtype,
         "sources": sources or [], "generator": generator,
-        "requested_known_partition_ratios": dict(zip(PARTITIONS[:4], targets)),
+        "requested_known_partition_ratios": (
+            "one whole file per known subtype in each partition, dealt by seeded shuffle"
+            if strategy == "exploratory_file_disjoint" else dict(zip(PARTITIONS[:4], targets))),
         "limitations": (["Possible residual dependence between partitions; "
                           "exact feature grouping does not establish capture independence."]
-                         if strategy == "exploratory_feature_hash" else []),
+                         if strategy == "exploratory_feature_hash" else
+                         ["Files are kept whole, but numbered files are not verified to be "
+                          "independent captures; vectors shared by two known files are excluded."]
+                         if strategy == "exploratory_file_disjoint" else []),
         "membership": {p: [r.record_id for r in rows] for p, rows in splits.items()},
         "counts": {p: {"total": len(rows),
                        "by_class": dict(Counter(str(r.label) for r in rows)),

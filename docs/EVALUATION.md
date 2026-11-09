@@ -45,8 +45,8 @@ unsafe:
 - through `opinion_from_probability`, `u` differs by a few ulps between
   probabilities (`N·p + N·(1-p)` is not always `N`), splitting a fixed tie;
 - with support evidence `N = N_max·exp(-d / scale)`, `u` rounds to exactly 1.0
-  once `d / scale` reaches a few dozen. On the public pilot the validation
-  scale is 0.02–0.07, so hundreds of validation rows shared `u = 1.0`, the
+  once `d / scale` reaches a few dozen. On the public pilot the first scale
+  rule gave 0.02–0.07, so hundreds of validation rows shared `u = 1.0`, the
   whole-tie rule accepted all of them, and `sl_support` diverged from
   `support_distance`.
 
@@ -55,6 +55,13 @@ never saturates. The exported masses still come from `opinion_from_probability`.
 With a fixed `N` the score is one constant tie, so the control accepts
 everything; the tie size is recorded. `support_distance` is the equivalence
 check for `sl_support`; each run records `equivalence_check` in its manifest.
+
+The support scale is the validation kth-neighbor distance at the quantile of
+the coverage target (`SUPPORT_SCALE_QUANTILE = 0.9`, recorded as
+`support_scale_rule`). The scale never changes a rejection decision, because
+the SL score is affine in distance; it only sets the opinion masses. The
+validation median made most benign opinions vacuous on the public pilot, as
+described in the [review](PILOT_REVIEW.md#distance-scale).
 
 ## Prediction rows and metrics
 
@@ -128,6 +135,5 @@ To review with the team:
 - Field names: `split`, `truth`, `probability`, `decision`, `policy`, `evaluation`.
 - Subtype names: `pilot_sources.json` uses folder names (`DDoS-ICMP_Flood`),
   `ushield.data.audit` and the pilot use `ICMP`/`SYN`/`UDP`.
-- SL ranking uses the log-odds of `u` (see Policies). The median-distance scale
-  rule makes support vanish for most OOD rows on the public pilot; whether to
-  keep that rule is an SL design decision.
+- SL ranking uses the log-odds of `u`, and the support scale is the validation
+  90th percentile (see Policies and the [review](PILOT_REVIEW.md)).

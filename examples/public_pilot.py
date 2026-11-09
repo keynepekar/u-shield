@@ -19,6 +19,18 @@ from ushield.evaluation.run import run_policies
 
 ARCHIVE_SHA256 = "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd"
 README_SHA256 = "76d79460e416b88a28e9db3573255ea5fb5fca836fc2e3d3f794a4df2b9e7e98"
+SPLITS = {"feature-hash": "exploratory_feature_hash", "file-disjoint": "exploratory_file_disjoint"}
+SPLIT_LIMITATION = {
+    "exploratory_feature_hash":
+        "Exploratory record-level split: identical feature vectors are grouped, but rows from "
+        "the same capture can fall in different partitions (possible residual dependence).",
+    "exploratory_file_disjoint":
+        "Exploratory file-disjoint split: each known CSV stays whole in one partition and "
+        "vectors shared by two known files are excluded; numbered files are not verified to "
+        "be independent captures, and train holds one file per known category.",
+}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-root", type=Path, default=Path("data/raw"))
@@ -26,6 +38,7 @@ def main():
     parser.add_argument("--held-out", choices=sorted(SIGNATURE), required=True)
     parser.add_argument("--per-file", type=int, default=1000, help="rows sampled from each CSV")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--split", choices=sorted(SPLITS), default="feature-hash")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
@@ -61,7 +74,7 @@ def main():
                 "group_id": None, "group_verified": False} for m in metadata]
     splits, split_manifest = build_split(
         records, feature_schema=schema, held_out_subtype=args.held_out, seed=args.seed,
-        strategy="exploratory_feature_hash", data_mode="measured_public_dataset",
+        strategy=SPLITS[args.split], data_mode="measured_public_dataset",
         sources=sources, generator=None)
     split_manifest["sampling"] = {"per_file": args.per_file, "seed": args.seed,
                                   "method": metadata[0]["sampling"]["method"]}
@@ -80,24 +93,25 @@ def main():
     print(f"exclusions: {split_manifest['exclusion_counts']}", flush=True)
 
     limitations = [
-        "Exploratory record-level split: identical feature vectors are grouped, but rows from "
-        "the same capture can fall in different partitions (possible residual dependence).",
+        SPLIT_LIMITATION[SPLITS[args.split]],
         "Labels come from archive folder names checked for protocol consistency, not from an "
         "official per-row label.",
         f"Bounded sample of {args.per_file} rows per CSV; class balance reflects the sample, "
         "not the traffic mix.",
-        "Not reviewed by the data work package; treat as a pilot, not a benchmark result.",
+        "Reviewed within the evaluation package only; treat as a pilot, not a benchmark "
+        "result.",
     ]
     _, results, count = run_policies(
         partitions, split_manifest, seed=args.seed, output=args.output,
         data_mode="measured_public_dataset",
-        description=f"Exploratory CICIoT2023 pilot, held-out DDoS subtype {args.held_out}.",
+        description=f"Exploratory CICIoT2023 pilot ({args.split} split), held-out DDoS "
+                    f"subtype {args.held_out}.",
         extra_manifest={"dataset": "CICIoT2023", "archive_sha256": ARCHIVE_SHA256,
                         "held_out_subtype": args.held_out, "group_strategy":
-                        "exploratory_feature_hash", "label_consistency": consistency,
+                        SPLITS[args.split], "label_consistency": consistency,
                         "limitations": limitations},
         log=lambda message: print(message, flush=True))
-    print(f"EXPLORATORY PUBLIC PILOT ({args.held_out} held out): wrote {count} predictions "
+    print(f"EXPLORATORY PUBLIC PILOT ({args.held_out} held out, {args.split}): wrote {count} predictions "
           f"to {args.output}")
 
 
