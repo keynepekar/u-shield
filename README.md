@@ -66,6 +66,23 @@ refitted on that partition.
 
 ## Offline replay
 
+## Controlled oral experiment (synthetic only)
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[experiment]"
+.\.venv\Scripts\python.exe examples/controlled_experiment.py --output artifacts/oral-controls
+```
+
+Runs ten predeclared seeds with paired no-rejection, margin, fixed-evidence
+and support-SL controls. Exports predictions, frozen validation settings,
+split manifests, metrics, PNG/SVG figures and a French oral report. The benign
+control and three artificial shifts show both successes and failures.
+These Gaussian vectors are pedagogical constructions, not CICIoT2023
+measurements or actual network attacks. An abstention is never counted as
+detection. Public performance remains **not yet measured**.
+
+## Replay commands
+
 Read the artifacts from a completed run and display recorded decisions, scores
 and opinions. The CLI labels synthetic data and checks the recorded provenance.
 The order shown is the order in the predictions file.
