@@ -61,6 +61,21 @@ coverage. The tiny fixture uses two-fold scoring of a frozen classifier for
 sigmoid calibration on the separate calibration partition. No base model is
 refitted on that partition.
 
+## Controlled oral experiment (synthetic only)
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[experiment]"
+.\.venv\Scripts\python.exe examples/controlled_experiment.py --output artifacts/oral-controls
+```
+
+Runs ten predeclared seeds with paired no-rejection, margin, fixed-evidence
+and support-SL controls. Exports predictions, frozen validation settings,
+split manifests, metrics, PNG/SVG figures and a French oral report. The benign
+control and three artificial shifts show both successes and failures.
+These Gaussian vectors are pedagogical constructions, not CICIoT2023
+measurements or actual network attacks. An abstention is never counted as
+detection. See the [exploratory CICIoT2023 pilot review](https://github.com/keynepekar/u-shield/blob/e96b22d/docs/PILOT_REVIEW.md) for public-data measurements and their limits.
+
 ## Offline replay
 
 Read the artifacts from a completed run and display recorded decisions, scores
