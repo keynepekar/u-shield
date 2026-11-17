@@ -2,16 +2,16 @@
 
 Audit on 7 November 2026. The supplied course directory and the U-SHIELD project folder had no Git metadata. The project folder contained a master brief, a six-slide proposal deck dated 26 October, and a reference document. The project folder contained no implementation, scripts, tests, dataset, or run artifacts. The original materials were left in place and a separate working tree was created.
 
-## Available
+## Initial project inventory
 
 - Project proposal, course requirements and an initial research protocol.
 - Private GitHub repository, contribution rules, data acquisition notes, and a prioritized checkpoint plan.
 
-## Pending
+## Status on 17 November 2026
 
-- Opinion/support, shared data and offline replay are merged. The synthetic pipeline uses the shared fixture, exports a linked split manifest and verifies evaluation membership during replay. The shared evaluator and policy-specific prediction exports remain pending.
-- The 16-file local CSV audit is complete; counts are in the [data inventory](../data/README.md). Folder-to-label mapping and independent capture groups still require verification. Public fitting/splitting remains gated; public-dataset performance is **not yet measured**.
-- Checkpoint deck and rehearsal. The October deck covers the proposal. Monday requires a 10-minute presentation with a minimal runnable system.
+- Main runs the shared synthetic fixture, binomial opinions, nearest-neighbor support, and offline replay with split verification. The [checkpoint demo](../Pr%C3%A9sentation/Demo/README.md) uses recorded predictions.
+- The shared evaluator and CICIoT2023 pilot are on the [evaluation branch](https://github.com/keynepekar/u-shield/tree/e96b22d). The pilot samples 16 CSV files. Labels are derived from folders and checked for consistency. File-disjoint experiments leave capture independence unresolved.
+- The [roadmap](ROADMAP.md) covers integration, wider ZIP sampling, classifier and rejection comparisons, and an optional CPU prototype experiment.
 
 ## Decisions
 

@@ -2,17 +2,29 @@
 
 Uncertainty-aware IoT DDoS detection using Subjective Logic. This research prototype asks whether a detector can use evidence support to decide when to abstain on traffic from attack subtypes withheld from training.
 
-**Status on 7 November 2026:** repository bootstrap and protocol draft. Public-dataset performance: **not yet measured**.
+**Status as of 17 November 2026.** The CPU smoke test and offline replay run on main. The CICIoT2023 pilot is exploratory and lives on the evaluation branch. Its file-disjoint splits do not establish independent captures. See the [pilot review and limitations](https://github.com/keynepekar/u-shield/blob/e96b22d/docs/PILOT_REVIEW.md).
 
-- [Project status](docs/STATUS.md)
-- [Integration plan and team work packages](docs/CHECKPOINT_PLAN.md)
-- [Run artifact contract](docs/ARTIFACT_CONTRACT.md)
-- [Research protocol](docs/RESEARCH_PROTOCOL.md)
-- [Data acquisition and provenance](data/README.md)
-- [Executable fixture, loader and split checks](docs/DATA_PIPELINE.md)
-- [Ethics and attribution](docs/ETHICS_AND_ATTRIBUTION.md)
-- [Agent and contributor instructions](AGENTS.md)
-- [Sources consulted](docs/REFERENCES.md)
+## Quick start on Windows
+
+```powershell
+py -3.15 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[smoke]"
+.\.venv\Scripts\python.exe examples/synthetic_pipeline.py --output artifacts/synthetic-smoke
+.\.venv\Scripts\python.exe -m ushield.replay artifacts/synthetic-smoke --evaluation ood --limit 5
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Use a fresh output path. The smoke test fits logistic regression and random forest on a synthetic fixture and writes verifiable run artifacts.
+
+## Project navigation
+
+| Goal | Start here |
+| --- | --- |
+| Pick a work package | [Roadmap and agent handoff](docs/ROADMAP.md) |
+| Understand the evaluation | [Research protocol](docs/RESEARCH_PROTOCOL.md) and [artifact contract](docs/ARTIFACT_CONTRACT.md) |
+| Prepare data | [Acquisition and provenance](data/README.md) and [data pipeline](docs/DATA_PIPELINE.md) |
+| Open the checkpoint demo | [Offline demo](Pr%C3%A9sentation/Demo/README.md) |
+| Contribute | [Agent and contributor instructions](AGENTS.md), [status and history](docs/STATUS.md), [ethics](docs/ETHICS_AND_ATTRIBUTION.md) and [references](docs/REFERENCES.md) |
 
 Develop on a short-lived branch and open a pull request against `main`. Keep datasets, private materials, secrets, and generated model files outside Git. Each experimental PR should identify the data mode, report the commands it actually ran, and link its tests or run artifacts.
 
@@ -24,21 +36,12 @@ an explicit engineering hypothesis. Its uncertainty is not a measured error
 probability. The exact neighbor search scans the full reference and is intended
 for a bounded pilot, not a large-scale benchmark.
 
-With Python 3.10 or newer, create a local environment, install the project, and
-run the tests:
-
-```powershell
-py -3.15 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e .
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
 Fit `NeighborSupport` only on training features. Choose its distance scale on
 known validation data with `calibrate_scale`, or fix it in advance. The
 calibration uses the median distance to the kth training neighbor and fails
 if that median is zero. Multiply its support by a declared
 maximum evidence quantity and pass it with the classifier score to
-`opinion_from_probability`. Comparisons and calibration remain to be evaluated.
+`opinion_from_probability`. The shared policy comparison is documented on the [evaluation branch](https://github.com/keynepekar/u-shield/blob/e96b22d/docs/EVALUATION.md).
 
 
 ## Synthetic pipeline smoke test
@@ -49,12 +52,6 @@ predictions, evaluation metrics and a checksummed split manifest from the shared
 `ushield.data` fixture. It exports 76 model/evaluation rows with seed 42.
 These artifacts exercise the pipeline and
 are not CICIoT2023 research results.
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -e ".[smoke]"
-.\.venv\Scripts\python.exe examples/synthetic_pipeline.py --output artifacts/synthetic-smoke
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
 
 Choose a new output path for each run. The ID benign test records are reused
 for the OOD evaluation. Model probability uses a fixed 0.5 attack threshold,
