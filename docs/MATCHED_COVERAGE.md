@@ -37,3 +37,15 @@ py -3.15 examples/compare_coverage.py artifacts/icmp-file-42 artifacts/icmp-file
 ```
 
 Verified on Python 3.15.2. The script recomputed and checked the original metrics, and two passes produced identical JSON. Keep that export with the local runs. The report here contains aggregate results.
+
+## Additional SYN and UDP runs
+
+On 17 November, six additional file-disjoint runs were computed locally with SYN or UDP held out and seeds 42–44. The existing 16 CSV selection and 1,000 sampled rows per file were retained, as were the frozen policy definitions. The independent raw-data split check reported zero violations for all six runs and recomputed the stored metrics. Results are exploratory and share the original provenance limitations.
+
+For the forest, the 90% target yields a common point within five percentage points in two of three SYN runs. In seed 42, both policies accept 90.46% and flag 3,523 of 4,000 SYN attacks, with no benign abstentions. Seed 43 yields 89.32% coverage. No common point within tolerance occurs for seed 44. These are retrospective test points.
+
+For UDP seed 42, the 75% target yields a common coverage of 78.04% (3,902 of 5,000 records). Margin flags 3,902 of 4,000 attacks and abstains on all 1,000 benign records. Support flags 3,113 attacks and abstains on 211 benign records. Both abstain on the remainder. In seeds 43 and 44, the forest has a matched point near 25%, where accepted sets also differ. These descriptive points do not select a deployable threshold.
+
+Across SYN and UDP, the availability of matched forest points varies by seed because ties are preserved. Report the points available at each target and avoid comparing unmatched coverages as though they were equal.
+
+The six run artifacts, comparison JSON and independent check log are stored locally. The review_pilot.py split check was executed against the raw CSVs before compare_coverage.py. The documented command accepts the six SYN/UDP run directories.
