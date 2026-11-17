@@ -1,6 +1,6 @@
 """Exploratory CICIoT2023 pilot on a bounded, deterministic sample. Offline, CPU only.
 
-Reads the 16 checksummed pilot CSVs prepared by ``ushield.data prepare-pilot``,
+Reads checksummed pilot CSVs prepared by ``ushield.data prepare-pilot``,
 checks that each candidate folder label matches its flood protocol, builds an
 exploratory record-level split (identical feature vectors grouped, one DDoS
 subtype held out) and runs the shared policy evaluation. Results are labelled
@@ -27,7 +27,7 @@ SPLIT_LIMITATION = {
     "exploratory_file_disjoint":
         "Exploratory file-disjoint split: each known CSV stays whole in one partition and "
         "vectors shared by two known files are excluded; numbered files are not verified to "
-        "be independent captures, and train holds one file per known category.",
+        "be independent captures.",
 }
 
 

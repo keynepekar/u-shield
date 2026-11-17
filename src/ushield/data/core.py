@@ -313,7 +313,7 @@ def build_split(records, *, feature_schema, held_out_subtype, seed=42,
         "group_strategy": strategy, "held_out_subtype": held_out_subtype,
         "sources": sources or [], "generator": generator,
         "requested_known_partition_ratios": (
-            "one whole file per known subtype in each partition, dealt by seeded shuffle"
+            "whole files per known subtype, dealt by seeded shuffle across partitions"
             if strategy == "exploratory_file_disjoint" else dict(zip(PARTITIONS[:4], targets))),
         "limitations": (["Possible residual dependence between partitions; "
                           "exact feature grouping does not establish capture independence."]
