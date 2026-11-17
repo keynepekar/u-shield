@@ -113,8 +113,8 @@ def pilot_members():
             for suffix in ("", "1", "2", "3")]
 
 
-def prepare_pilot(archive_path, raw_root):
-    """Verify the trusted archive SHA before reading/extracting 16 explicit members.
+def prepare_pilot(archive_path, raw_root, *, all_files=False):
+    """Verify the trusted archive SHA before reading the selected CSV members.
 
     Existing files are never overwritten. Per-member hashes are local observations,
     not a claim that the absent peer manifest has been checked.
@@ -130,6 +130,18 @@ def prepare_pilot(archive_path, raw_root):
     with zipfile.ZipFile(archive_path) as archive:
         names = archive.namelist()
         selected = pilot_members()
+        if all_files:
+            selected = [
+                (info.filename, label, subtype)
+                for info in sorted(archive.infolist(), key=lambda entry: entry.filename)
+                for folder, (stem, label, subtype) in CATEGORIES.items()
+                if Path(info.filename).parent.as_posix() == f"CSV/{folder}"
+                and Path(info.filename).name.removesuffix(".pcap.csv").removeprefix(stem).isdigit()
+                and Path(info.filename).name.startswith(stem)
+                and info.filename.endswith(".pcap.csv")
+            ] + [entry for entry in selected if entry[0].endswith(
+                tuple(f"/{stem}.pcap.csv" for stem, _, _ in CATEGORIES.values())
+            )]
         for member, _, _ in selected:
             if names.count(member) != 1:
                 raise ValueError(f"missing or ambiguous archive member: {member}")
@@ -168,7 +180,8 @@ def prepare_pilot(archive_path, raw_root):
     manifest = {
         "schema_version": 1, "source_url": SOURCE_URL,
         "archive_name": Path(archive_path).name, "archive_sha256": digest,
-        "selection": "unnumbered plus parts 1, 2, 3 in each of four categories",
+        "selection": ("all numbered and unnumbered members in the four pilot categories"
+                      if all_files else "unnumbered plus parts 1, 2, 3 in each of four categories"),
         "peer_manifest_verification": "not available; local member hashes observed independently",
         "label_status": "candidate folder mapping; official DDoS taxonomy confirmed, "
                         "exact release folder mapping still requires evidence",
