@@ -56,6 +56,48 @@ class SyntheticPipelineTests(unittest.TestCase):
             self.assertIn(model, result.stdout)
             self.assertIn("metrics.json: matches recomputation", result.stdout)
 
+    def test_recompute_rejects_incomplete_or_malformed_prediction_exports(self):
+        from examples.synthetic_pipeline import generate
+        from ushield.evaluation.evaluate import recompute
+        from ushield.evaluation.run import run_policies
+
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "run"
+            splits, split_manifest = generate(42)
+            run_policies(splits, split_manifest, seed=42, output=output,
+                         data_mode="synthetic_smoke_test", description="Artifact validation check.")
+            (output / "metrics.json").unlink()
+            _, results = recompute(output)
+            self.assertIn("random_forest", results)
+            path = output / "predictions.csv"
+            with path.open(newline="", encoding="utf-8") as stream:
+                header, *rows = csv.reader(stream)
+            model, policy, evaluation, record_id = (
+                header.index(field) for field in ("model", "policy", "evaluation", "record_id"))
+            by_id = [row for row in rows if row[record_id] != rows[0][record_id]]
+            by_policy = [row for row in rows if row[policy] != rows[0][policy]]
+            by_model = [row for row in rows if row[model] != rows[0][model]]
+            by_evaluation = [row for row in rows if row[evaluation] != rows[0][evaluation]]
+            corrupt_subtype = rows[0].copy()
+            corrupt_subtype[header.index("subtype")] = "different-subtype"
+            cases = (
+                (header, by_id, "expected .* predictions"),
+                (header, by_policy, "policies differ"),
+                (header, by_model, "models differ"),
+                (header, by_evaluation, "missing prediction evaluations"),
+                (header + ["probability"], rows, "duplicate column"),
+                (header, [rows[0][:-1]], "unexpected column count"),
+                (header, [corrupt_subtype, *rows[1:]], "subtype differs"),
+            )
+            for fields, predictions, error in cases:
+                with self.subTest(error=error):
+                    with path.open("w", newline="", encoding="utf-8") as stream:
+                        writer = csv.writer(stream)
+                        writer.writerow(fields)
+                        writer.writerows(predictions)
+                    with self.assertRaisesRegex(ValueError, error):
+                        recompute(output)
+
     def test_reproducible_and_held_out(self):
         script = Path(__file__).resolve().parents[1] / "examples" / "synthetic_pipeline.py"
         with tempfile.TemporaryDirectory() as directory:

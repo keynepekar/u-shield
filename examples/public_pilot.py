@@ -14,7 +14,7 @@ from collections import Counter
 from pathlib import Path
 
 from ushield.data import build_split, model_inputs, sample_csv
-from ushield.data.audit import SIGNATURE, label_consistency
+from ushield.data.audit import SIGNATURE, label_consistency, resolve_source_path
 from ushield.evaluation.run import experiment_options, run_policies, support_from_options
 
 ARCHIVE_SHA256 = "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd"
@@ -51,7 +51,8 @@ def main():
         parser.error("source manifest does not come from the expected CSV.zip")
     records, metadata, schema = [], [], None
     for source in observed["sources"]:
-        rows, meta = sample_csv(args.raw_root / source["path"], source=source["path"],
+        path = resolve_source_path(args.raw_root, source["path"])
+        rows, meta = sample_csv(path, source=source["path"],
                                 label=source["label"], subtype=source["subtype"],
                                 size=args.per_file, seed=args.seed,
                                 expected_schema=schema, expected_sha256=source["sha256"])

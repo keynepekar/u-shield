@@ -155,8 +155,11 @@ within-file repeats beyond each first valid vector, global repeats, and
 shared distinct vectors for every intersecting file pair. Repeats exclude
 invalid rows; cross-file pair counts are not numbers of independent captures.
 The three prospective scenarios ICMP/SYN/UDP are declared before scoring.
-No test score chooses a subtype, method or threshold. Public performance
-remains **not yet measured**.
+No test score chooses a subtype, method or threshold. Subsequent
+[16-file](PUBLIC_PILOT.md) and [68-file](EXPANDED_PILOT.md) pilots provide
+exploratory results. Performance across verified independent captures
+remains to be measured. Raw sources named in local manifests must resolve
+within the raw data directory, including when links are present.
 
 All raw, observed-manifest and generated audit/run outputs stay ignored by
 Git. Verify `git check-ignore data/raw/<file>` and the staged file list before

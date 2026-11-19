@@ -31,6 +31,8 @@ Define `id` evaluation as `id_test` and `ood` evaluation as `ood_attack` plus th
 
 Use `artifacts/<run_id>/` for local outputs. Exporters must reject duplicate keys, unknown IDs, non-finite scores, probability values outside `[0,1]` and invalid opinion masses. Evaluators recompute metrics from predictions. Replay requires a manifest and reads the same predictions. Synthetic replay must display its mode. All replay is offline. If genuine chronology cannot be verified, any record order shown is replay order.
 
+For a linked policy run, `python -m ushield.evaluation` verifies that every declared model and policy covers the full ID and OOD selections in the split manifest. It rejects duplicated columns, malformed rows and conflicting subtype metadata. These checks apply even if `metrics.json` is absent.
+
 ## Policy comparisons
 
 Fit preprocessing, classifier and support reference on train. Fit the probability calibrator on calibration. Choose the operating threshold, support scale and rejection cutoffs using known validation or predeclare them. Record every choice before evaluating test. For rejection, use a common validation coverage target (90% for the smoke run). Accept the entire boundary tie and record achieved coverage. If the fixed-evidence control has one constant uncertainty, report the tie explicitly.

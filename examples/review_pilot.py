@@ -14,7 +14,7 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
-from ushield.data.audit import file_label_consistency
+from ushield.data.audit import file_label_consistency, resolve_source_path
 from ushield.data.core import feature_hash
 from ushield.evaluation.evaluate import check_metrics_file, recompute
 from ushield.replay import _manifest, _split_manifest
@@ -46,7 +46,8 @@ def _raw_hashes(raw_root, sources, needed):
         wanted[sha].add(int(line))
     hashes = {}
     for sha, lines in wanted.items():
-        with (Path(raw_root) / by_sha[sha]["path"]).open(newline="", encoding="utf-8-sig") as stream:
+        path = resolve_source_path(raw_root, by_sha[sha]["path"])
+        with path.open(newline="", encoding="utf-8-sig") as stream:
             reader = csv.reader(stream)
             next(reader)
             while True:

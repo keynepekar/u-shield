@@ -2,18 +2,20 @@
 
 Audit on 7 November 2026. The supplied course directory and the U-SHIELD project folder had no Git metadata. The project folder contained a master brief, a six-slide proposal deck dated 26 October, and a reference document. The project folder contained no implementation, scripts, tests, dataset, or run artifacts. The original materials were left in place and a separate working tree was created.
 
-## Available
+## Integrated evaluation and CPU preflight on 19 November 2026
 
-- Project proposal, course requirements and an initial research protocol.
-- Private GitHub repository, contribution rules, data acquisition notes, and a prioritized checkpoint plan.
+- [PR #14](https://github.com/keynepekar/u-shield/pull/14) brings together the evaluator, validation threshold selection, calibration diagnostics, deterministic CSV sampling, Windows CPU preflight, and the classifier, support and review experiments. Logistic regression, random forest and exact support remain the default. The histogram classifier and the `cdist`, MiniBatchKMeans and e-means support options are opt-in.
+- `PYTHONPATH=src python -m unittest discover -s tests -v` ran 83 tests under Python 3.12.14 with scikit-learn 1.9.1 and Faiss CPU 1.16.0. Under Python 3.15.2 with scikit-learn 1.9.1, the same command ran 83 tests with the optional Faiss test skipped. The CI job for Windows uses the hashed Python 3.12 wheels and compares exact support, MiniBatchKMeans and e-means on the same fixture.
+- `python -m ushield.evaluation <run>` checked the stored metrics for a previous policy-specific smoke run. The 76-row historical smoke run matched with `--legacy-smoke`. The demo rendered with `--render-only` and `--recalculate --render-only`. The evaluator now rejects incomplete model, policy or evaluation exports even when the stored metrics are absent.
+- `examples/synthetic_pipeline.py --hist-gradient-boosting --profile` completed with all four support options. The evaluator matched the stored metrics for each run. The support comparison, matched coverage, score diagnostics and advisory review at 5%, 10% and 20% also completed from those artifacts.
 
 ## Pending
 
-- Opinion/support, shared data and offline replay are merged. The synthetic pipeline uses the shared fixture, exports a linked split manifest and verifies evaluation membership during replay. Calibrated baselines, the shared evaluator and policy-specific prediction exports are on branch `eval/baselines-and-metrics` (see below).
-- The 16-file local CSV audit is complete; counts are in the [data inventory](../data/README.md). Folder labels passed a protocol consistency check on 9 November; independent capture groups still require verification. An exploratory record-level pilot ran on a bounded sample; capture-level benchmark performance is **not yet measured**.
-- Checkpoint deck and rehearsal. The October deck covers the proposal. Monday requires a 10-minute presentation with a minimal runnable system.
+- Reproduce ICMP file-disjoint seed 42 from the checked local sources and complete the 68-file matrix. Follow the [pilot commands](PUBLIC_PILOT.md) and report the independent split checks. [Issue #18](https://github.com/keynepekar/u-shield/issues/18)
+- Run the [CPU comparisons on the PC](CPU_RUN_DECISION.md) on the same verified splits. The budgets, paired checks and minimum gains are recorded before running. Record aggregate diagnostics and review workload from the saved artifacts. [Issue #23](https://github.com/keynepekar/u-shield/issues/23)
+- Establish capture independence. The [data inventory](../data/README.md) records the local CSV audit, and the folder labels passed a protocol consistency check on 9 November. Performance across verified independent captures remains to be measured.
 
-## Integration candidate on 19 November 2026
+## Initial evaluation candidate on 19 November 2026
 
 - [PR #14](https://github.com/keynepekar/u-shield/pull/14) reconciles main's demo, archive inventory and roadmap with the evaluation branch, including [matched coverage](MATCHED_COVERAGE.md) and the [68-file pilot](EXPANDED_PILOT.md).
 - Linked 76-row smoke artifacts can be replayed and checked against their historical aggregate metrics with `python -m ushield.evaluation <run> --legacy-smoke`. Current 380-row artifacts use the shared evaluator.

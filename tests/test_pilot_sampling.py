@@ -161,6 +161,9 @@ class FileLabelConsistencyTests(unittest.TestCase):
             tampered[0]["sha256"] = "0" * 64
             with self.assertRaisesRegex(ValueError, "mismatch"):
                 file_label_consistency(root, tampered)
+            tampered[0]["path"] = "../outside.csv"
+            with self.assertRaisesRegex(ValueError, "leaves raw_root"):
+                file_label_consistency(root, tampered)
 
 if __name__ == "__main__":
     unittest.main()

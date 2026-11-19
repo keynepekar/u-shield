@@ -1,23 +1,23 @@
 # U-SHIELD — feuille de route après le checkpoint
 
-État vérifié le 19 novembre 2026. Les dépendances ci-dessous déterminent l’ordre d’intégration. Garder le calcul CPU, les données publiques en local et les expériences hors ligne.
+État vérifié le 19 novembre 2026. Les dépendances ci-dessous déterminent l’ordre des prochains essais. Garder le calcul CPU, les données publiques en local et les expériences hors ligne.
 
 ## Point de départ
 
-- Main contient le pipeline synthétique, le replay, les expériences synthétiques de la [PR #7](https://github.com/keynepekar/u-shield/pull/7) et l’inventaire ZIP. La [PR #14](https://github.com/keynepekar/u-shield/pull/14) intègre l’évaluateur commun et les pilotes déjà documentés.
-- Les classificateurs binaires sont une **régression logistique** avec standardisation apprise sur train, et une **forêt aléatoire de 50 arbres**. Les deux sont calibrés par sigmoïde sur une partition distincte avec l’estimateur gelé. La démo CICIoT2023 montre la forêt. Le seuil d’attaque est fixe à 0,5 dans le smoke test et choisi sur validation ID dans l’évaluateur public. [Baselines](https://github.com/keynepekar/u-shield/blob/e96b22d/src/ushield/evaluation/baselines.py), [politiques](https://github.com/keynepekar/u-shield/blob/e96b22d/src/ushield/evaluation/policies.py)
+- La [PR #14](https://github.com/keynepekar/u-shield/pull/14) réunit le pipeline synthétique, le replay, l’inventaire ZIP, l’évaluateur commun et les comparatifs CPU. Les [critères des essais CPU](CPU_RUN_DECISION.md) fixent l’ordre des runs et les budgets.
+- Les classificateurs binaires par défaut sont une **régression logistique** avec standardisation apprise sur train et une **forêt aléatoire de 50 arbres**. Les deux sont calibrés par sigmoïde sur une partition distincte avec l’estimateur gelé. Le pilote et le smoke test courant choisissent le seuil d’attaque sur validation ID. Le seuil à 0,5 reste associé aux anciens artefacts smoke. La démo CICIoT2023 montre la forêt. [Baselines](../src/ushield/evaluation/baselines.py), [politiques](../src/ushield/evaluation/policies.py)
 - La distance au k-ième voisin d’entraînement estime le support utilisé pour produire l’opinion SL. La probabilité calibrée détermine le verdict binaire. Le rejet peut retenir ce verdict. Avec le mapping actuel, distance et rejet par u donnent le même ordre. Le pilote mesure donc un effet de la règle de support. La projection SL mérite sa propre ablation si elle doit contribuer à la décision. [Évaluation](https://github.com/keynepekar/u-shield/blob/e96b22d/docs/EVALUATION.md)
 - Sur les trois seeds du split par fichiers avec ICMP réservé, la forêt seule signale 100 % des ICMP du pilote. Avec rejet par support, elle s’abstient sur 100 % des ICMP et 18,6 % du bénin en moyenne. Parler d’un coût en alertes retenues dans ce scénario. L’indépendance des captures reste à établir et les labels proviennent des dossiers. [Revue du pilote](https://github.com/keynepekar/u-shield/blob/e96b22d/docs/PILOT_REVIEW.md)
 
 ## Lots reprenables
 
-### A. Intégrer et reproduire le pilote
+### A. Reproduire le pilote de référence
 
-**Dépendance** — aucune. **Périmètre** — branche d’évaluation et son contrat d’artefacts.
+**Dépendance** — ZIP local vérifié ou CSV préparés et manifeste associé. **Périmètre** — référence ICMP et contrat d’artefacts.
 
-Vérifier la [PR #14](https://github.com/keynepekar/u-shield/pull/14) sur l’arbre combiné. Le replay et le recalcul des anciens et nouveaux smoke tests sont disponibles. Il reste à relancer ICMP file-disjoint seed 42 sur les sources vérifiées et à comparer les comptes du run, indépendamment des chemins et horodatages. Les [commandes de préparation et de vérification](PUBLIC_PILOT.md) partent du ZIP attendu.
+Le replay et le recalcul des anciens et nouveaux smoke tests sont disponibles. Relancer ICMP file-disjoint seed 42 sur les sources vérifiées et comparer les comptes du run, indépendamment des chemins et horodatages. Les [commandes de préparation et de vérification](PUBLIC_PILOT.md) partent du ZIP attendu. Reporter les écarts dans le [ticket de reproduction #18](https://github.com/keynepekar/u-shield/issues/18).
 
-**Livrable** — PR testée, commandes et versions, run de référence avec manifeste et vérification des splits. La procédure d’accès aux données doit être reproductible sans publier les CSV ou les identifiants de lignes.
+**Livrable** — commandes et versions, run de référence avec manifeste et vérification des splits. La procédure d’accès aux données doit être reproductible sans publier les CSV ou les identifiants de lignes.
 
 ### B. Inventorier et élargir le jeu de données
 
@@ -68,7 +68,7 @@ HistGradientBoosting et les commandes que le poste avec les CSV peut exécuter.
 
 e-means utilise des mini-lots et une moyenne mobile pour le **clustering non supervisé**. Le préprint soumis le 6 novembre 2026 mesure des gains de 10 à 45 fois sur GPU sur ses jeux d’embeddings. Le gain CPU et la qualité du rejet sur CICIoT2023 restent à mesurer. Tester d’abord le support par voisins exact puis une distance à des prototypes MiniBatchKMeans. Si la compression apporte un bénéfice, remplacer seulement l’algorithme qui apprend les prototypes par e-means. Figer le classificateur, apprendre les prototypes sur train, calibrer le support sur validation ID. Comparer le temps CPU de fit et de scoring, la RAM, les métriques par sous-type et la stabilité par seed. L’inertie du clustering reste un diagnostic. Inclure un contrôle d’un groupe rare, car une issue Faiss documente le déplacement de petits centres par la réactivation. Épingler la version réellement testée et vérifier la disponibilité CPU. Décider à l’avance du budget et des écarts de métriques acceptables.
 
-**Livrable** — décision documentée avec résultats CPU ou motif du report. [Préprint e-means](https://arxiv.org/abs/2611.09501), [implémentation Faiss](https://github.com/facebookresearch/faiss/blob/main/benchs/e_means/README.md), [licence MIT de Faiss](https://github.com/facebookresearch/faiss/blob/main/LICENSE), [issue Faiss #5907](https://github.com/facebookresearch/faiss/issues/5907), [MiniBatchKMeans](https://doi.org/10.1145/1772690.1772862)
+**Livrable** — décision documentée avec résultats CPU ou motif du report. [Préprint e-means](https://arxiv.org/abs/2611.09501), [implémentation Faiss](https://github.com/facebookresearch/faiss/blob/14392c952788ca1d6980361cf01d1c8736afc4db/contrib/e_means/README.md), [licence MIT de Faiss](https://github.com/facebookresearch/faiss/blob/main/LICENSE), [issue Faiss #5907](https://github.com/facebookresearch/faiss/issues/5907), [MiniBatchKMeans](https://doi.org/10.1145/1772690.1772862)
 
 Le [protocole CPU des prototypes](PROTOTYPE_SUPPORT.md) contient les
 commandes de passation, le contrôle des petits groupes et les lectures utiles.
@@ -77,7 +77,7 @@ Les [critères des essais CPU](CPU_RUN_DECISION.md) fixent le budget et les
 
 ### F. Faire du dépôt une porte d’entrée claire
 
-**Dépendance** — aucune pour la navigation. A et C pour les commandes et figures de résultats. Le README de la PR #14 inclut déjà les parcours Linux/macOS et Windows et les liens vers les pilotes.
+**Dépendance** — A et C pour les figures de résultats publics. Le [README](../README.md) inclut les parcours Linux/macOS et Windows et les liens vers les pilotes.
 
 Le modèle visé est [Unlearning Audit Toolkit](https://github.com/keynepekar/unlearning-audit-toolkit) avec un parcours court, une reproduction et une section développement. Une figure de résultats traçable pourra suivre C. Garder les règles pour agents dans AGENTS.md, l’état historique dans STATUS.md, et le plan courant ici. Éviter les badges non vérifiés et les licences reprises par analogie. Avant tout déplacement de présentation, vérifier les liens et exclure les versions portant des identifiants étudiants. Le checkpoint du Drive enchaîne format des données, split, classificateur, voisins et opinion avant le replay. Pour la prochaine présentation, conserver ce fil et ajouter le tableau sélectif par sous-type avec les dénominateurs. [Support présenté sur Drive](https://drive.google.com/file/d/1qRuzmQ98do-tCsLgJUor8naLjfNnBROH/view)
 

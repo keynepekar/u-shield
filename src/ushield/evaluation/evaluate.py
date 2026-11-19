@@ -115,18 +115,44 @@ def load_run(directory):
         raise ValueError("evaluation requires a run with a linked split manifest")
     with (directory / "predictions.csv").open(newline="", encoding="utf-8") as stream:
         reader = csv.DictReader(stream)
-        missing = set(REQUIRED) - set(reader.fieldnames or ())
+        fields = reader.fieldnames or ()
+        if len(set(fields)) != len(fields):
+            raise ValueError("predictions.csv has duplicate column names")
+        missing = set(REQUIRED) - set(fields)
         if missing:
             raise ValueError(f"predictions.csv is missing columns: {', '.join(sorted(missing))}")
-        rows = list(reader)
+        rows = []
+        metadata = split["record_metadata"]
+        for row in reader:
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"predictions.csv line {reader.line_num}: unexpected column count")
+            record = metadata.get(row["record_id"])
+            if record is not None and "subtype" in row and row["subtype"] != record["subtype"]:
+                raise ValueError(f"predictions.csv line {reader.line_num}: subtype differs "
+                                 "from the split manifest")
+            rows.append(row)
     return manifest, split, rows
 
 
 def recompute(directory):
     manifest, split, rows = load_run(directory)
     truths = truth_by_id(split)
-    return manifest, evaluate_predictions(rows, truths, allowed_ids=evaluation_ids(split, truths),
-                                          partitions=partition_by_id(split))
+    allowed = evaluation_ids(split, truths)
+    results = evaluate_predictions(rows, truths, allowed_ids=allowed,
+                                   partitions=partition_by_id(split))
+    if set(results) != set(manifest["frozen_policies"]):
+        raise ValueError("prediction models differ from the run manifest")
+    for model, policies in results.items():
+        if set(policies) != set(manifest["policies"]):
+            raise ValueError(f"{model}: prediction policies differ from the run manifest")
+        for policy, evaluations in policies.items():
+            if set(evaluations) != set(allowed):
+                raise ValueError(f"{model}/{policy}: missing prediction evaluations")
+            for evaluation, metrics in evaluations.items():
+                expected = len(allowed[evaluation])
+                if metrics["counts"]["total"] != expected:
+                    raise ValueError(f"{model}/{policy}/{evaluation}: expected {expected} predictions")
+    return manifest, results
 
 
 def format_table(results):

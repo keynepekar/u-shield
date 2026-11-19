@@ -9,7 +9,7 @@ Uncertainty-aware IoT DDoS detection using Subjective Logic. This research proto
 ### Linux and macOS
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 .venv/bin/python -m pip install -e '.[smoke]'
 .venv/bin/python examples/synthetic_pipeline.py --output artifacts/synthetic-smoke
 .venv/bin/python -m ushield.evaluation artifacts/synthetic-smoke
@@ -20,7 +20,7 @@ python3 -m venv .venv
 ### Windows
 
 ```powershell
-py -3.15 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[smoke]"
 .\.venv\Scripts\python.exe examples/synthetic_pipeline.py --output artifacts/synthetic-smoke
 .\.venv\Scripts\python.exe -m ushield.evaluation artifacts/synthetic-smoke
@@ -29,6 +29,8 @@ py -3.15 -m venv .venv
 ```
 
 Use a fresh output path. The smoke test fits logistic regression and random forest on a synthetic fixture and writes verifiable run artifacts.
+
+For CICIoT2023 on Windows, use the [locked CPU setup and prototype commands](docs/PROTOTYPE_SUPPORT.md#passation-au-pc-avec-ciciot2023). Start with the 16-file ICMP run at seed 42 before extending to the 68-file comparisons. The [CPU run criteria](docs/CPU_RUN_DECISION.md) specify the per-run budgets and the paired checks. [Local run tracker](https://github.com/keynepekar/u-shield/issues/23)
 
 ## Project navigation
 
@@ -39,6 +41,7 @@ Use a fresh output path. The smoke test fits logistic regression and random fore
 | Prepare data | [Acquisition and provenance](data/README.md) and [data pipeline](docs/DATA_PIPELINE.md) |
 | Reproduce a public pilot | [16-file pilot](docs/PUBLIC_PILOT.md), [68-file pilot](docs/EXPANDED_PILOT.md) |
 | Compare rejection policies | [Evaluator](docs/EVALUATION.md), [matched coverage](docs/MATCHED_COVERAGE.md) |
+| Compare classifier, support and review methods | [CPU classifiers](docs/CPU_CLASSIFIERS.md), [support variants](docs/SUPPORT_EXPERIMENTS.md), [advisory review](docs/ADVISORY_REVIEW.md), [research ideas](docs/RESEARCH_IDEAS.md) |
 | Open the checkpoint demo | [Offline demo](Pr%C3%A9sentation/Demo/README.md) |
 | Contribute | [Agent and contributor instructions](AGENTS.md), [status and history](docs/STATUS.md), [ethics](docs/ETHICS_AND_ATTRIBUTION.md) and [references](docs/REFERENCES.md) |
 

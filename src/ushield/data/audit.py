@@ -64,6 +64,15 @@ def label_consistency(records_by_subtype, schema):
     return {"rule": RULE, "indicators": list(INDICATORS), "by_subtype": table, "passed": True}
 
 
+def resolve_source_path(raw_root, relative):
+    """Resolve a source file beneath the configured raw data directory."""
+    root = Path(raw_root).resolve()
+    path = (root / relative).resolve()
+    if path == root or not path.is_relative_to(root):
+        raise ValueError(f"source path leaves raw_root: {relative}")
+    return path
+
+
 def file_label_consistency(raw_root, sources):
     """Apply the same rule to every complete source file, streamed from disk.
 
@@ -71,10 +80,9 @@ def file_label_consistency(raw_root, sources):
     match the source manifest. Returns a report; ``passed`` is False and
     ``failures`` lists each file that does not match its candidate subtype.
     """
-    raw_root = Path(raw_root)
     files, failures = [], []
     for source in sources:
-        path = raw_root / source["path"]
+        path = resolve_source_path(raw_root, source["path"])
         if path.stat().st_size != source["size_bytes"] or sha256_file(path) != source["sha256"]:
             raise ValueError(f"source size/hash mismatch: {source['path']}")
         sums, valid, invalid = None, 0, 0
@@ -147,7 +155,7 @@ def prepare_pilot(archive_path, raw_root, *, all_files=False):
                 raise ValueError(f"missing or ambiguous archive member: {member}")
         for member, label, subtype in selected:
             relative = member.removeprefix("CSV/")
-            target = raw_root / relative
+            target = resolve_source_path(raw_root, relative)
             info = archive.getinfo(member)
             # Always read through ZipFile to validate the member CRC.
             member_digest = hashlib.sha256()
@@ -202,15 +210,13 @@ def audit_csvs(raw_root, source_manifest, output):
     Only a per-file hash counter is resident in memory; the cross-file index is
     SQLite on disk. All invalid record IDs are exported separately.
     """
-    raw_root, output = Path(raw_root).resolve(), Path(output)
+    output = Path(output)
     sources = source_manifest["sources"]
     if not sources or len({s["path"] for s in sources}) != len(sources):
         raise ValueError("nonempty distinct source files required")
     resolved = []
     for source in sources:
-        path = (raw_root / source["path"]).resolve()
-        if not path.is_relative_to(raw_root):
-            raise ValueError("source path leaves raw_root")
+        path = resolve_source_path(raw_root, source["path"])
         if path.stat().st_size != source["size_bytes"] or sha256_file(path) != source["sha256"]:
             raise ValueError(f"source size/hash mismatch: {source['path']}")
         resolved.append(path)
