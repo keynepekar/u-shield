@@ -22,14 +22,107 @@ CATEGORIES = {
 }
 
 
+INDICATORS = ("ICMP", "syn_flag_number", "UDP")
+# Each flood subtype must be dominated by its own protocol indicator and not the others.
+SIGNATURE = {"ICMP": "ICMP", "SYN": "syn_flag_number", "UDP": "UDP"}
+DOMINANT, ABSENT = 0.9, 0.1
+
+
+RULE = (f"own flood indicator mean >= {DOMINANT}, other flood indicators < {ABSENT}; "
+        f"benign has no indicator >= {DOMINANT}")
+
+
+def _indicator_failures(name, subtype, means):
+    expected = SIGNATURE.get(subtype)
+    failures = []
+    for indicator, mean in means.items():
+        if indicator == expected and mean < DOMINANT:
+            failures.append(f"{name}: {indicator} mean {mean:.3f} < {DOMINANT}")
+        if indicator != expected and mean >= (ABSENT if expected else DOMINANT):
+            failures.append(f"{name}: unexpected {indicator} mean {mean:.3f}")
+    return failures
+
+
+def label_consistency(records_by_subtype, schema):
+    """Check candidate folder labels against flood protocol indicators.
+
+    Uses mean ICMP, SYN-flag and UDP indicators over valid rows of each
+    candidate subtype. This is consistency evidence for folder-derived labels,
+    not an official per-row label. Raises if any subtype fails.
+    """
+    index = {name: schema.index(name) for name in INDICATORS}
+    table, failures = {}, []
+    for subtype, records in sorted(records_by_subtype.items()):
+        valid = [r for r in records if all(math.isfinite(v) for v in r.features)]
+        if not valid:
+            raise ValueError(f"no valid sampled rows for {subtype}")
+        means = {name: sum(r.features[i] for r in valid) / len(valid) for name, i in index.items()}
+        table[subtype] = {"valid_rows": len(valid), "means": means}
+        failures += _indicator_failures(subtype, subtype, means)
+    if failures:
+        raise ValueError("folder labels fail the protocol consistency check: " + "; ".join(failures))
+    return {"rule": RULE, "indicators": list(INDICATORS), "by_subtype": table, "passed": True}
+
+
+def resolve_source_path(raw_root, relative):
+    """Resolve a source file beneath the configured raw data directory."""
+    root = Path(raw_root).resolve()
+    path = (root / relative).resolve()
+    if path == root or not path.is_relative_to(root):
+        raise ValueError(f"source path leaves raw_root: {relative}")
+    return path
+
+
+def file_label_consistency(raw_root, sources):
+    """Apply the same rule to every complete source file, streamed from disk.
+
+    Each file is checked on all of its valid rows after its size and SHA-256
+    match the source manifest. Returns a report; ``passed`` is False and
+    ``failures`` lists each file that does not match its candidate subtype.
+    """
+    files, failures = [], []
+    for source in sources:
+        path = resolve_source_path(raw_root, source["path"])
+        if path.stat().st_size != source["size_bytes"] or sha256_file(path) != source["sha256"]:
+            raise ValueError(f"source size/hash mismatch: {source['path']}")
+        sums, valid, invalid = None, 0, 0
+        with path.open(newline="", encoding="utf-8-sig") as stream:
+            reader = csv.reader(stream)
+            header = next(reader, [])
+            index = {name: header.index(name) for name in INDICATORS}
+            sums = dict.fromkeys(INDICATORS, 0.0)
+            for cells in reader:
+                try:
+                    values = [float(cell) for cell in cells]
+                except ValueError:
+                    invalid += 1
+                    continue
+                if len(values) != len(header) or not all(math.isfinite(v) for v in values):
+                    invalid += 1
+                    continue
+                valid += 1
+                for name, i in index.items():
+                    sums[name] += values[i]
+        if not valid:
+            raise ValueError(f"no valid rows in {source['path']}")
+        means = {name: total / valid for name, total in sums.items()}
+        problems = _indicator_failures(source["path"], source["subtype"], means)
+        failures += problems
+        files.append({"path": source["path"], "subtype": source["subtype"], "valid_rows": valid,
+                      "invalid_rows": invalid, "means": means, "passed": not problems})
+        print(f"label check {source['path']}: {'ok' if not problems else 'FAILED'}", flush=True)
+    return {"rule": RULE, "indicators": list(INDICATORS), "scope": "all valid rows of each file",
+            "files": files, "failures": failures, "passed": not failures}
+
+
 def pilot_members():
     return [(f"CSV/{folder}/{stem}{suffix}.pcap.csv", label, subtype)
             for folder, (stem, label, subtype) in CATEGORIES.items()
             for suffix in ("", "1", "2", "3")]
 
 
-def prepare_pilot(archive_path, raw_root):
-    """Verify the trusted archive SHA before reading/extracting 16 explicit members.
+def prepare_pilot(archive_path, raw_root, *, all_files=False):
+    """Verify the trusted archive SHA before reading the selected CSV members.
 
     Existing files are never overwritten. Per-member hashes are local observations,
     not a claim that the absent peer manifest has been checked.
@@ -45,12 +138,24 @@ def prepare_pilot(archive_path, raw_root):
     with zipfile.ZipFile(archive_path) as archive:
         names = archive.namelist()
         selected = pilot_members()
+        if all_files:
+            selected = [
+                (info.filename, label, subtype)
+                for info in sorted(archive.infolist(), key=lambda entry: entry.filename)
+                for folder, (stem, label, subtype) in CATEGORIES.items()
+                if Path(info.filename).parent.as_posix() == f"CSV/{folder}"
+                and Path(info.filename).name.removesuffix(".pcap.csv").removeprefix(stem).isdigit()
+                and Path(info.filename).name.startswith(stem)
+                and info.filename.endswith(".pcap.csv")
+            ] + [entry for entry in selected if entry[0].endswith(
+                tuple(f"/{stem}.pcap.csv" for stem, _, _ in CATEGORIES.values())
+            )]
         for member, _, _ in selected:
             if names.count(member) != 1:
                 raise ValueError(f"missing or ambiguous archive member: {member}")
         for member, label, subtype in selected:
             relative = member.removeprefix("CSV/")
-            target = raw_root / relative
+            target = resolve_source_path(raw_root, relative)
             info = archive.getinfo(member)
             # Always read through ZipFile to validate the member CRC.
             member_digest = hashlib.sha256()
@@ -83,7 +188,8 @@ def prepare_pilot(archive_path, raw_root):
     manifest = {
         "schema_version": 1, "source_url": SOURCE_URL,
         "archive_name": Path(archive_path).name, "archive_sha256": digest,
-        "selection": "unnumbered plus parts 1, 2, 3 in each of four categories",
+        "selection": ("all numbered and unnumbered members in the four pilot categories"
+                      if all_files else "unnumbered plus parts 1, 2, 3 in each of four categories"),
         "peer_manifest_verification": "not available; local member hashes observed independently",
         "label_status": "candidate folder mapping; official DDoS taxonomy confirmed, "
                         "exact release folder mapping still requires evidence",
@@ -104,15 +210,13 @@ def audit_csvs(raw_root, source_manifest, output):
     Only a per-file hash counter is resident in memory; the cross-file index is
     SQLite on disk. All invalid record IDs are exported separately.
     """
-    raw_root, output = Path(raw_root).resolve(), Path(output)
+    output = Path(output)
     sources = source_manifest["sources"]
     if not sources or len({s["path"] for s in sources}) != len(sources):
         raise ValueError("nonempty distinct source files required")
     resolved = []
     for source in sources:
-        path = (raw_root / source["path"]).resolve()
-        if not path.is_relative_to(raw_root):
-            raise ValueError("source path leaves raw_root")
+        path = resolve_source_path(raw_root, source["path"])
         if path.stat().st_size != source["size_bytes"] or sha256_file(path) != source["sha256"]:
             raise ValueError(f"source size/hash mismatch: {source['path']}")
         resolved.append(path)

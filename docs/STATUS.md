@@ -2,16 +2,38 @@
 
 Audit on 7 November 2026. The supplied course directory and the U-SHIELD project folder had no Git metadata. The project folder contained a master brief, a six-slide proposal deck dated 26 October, and a reference document. The project folder contained no implementation, scripts, tests, dataset, or run artifacts. The original materials were left in place and a separate working tree was created.
 
-## Initial project inventory
+## Integrated evaluation and CPU preflight on 19 November 2026
 
-- Project proposal, course requirements and an initial research protocol.
-- Private GitHub repository, contribution rules, data acquisition notes, and a prioritized checkpoint plan.
+- [PR #14](https://github.com/keynepekar/u-shield/pull/14) brings together the evaluator, validation threshold selection, calibration diagnostics, deterministic CSV sampling, Windows CPU preflight, and the classifier, support and review experiments. Logistic regression, random forest and exact support remain the default. The histogram classifier and the `cdist`, MiniBatchKMeans and e-means support options are opt-in.
+- `PYTHONPATH=src python -m unittest discover -s tests -v` ran 83 tests under Python 3.12.14 with scikit-learn 1.9.1 and Faiss CPU 1.16.0. Under Python 3.15.2 with scikit-learn 1.9.1, the same command ran 83 tests with the optional Faiss test skipped. The CI job for Windows uses the hashed Python 3.12 wheels and compares exact support, MiniBatchKMeans and e-means on the same fixture.
+- `python -m ushield.evaluation <run>` checked the stored metrics for a previous policy-specific smoke run. The 76-row historical smoke run matched with `--legacy-smoke`. The demo rendered with `--render-only` and `--recalculate --render-only`. The evaluator now rejects incomplete model, policy or evaluation exports even when the stored metrics are absent.
+- `examples/synthetic_pipeline.py --hist-gradient-boosting --profile` completed with all four support options. The evaluator matched the stored metrics for each run. The support comparison, matched coverage, score diagnostics and advisory review at 5%, 10% and 20% also completed from those artifacts.
 
-## Status on 17 November 2026
+## Pending
 
-- Main runs the shared synthetic fixture, binomial opinions, nearest-neighbor support, and offline replay with split verification. The [checkpoint demo](../Pr%C3%A9sentation/Demo/README.md) uses recorded predictions.
-- The shared evaluator and CICIoT2023 pilot are on the [evaluation branch](https://github.com/keynepekar/u-shield/tree/e96b22d). The pilot samples 16 CSV files. Labels are derived from folders and checked for consistency. File-disjoint experiments leave capture independence unresolved.
-- The [roadmap](ROADMAP.md) covers integration, wider ZIP sampling, classifier and rejection comparisons, and an optional CPU prototype experiment.
+- Reproduce ICMP file-disjoint seed 42 from the checked local sources and complete the 68-file matrix. Follow the [pilot commands](PUBLIC_PILOT.md) and report the independent split checks. [Issue #18](https://github.com/keynepekar/u-shield/issues/18)
+- Run the [CPU comparisons on the PC](CPU_RUN_DECISION.md) on the same verified splits. The budgets, paired checks and minimum gains are recorded before running. Record aggregate diagnostics and review workload from the saved artifacts. [Issue #23](https://github.com/keynepekar/u-shield/issues/23)
+- Establish capture independence. The [data inventory](../data/README.md) records the local CSV audit, and the folder labels passed a protocol consistency check on 9 November. Performance across verified independent captures remains to be measured.
+
+## Initial evaluation candidate on 19 November 2026
+
+- [PR #14](https://github.com/keynepekar/u-shield/pull/14) reconciles main's demo, archive inventory and roadmap with the evaluation branch, including [matched coverage](MATCHED_COVERAGE.md) and the [68-file pilot](EXPANDED_PILOT.md).
+- Linked 76-row smoke artifacts can be replayed and checked against their historical aggregate metrics with `python -m ushield.evaluation <run> --legacy-smoke`. Current 380-row artifacts use the shared evaluator.
+- The combined tree passed 66 tests with `python -m unittest discover -s tests -v` on Python 3.12.14 and 3.15.2, both with scikit-learn 1.9.1. The demo rendered from its recorded CSVs and a fresh synthetic run. The ten-seed controlled synthetic experiment also completed.
+- Reproducing the file-disjoint ICMP reference run requires the checked local ZIP or its prepared CSVs and source manifest. The historical public results remain exploratory.
+- The [CSV sampling benchmark](DATA_PIPELINE.md#csv-sampling-cpu-benchmark) measured the integer-ranked heap on a 500,000-row synthetic file. Median CPU time fell from 3.17 s to 2.35 s and the sample digest matched.
+
+## CPU experiments on 19 November 2026
+
+- The optional [histogram boosting baseline](CPU_CLASSIFIERS.md) completed the 570-row synthetic run with a checked split and matching recomputation.
+- The [prototype support experiment](PROTOTYPE_SUPPORT.md) ran the exact, MiniBatchKMeans and Faiss e-means paths on the same synthetic split. The paired report verified identical calibrated probabilities and binary verdicts. The three-seed rare-group control also ran with both revival settings.
+- `python -m unittest discover -s tests -v` passed 70 tests on Python 3.12.14 with scikit-learn 1.9.1 and Faiss CPU 1.16.0. The core suite on Python 3.15.2 passed with the optional Faiss test skipped. The CICIoT2023 classifier and support comparisons remain pending local data access.
+- The [rejection report](MATCHED_COVERAGE.md#rejection-costs-and-generalized-risk) adds generalized risk, its descriptive area and paired counts for withheld correct alerts. The existing synthetic run produced byte-identical reports on repeated invocation. The three support modes also produced verified reports from existing profiled artifacts.
+- The [CPU decision criteria](CPU_RUN_DECISION.md) record the resource budgets and paired comparisons for the local handoff before the next CICIoT2023 runs.
+- The [support performance check](SUPPORT_PERFORMANCE.md) removed repeated distance passes. The three support modes reproduced the previous synthetic predictions, split manifests and metrics byte for byte. `python -m unittest discover -s tests -v` passed 73 tests in the locked Python 3.12 CPU environment.
+- The [support variants](SUPPORT_EXPERIMENTS.md) compare three numeric kernels, pooled regularized Mahalanobis support and rejection thresholds by predicted verdict. The optional `cdist` mode produces a full run artifact and paired report. All 77 tests passed in the locked Python 3.12 CPU environment. Public-data timing and verdict parity remain to be checked.
+- The [advisory review experiment](ADVISORY_REVIEW.md) keeps all binary verdicts visible and measures workload for two queues. The artifact report reproduced byte for byte on previous synthetic runs. All 80 tests passed in the locked Python 3.12 CPU environment. Public-data review workload remains to be measured.
+- The advisory report also [compares equal queue capacities](ADVISORY_REVIEW.md#comparer-%C3%A0-capacit%C3%A9-de-revue-%C3%A9gale) and records sensitivity to ties. On the three overlap fixtures, the forest's support rank reviewed 82 missed attacks at 82 slots, versus 47–48 for margin. The aggregate report reproduced byte for byte on existing artifacts. All 82 tests passed in the locked Python 3.12 CPU environment.
 
 ## Decisions
 
@@ -84,3 +106,70 @@ between two runs and exercises the linked offline replay. These remain
 `synthetic_smoke_test` results. The example's original aggregate evaluator
 is retained until the shared evaluation package is available; the complete
 policy-comparison artifact contract is not yet implemented.
+
+## Pilot review — 9 November 2026
+
+The [review](PILOT_REVIEW.md) checked folder labels on all 4,297,069 valid rows
+(all 16 files pass), showed that a whole-file split keeping identical vectors
+together is infeasible, added an `exploratory_file_disjoint` strategy, and
+re-checked 18 runs (3 floods × 2 split strategies × seeds 42–44) from raw bytes
+with zero violations. Several seed-42 statements were not robust and were
+corrected in the pilot notes. The support scale is now the validation 90th
+percentile: it changed none of 1,287,320 decisions and made benign opinions
+informative again. `python -m unittest discover -s tests -v` passed 60 tests.
+
+## Exploratory public pilot — 9 November 2026
+
+`examples/public_pilot.py` ran the first traceable public-data evaluation:
+1,000 deterministic rows per pilot CSV, folder labels checked against ICMP,
+SYN-flag and UDP indicators (all passed), an exploratory feature-hash split and
+three scenarios holding out ICMP, SYN and UDP. Each scenario took about one
+minute on CPU, reran byte-identically and matched the evaluator's
+recomputation. Results and limitations are in [the pilot notes](PUBLIC_PILOT.md).
+
+Labels remain folder-derived (the archive README does not document the
+folders) and capture groups unverified, so these are exploratory pilot
+measurements, not CICIoT2023 benchmark performance. This run was done by the
+evaluation package and was subsequently checked in the [pilot review](PILOT_REVIEW.md).
+
+The pilot exposed a numeric issue: with the validation-median scale
+(0.02–0.07), support underflows and `u` rounds to 1.0 for hundreds of rows,
+which broke the whole-tie rule. SL policies now rank on the log-odds of `u`.
+`python -m unittest discover -s tests -v` passed 55 tests.
+
+## Peer manifest check — 9 November 2026
+
+On a second machine (Windows, Python 3.12.10), the peer copy of `CSV.zip`
+matched the expected SHA-256. `python -m ushield.data prepare-pilot --archive
+../CSV.zip --raw-root data/raw` verified and extracted 16 members; `git
+check-ignore` matched all 17 files under `data/raw/`. The observed member
+hashes, sizes and labels agree with the peer `pilot_sources.json`, and `python
+-m ushield.data audit ... --output artifacts/pilot-audit` (3 min 31 s)
+reproduced every peer count, including the 24 cross-file pairs. Labels and
+capture groups are still unverified, so no public split or fit was attempted.
+
+## Baselines and policy evaluation — 9 November 2026
+
+Branch `eval/baselines-and-metrics` adds `ushield.evaluation`: selective
+metrics with explicit undefined rates, validation-frozen attack and rejection
+thresholds with whole-tie acceptance, calibrated logistic regression and
+random forest baselines, and an offline evaluator that recomputes metrics from
+`predictions.csv` joined to the split manifest by `record_id`. See
+[evaluation notes](EVALUATION.md).
+
+The synthetic example now exports 380 rows, each with its `split` partition: two models, five policies
+(`no_rejection`, `margin`, `sl_fixed_evidence`, `sl_support`,
+`support_distance`) and the ID/OOD evaluations. All policies share each
+model's calibrated score and binary decision. Thresholds and their digest are
+recorded before test scoring.
+
+On Python 3.12.10 with scikit-learn 1.9.1 (Windows),
+`python -m unittest discover -s tests -v` passed 51 tests after the `split`
+column was added. `python -m
+ushield.evaluation <run>` reported that `metrics.json` matches the
+recomputation, and replay displayed the policy-specific rows. The SL
+uncertainty computed through the opinion varies by a few ulps with the
+probability, so rejection ranks on the exact `W / (N + W)`; the fixed-evidence
+control is then one accepted tie, and `sl_support` and `support_distance`
+withhold the same rows. These are `synthetic_smoke_test` outputs; public
+performance is **not yet measured**.

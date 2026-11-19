@@ -86,6 +86,7 @@ def render(predictions, public=False):
             for row in csv.DictReader(source)
             if public or (
                 row["model"] == "random_forest"
+                and row.get("policy", "sl_support") == "sl_support"
                 and (row["evaluation"], row["record_id"]) in {
                     ("id", "benign-0-0"), ("id", "ddos_alpha-1-0"), ("ood", "ddos_beta-0-0")
                 }
@@ -101,7 +102,7 @@ def render(predictions, public=False):
         attack = card(rows["ddos_alpha"], "Alpha", "Known subtype (ID test)")
         abstain = card(rows["ddos_beta"], "Beta", "Held-out subtype (OOD test)")
         kicker = '<div class="kicker">U-SHIELD · OFFLINE REPLAY · SYNTHETIC DATA</div>'
-        title = "Same attack score, different verdicts"
+        title = "Support and abstention in three predictions"
         intro = '<p class="intro">Alpha was represented in training. Beta was held out until testing.</p>'
         footer = "<footer>Synthetic smoke test · Recorded predictions · Random Forest · Seed 42 · b + d + u = 1 · SL projection = b + 0.5u</footer>"
     page_class = ' class="public-demo"' if public else ""

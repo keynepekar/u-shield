@@ -14,9 +14,10 @@ def main():
     fixture = commands.add_parser("fixture", help="generate synthetic records and split manifest")
     fixture.add_argument("--output", type=Path, required=True)
     fixture.add_argument("--seed", type=int, default=42)
-    prepare = commands.add_parser("prepare-pilot", help="verify trusted archive and extract 16 CSVs")
+    prepare = commands.add_parser("prepare-pilot", help="verify trusted archive and extract pilot CSVs")
     prepare.add_argument("--archive", type=Path, required=True)
     prepare.add_argument("--raw-root", type=Path, required=True)
+    prepare.add_argument("--all-files", action="store_true", help="use all four pilot folders")
     audit = commands.add_parser("audit", help="audit checksummed local sources without fitting")
     audit.add_argument("--raw-root", type=Path, required=True)
     audit.add_argument("--sources", type=Path, required=True)
@@ -27,7 +28,7 @@ def main():
             manifest = write_fixture(args.output, args.seed)
             print("synthetic_smoke_test", manifest["counts"], manifest["exclusion_counts"])
         elif args.command == "prepare-pilot":
-            manifest = prepare_pilot(args.archive, args.raw_root)
+            manifest = prepare_pilot(args.archive, args.raw_root, all_files=args.all_files)
             print(f"Prepared {len(manifest['sources'])} members; candidate labels, unverified captures")
         else:
             manifest = json.loads(args.sources.read_text(encoding="utf-8"))

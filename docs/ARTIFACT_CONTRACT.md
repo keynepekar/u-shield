@@ -1,14 +1,16 @@
 # Run artifact contract
 
-This contract is the target for integration. The synthetic example now uses
+The synthetic example uses
 the shared data fixture and emits `split_manifest.json` with a digest linked
 from the run manifest. It retains `split_ids` for compatibility and includes
 per-record label/subtype/group/source metadata in the split manifest. Replay
 validates that linkage and the declared evaluation IDs before display.
-It still exports one row per model and evaluation record with the SL decision
-and reports baseline metrics in aggregate. Policy-specific predictions and the
-shared evaluator remain integration work; this stage does not claim the full
-policy-comparison contract is implemented.
+It exports one row per `(model, policy, evaluation, record_id)` for the five
+policies below, and `metrics.json` is produced by the shared evaluator
+`ushield.evaluation` from those rows. `python -m ushield.evaluation <run>`
+recomputes it. Linked single-policy smoke runs use
+`python -m ushield.evaluation <run> --legacy-smoke` to verify their original
+aggregate metrics. Unlinked smoke runs can still be opened by the replay.
 
 ## Inputs and partitions
 
@@ -29,8 +31,10 @@ Define `id` evaluation as `id_test` and `ood` evaluation as `ood_attack` plus th
 
 Use `artifacts/<run_id>/` for local outputs. Exporters must reject duplicate keys, unknown IDs, non-finite scores, probability values outside `[0,1]` and invalid opinion masses. Evaluators recompute metrics from predictions. Replay requires a manifest and reads the same predictions. Synthetic replay must display its mode. All replay is offline. If genuine chronology cannot be verified, any record order shown is replay order.
 
+For a linked policy run, `python -m ushield.evaluation` verifies that every declared model and policy covers the full ID and OOD selections in the split manifest. It rejects duplicated columns, malformed rows and conflicting subtype metadata. These checks apply even if `metrics.json` is absent.
+
 ## Policy comparisons
 
 Fit preprocessing, classifier and support reference on train. Fit the probability calibrator on calibration. Choose the operating threshold, support scale and rejection cutoffs using known validation or predeclare them. Record every choice before evaluating test. For rejection, use a common validation coverage target (90% for the smoke run). Accept the entire boundary tie and record achieved coverage. If the fixed-evidence control has one constant uncertainty, report the tie explicitly.
 
-Compare no rejection, classifier margin rejection, fixed-evidence SL, and support-based SL with the same calibrated score and binary decision. A direct distance rejection policy is an equivalence check for support-based uncertainty under the current mapping. Changing the decision to use the projected probability is a separate comparison. Report test coverage and selective risk, false-positive rate over all benign rows, recall over all attacks, and class-wise abstention. Use curves from the frozen scores to compare at shared descriptive coverage, without tuning test thresholds for deployment.
+Compare no rejection, classifier margin rejection, fixed-evidence SL, and support-based SL with the same calibrated score and binary decision. The exported policy names are `no_rejection`, `margin`, `sl_fixed_evidence`, `sl_support` and `support_distance`. A direct distance rejection policy is an equivalence check for support-based uncertainty under the current mapping. Changing the decision to use the projected probability is a separate comparison. Report test coverage and selective risk, false-positive rate over all benign rows, recall over all attacks, and class-wise abstention. Use curves from the frozen scores to compare at shared descriptive coverage, without tuning test thresholds for deployment.

@@ -32,11 +32,11 @@ Le script régénère la fixture, entraîne et calibre les deux classifieurs, fi
 | Test ID (5 bénins, 4 attaques Alpha) | 9 |
 | Attaques Bêta réservées au test | 24 |
 
-Il reste **73 enregistrements uniques inclus**. Le test OOD compte **29 lignes**, car il reprend les 5 bénins du test ID et y ajoute les 24 Bêta. Le script écrit **76 prédictions** au total, soit (9 + 29) × 2 classifieurs. L’écran montre **3 prédictions de la forêt aléatoire**. Cette fixture sert à vérifier et expliquer le comportement du prototype. Le pilote CICIoT2023 apporte les mesures exploratoires sur de vraies données, avec ses limites de provenance et de capture. [Revue du pilote](https://github.com/keynepekar/u-shield/blob/e96b22d/docs/PILOT_REVIEW.md)
+Il reste **73 enregistrements uniques inclus**. Le test OOD compte **29 lignes**, car il reprend les 5 bénins du test ID et y ajoute les 24 Bêta. Le recalcul écrit **380 lignes de prédictions**, soit (9 + 29) × 2 classifieurs × 5 politiques. L’écran montre **3 prédictions de la forêt aléatoire avec rejet par support SL**. Cette fixture sert à expliquer le comportement du prototype. Le pilote CICIoT2023 apporte des mesures exploratoires sur données publiques, avec ses limites de provenance et de capture. [Revue du pilote](../../docs/PILOT_REVIEW.md)
 
 ## Texte à dire
 
-> “This is a small synthetic dataset. We generate 75 records, use 73 after checks, and show three test predictions. Alpha is an attack subtype the model has seen during training. Beta is held out until testing. Both examples get the same attack score, but Beta has much less support from the training data, so the system abstains. We then evaluate this trade-off separately on CICIoT2023.”
+> “This is a small synthetic dataset. We generate 75 records, use 73 after checks, and show three test predictions. Alpha is an attack subtype the model has seen during training. Beta is held out until testing. Beta has much less support from the training data, so the system abstains. We evaluate this trade-off separately on CICIoT2023.”
 
 En mode recalcul, ajouter “We are fitting and running the models now.” En mode replay, dire “These predictions were computed before the demo.”
 

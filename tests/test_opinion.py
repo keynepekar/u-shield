@@ -53,11 +53,20 @@ class SupportTests(unittest.TestCase):
 
     def test_validation_scale_and_unusable_scale(self):
         support = NeighborSupport(neighbors=1).fit([[0], [2]])
+        self.assertEqual(support.calibrate_scale([[1], [1.5], [3]], quantile=0.9),
+                         max(support.distances([[1], [1.5], [3]])))
+        with self.assertRaises(ValueError):
+            support.calibrate_scale([[1]], quantile=0)
         scale = support.calibrate_scale([[1], [1.5]])
         self.assertAlmostEqual(scale, 0.75)
         self.assertAlmostEqual(support.score([[1]])[0], math.exp(-1 / scale))
+        self.assertEqual(support.calibrate_scale_from_distances(support.distances([[1], [1.5]])),
+                         scale)
         with self.assertRaises(ValueError):
             support.calibrate_scale([[0], [2]])
+        for distances in ([], [-1.0, 1.0], [float("inf")]):
+            with self.subTest(distances=distances), self.assertRaises(ValueError):
+                support.calibrate_scale_from_distances(distances)
         self.assertEqual(support.distance_scale, scale)
 
     def test_validation(self):

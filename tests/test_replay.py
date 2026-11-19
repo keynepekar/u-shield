@@ -1,3 +1,4 @@
+import csv
 import json
 import hashlib
 import subprocess
@@ -6,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from ushield.evaluation.legacy import verify_legacy_smoke
 from ushield.replay import _manifest, _split_manifest, _read_rows
 
 
@@ -94,6 +96,46 @@ class ReplayTests(unittest.TestCase):
                 "m,id,a,ATTACK,0.5,0.6\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "duplicate column"):
                 _read_rows(path, {}, 1)
+
+    def test_legacy_smoke_recomputes_aggregates_and_checks_selected_verdicts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            manifest, _ = self.linked_run(path)
+            manifest.update(attack_threshold=0.5, validation_uncertainty_threshold=0.5)
+            (path / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            csv_path = path / "predictions.csv"
+            with csv_path.open("w", newline="", encoding="utf-8") as stream:
+                writer = csv.writer(stream)
+                writer.writerow(("model", "evaluation", "record_id", "decision", "probability",
+                                 "truth", "subtype", "belief", "disbelief", "uncertainty",
+                                 "base_rate"))
+                for model in ("logistic_regression", "random_forest"):
+                    for evaluation, attack in (("id", "id_test-1"), ("ood", "held")):
+                        writer.writerow((model, evaluation, "id_test-0", "BENIGN", 0.2,
+                                         0, "benign", 0.1, 0.4, 0.5, 0.5))
+                        writer.writerow((model, evaluation, attack, "ABSTAIN", 0.8, 1,
+                                         "held" if evaluation == "ood" else "known",
+                                         0.2, 0.05, 0.75, 0.5))
+            baseline = dict(records=2, coverage=1, selective_risk=0, benign_fpr=0,
+                            attack_recall=1, attack_abstention=0)
+            support = dict(baseline, coverage=0.5, attack_recall=0, attack_abstention=1)
+            historical = {model: {evaluation: {"baseline": baseline, "support_abstention": support}
+                                  for evaluation in ("id", "ood")}
+                          for model in ("logistic_regression", "random_forest")}
+            metrics_path = path / "metrics.json"
+            metrics_path.write_text(json.dumps(historical), encoding="utf-8")
+            _, results = verify_legacy_smoke(path)
+            self.assertEqual(results["random_forest"]["support_abstention"]["ood"]
+                             ["counts"]["attack_abstentions"], 1)
+
+            support["attack_recall"] = 1
+            metrics_path.write_text(json.dumps(historical), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "legacy metrics.json differs"):
+                verify_legacy_smoke(path)
+            csv_path.write_text(csv_path.read_text(encoding="utf-8").replace(",ABSTAIN,", ",ATTACK,"),
+                                encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "legacy decisions differ"):
+                verify_legacy_smoke(path)
 
     def test_invalid_opinion_rejected_before_replay(self):
         with tempfile.TemporaryDirectory() as directory:
