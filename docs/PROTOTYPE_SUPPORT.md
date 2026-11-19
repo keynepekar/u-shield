@@ -85,9 +85,10 @@ des environnements Linux `experiment` (17 paquets) et Faiss (9 paquets)
 et n’a signalé aucun avis connu. Ce contrôle porte sur les dépendances
 Python répertoriées, avec les avis disponibles lors du lancement.
 
-1. Récupérer la branche de la PR de support. Elle inclut le comparatif
-   [classificateurs CPU](CPU_CLASSIFIERS.md). Reproduire d’abord le
-   [pilote ICMP de référence](PUBLIC_PILOT.md) sur les sources vérifiées.
+1. Récupérer `main` et noter le SHA utilisé pour toute la série. Reproduire
+   d’abord le [pilote ICMP de référence](PUBLIC_PILOT.md) sur les sources
+   vérifiées. Le [comparatif des classificateurs CPU](CPU_CLASSIFIERS.md)
+   part du même split.
 2. Depuis la racine du dépôt, créer de nouveaux chemins de sortie et
    lancer les trois bras avec la même version Python et scikit-learn.
    Garder les mêmes options de classificateurs pour les trois. Les lignes

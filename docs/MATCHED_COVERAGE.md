@@ -54,7 +54,7 @@ At the 25% target in seed 44, both issue 1,009 verdicts (20.18%). Margin flags 2
 
 ## Reproduce
 
-From the evaluation branch with this change, point the script to existing seed 42–44 run directories. Each needs its manifest, linked split manifest, predictions and stored metrics. Raw CSVs are not needed for this step.
+From `main`, point the script to existing seed 42–44 run directories. Each needs its manifest, linked split manifest, predictions and stored metrics. This report runs entirely from those artifacts.
 
 ```powershell
 $env:PYTHONPATH = Join-Path (Get-Location) 'src'
