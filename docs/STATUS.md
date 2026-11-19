@@ -25,6 +25,8 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 - The optional [histogram boosting baseline](CPU_CLASSIFIERS.md) completed the 570-row synthetic run with a checked split and matching recomputation.
 - The [prototype support experiment](PROTOTYPE_SUPPORT.md) ran the exact, MiniBatchKMeans and Faiss e-means paths on the same synthetic split. The paired report verified identical calibrated probabilities and binary verdicts. The three-seed rare-group control also ran with both revival settings.
 - `python -m unittest discover -s tests -v` passed 70 tests on Python 3.12.14 with scikit-learn 1.9.1 and Faiss CPU 1.16.0. The core suite on Python 3.15.2 passed with the optional Faiss test skipped. The CICIoT2023 classifier and support comparisons remain pending local data access.
+- The [rejection report](MATCHED_COVERAGE.md#rejection-costs-and-generalized-risk) adds generalized risk, its descriptive area and paired counts for withheld correct alerts. The existing synthetic run produced byte-identical reports on repeated invocation. The three support modes also produced verified reports from existing profiled artifacts.
+- The [CPU decision criteria](CPU_RUN_DECISION.md) record the resource budgets and paired comparisons for the local handoff before the next CICIoT2023 runs.
 
 ## Decisions
 

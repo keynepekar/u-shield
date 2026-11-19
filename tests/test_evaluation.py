@@ -14,6 +14,7 @@ from ushield.evaluation import (apply_rejection, binary_decisions, evaluate_pred
                                 select_attack_threshold, selective_metrics,
                                 sl_uncertainty_log_odds, truth_by_id)
 from ushield.evaluation.evaluate import check_metrics_file, metrics_document
+from ushield.evaluation.metrics import generalized_risk_area, rejection_costs
 from ushield.opinion import opinion_from_probability
 
 
@@ -71,6 +72,46 @@ class MetricTests(unittest.TestCase):
             risk_coverage_curve(truths, ["ABSTAIN"] * 4, [0, 0, 0, 0])
         with self.assertRaises(ValueError):
             risk_coverage_curve(truths, decisions, [0, 0, math.nan, 0])
+
+    def test_generalized_risk_area_uses_whole_ties_and_the_zero_origin(self):
+        truths = [0, 1, 0, 1]
+        decisions = ["BENIGN", "BENIGN", "ATTACK", "ATTACK"]
+        points = risk_coverage_curve(truths, decisions, [0.1, 0.5, 0.5, 0.9])
+        self.assertEqual([(point["accepted"], point["generalized_risk"]) for point in points],
+                         [(1, 0.0), (3, 0.5), (4, 0.5)])
+        self.assertEqual(generalized_risk_area(points), 0.25)
+        tied = risk_coverage_curve(truths, decisions, [0.5] * 4)
+        self.assertEqual([point["accepted"] for point in tied], [4])
+        self.assertEqual(generalized_risk_area(tied), 0.25)
+        reordered = (1, 2, 0, 3)
+        reordered_ties = risk_coverage_curve([truths[i] for i in reordered],
+                                             [decisions[i] for i in reordered], [0.5] * 4)
+        self.assertEqual(tied, reordered_ties)
+        with self.assertRaises(ValueError):
+            generalized_risk_area([])
+
+    def test_rejection_costs_capture_withheld_alerts_at_fixed_error_count(self):
+        labels = [0, 0, 1, 1]
+        baseline = selective_metrics(labels, ["BENIGN", "ATTACK", "ATTACK", "BENIGN"])
+        withheld = selective_metrics(labels, ["ABSTAIN", "ATTACK", "ABSTAIN", "BENIGN"])
+        costs = rejection_costs(withheld, baseline)
+        expected = {"generalized_risk": (2, 4, 0.5),
+                    "withheld_correct_alerts": (1, 1, 1.0),
+                    "accepted_misses": (1, 2, 0.5),
+                    "benign_false_alerts": (1, 2, 0.5),
+                    "benign_abstentions": (1, 2, 0.5)}
+        for name, values in expected.items():
+            self.assertEqual((costs[name]["count"], costs[name]["denominator"], costs[name]["rate"]),
+                             values)
+
+        all_withheld = rejection_costs(selective_metrics(labels, ["ABSTAIN"] * 4), baseline)
+        self.assertEqual(all_withheld["generalized_risk"]["rate"], 0.0)
+        self.assertEqual(all_withheld["withheld_correct_alerts"]["rate"], 1.0)
+
+        no_alerts = selective_metrics([0, 1], ["BENIGN", "BENIGN"])
+        undefined = rejection_costs(no_alerts, no_alerts)["withheld_correct_alerts"]
+        self.assertIsNone(undefined["rate"])
+        self.assertEqual(undefined["undefined_reason"], "baseline issued no correct alerts")
 
 
 class PolicyTests(unittest.TestCase):

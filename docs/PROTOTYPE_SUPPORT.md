@@ -107,11 +107,9 @@ python examples/compare_support.py artifacts/icmp-42-exact artifacts/icmp-42-min
    ICMP/SYN/UDP. Noter la RAM maximale et le temps global par processus
    avec le même outil de mesure. Pour le support, lire séparément
    `support_fit`, `support_validation` et `support_test`.
-4. Avant les nouveaux runs, fixer le gain minimal intéressant et le
-   recul toléré sur rappel, fausses alertes et abstentions bénignes. Un
-   point de départ à discuter est un scoring du support deux fois plus
-   rapide et au plus deux points de variation défavorable sur ces taux.
-   Consigner les valeurs par seed et sous-type ainsi que les comptes des
-   alertes correctes retenues. Le rejet peut déplacer des erreurs ou des
-   alertes correctes vers les abstentions. La provenance reste file-disjoint
-   exploratoire et l’indépendance des captures reste à vérifier.
+4. Utiliser les [critères fixés avant les runs](CPU_RUN_DECISION.md) pour
+   le budget, le gain CPU et les écarts de métriques. Le comparateur de
+   support donne aussi les comptes de rejet à seuils gelés. Produire le
+   rapport par politique depuis les mêmes répertoires avec
+   `python examples/compare_coverage.py <runs> --output <nouveau.json>`.
+   [Rapport de rejet](MATCHED_COVERAGE.md)

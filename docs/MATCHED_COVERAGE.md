@@ -6,6 +6,31 @@ This analysis reuses the three file-disjoint ICMP runs from the [pilot review](P
 
 Keep the calibrated score, attack threshold and binary verdict for each row fixed. Sweep the existing rejection scores as a descriptive analysis. Each distinct score enters as a complete tie group. For each target (25%, 50%, 75%, 90%), find the nearest accept count shared by both policies. Report it if it falls within five percentage points of the target, or leave the point unavailable. Targets and tolerance are reporting choices. Test cutoffs are used only to compute the retrospective comparison. The original validation-fitted policy metrics are preserved separately in the export.
 
+## Rejection costs and generalized risk
+
+`policy_diagnostics` gives each margin and support policy's validation-frozen
+operating point and the area under its descriptive generalized risk–coverage
+curve (AUGRC). Available matched points include the same cost counts. Each
+rate is exported with its numerator, denominator and reason when undefined.
+
+| Metric | Count | Denominator |
+| --- | --- | --- |
+| Generalized risk | Errors among accepted decisions | All test rows |
+| Correct alerts withheld | True-positive baseline alerts changed to abstentions | True-positive alerts before rejection |
+| Accepted misses | Attacks issued a benign verdict | All attacks |
+| Benign false alerts | Benign rows issued an attack verdict | All benign rows |
+| Benign abstentions | Benign rows withheld | All benign rows |
+
+At zero coverage, generalized risk is zero and selective risk is undefined.
+A policy can reduce both issued errors and useful alerts, so read AUGRC
+alongside end-to-end recall and withheld correct alerts. The area uses
+trapezoids from `(coverage=0, risk=0)` to full coverage, with one vertex per
+complete score tie. Interpolated values serve only to integrate the curve.
+Matched operating points still use attainable accept counts. The CSV from
+`python -m ushield.evaluation <run> --curves <new.csv>` includes
+`accepted_errors` and `generalized_risk` at every exported threshold.
+[Traub et al., NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/047c84ec50bd8ea29349b996fc64af4b-Abstract-Conference.html)
+
 ## Results on ICMP held out
 
 Logistic regression at exactly 50% coverage. Each policy issued 2,500 verdicts. Risk is the proportion of errors among those verdicts, and recall uses all 4,000 attacks.

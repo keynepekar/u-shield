@@ -156,7 +156,8 @@ def metrics_document(manifest, results):
 def write_curves(path, curves):
     with Path(path).open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=("model", "policy", "evaluation", "threshold",
-                                                    "accepted", "coverage", "selective_risk"))
+                                                    "accepted", "coverage", "selective_risk",
+                                                    "accepted_errors", "generalized_risk"))
         writer.writeheader()
         writer.writerows(curves)
 

@@ -13,6 +13,7 @@ from ushield.evaluation.evaluate import (
     partition_by_id,
     truth_by_id,
 )
+from ushield.evaluation.metrics import rejection_costs
 
 
 def read_run(directory):
@@ -64,6 +65,11 @@ def read_run(directory):
         "cpu_seconds": {phase: profile[phase]
                         for phase in ("support_fit", "support_validation", "support_test")},
         "metrics": {model: result["sl_support"] for model, result in results.items()},
+        "frozen_rejection_costs": {
+            model: {evaluation: rejection_costs(metrics, result["no_rejection"][evaluation])
+                    for evaluation, metrics in result["sl_support"].items()}
+            for model, result in results.items()
+        },
     }
     return paired, base, report
 

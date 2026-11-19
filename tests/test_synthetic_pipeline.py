@@ -122,7 +122,27 @@ class SyntheticPipelineTests(unittest.TestCase):
             self.assertIn("metrics.json: matches recomputation", evaluation.stdout)
             metrics = json.loads((first / "metrics.json").read_text(encoding="utf-8"))
             self.assertEqual(set(metrics["results"]["random_forest"]), set(policies))
-            self.assertTrue((Path(directory) / "curves.csv").read_text(encoding="utf-8"))
+            with (Path(directory) / "curves.csv").open(newline="", encoding="utf-8") as stream:
+                self.assertIn("generalized_risk", next(csv.DictReader(stream)))
+            report_path = Path(directory) / "coverage.json"
+            subprocess.run([sys.executable, str(script.with_name("compare_coverage.py")),
+                            str(first), "--output", str(report_path)],
+                           check=True, capture_output=True, text=True)
+            report, = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["frozen_policy_metrics"], metrics["results"])
+            self.assertEqual(len(report["policy_diagnostics"]), 8)
+            for item in report["policy_diagnostics"]:
+                model, policy, partition = item["model"], item["policy"], item["evaluation"]
+                base = metrics["results"][model]["no_rejection"][partition]["counts"]
+                actual = metrics["results"][model][policy][partition]["counts"]
+                costs = item["frozen_rejection_costs"]
+                self.assertEqual(costs["withheld_correct_alerts"]["count"],
+                                 base["detected_attacks"] - actual["detected_attacks"])
+                self.assertGreaterEqual(item["augrc"], 0)
+            matched = [point for point in report["matched_points"] if point["policies"]]
+            self.assertTrue(matched)
+            self.assertTrue(all("rejection_costs" in policy for point in matched
+                                for policy in point["policies"].values()))
             self.assertEqual((first / "metrics.json").read_bytes(),
                              (second / "metrics.json").read_bytes())
 

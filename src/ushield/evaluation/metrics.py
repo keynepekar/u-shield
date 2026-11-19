@@ -68,6 +68,33 @@ def selective_metrics(truths, decisions):
     return {"counts": counts, "rates": rates, "undefined": undefined}
 
 
+def rejection_costs(metrics, baseline_metrics):
+    """Summarize a policy whose only change to paired binary decisions is abstention."""
+    counts, baseline = metrics["counts"], baseline_metrics["counts"]
+    correct_alerts = baseline["detected_attacks"]
+    withheld = correct_alerts - counts["detected_attacks"]
+    if (baseline["abstained"] or withheld < 0 or
+            any(counts[key] != baseline[key] for key in ("total", "benign", "attacks"))):
+        raise ValueError("rejection costs require paired predictions and a binary baseline")
+
+    def fraction(count, denominator, reason=None):
+        return {"count": count, "denominator": denominator,
+                "rate": count / denominator if denominator else None,
+                "undefined_reason": None if denominator else reason}
+
+    return {
+        "generalized_risk": fraction(counts["accepted_errors"], counts["total"]),
+        "withheld_correct_alerts": fraction(withheld, correct_alerts,
+                                            "baseline issued no correct alerts"),
+        "accepted_misses": fraction(counts["missed_attacks"], counts["attacks"],
+                                     "no attack records"),
+        "benign_false_alerts": fraction(counts["false_alerts"], counts["benign"],
+                                        "no benign records"),
+        "benign_abstentions": fraction(counts["benign_abstentions"], counts["benign"],
+                                       "no benign records"),
+    }
+
+
 def risk_coverage_curve(truths, decisions, rejection_scores):
     """Descriptive risk-coverage points from frozen binary decisions.
 
@@ -88,6 +115,21 @@ def risk_coverage_curve(truths, decisions, rejection_scores):
         errors += error
         if index + 1 == len(ordered) or ordered[index + 1][0] != score:
             points.append({"threshold": score, "accepted": accepted,
+                           "accepted_errors": errors,
                            "coverage": accepted / len(ordered),
+                           "generalized_risk": errors / len(ordered),
                            "selective_risk": errors / accepted})
     return points
+
+
+def generalized_risk_area(points):
+    """Integrate whole-tie curve points by trapezoids from (0, 0) to full coverage."""
+    if not points:
+        raise ValueError("generalized risk area requires risk-coverage points")
+    total = points[-1]["accepted"]
+    previous_accepted = previous_errors = twice_scaled_area = 0
+    for point in points:
+        accepted, errors = point["accepted"], point["accepted_errors"]
+        twice_scaled_area += (accepted - previous_accepted) * (errors + previous_errors)
+        previous_accepted, previous_errors = accepted, errors
+    return twice_scaled_area / (2 * total ** 2)
