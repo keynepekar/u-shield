@@ -171,6 +171,37 @@ class SyntheticPipelineTests(unittest.TestCase):
             self.assertEqual((first / "metrics.json").read_bytes(),
                              (second / "metrics.json").read_bytes())
 
+            diagnostics = Path(directory) / "score-diagnostics.json"
+            command = [sys.executable, str(script.with_name("score_diagnostics.py")),
+                       str(first), "--output", str(diagnostics)]
+            subprocess.run(command, check=True, capture_output=True, text=True)
+            report, = json.loads(diagnostics.read_text(encoding="utf-8"))
+            self.assertEqual(report["data_mode"], "synthetic_smoke_test")
+            scores = report["scores_before_abstention"]
+            self.assertEqual(len(scores), 12)
+            self.assertTrue(all(item["records"] == (29 if item["evaluation"] == "ood" else 9)
+                                for item in scores))
+            rf_ood = next(item for item in scores if item["model"] == "random_forest"
+                          and item["evaluation"] == "ood" and item["score"] == "sl_support")
+            rows_rf_ood = [row for row in rows if row["model"] == "random_forest"
+                           and row["evaluation"] == "ood" and row["policy"] == "sl_support"]
+            expected_brier = sum((float(row["projected_probability"]) - int(row["truth"])) ** 2
+                                 for row in rows_rf_ood) / len(rows_rf_ood)
+            self.assertAlmostEqual(rf_ood["brier"], expected_brier)
+
+            prediction_path = first / "predictions.csv"
+            corrupt = next(row for row in rows if row["policy"] == "sl_support")
+            corrupt["projected_probability"] = 2.0
+            with prediction_path.open("w", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+                writer.writeheader()
+                writer.writerows(rows)
+            diagnostics.unlink()
+            invalid = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(invalid.returncode, 0)
+            self.assertIn("projected probability does not match", invalid.stderr)
+            self.assertFalse(diagnostics.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

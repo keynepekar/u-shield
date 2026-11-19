@@ -41,6 +41,9 @@ Lister membre, taille, CRC, schéma, label et justification, puis calculer SHA-2
 
 La comparaison à couverture égale est [documentée sur 16 CSV](MATCHED_COVERAGE.md) pour ICMP, SYN et UDP avec les seeds 42–44. Étendre le rapport à la série B1 lorsqu’elle est complète. Conserver les points indisponibles dus aux ex æquo et les résultats où l’abstention retient des alertes correctes.
 
+Les [pistes de recherche](RESEARCH_IDEAS.md) documentent le diagnostic des scores
+avant rejet, le coût des alertes retenues et les contrôles de généralisation.
+
 Comparer forêt et logistique, chacune sans rejet, avec rejet par marge et avec rejet par support. Conserver la distance directe et l’évidence fixe comme contrôles du mécanisme. Réutiliser exactement les mêmes prédictions, exemples et partitions par comparaison. Baser les points de fonctionnement sur les seuils gelés en validation ID. Afficher côte à côte couverture, risque sur les verdicts rendus, rappel sur toutes les attaques, fausses alertes sur tous les bénins et abstentions par classe. Dans les courbes descriptives, traiter ensemble les scores égaux. Une courbe observée sur test ne sert pas à sélectionner un seuil. Si deux politiques atteignent des couvertures différentes, afficher les deux et signaler le domaine comparable. Reporter les plages par seed et par sous-type avant toute moyenne.
 
 **Livrable** — tableau avec dénominateurs, courbes et script reproductible depuis des artefacts existants. Vérifier les cas sans verdict et distinguer abstention et faux négatif dans les comptes. [Geifman et El-Yaniv, NeurIPS 2017](https://arxiv.org/abs/1705.08500)

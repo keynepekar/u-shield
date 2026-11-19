@@ -116,11 +116,13 @@ def sample_csv(path, *, source, label, subtype, size, seed, expected_schema=None
             if len(cells) != len(names):
                 raise ValueError(f"wrong column count at {source}:{line}")
             total += 1
-            rank = hashlib.sha256(f"{seed}:{digest}:{line}".encode()).digest()
+            digest_rank = hashlib.sha256(f"{seed}:{digest}:{line}".encode()).digest()
+            # Unsigned big-endian integers preserve the order of fixed-width digest bytes.
+            priority = -int.from_bytes(digest_rank, "big")
             if len(kept) < size:
-                heapq.heappush(kept, (_negate(rank), line, cells))
-            elif rank < _negate(kept[0][0]):
-                heapq.heapreplace(kept, (_negate(rank), line, cells))
+                heapq.heappush(kept, (priority, line, cells))
+            elif priority > kept[0][0]:
+                heapq.heapreplace(kept, (priority, line, cells))
     records = []
     for _, line, cells in sorted(kept, key=lambda item: item[1]):
         try:
@@ -133,10 +135,6 @@ def sample_csv(path, *, source, label, subtype, size, seed, expected_schema=None
                      "rows_total": total, "rows_sampled": len(records),
                      "sampling": {"method": "smallest SHA-256(seed:file_sha:line) ranks",
                                   "seed": seed, "requested": size}}
-
-
-def _negate(rank):
-    return bytes(255 - b for b in rank)
 
 
 def model_inputs(records):
