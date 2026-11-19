@@ -26,19 +26,39 @@ svg {display:block;width:100%;height:clamp(160px,31vh,270px);margin:5px auto}
 .metrics span {display:flex;gap:8px;align-items:baseline} .metrics b {font-size:18px}
 footer {margin:9px 0;color:#486358;font-size:14px}
 .public-demo {min-height:100vh;display:flex;flex-direction:column}
-.public-demo main {margin:auto;padding:24px 0}
-.public-demo h1 {text-align:center;margin:0 0 24px}
+.public-demo main {margin:auto;padding:20px 0}
+.public-demo h1,.public-demo .intro,.public-demo footer {text-align:center}
+.public-demo h1 {margin:0 0 4px}
+.public-demo .intro {margin-bottom:18px}
+.presenter {display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 16px}
+.presenter button {border:1px solid #829d8e;border-radius:8px;background:#fff;color:#19342a;
+                    font:inherit;font-weight:650;padding:6px 10px;cursor:pointer}
+.presenter button[aria-pressed="true"] {background:#19342a;color:#fff;border-color:#19342a}
+.presenter button:focus-visible {outline:3px solid #176e8b;outline-offset:2px}
+.presenter kbd {margin-left:3px;font-size:12px}
+.presenter[hidden],.card[hidden] {display:none}
+.cards[data-layout="single"] {grid-template-columns:minmax(0,620px);justify-content:center}
+.cards[data-layout="compare"] {grid-template-columns:repeat(2,minmax(0,515px));justify-content:center}
 @media(max-width:950px) {.cards {grid-template-columns:1fr}}
+@media(max-width:660px) {.cards[data-layout="compare"] {grid-template-columns:minmax(0,515px)}}
 </style>
 <body class="public-demo">
 <main>
-  
+
   <h1>Three verdicts on CICIoT2023</h1>
-  
+  <p class="intro">Offline replay · Three selected records · Random forest with SL support rejection</p>
+
+  <nav class="presenter" aria-label="Replay views" hidden>
+    <button type="button" data-view="all" aria-keyshortcuts="0" aria-pressed="true">Overview <kbd>0</kbd></button>
+    <button type="button" data-view="benign" aria-keyshortcuts="1" aria-pressed="false">Benign <kbd>1</kbd></button>
+    <button type="button" data-view="attack" aria-keyshortcuts="2" aria-pressed="false">SYN <kbd>2</kbd></button>
+    <button type="button" data-view="abstain" aria-keyshortcuts="3" aria-pressed="false">ICMP <kbd>3</kbd></button>
+    <button type="button" data-view="compare" aria-keyshortcuts="4" aria-pressed="false">Compare SYN and ICMP <kbd>4</kbd></button>
+  </nav>
   <div class="cards">
     <section class="card benign">
       <header><div><h2>Benign</h2><p>Normal traffic (ID test)</p></div><span class="badge">BENIGN</span></header>
-      
+
     <svg viewBox="0 0 420 305" role="img" aria-label="Subjective Logic opinion triangle">
       <polygon points="355,276 65,276 210,24.852632902512795" fill="#eef7f1" stroke="#829d8e" stroke-width="2"/>
       <polyline points="137.50,276.00 246.25,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="210.00,276.00 282.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,276.00 318.75,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,276.00 173.75,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="210.00,276.00 137.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="137.50,276.00 101.25,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="318.75,213.21 101.25,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,150.43 137.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="246.25,87.64 173.75,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="65.22,276.00 210.11,25.04" fill="none" stroke="#14694d" stroke-width="1.8" stroke-dasharray="5 5" /><polyline points="135.74,276.00 100.37,214.74" fill="none" stroke="#176e8b" stroke-width="1.8" stroke-dasharray="5 5" /><polyline points="319.74,214.93 100.26,214.93" fill="none" stroke="#ab431d" stroke-width="1.8" stroke-dasharray="5 5" />
@@ -55,7 +75,7 @@ footer {margin:9px 0;color:#486358;font-size:14px}
     </section>
     <section class="card attack">
       <header><div><h2>SYN flood</h2><p>Known subtype (ID test)</p></div><span class="badge">ATTACK</span></header>
-      
+
     <svg viewBox="0 0 420 305" role="img" aria-label="Subjective Logic opinion triangle">
       <polygon points="355,276 65,276 210,24.852632902512795" fill="#eef7f1" stroke="#829d8e" stroke-width="2"/>
       <polyline points="137.50,276.00 246.25,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="210.00,276.00 282.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,276.00 318.75,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,276.00 173.75,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="210.00,276.00 137.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="137.50,276.00 101.25,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="318.75,213.21 101.25,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,150.43 137.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="246.25,87.64 173.75,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="305.93,276.00 330.46,233.50" fill="none" stroke="#14694d" stroke-width="1.8" stroke-dasharray="5 5" /><polyline points="354.89,276.00 209.94,24.95" fill="none" stroke="#176e8b" stroke-width="1.8" stroke-dasharray="5 5" /><polyline points="330.52,233.60 89.48,233.60" fill="none" stroke="#ab431d" stroke-width="1.8" stroke-dasharray="5 5" />
@@ -72,7 +92,7 @@ footer {margin:9px 0;color:#486358;font-size:14px}
     </section>
     <section class="card abstain">
       <header><div><h2>ICMP flood</h2><p>Held-out subtype (OOD test)</p></div><span class="badge">ABSTAIN</span></header>
-      
+
     <svg viewBox="0 0 420 305" role="img" aria-label="Subjective Logic opinion triangle">
       <polygon points="355,276 65,276 210,24.852632902512795" fill="#eef7f1" stroke="#829d8e" stroke-width="2"/>
       <polyline points="137.50,276.00 246.25,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="210.00,276.00 282.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,276.00 318.75,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,276.00 173.75,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="210.00,276.00 137.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="137.50,276.00 101.25,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="318.75,213.21 101.25,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,150.43 137.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="246.25,87.64 173.75,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="66.49,276.00 210.75,26.15" fill="none" stroke="#14694d" stroke-width="1.8" stroke-dasharray="5 5" /><polyline points="355.00,276.00 210.00,24.85" fill="none" stroke="#176e8b" stroke-width="1.8" stroke-dasharray="5 5" /><polyline points="210.75,26.15 209.25,26.15" fill="none" stroke="#ab431d" stroke-width="1.8" stroke-dasharray="5 5" />
@@ -87,5 +107,44 @@ footer {margin:9px 0;color:#486358;font-size:14px}
       <div class="metrics"><span>Forest attack score <b>99.89%</b></span>
       <span>SL projection <b>50.26%</b></span></div>
     </section></div>
-  
-</main></body></html>
+  <footer>ICMP held out · 16 CSV files · seed 42. The forest score informs the binary verdict. Low support can withhold it.</footer>
+</main>
+<script>
+  const views = {
+    all: ['benign', 'attack', 'abstain'],
+    benign: ['benign'],
+    attack: ['attack'],
+    abstain: ['abstain'],
+    compare: ['attack', 'abstain'],
+  };
+  const presenter = document.querySelector('.presenter');
+  const gallery = document.querySelector('.cards');
+  const buttons = Array.from(presenter.querySelectorAll('button'));
+  const cards = Array.from(gallery.querySelectorAll('.card'));
+
+  function show(view) {
+    const visible = views[view];
+    gallery.dataset.layout = visible.length === 1 ? 'single' : view;
+    for (const card of cards) {
+      card.hidden = !visible.some(verdict => card.classList.contains(verdict));
+    }
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.view === view));
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => show(button.dataset.view));
+  }
+  document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
+    const key = /^Digit[0-4]$/.test(event.code) ? event.code.slice(-1) : event.key;
+    const button = buttons.find(control => control.getAttribute('aria-keyshortcuts') === key);
+    if (button) {
+      event.preventDefault();
+      button.focus({preventScroll: true});
+      show(button.dataset.view);
+    }
+  });
+  presenter.hidden = false;
+</script></body></html>
