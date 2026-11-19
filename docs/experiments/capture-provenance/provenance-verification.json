@@ -1,0 +1,70 @@
+{
+  "archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+  "archive_csv_count": 309,
+  "rows": 68,
+  "subtype_evidence_counts": {
+    "Benign_Final": {
+      "third_party_repository_path": 4
+    },
+    "DDoS-ICMP_Flood": {
+      "third_party_repository_path": 14,
+      "third_party_index_only": 13
+    },
+    "DDoS-SYN_Flood": {
+      "third_party_repository_path": 16
+    },
+    "DDoS-UDP_Flood": {
+      "third_party_repository_path": 2,
+      "third_party_index_only": 19
+    }
+  },
+  "schemas": [
+    {
+      "count": 68,
+      "columns": [
+        "Header_Length",
+        "Protocol Type",
+        "Time_To_Live",
+        "Rate",
+        "fin_flag_number",
+        "syn_flag_number",
+        "rst_flag_number",
+        "psh_flag_number",
+        "ack_flag_number",
+        "ece_flag_number",
+        "cwr_flag_number",
+        "ack_count",
+        "syn_count",
+        "fin_count",
+        "rst_count",
+        "HTTP",
+        "HTTPS",
+        "DNS",
+        "Telnet",
+        "SMTP",
+        "SSH",
+        "IRC",
+        "TCP",
+        "UDP",
+        "DHCP",
+        "ARP",
+        "ICMP",
+        "IGMP",
+        "IPv",
+        "LLC",
+        "Tot sum",
+        "Min",
+        "Max",
+        "AVG",
+        "Std",
+        "Tot size",
+        "IAT",
+        "Number",
+        "Variance"
+      ]
+    }
+  ],
+  "members_sha256_verified": 68,
+  "derived_pairs_verified": 0,
+  "capture_sessions_verified": 0
+}

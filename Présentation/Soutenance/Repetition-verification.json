@@ -1,0 +1,50 @@
+{
+  "matched_public_replay_rows": 3,
+  "replay_manifest_sha256": "8dfad0345137fa3820d070edfce99c39f17f749a24a7744986f6ee550dcc5765",
+  "replay_sample_csv_sha256": "e253c17c6a5c4d41f5506a468e0cfb80c6a19d044e0cebcdcfe927c5b86e77db",
+  "replay_html_sha256": "12468e4d51edd95388b920b6d624e72e15d0964c87164fcd294b3900501374fc",
+  "replay_reference_split_sha256": "918974fc4bd885a0cfe0d1b2cac8290aa523542b9b059bd4004079cdec89ae24",
+  "slide_1_metrics_sha256": "2f80e4e16d348ed5d8b1238ac5e5cd78c5905f149950fe51d8124e5f8c98c7d9",
+  "slide_1_verified_policies": [
+    "no_rejection",
+    "margin",
+    "sl_support"
+  ],
+  "slide_2_figure_sha256": "b03b27faca393fdd050d0c19b16c8e83567f53efa1dbb90676e37b245ef8996a",
+  "slide_pptx_sha256": "174bd0534861083af80a9be5e502a67bf0c7f68f5803d8e8a3972dbb73412773",
+  "edge_replay_start_and_screenshot_seconds": 0.8704434,
+  "synthetic_recompute_seconds": 2.6036485,
+  "synthetic_recompute_predictions": 380,
+  "presenter_replay": {
+    "html_sha256": "3bab5d8024997fa4873e8388ebfc94b5ee5f73cb73d6e6f192ae03e9bbcc1cb3",
+    "overview_png_sha256": "f58581663108c4027fa6cb4cf162862b994c40ec96eb22612c9490483848e0ef",
+    "browser": "Chromium 156.0.8078.79",
+    "browser_input": "HTML loaded in an offline browser context",
+    "viewports_px": [
+      [
+        1366,
+        768
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "keyboard_verified": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "AZERTY number row"
+    ],
+    "offline_http_requests": 0,
+    "javascript_disabled_visible_cards": 3,
+    "udp_view_uses_slide_1_counts": true
+  }
+}

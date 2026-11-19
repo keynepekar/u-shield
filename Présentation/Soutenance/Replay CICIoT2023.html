@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U-SHIELD · Subjective Logic replay</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#edf4ef;color:#19342a;font:16px/1.4 system-ui,sans-serif}
+main {width:min(1260px,96%);margin:18px auto}
+h1 {font-size:clamp(25px,4vw,43px);letter-spacing:-.045em;margin:1px 0}
+h2 {font-size:26px;margin:0} p {margin:2px 0}
+.kicker {font-size:13px;font-weight:750;letter-spacing:.12em;color:#46675a}
+.intro {margin:0 0 12px;color:#486358}
+.cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card {background:#fff;border:1px solid #cadbd0;border-radius:18px;padding:14px 20px}
+header,.meter-label,.metrics {display:flex;align-items:center;justify-content:space-between;gap:10px}
+header p {color:#486358} .badge {font-weight:800;border-radius:20px;padding:5px 11px;background:#dcefe2}
+.benign .badge {background:#deeff5;color:#18576a}
+.abstain .badge {background:#f9e6d8;color:#873714}
+svg {display:block;width:100%;height:clamp(160px,31vh,270px);margin:5px auto}
+.meters {display:grid;gap:8px}
+.meter-label {font-size:15px} .meter-label b,.meter-label strong {color:var(--color)}
+.track {height:6px;background:#dce8e0;border-radius:10px;position:relative;margin:3px 5px}
+.fill {height:100%;width:var(--value);background:var(--color);border-radius:10px}
+.dot {position:absolute;top:50%;left:var(--value);transform:translate(-50%,-50%);width:13px;height:13px;background:var(--color);border:2px solid white;border-radius:50%}
+.metrics {border-top:1px solid #dce8e0;margin-top:13px;padding-top:8px;display:grid;gap:4px}
+.metrics span {display:flex;gap:8px;align-items:baseline} .metrics b {font-size:18px}
+footer {margin:9px 0;color:#486358;font-size:14px}
+.public-demo {min-height:100vh;display:flex;flex-direction:column}
+.public-demo main {margin:auto;padding:20px 0}
+.public-demo h1,.public-demo .intro,.public-demo footer {text-align:center}
+.public-demo h1 {margin:0 0 4px}
+.public-demo .intro {margin-bottom:18px}
+.presenter {display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 16px}
+.presenter button {border:1px solid #829d8e;border-radius:8px;background:#fff;color:#19342a;
+                    font:inherit;font-weight:650;padding:6px 10px;cursor:pointer}
+.presenter button[aria-pressed="true"] {background:#19342a;color:#fff;border-color:#19342a}
+.presenter button:focus-visible {outline:3px solid #176e8b;outline-offset:2px}
+.presenter kbd {margin-left:3px;font-size:12px}
+[hidden] {display:none!important}
+.cards[data-layout="single"] {grid-template-columns:minmax(0,620px);justify-content:center}
+.cards[data-layout="compare"] {grid-template-columns:repeat(2,minmax(0,515px));justify-content:center}
+.result {max-width:930px;margin:auto;background:#fff;border:1px solid #cadbd0;
+          border-radius:18px;padding:clamp(12px,3vw,30px)}
+.result table {width:100%;border-collapse:collapse;margin:12px 0}
+.result caption {text-align:left;color:#486358;padding:9px 0}
+.result th,.result td {padding:clamp(5px,1vw,14px);border-bottom:1px solid #cadbd0}
+.result th {text-align:left} .result td {text-align:right;font-variant-numeric:tabular-nums}
+.result thead {background:#e4f1e8}
+.result-note {color:#486358;font-size:14px}
+@media(max-width:950px) {.cards {grid-template-columns:1fr}}
+@media(max-width:660px) {.cards[data-layout="compare"] {grid-template-columns:minmax(0,515px)}}
+</style>
+<body class="public-demo">
+<main>
+
+  <h1>U-SHIELD on CICIoT2023</h1>
+  <p class="intro">Offline replay · Three selected records · Random forest with SL support rejection</p>
+
+  <nav class="presenter" aria-label="Replay views" hidden>
+    <button type="button" data-view="all" aria-keyshortcuts="0" aria-pressed="true">Overview <kbd>0</kbd></button>
+    <button type="button" data-view="benign" aria-keyshortcuts="1" aria-pressed="false">Benign <kbd>1</kbd></button>
+    <button type="button" data-view="attack" aria-keyshortcuts="2" aria-pressed="false">SYN <kbd>2</kbd></button>
+    <button type="button" data-view="abstain" aria-keyshortcuts="3" aria-pressed="false">ICMP <kbd>3</kbd></button>
+    <button type="button" data-view="compare" aria-keyshortcuts="4" aria-pressed="false">Compare SYN and ICMP <kbd>4</kbd></button>
+    <button type="button" data-view="udp" aria-keyshortcuts="5" aria-pressed="false">UDP result <kbd>5</kbd></button>
+  </nav>
+  <div class="cards">
+    <section class="card benign">
+      <header><div><h2>Benign</h2><p>Normal traffic (ID test)</p></div><span class="badge">BENIGN</span></header>
+
+    <svg viewBox="0 0 420 305" role="img" aria-label="Subjective Logic opinion triangle">
+      <polygon points="355,276 65,276 210,24.852632902512795" fill="#eef7f1" stroke="#829d8e" stroke-width="2"/>
+      <polyline points="137.50,276.00 246.25,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="210.00,276.00 282.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,276.00 318.75,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,276.00 173.75,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="210.00,276.00 137.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="137.50,276.00 101.25,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="318.75,213.21 101.25,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,150.43 137.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="246.25,87.64 173.75,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="65.22,276.00 210.11,25.04" fill="none" stroke="#14694d" stroke-width="1.8" stroke-dasharray="5 5" /><polyline points="135.74,276.00 100.37,214.74" fill="none" stroke="#176e8b" stroke-width="1.8" stroke-dasharray="5 5" /><polyline points="319.74,214.93 100.26,214.93" fill="none" stroke="#ab431d" stroke-width="1.8" stroke-dasharray="5 5" />
+      <circle cx="100.48" cy="214.93" r="7" fill="#15362b" stroke="white" stroke-width="2"/>
+      <g font-size="17" font-weight="700" text-anchor="middle">
+        <text x="210" y="17" fill="#ab431d">u = 1</text>
+        <text x="65" y="299" fill="#176e8b">d = 1</text>
+        <text x="355" y="299" fill="#14694d">b = 1</text>
+      </g>
+    </svg>
+      <div class="meters"><div class="meter" style="--color:#14694d;--value:0.07602%"><div class="meter-label"><span><b>b</b> Belief in attack</span><strong>0.08%</strong></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div><div class="meter" style="--color:#176e8b;--value:75.60635%"><div class="meter-label"><span><b>d</b> Belief in benign</span><strong>75.61%</strong></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div><div class="meter" style="--color:#ab431d;--value:24.31763%"><div class="meter-label"><span><b>u</b> Uncertainty</span><strong>24.32%</strong></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div></div>
+      <div class="metrics"><span>Forest attack score <b>0.10%</b></span>
+      <span>SL projection <b>12.23%</b></span></div>
+    </section>
+    <section class="card attack">
+      <header><div><h2>SYN flood</h2><p>Known subtype (ID test)</p></div><span class="badge">ATTACK</span></header>
+
+    <svg viewBox="0 0 420 305" role="img" aria-label="Subjective Logic opinion triangle">
+      <polygon points="355,276 65,276 210,24.852632902512795" fill="#eef7f1" stroke="#829d8e" stroke-width="2"/>
+      <polyline points="137.50,276.00 246.25,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="210.00,276.00 282.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,276.00 318.75,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,276.00 173.75,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="210.00,276.00 137.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="137.50,276.00 101.25,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="318.75,213.21 101.25,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,150.43 137.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="246.25,87.64 173.75,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="305.93,276.00 330.46,233.50" fill="none" stroke="#14694d" stroke-width="1.8" stroke-dasharray="5 5" /><polyline points="354.89,276.00 209.94,24.95" fill="none" stroke="#176e8b" stroke-width="1.8" stroke-dasharray="5 5" /><polyline points="330.52,233.60 89.48,233.60" fill="none" stroke="#ab431d" stroke-width="1.8" stroke-dasharray="5 5" />
+      <circle cx="330.41" cy="233.60" r="7" fill="#15362b" stroke="white" stroke-width="2"/>
+      <g font-size="17" font-weight="700" text-anchor="middle">
+        <text x="210" y="17" fill="#ab431d">u = 1</text>
+        <text x="65" y="299" fill="#176e8b">d = 1</text>
+        <text x="355" y="299" fill="#14694d">b = 1</text>
+      </g>
+    </svg>
+      <div class="meters"><div class="meter" style="--color:#14694d;--value:83.07797%"><div class="meter-label"><span><b>b</b> Belief in attack</span><strong>83.08%</strong></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div><div class="meter" style="--color:#176e8b;--value:0.03800%"><div class="meter-label"><span><b>d</b> Belief in benign</span><strong>0.04%</strong></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div><div class="meter" style="--color:#ab431d;--value:16.88403%"><div class="meter-label"><span><b>u</b> Uncertainty</span><strong>16.88%</strong></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div></div>
+      <div class="metrics"><span>Forest attack score <b>99.95%</b></span>
+      <span>SL projection <b>91.52%</b></span></div>
+    </section>
+    <section class="card abstain">
+      <header><div><h2>ICMP flood</h2><p>Held-out subtype (OOD test)</p></div><span class="badge">ABSTAIN</span></header>
+
+    <svg viewBox="0 0 420 305" role="img" aria-label="Subjective Logic opinion triangle">
+      <polygon points="355,276 65,276 210,24.852632902512795" fill="#eef7f1" stroke="#829d8e" stroke-width="2"/>
+      <polyline points="137.50,276.00 246.25,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="210.00,276.00 282.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,276.00 318.75,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,276.00 173.75,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="210.00,276.00 137.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="137.50,276.00 101.25,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="318.75,213.21 101.25,213.21" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="282.50,150.43 137.50,150.43" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="246.25,87.64 173.75,87.64" fill="none" stroke="#dbe8e1" stroke-width="1.8" stroke-dasharray="0" /><polyline points="66.49,276.00 210.75,26.15" fill="none" stroke="#14694d" stroke-width="1.8" stroke-dasharray="5 5" /><polyline points="355.00,276.00 210.00,24.85" fill="none" stroke="#176e8b" stroke-width="1.8" stroke-dasharray="5 5" /><polyline points="210.75,26.15 209.25,26.15" fill="none" stroke="#ab431d" stroke-width="1.8" stroke-dasharray="5 5" />
+      <circle cx="210.75" cy="26.15" r="7" fill="#15362b" stroke="white" stroke-width="2"/>
+      <g font-size="17" font-weight="700" text-anchor="middle">
+        <text x="210" y="17" fill="#ab431d">u = 1</text>
+        <text x="65" y="299" fill="#176e8b">d = 1</text>
+        <text x="355" y="299" fill="#14694d">b = 1</text>
+      </g>
+    </svg>
+      <div class="meters"><div class="meter" style="--color:#14694d;--value:0.51530%"><div class="meter-label"><span><b>b</b> Belief in attack</span><strong>0.52%</strong></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div><div class="meter" style="--color:#176e8b;--value:0.00057%"><div class="meter-label"><span><b>d</b> Belief in benign</span><strong>0.00%</strong></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div><div class="meter" style="--color:#ab431d;--value:99.48414%"><div class="meter-label"><span><b>u</b> Uncertainty</span><strong>99.48%</strong></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div></div>
+      <div class="metrics"><span>Forest attack score <b>99.89%</b></span>
+      <span>SL projection <b>50.26%</b></span></div>
+    </section></div>
+
+  <section class="result" aria-labelledby="udp-title" hidden>
+    <h2 id="udp-title">Most correct alerts were withheld on held-out UDP</h2>
+    <p>Exploratory CICIoT2023 run · 68 CSV files · seed 42 · 136,000 sampled records</p>
+    <table>
+      <caption>Random forest on the same 43,999 test rows across policies</caption>
+      <thead><tr><th scope="col">Policy</th><th scope="col">UDP alerts / 42,000</th>
+        <th scope="col">Benign abstentions / 1,999</th><th scope="col">Coverage</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Forest alone</th><td>41,997</td><td>0</td><td>100.00%</td></tr>
+        <tr><th scope="row">Margin rejection</th><td>9</td><td>0</td><td>4.57%</td></tr>
+        <tr><th scope="row">SL support rejection</th><td>13</td><td>604</td><td>3.20%</td></tr>
+      </tbody>
+    </table>
+    <p class="result-note">Labels come from dataset folders. Capture independence remains unverified.</p>
+  </section>
+  <footer>ICMP held out · 16 CSV files · seed 42. The forest score informs the binary verdict. Low support can withhold it.</footer>
+</main>
+<script>
+  const views = {
+    all: ['benign', 'attack', 'abstain'],
+    benign: ['benign'],
+    attack: ['attack'],
+    abstain: ['abstain'],
+    compare: ['attack', 'abstain'],
+    udp: [],
+  };
+  const presenter = document.querySelector('.presenter');
+  const gallery = document.querySelector('.cards');
+  const result = document.querySelector('.result');
+  const replayContext = document.querySelectorAll('.intro, footer');
+  const buttons = Array.from(presenter.querySelectorAll('button'));
+  const cards = Array.from(gallery.querySelectorAll('.card'));
+
+  function show(view) {
+    const visible = views[view];
+    const showResult = view === 'udp';
+    gallery.hidden = showResult;
+    result.hidden = !showResult;
+    for (const element of replayContext) {
+      element.hidden = showResult;
+    }
+    gallery.dataset.layout = visible.length === 1 ? 'single' : view;
+    for (const card of cards) {
+      card.hidden = !visible.some(verdict => card.classList.contains(verdict));
+    }
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.view === view));
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => show(button.dataset.view));
+  }
+  document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
+    const key = /^Digit[0-5]$/.test(event.code) ? event.code.slice(-1) : event.key;
+    const button = buttons.find(control => control.getAttribute('aria-keyshortcuts') === key);
+    if (button) {
+      event.preventDefault();
+      button.focus({preventScroll: true});
+      show(button.dataset.view);
+    }
+  });
+  presenter.hidden = false;
+</script></body></html>
