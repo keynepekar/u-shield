@@ -12,13 +12,15 @@ import math
 import platform
 import subprocess
 from pathlib import Path
+from time import process_time
 
 import sklearn
+from threadpoolctl import threadpool_limits
 
 from ushield.opinion import opinion_from_probability
 from ushield.support import NeighborSupport
 
-from .baselines import MODELS, attack_probabilities, baseline_settings, fit_calibrated
+from .baselines import HISTOGRAM_MODEL, MODELS, attack_probabilities, baseline_settings, fit_calibrated
 from .evaluate import (evaluate_predictions, evaluation_ids, metrics_document, partition_by_id,
                        truth_by_id)
 from .policies import (ATTACK_THRESHOLD_RULE, POLICIES, TIE_RULE, apply_rejection,
@@ -71,8 +73,16 @@ def _git(*arguments):
         return None
 
 
+def experiment_options(parser):
+    parser.add_argument("--hist-gradient-boosting", action="store_true",
+                        help="add a fixed CPU histogram gradient boosting baseline")
+    parser.add_argument("--profile", action="store_true",
+                        help="write single-thread process CPU times to profile.json")
+
+
+@threadpool_limits.wrap(limits=1)
 def run_policies(splits, split_manifest, *, seed, output, data_mode, description,
-                 extra_manifest=None, log=None):
+                 extra_manifest=None, log=None, hist_gradient_boosting=False, profile=False):
     """Write split_manifest, manifest, predictions and metrics to a new ``output``.
 
     ``splits`` maps the five partitions to rows ``{"id", "x", "y", "subtype"}``.
@@ -83,11 +93,16 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
     if output.exists():
         raise FileExistsError("output already exists; choose a new directory")
     log = log or (lambda message: None)
+    model_names = (*MODELS, HISTOGRAM_MODEL) if hist_gradient_boosting else MODELS
+    timings = {"clock": "process_cpu_seconds", "native_thread_limit": 1, "models": {}}
     xs = {name: [r["x"] for r in rows] for name, rows in splits.items()}
     ys = {name: [r["y"] for r in rows] for name, rows in splits.items()}
 
     # Fit on train, calibrate on calibration, freeze every threshold on validation.
+    start = process_time()
     support = NeighborSupport(neighbors=SUPPORT_NEIGHBORS).fit(xs["train"])
+    timings["support_fit"] = process_time() - start
+    start = process_time()
     support.calibrate_scale(xs["validation"], quantile=SUPPORT_SCALE_QUANTILE)
 
     def support_features(rows):
@@ -95,11 +110,15 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
         return distances, [math.exp(-d / support.distance_scale) for d in distances]
 
     validation_distances, _ = support_features(xs["validation"])
+    timings["support_validation"] = process_time() - start
     log(f"support fitted on {len(xs['train'])} train rows; scale {support.distance_scale:.6g}")
     models, frozen = {}, {}
-    for name in MODELS:
+    for name in model_names:
+        start = process_time()
         models[name] = fit_calibrated(name, xs["train"], ys["train"], xs["calibration"],
                                       ys["calibration"], seed=seed)
+        timings["models"][name] = {"fit_and_calibration": process_time() - start}
+        start = process_time()
         probabilities = attack_probabilities(models[name], xs["validation"])
         operating = select_attack_threshold(probabilities, ys["validation"])
         threshold = operating["attack_threshold"]
@@ -110,6 +129,7 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
                                  support.distance_scale), TARGET_COVERAGE)
         frozen[name] = {"attack_threshold": threshold, "operating_point": operating,
                         "policies": policies}
+        timings["models"][name]["validation"] = process_time() - start
         log(f"{name}: fitted, calibrated and frozen on validation")
     frozen_bytes = json.dumps(frozen, sort_keys=True, allow_nan=False).encode("utf-8")
 
@@ -117,13 +137,18 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
     partition_of = {row["id"]: name for name, rows in splits.items() for row in rows}
     benign_test = [row for row in splits["id_test"] if row["y"] == 0]
     evaluations = {"id": splits["id_test"], "ood": benign_test + splits["ood_attack"]}
+    start = process_time()
     support_by_evaluation = {split: support_features([r["x"] for r in rows])
                              for split, rows in evaluations.items()}
+    timings["support_test"] = process_time() - start
     predictions = []
     for name, model in models.items():
         threshold = frozen[name]["attack_threshold"]
+        model_test_time = 0.0
         for split, rows in evaluations.items():
+            start = process_time()
             probabilities = attack_probabilities(model, [r["x"] for r in rows])
+            model_test_time += process_time() - start
             distances, supports = support_by_evaluation[split]
             base = binary_decisions(probabilities, threshold)
             for policy in POLICIES:
@@ -157,6 +182,7 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
                                       base_rate=opinion.base_rate,
                                       projected_probability=opinion.projected_probability())
                     predictions.append(record)
+        timings["models"][name]["test_probabilities"] = model_test_time
 
     decisions = {(r["model"], r["policy"], r["evaluation"], r["record_id"]): r["decision"]
                  for r in predictions}
@@ -196,7 +222,7 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
         "frozen_policies_sha256": hashlib.sha256(frozen_bytes).hexdigest(),
         "feature_schema": split_manifest["feature_schema"],
         "split_manifest_sha256": hashlib.sha256(split_bytes).hexdigest(),
-        "classifier_settings": {k: v for k, v in settings.items() if k in MODELS},
+        "classifier_settings": {name: settings[name] for name in model_names},
         "calibrator": settings["calibrator"],
         "fit_partition": "train", "support_reference_partition": "train",
         "support_scale_partition": "validation", "threshold_partition": "validation",
@@ -215,4 +241,6 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
         writer = csv.DictWriter(stream, fieldnames=predictions[0].keys())
         writer.writeheader()
         writer.writerows(predictions)
+    if profile:
+        (output / "profile.json").write_text(json.dumps(timings, indent=2) + "\n", encoding="utf-8")
     return manifest, results, len(predictions)

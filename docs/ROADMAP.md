@@ -53,6 +53,9 @@ Réserver les mêmes lignes et fichiers de test dans les deux conditions. A excl
 
 **Livrable** — manifeste apparié, contrôle de fuite qui échoue sur une fixture contaminée, métriques par sous-type et comparaison à budget commun. [Calibration scikit-learn 1.9.1](https://scikit-learn.org/1.9/modules/calibration.html)
 
+Le [comparatif CPU](CPU_CLASSIFIERS.md) prépare la baseline optionnelle
+HistGradientBoosting et les commandes que le poste avec les CSV peut exécuter.
+
 ### E. Tester e-means si le support exact coûte trop cher
 
 **Dépendance** — B1 pour le profil CPU, C pour la comparaison. **Périmètre** — expérience optionnelle, hors parcours d’installation principal.

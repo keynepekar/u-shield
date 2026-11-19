@@ -155,12 +155,11 @@ def summarize(runs, output):
         return f"{entry['mean']:.3f} [{entry['min']:.3f}–{entry['max']:.3f}]"
     print("| Split | Held out | Model | Policy | " +
           " | ".join(f"{e} {m}" for e, m in KEY_METRICS) + " |")
-    for strategy, held in sorted({(k[0], k[1]) for k in grouped}):
-        for model in ("logistic_regression", "random_forest"):
-            for policy in ("no_rejection", "margin", "sl_support"):
-                prefix = f"{strategy}|{held}|{model}|{policy}"
-                print(f"| {strategy} | {held} | {model} | {policy} | " + " | ".join(
-                    cell(f"{prefix}|{e}_{m}") for e, m in KEY_METRICS) + " |")
+    for strategy, held, model in sorted({key[:3] for key in grouped}):
+        for policy in ("no_rejection", "margin", "sl_support"):
+            prefix = f"{strategy}|{held}|{model}|{policy}"
+            print(f"| {strategy} | {held} | {model} | {policy} | " + " | ".join(
+                cell(f"{prefix}|{e}_{m}") for e, m in KEY_METRICS) + " |")
     for key, values in sorted(scales.items()):
         print(f"scale {key}: " + ", ".join(f"{v:.4g}" for v in values))
     for key, shares in saturated.items():

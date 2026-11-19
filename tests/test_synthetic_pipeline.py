@@ -11,6 +11,26 @@ from pathlib import Path
 
 @unittest.skipUnless(importlib.util.find_spec("sklearn"), "install the smoke extra")
 class SyntheticPipelineTests(unittest.TestCase):
+    def test_optional_histogram_model_and_profile(self):
+        script = Path(__file__).resolve().parents[1] / "examples" / "synthetic_pipeline.py"
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "boosted"
+            subprocess.run([sys.executable, str(script), "--output", str(output),
+                            "--hist-gradient-boosting", "--profile"],
+                           check=True, capture_output=True, text=True)
+            model = "hist_gradient_boosting"
+            manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+            self.assertFalse(manifest["classifier_settings"][model]["early_stopping"])
+            self.assertEqual(manifest["threshold_partition"], "validation")
+            profile = json.loads((output / "profile.json").read_text(encoding="utf-8"))
+            self.assertEqual(set(profile["models"]), set(manifest["classifier_settings"]))
+            self.assertEqual(profile["native_thread_limit"], 1)
+            self.assertGreaterEqual(profile["models"][model]["fit_and_calibration"], 0)
+            result = subprocess.run([sys.executable, "-m", "ushield.evaluation", str(output)],
+                                    check=True, capture_output=True, text=True)
+            self.assertIn(model, result.stdout)
+            self.assertIn("metrics.json: matches recomputation", result.stdout)
+
     def test_reproducible_and_held_out(self):
         script = Path(__file__).resolve().parents[1] / "examples" / "synthetic_pipeline.py"
         with tempfile.TemporaryDirectory() as directory:

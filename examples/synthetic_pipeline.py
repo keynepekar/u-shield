@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 from ushield.data import build_split, fixture, model_inputs
-from ushield.evaluation.run import run_policies
+from ushield.evaluation.run import experiment_options, run_policies
 
 
 def generate(seed):
@@ -32,6 +32,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True,
                         help="new output directory, which must not already exist")
     parser.add_argument("--seed", type=int, default=42)
+    experiment_options(parser)
     args = parser.parse_args()
     if args.output.exists():
         parser.error("output already exists; choose a new directory")
@@ -41,7 +42,8 @@ def main():
         splits, split_manifest, seed=args.seed, output=args.output,
         data_mode="synthetic_smoke_test",
         description="Shared artificial fixture with validated groups and OOD isolation; "
-                    "no detection claims.")
+                    "no detection claims.",
+        hist_gradient_boosting=args.hist_gradient_boosting, profile=args.profile)
     print(f"SYNTHETIC SMOKE TEST: wrote {count} computed predictions to {args.output}")
 
 
