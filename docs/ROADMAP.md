@@ -103,5 +103,4 @@ Le modèle visé est [Unlearning Audit Toolkit](https://github.com/keynepekar/un
 
 Au début de chaque lot, lire AGENTS.md et les documents liés. Préciser le lot, le SHA de départ et les fichiers touchés. Garder une branche par lot. À la fin, fournir la PR, les commandes réellement exécutées, les versions, les limites et l’emplacement des artefacts locaux. Étiqueter chaque résultat synthétique ou exploratoire public dans le rapport. La décision d’intégration s’appuie sur les contrôles et les résultats du lot.
 
-Les références ont été consultées le 17 novembre 2026. La page X n’était pas accessible, et l’analyse e-means repose sur le préprint et les sources Faiss. L’article CICIoT2023 et le ZIP ont des conditions distinctes. Confirmer les conditions du ZIP avant toute redistribution. [Subjective Logic, Jøsang, 2016](https://doi.org/10.1007/978-3-319-42337-1)$
-$
+Les références ont été consultées le 17 novembre 2026. La page X n’était pas accessible, et l’analyse e-means repose sur le préprint et les sources Faiss. L’article CICIoT2023 et le ZIP ont des conditions distinctes. Confirmer les conditions du ZIP avant toute redistribution. [Subjective Logic, Jøsang, 2016](https://doi.org/10.1007/978-3-319-42337-1)
