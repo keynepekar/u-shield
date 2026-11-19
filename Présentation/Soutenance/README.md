@@ -26,7 +26,7 @@ Le replay affiche trois lignes choisies du pilote public ICMP, 16 CSV, seed 42, 
 | `python -m unittest discover -s tests -v` | 88 tests réussis sur Python 3.12.10, 19,27 s. |
 | Présentation PowerPoint | Deux slides ouvertes et rendues avec PowerPoint 16.0 sur ce PC. Rendu inspecté, structure et réimportation validées. Les chiffres de la première slide ont été recoupés avec les métriques de son run. |
 
-Les chronos concernent la répétition PC du replay initial. La version de projection a ensuite été testée dans Chromium hors ligne. Les contrôles couvrent les cinq vues au clavier, le clic, le comparatif côte à côte en 1 024 pixels et le repli sans JavaScript. Les trois cartes reprennent les valeurs et les graphes du rendu initial. Les empreintes des deux versions figurent dans [Repetition-verification.json](Repetition-verification.json).
+Les chronos concernent la répétition PC du replay initial. Dans Chromium hors ligne, les touches `0` à `5` et le clic ont été vérifiés. Le comparatif tient côte à côte en 1 024 pixels. Les trois cartes restent visibles si JavaScript est désactivé. [Empreintes du kit](Repetition-verification.json)
 
 Pour régénérer le replay HTML depuis la racine du dépôt, exécuter `python "Présentation/Demo/demo.py" --public --render-only`. Le script affiche le chemin du fichier à copier dans ce dossier.
 
