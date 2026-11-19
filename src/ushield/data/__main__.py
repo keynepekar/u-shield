@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .audit import audit_csvs, prepare_pilot
 from .core import write_fixture
+from .paired import write_paired_fixture
 
 
 def main():
@@ -14,6 +15,9 @@ def main():
     fixture = commands.add_parser("fixture", help="generate synthetic records and split manifest")
     fixture.add_argument("--output", type=Path, required=True)
     fixture.add_argument("--seed", type=int, default=42)
+    paired = commands.add_parser("paired-fixture", help="plan a paired synthetic split without fitting")
+    paired.add_argument("--output", type=Path, required=True, help="new JSON file")
+    paired.add_argument("--seed", type=int, default=42)
     prepare = commands.add_parser("prepare-pilot", help="verify trusted archive and extract pilot CSVs")
     prepare.add_argument("--archive", type=Path, required=True)
     prepare.add_argument("--raw-root", type=Path, required=True)
@@ -27,6 +31,9 @@ def main():
         if args.command == "fixture":
             manifest = write_fixture(args.output, args.seed)
             print("synthetic_smoke_test", manifest["counts"], manifest["exclusion_counts"])
+        elif args.command == "paired-fixture":
+            manifest = write_paired_fixture(args.output, args.seed)
+            print("synthetic_smoke_test", "paired_split_plan", manifest["exposure"])
         elif args.command == "prepare-pilot":
             manifest = prepare_pilot(args.archive, args.raw_root, all_files=args.all_files)
             print(f"Prepared {len(manifest['sources'])} members; candidate labels, unverified captures")

@@ -294,15 +294,7 @@ def build_split(records, *, feature_schema, held_out_subtype, seed=42,
     for rows in splits.values():
         rows.sort(key=lambda r: r.record_id)
     validate_split(splits, held_out_subtype=held_out_subtype, feature_schema=feature_schema,
-                   strategy="exploratory_feature_hash" if strategy == "exploratory_file_disjoint"
-                   else strategy)
-    if strategy == "exploratory_file_disjoint":
-        homes = defaultdict(set)
-        for partition, rows in splits.items():
-            for r in rows:
-                homes[r.source].add(partition)
-        if any(len(partitions) != 1 for partitions in homes.values()):
-            raise ValueError("a source file crosses partitions")
+                   strategy=strategy)
     schema_digest = hashlib.sha256(json.dumps(list(feature_schema),
                                   separators=(",", ":")).encode()).hexdigest()
     manifest = {
@@ -337,9 +329,15 @@ def build_split(records, *, feature_schema, held_out_subtype, seed=42,
 
 def validate_split(splits, *, held_out_subtype, feature_schema,
                    strategy="verified_capture"):
+    return _validate_partitions(splits, held_out_subtype=held_out_subtype,
+                                feature_schema=feature_schema, strategy=strategy)
+
+
+def _validate_partitions(splits, *, held_out_subtype, feature_schema, strategy,
+                         allow_target_train=False):
     if set(splits) != set(PARTITIONS):
         raise ValueError("all five partitions are required")
-    if strategy not in ("verified_capture", "exploratory_feature_hash"):
+    if strategy not in STRATEGIES:
         raise ValueError("unknown group strategy")
     _check_records([r for rows in splits.values() for r in rows], feature_schema)
     groups, hashes, hash_labels = {}, {}, {}
@@ -349,8 +347,10 @@ def validate_split(splits, *, held_out_subtype, feature_schema,
         if partition != "ood_attack" and {r.label for r in rows} != {0, 1}:
             raise ValueError(f"both classes required in {partition}; insufficient groups")
         for r in rows:
-            if (r.subtype == held_out_subtype) != (partition == "ood_attack") or (
-                    partition == "ood_attack" and r.label != 1):
+            target = r.subtype == held_out_subtype
+            if (partition == "ood_attack" and (not target or r.label != 1)) or (
+                    target and partition != "ood_attack"
+                    and (not allow_target_train or partition != "train" or r.label != 1)):
                 raise ValueError("held-out subtype isolation violated")
             h = feature_hash(r.features)
             if h in hashes and hashes[h] != partition:
@@ -365,6 +365,9 @@ def validate_split(splits, *, held_out_subtype, feature_schema,
                 if r.group_id in groups and groups[r.group_id] != partition:
                     raise ValueError("capture group crosses partitions")
                 groups[r.group_id] = partition
+            elif strategy == "exploratory_file_disjoint":
+                if groups.setdefault(r.source, partition) != partition:
+                    raise ValueError("a source file crosses partitions")
     return True
 
 
