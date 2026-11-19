@@ -36,6 +36,41 @@ classificateur sans rejet. Le contrôle montre que la charge de revue peut
 dépasser la moitié du trafic testé malgré la cible fixée sur validation ID.
 Ce sont des résultats de fixtures gaussiennes.
 
+## Comparer à capacité de revue égale
+
+Le rapport peut aussi réserver 5 %, 10 % ou 20 % de toutes les lignes
+de l’évaluation, arrondies à l’entier inférieur. Chaque méthode remplit
+au plus ce nombre de places avec les verdicts prédits `BENIGN`, classés
+par score de rejet décroissant. Les scores utilisent les réglages
+gelés en validation ID. Le tri à capacité fixe est une comparaison
+rétrospective sur un lot. Le rapport des seuils gelés reste disponible.
+
+Si plusieurs scores sont égaux à la dernière place, l’ordre du SHA-256
+de l’identifiant de ligne, puis de l’identifiant, départage le groupe.
+Le rapport indique le nombre d’ex æquo retenus et le minimum et maximum
+d’attaques manquées qui auraient pu entrer en revue selon le départage.
+Les labels interviennent dans ce calcul après la sélection. Ces bornes
+décrivent la sensibilité au départage. Les capacités restent les mêmes
+pour les deux méthodes, même si le nombre de verdicts bénins est inférieur
+au nombre de places.
+
+Sur les fixtures précédentes, 10 % équivalent à **82 places sur 820**.
+Voici les attaques manquées par la forêt qui entrent en revue quand les
+attaques sont proches des bénins pour le classificateur.
+
+| Seed | Attaques manquées au total | Support | Marge | Marge, bornes au départage |
+| --- | ---: | ---: | ---: | ---: |
+| 42 | 399 | 82 | 47 | 45–50 |
+| 43 | 398 | 82 | 48 | 44–51 |
+| 44 | 395 | 82 | 48 | 45–52 |
+
+Pour les attaques éloignées, les deux méthodes font entrer en revue les
+1 à 4 attaques manquées à cette capacité. En ID, la marge fait entrer
+0, 1 et 3 attaques manquées pour les trois seeds. Le support en fait
+entrer 0, 0 et 3, sur des totaux respectifs de 0, 1 et 3. Les verdicts
+émis restent ceux du classificateur. Les archives CICIoT2023 permettront
+d’estimer la charge et le rendement de cette comparaison pour le pilote.
+
 ## Reproduire et appliquer au pilote
 
 Utiliser l’[environnement CPU](PROTOTYPE_SUPPORT.md), créer un dossier
@@ -47,6 +82,7 @@ prédictions et métriques.
 ```text
 python examples/compare_support_variants.py --output artifacts/advisory-support-variants.json
 python examples/compare_review_flags.py artifacts/icmp-file-42 --output artifacts/icmp-42-review.json
+python examples/compare_review_flags.py artifacts/icmp-file-42 --capacity-pct 5 --capacity-pct 10 --capacity-pct 20 --output artifacts/icmp-42-review-capacity.json
 python examples/compare_review_flags.py artifacts/icmp-file-42 --per-record --output artifacts/icmp-42-flags.csv
 ```
 
@@ -54,7 +90,6 @@ L’export CSV conserve le verdict, le score classificateur et les deux
 indicateurs de revue par ligne. Garder cet export et ses identifiants hors
 Git. Le JSON agrégé donne le résultat des deux routes par seed, modèle et
 partition. Pour la passation, exécuter ce rapport sur ICMP seed 42 puis
-sur UDP seed 42 à 68 fichiers. Si la charge observée dépasse le budget
-de revue disponible, le prochain essai peut comparer des files à capacité
-égale avec un ordre de priorité fixé avant les mesures OOD.
+sur UDP seed 42 à 68 fichiers. Fixer les capacités qui correspondent à la
+revue disponible avant de lire les résultats OOD.
 [Passation #23](https://github.com/keynepekar/u-shield/issues/23)

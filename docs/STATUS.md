@@ -30,6 +30,7 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 - The [support performance check](SUPPORT_PERFORMANCE.md) removed repeated distance passes. The three support modes reproduced the previous synthetic predictions, split manifests and metrics byte for byte. `python -m unittest discover -s tests -v` passed 73 tests in the locked Python 3.12 CPU environment.
 - The [support variants](SUPPORT_EXPERIMENTS.md) compare three numeric kernels, pooled regularized Mahalanobis support and rejection thresholds by predicted verdict. The optional `cdist` mode produces a full run artifact and paired report. All 77 tests passed in the locked Python 3.12 CPU environment. Public-data timing and verdict parity remain to be checked.
 - The [advisory review experiment](ADVISORY_REVIEW.md) keeps all binary verdicts visible and measures workload for two queues. The artifact report reproduced byte for byte on previous synthetic runs. All 80 tests passed in the locked Python 3.12 CPU environment. Public-data review workload remains to be measured.
+- The advisory report also [compares equal queue capacities](ADVISORY_REVIEW.md#comparer-%C3%A0-capacit%C3%A9-de-revue-%C3%A9gale) and records sensitivity to ties. On the three overlap fixtures, the forest's support rank reviewed 82 missed attacks at 82 slots, versus 47–48 for margin. The aggregate report reproduced byte for byte on existing artifacts. All 82 tests passed in the locked Python 3.12 CPU environment.
 
 ## Decisions
 

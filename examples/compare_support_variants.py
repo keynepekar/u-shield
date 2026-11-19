@@ -23,11 +23,12 @@ from ushield.evaluation.policies import (
     margin_rejection_scores,
     select_attack_threshold,
 )
-from ushield.evaluation.review import review_report
+from ushield.evaluation.review import review_at_capacity, review_report
 from ushield.support import NeighborSupport
 
 TARGET = 0.90
 VERDICT_TARGETS = {"BENIGN": 0.85, "ATTACK": 0.95}
+REVIEW_CAPACITIES = (5, 10, 20)
 KNOWN = ("common_benign", "common_attack", "rare_benign")
 
 
@@ -123,17 +124,24 @@ def compare(seed):
 
     # Create test fixtures only after fitting the support, base models and all thresholds.
     id_x, id_y, id_groups = draw(*zip(KNOWN, (400, 400, 20)))
-    evals = {"id": (id_x, id_y, id_groups)}
+    id_keys = [f"test-{i}" for i in range(len(id_y))]
+    benign_keys = [key for key, label in zip(id_keys, id_y) if label == 0]
+    evals = {"id": (id_x, id_y, id_groups, id_keys)}
+    next_id = len(id_y)
     for scenario in ("remote_attack", "overlap_attack"):
         novel_x, novel_y, novel_groups = draw((scenario, 400))
+        novel_keys = [f"test-{i}" for i in range(next_id, next_id + len(novel_y))]
+        next_id += len(novel_y)
         evals[scenario] = (np.concatenate((id_x[id_y == 0], novel_x)),
                            np.concatenate((id_y[id_y == 0], novel_y)),
-                           np.concatenate((id_groups[id_y == 0], novel_groups)))
+                           np.concatenate((id_groups[id_y == 0], novel_groups)),
+                           benign_keys + novel_keys)
 
     timings = {"exact_fit": exact_fit, "mahalanobis_fit": maha_fit, "test": {}}
     model_results = {name: {"attack_threshold": attack, "frozen_on_validation": frozen,
-                            "evaluation": {}} for name, (_, attack, frozen) in fitted.items()}
-    for partition, (features, truth, groups) in evals.items():
+                            "evaluation": {}, "review_capacity": {}}
+                     for name, (_, attack, frozen) in fitted.items()}
+    for partition, (features, truth, groups, record_ids) in evals.items():
         labels = [int(y) for y in truth]
         start = process_time()
         exact_scores = exact.distances(features)
@@ -148,6 +156,10 @@ def compare(seed):
             scored = {"margin": margin_rejection_scores(probabilities, attack),
                       "exact": exact_scores, "mahalanobis": maha_scores,
                       "exact_matched_validation": exact_scores}
+            model_results[name]["review_capacity"][partition] = review_at_capacity(
+                labels, base, record_ids, {"margin": scored["margin"], "exact": exact_scores},
+                REVIEW_CAPACITIES,
+            )
             verdicts = {"no_rejection": base}
             for policy, scores in scored.items():
                 verdicts[policy] = apply_rejection(base, scores, frozen[policy]["threshold"])
@@ -181,6 +193,7 @@ def main():
               "python": platform.python_version(), "sklearn": sklearn.__version__,
               "scipy": scipy.__version__,
               "global_validation_target": TARGET, "validation_targets_by_verdict": VERDICT_TARGETS,
+              "review_capacity_percentages": REVIEW_CAPACITIES,
               "results": [compare(seed) for seed in (42, 43, 44)]}
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(report, stream, indent=2, allow_nan=False)
