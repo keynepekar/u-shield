@@ -9,10 +9,17 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 - `python -m ushield.evaluation <run>` checked the stored metrics for a previous policy-specific smoke run. The 76-row historical smoke run matched with `--legacy-smoke`. The demo rendered with `--render-only` and `--recalculate --render-only`. The evaluator now rejects incomplete model, policy or evaluation exports even when the stored metrics are absent.
 - `examples/synthetic_pipeline.py --hist-gradient-boosting --profile` completed with all four support options. The evaluator matched the stored metrics for each run. The support comparison, matched coverage, score diagnostics and advisory review at 5%, 10% and 20% also completed from those artifacts.
 
+## Paired subtype split preflight on 19 November 2026
+
+- `python -m ushield.data paired-fixture --seed 42 --output artifacts/paired-42.json` exports a verified synthetic split plan for the training-exposure comparison. Seeds 42–44 ran successfully and a repeat at seed 42 produced identical JSON. The [paired protocol](PAIRED_SUBTYPE.md) records the split rules and the remaining fit and reporting work.
+- `PYTHONPATH=src python -m unittest discover -s tests -v` passed 88 tests on Python 3.12.14 with the locked CPU environment. On Python 3.15.2, the same suite ran with one optional Faiss test skipped.
+- `examples/synthetic_pipeline.py --output <run>` produced identical predictions, split manifest and metrics before and after the split validator refactor.
+
 ## Pending
 
 - Reproduce ICMP file-disjoint seed 42 from the checked local sources and complete the 68-file matrix. Follow the [pilot commands](PUBLIC_PILOT.md) and report the independent split checks. [Issue #18](https://github.com/keynepekar/u-shield/issues/18)
 - Run the [CPU comparisons on the PC](CPU_RUN_DECISION.md) on the same verified splits. The budgets, paired checks and minimum gains are recorded before running. Record aggregate diagnostics and review workload from the saved artifacts. [Issue #23](https://github.com/keynepekar/u-shield/issues/23)
+- Connect the paired split plan to fit and reporting on the fixture. Run the public comparison once the reference and 68-file sources are verified. [Issue #16](https://github.com/keynepekar/u-shield/issues/16)
 - Establish capture independence. The [data inventory](../data/README.md) records the local CSV audit, and the folder labels passed a protocol consistency check on 9 November. Performance across verified independent captures remains to be measured.
 
 ## Initial evaluation candidate on 19 November 2026

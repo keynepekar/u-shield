@@ -11,6 +11,18 @@
 
 ## Lots reprenables
 
+### Ordre des prochains batchs
+
+| Batch | Condition de départ | À lancer et à vérifier |
+| --- | --- | --- |
+| 1. Référence | ZIP ou sources préparées vérifiés sur le PC | Prétest CPU, puis ICMP réservé sur 16 CSV, seed 42, en file-disjoint. Vérifier le split contre les CSV et consigner tout écart face à la référence historique. [#18](https://github.com/keynepekar/u-shield/issues/18) |
+| 2. Comparatifs CPU | Batch 1 vérifié | Sur le même split, comparer les trois classificateurs et exact, MiniBatchKMeans et e-means. Poursuivre sur UDP réservé, 68 CSV, seed 42 selon le budget. Consigner temps par phase, RAM et coûts du rejet. [#23](https://github.com/keynepekar/u-shield/issues/23) |
+| 3. Matrice publique | Sources 68 CSV vérifiées et coût du premier run mesuré | Compléter les huit combinaisons de référence restantes. Recalculer les rapports de calibration, rejet et revue sur les artefacts existants. [#18](https://github.com/keynepekar/u-shield/issues/18) |
+| 4. Exposition au sous-type | Sources gelées et référence reproduite | Le plan apparié est vérifiable sur fixture. Relier le plan aux runs et à la comparaison avant d’essayer un sous-type sur 68 CSV. [Protocole apparié](PAIRED_SUBTYPE.md) |
+
+Les plafonds par processus et les critères des comparaisons CPU sont
+définis à l’avance. [Critères des essais CPU](CPU_RUN_DECISION.md)
+
 ### A. Reproduire le pilote de référence
 
 **Dépendance** — ZIP local vérifié ou CSV préparés et manifeste associé. **Périmètre** — référence ICMP et contrat d’artefacts.
@@ -58,6 +70,9 @@ ajoute un risque généralisé, son aire et les coûts aux points comparés.
 Réserver les mêmes lignes et fichiers de test dans les deux conditions. A exclut le sous-type cible de tous les réglages et de l’apprentissage. B expose le modèle à ce sous-type en utilisant des fichiers distincts du test. Garder d’abord calibrage et validation communs sans la cible pour isoler l’effet de l’entraînement. Égaliser le budget de train en remplaçant des lignes d’attaques connues. Faire le test d’intégrité après constitution des deux partitions. Conserver le scénario « tous les types sont connus » comme comparaison ID séparée si la provenance et le nombre de fichiers le permettent. Ajouter au plus une baseline CPU tabulaire, par exemple HistGradientBoosting, une fois la comparaison de référence reproductible. Rapporter également Brier et log-loss sur les scores calibrés, sans recalibrer sur OOD.
 
 **Livrable** — manifeste apparié, contrôle de fuite qui échoue sur une fixture contaminée, métriques par sous-type et comparaison à budget commun. [Calibration scikit-learn 1.9.1](https://scikit-learn.org/1.9/modules/calibration.html)
+
+Le [plan apparié](PAIRED_SUBTYPE.md) et ses contrôles sont exécutables sur
+fixture. La comparaison des modèles à partir de ce plan reste à câbler.
 
 Le [comparatif CPU](CPU_CLASSIFIERS.md) prépare la baseline optionnelle
 HistGradientBoosting et les commandes que le poste avec les CSV peut exécuter.
