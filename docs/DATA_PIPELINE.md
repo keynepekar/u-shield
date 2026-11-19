@@ -161,3 +161,31 @@ remains **not yet measured**.
 All raw, observed-manifest and generated audit/run outputs stay ignored by
 Git. Verify `git check-ignore data/raw/<file>` and the staged file list before
 committing. The source archive stays outside the Git repository.
+
+## CSV sampling CPU benchmark
+
+The heap stores the negative unsigned big-endian integer value of each
+SHA-256 rank. The digest width stays fixed, so integer order preserves
+byte order and the chosen physical lines. The file checksum, sampling
+rule, output record order and data manifest stay the same.
+
+On Linux with Python 3.12.14, three passes through a deterministic,
+500,000-row, 39-column synthetic CSV (97,500,146 bytes) had median process
+CPU times of **3.17 s before and 2.35 s after**. This covers hashing the
+file, reading and parsing the CSV, ranking its rows and materializing the
+sample. Fixture generation occurs before timing. The 1,000 selected IDs
+and feature vectors had the same serialized SHA-256 on both revisions.
+The result measures a warmed local workload.
+
+From this checkout, point `previous_checkout` at the checkout before the
+heap change. Both commands use the same benchmark script and Python.
+
+```bash
+previous_checkout=/path/to/checkout-before-change
+mkdir -p artifacts
+PYTHONPATH="$previous_checkout/src" python examples/benchmark_sampling.py --output artifacts/sample-before.json
+PYTHONPATH=src python examples/benchmark_sampling.py --output artifacts/sample-after.json
+```
+
+Compare `source_sha256`, `sample_sha256` and `median_cpu_seconds` in the two
+reports. Each report is labelled `synthetic_smoke_test`.

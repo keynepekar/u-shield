@@ -19,6 +19,7 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 - Linked 76-row smoke artifacts can be replayed and checked against their historical aggregate metrics with `python -m ushield.evaluation <run> --legacy-smoke`. Current 380-row artifacts use the shared evaluator.
 - The combined tree passed 66 tests with `python -m unittest discover -s tests -v` on Python 3.12.14 and 3.15.2, both with scikit-learn 1.9.1. The demo rendered from its recorded CSVs and a fresh synthetic run. The ten-seed controlled synthetic experiment also completed.
 - Reproducing the file-disjoint ICMP reference run requires the checked local ZIP or its prepared CSVs and source manifest. The historical public results remain exploratory.
+- The [CSV sampling benchmark](DATA_PIPELINE.md#csv-sampling-cpu-benchmark) measured the integer-ranked heap on a 500,000-row synthetic file. Median CPU time fell from 3.17 s to 2.35 s and the sample digest matched.
 
 ## CPU experiments on 19 November 2026
 
