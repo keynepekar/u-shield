@@ -2,6 +2,7 @@ import csv
 import importlib.util
 import json
 import math
+import random
 import tempfile
 import unittest
 from pathlib import Path
@@ -124,6 +125,32 @@ class PolicyTests(unittest.TestCase):
             select_attack_threshold([0.1, 0.2], [0, 0])
         with self.assertRaises(ValueError):
             select_attack_threshold([0.1, 0.9], [0, True])
+
+    def test_threshold_matches_exhaustive_counts_with_ties(self):
+        rng = random.Random(42)
+        values = [0.0, 0.1, math.nextafter(0.1, 1.0), 0.25, 0.5, 0.9, 1.0]
+        for _ in range(40):
+            probabilities = rng.choices(values, k=48)
+            truths = [0, 1] + rng.choices([0, 1], weights=[4, 1], k=46)
+            default = rng.choice(values)
+            distinct = sorted(set(probabilities))
+            candidates = {default, *((lower + upper) / 2
+                                     for lower, upper in zip(distinct, distinct[1:]))}
+            benign, attacks = truths.count(0), truths.count(1)
+
+            def exhaustive_score(threshold):
+                true_positives = sum(t == 1 and p >= threshold
+                                     for p, t in zip(probabilities, truths))
+                true_negatives = sum(t == 0 and p < threshold
+                                     for p, t in zip(probabilities, truths))
+                return true_positives * benign + true_negatives * attacks
+
+            best = max(candidates, key=lambda t: (exhaustive_score(t), -abs(t - default), -t))
+            result = select_attack_threshold(probabilities, truths, default=default)
+            self.assertEqual(result["attack_threshold"], best)
+            self.assertEqual(result["validation_balanced_accuracy"],
+                             exhaustive_score(best) / (2 * benign * attacks))
+            self.assertEqual(result["candidates"], len(candidates))
 
     def test_sl_log_odds_matches_opinions_and_never_saturates(self):
         probabilities = [0.013, 0.37, 0.5, 0.91, 0.999]

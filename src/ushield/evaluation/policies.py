@@ -8,6 +8,7 @@ only and frozen before any test row is scored.
 """
 
 import math
+from bisect import bisect_left
 
 POLICIES = ("no_rejection", "margin", "sl_fixed_evidence", "sl_support", "support_distance")
 TIE_RULE = "accept entire boundary tie: rejection_score <= threshold"
@@ -48,16 +49,16 @@ def select_attack_threshold(probabilities, truths, *, default=0.5):
     if len(truths) != len(probabilities) or any(type(t) is not int or t not in (0, 1)
                                                 for t in truths):
         raise ValueError("one binary integer truth is required per probability")
-    benign = [p for p, t in zip(probabilities, truths) if t == 0]
-    attacks = [p for p, t in zip(probabilities, truths) if t == 1]
+    benign = sorted(p for p, t in zip(probabilities, truths) if t == 0)
+    attacks = sorted(p for p, t in zip(probabilities, truths) if t == 1)
     if not benign or not attacks:
         raise ValueError("threshold selection requires both classes on validation")
     distinct = sorted(set(probabilities))
     candidates = {float(default)} | {(a + b) / 2 for a, b in zip(distinct, distinct[1:])}
 
     def key(threshold):
-        true_positive = sum(p >= threshold for p in attacks)
-        true_negative = sum(p < threshold for p in benign)
+        true_positive = len(attacks) - bisect_left(attacks, threshold)
+        true_negative = bisect_left(benign, threshold)
         # Balanced accuracy times |benign| * |attacks|, exact in integers.
         score = true_positive * len(benign) + true_negative * len(attacks)
         return score, -abs(threshold - default), -threshold
