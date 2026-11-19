@@ -6,12 +6,12 @@
 
 On compare les verdicts binaires d’une même forêt à deux politiques d’abstention, marge et support. Les seuils sont réglés sur validation. Le test tient un sous-type entier à l’écart. L’expérience appariée réintroduit le sous-type dans un autre train de même taille et évalue les deux bras sur les mêmes lignes. Les mesures suivent les alertes correctes, les fausses alertes et les abstentions sur chaque classe.
 
-**Réponse actuelle.** Le support sépare les cas familiers de ceux qui ressemblent moins au train. Le réglage exploré est trop conservateur sur ces sous-types réservés. Dans le grand test UDP, la forêt signale 41 997 attaques sur 42 000 et la règle SL conserve 13 alertes. L’intérêt opérationnel dépend de ce qu’une revue à capacité fixe récupère parmi les verdicts retenus. Ce bénéfice reste à mesurer.
+**Réponse actuelle.** Le support indique quels enregistrements ressemblent moins au train. Le réglage exploré retient beaucoup d’alertes correctes sur ces sous-types réservés. Dans le grand test UDP, la forêt signale 41 997 attaques sur 42 000 et la règle SL conserve 13 alertes. Une analyse distincte classe les verdicts bénins émis par le classificateur. À 5 % de capacité, le support place une attaque manquée supplémentaire dans la file dans deux comparaisons sur 30. La récupération d’alertes parmi les abstentions reste à mesurer. [Revue à capacité égale](https://github.com/keynepekar/u-shield/pull/33)
 
 ## Projeter et répéter
 
 1. Insérer [les deux diapositives de résultats](Resultats%20U-SHIELD.pptx) après la méthode et le split. La seconde slide affiche [la figure appariée](Resultats%20apparies.png).
-2. Télécharger ce dossier pour la salle. Sur Windows, ouvrir [Lancer le replay.cmd](Lancer%20le%20replay.cmd). On peut aussi ouvrir directement [le HTML autonome](Replay%20CICIoT2023.html). Le [PNG de secours](Replay%20CICIoT2023.png) affiche les trois mêmes cartes.
+2. Télécharger ce dossier pour la salle. Sur Windows, ouvrir [Lancer le replay.cmd](Lancer%20le%20replay.cmd) ou [le HTML autonome](Replay%20CICIoT2023.html). Taper `0` pour la vue d’ensemble, `1` pour le bénin, `4` pour projeter SYN et ICMP côte à côte et `5` pour afficher le résultat agrégé UDP. Les touches `2` et `3` isolent SYN et ICMP. Les mêmes vues sont accessibles au clic. Le [PNG de secours](Replay%20CICIoT2023.png) affiche la vue d’ensemble.
 3. Suivre [le conducteur 7 + 5 + 5](Conducteur%20soutenance.md). Il reste à faire la répétition parlée en binôme et à vérifier le GIF dans le deck principal.
 
 Le replay affiche trois lignes choisies du pilote public ICMP, 16 CSV, seed 42, 1 000 lignes échantillonnées par fichier avant filtrage. Les trois lignes ont été retrouvées à l’identique dans l’export de test de la forêt. Les résultats des slides viennent d’autres runs.
@@ -26,7 +26,9 @@ Le replay affiche trois lignes choisies du pilote public ICMP, 16 CSV, seed 42, 
 | `python -m unittest discover -s tests -v` | 88 tests réussis sur Python 3.12.10, 19,27 s. |
 | Présentation PowerPoint | Deux slides ouvertes et rendues avec PowerPoint 16.0 sur ce PC. Rendu inspecté, structure et réimportation validées. Les chiffres de la première slide ont été recoupés avec les métriques de son run. |
 
-Les empreintes correspondantes sont dans [Repetition-verification.json](Repetition-verification.json). Les chronos concernent les contrôles techniques.
+Les chronos concernent la répétition PC du replay initial. Dans Chromium hors ligne, les touches `0` à `5` et le clic ont été vérifiés. Le comparatif tient côte à côte en 1 024 pixels. Les trois cartes restent visibles si JavaScript est désactivé. [Empreintes du kit](Repetition-verification.json)
+
+Pour régénérer le replay HTML depuis la racine du dépôt, exécuter `python "Présentation/Demo/demo.py" --public --render-only`. Le script affiche le chemin du fichier à copier dans ce dossier.
 
 ## Reprise par un autre agent
 

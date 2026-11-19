@@ -14,5 +14,37 @@
   "slide_pptx_sha256": "174bd0534861083af80a9be5e502a67bf0c7f68f5803d8e8a3972dbb73412773",
   "edge_replay_start_and_screenshot_seconds": 0.8704434,
   "synthetic_recompute_seconds": 2.6036485,
-  "synthetic_recompute_predictions": 380
+  "synthetic_recompute_predictions": 380,
+  "presenter_replay": {
+    "html_sha256": "3bab5d8024997fa4873e8388ebfc94b5ee5f73cb73d6e6f192ae03e9bbcc1cb3",
+    "overview_png_sha256": "f58581663108c4027fa6cb4cf162862b994c40ec96eb22612c9490483848e0ef",
+    "browser": "Chromium 156.0.8078.79",
+    "browser_input": "HTML loaded in an offline browser context",
+    "viewports_px": [
+      [
+        1366,
+        768
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "keyboard_verified": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "AZERTY number row"
+    ],
+    "offline_http_requests": 0,
+    "javascript_disabled_visible_cards": 3,
+    "udp_view_uses_slide_1_counts": true
+  }
 }
