@@ -15,10 +15,10 @@
 
 | Batch | Condition de départ | À lancer et à vérifier |
 | --- | --- | --- |
-| 1. Référence | ZIP ou sources préparées vérifiés sur le PC | Prétest CPU, puis ICMP réservé sur 16 CSV, seed 42, en file-disjoint. Vérifier le split contre les CSV et consigner tout écart face à la référence historique. [#18](https://github.com/keynepekar/u-shield/issues/18) |
-| 2. Comparatifs CPU | Batch 1 vérifié | Sur le même split, comparer les trois classificateurs et exact, MiniBatchKMeans et e-means. Poursuivre sur UDP réservé, 68 CSV, seed 42 selon le budget. Consigner temps par phase, RAM et coûts du rejet. [#23](https://github.com/keynepekar/u-shield/issues/23) |
-| 3. Matrice publique | Sources 68 CSV vérifiées et coût du premier run mesuré | Compléter les huit combinaisons de référence restantes. Recalculer les rapports de calibration, rejet et revue sur les artefacts existants. [#18](https://github.com/keynepekar/u-shield/issues/18) |
-| 4. Exposition au sous-type | Sources gelées et référence reproduite | Le plan apparié est vérifiable sur fixture. Relier le plan aux runs et à la comparaison avant d’essayer un sous-type sur 68 CSV. [Protocole apparié](PAIRED_SUBTYPE.md) |
+| 1. Tracer les runs de référence | Exports locaux vérifiés | Joindre le contrôle ICMP sur 16 CSV et le récapitulatif des dix runs sur 68 CSV au ticket de reproduction. [#18](https://github.com/keynepekar/u-shield/issues/18) |
+| 2. Revoir les abstentions | Exports de la marge et du support | Mesurer sur UDP les alertes correctes retenues et les bénins qui occupent la file à capacité fixe. Appliquer ensuite le même protocole à ICMP et SYN. [#37](https://github.com/keynepekar/u-shield/pull/37) |
+| 3. Vérifier le support compilé | Référence UDP documentée | Comparer `cdist` et le support exact sur ICMP et SYN. Vérifier la parité des verdicts, puis mesurer le temps par phase et le pic RAM. [#23](https://github.com/keynepekar/u-shield/issues/23) |
+| 4. Vérifier les groupes de capture | Métadonnées du corpus | Chercher le rattachement des fichiers à leurs sessions de capture avant d’évaluer la généralisation par session. [Provenance #34](https://github.com/keynepekar/u-shield/pull/34) |
 
 Les plafonds par processus et les critères des comparaisons CPU sont
 définis à l’avance. [Critères des essais CPU](CPU_RUN_DECISION.md)
@@ -39,7 +39,7 @@ Le ZIP local a le SHA-256 attendu e211e878d2f39226ea3a854683f91ae6175b628807ee96
 
 | Étape | Sélection | Critère de passage |
 | --- | --- | --- |
-| B1 | 4 bénins + 27 ICMP + 16 SYN + 21 UDP, soit 68 fichiers | [Audit des indicateurs et UDP seed 42 documentés](EXPANDED_PILOT.md). Compléter ICMP et SYN seeds 42–44, UDP seeds 43–44 et les relevés CPU/RAM. |
+| B1 | 4 bénins + 27 ICMP + 16 SYN + 21 UDP, soit 68 fichiers | Audit des indicateurs et dix runs documentés sur les branches de résultats. Vérifier les groupes de capture. [Audit initial](EXPANDED_PILOT.md) · [Revue #33](https://github.com/keynepekar/u-shield/pull/33) |
 | B2 | Candidats équilibrés entre nouvelles familles de profils, par exemple TCP, ACK Fragmentation et ICMP Fragmentation | Origine vérifiée au mieux, échantillonnage par fichier et chaque sous-type testé séparément. |
 | B3 | Revue des 180 fichiers bénins ou DDoS | Documenter les cas peu représentés, notamment HTTP Flood et SlowLoris qui ont chacun un seul fichier. Les réserver à des analyses compatibles avec leur provenance. |
 
@@ -72,7 +72,8 @@ Réserver les mêmes lignes et fichiers de test dans les deux conditions. A excl
 **Livrable** — manifeste apparié, contrôle de fuite qui échoue sur une fixture contaminée, métriques par sous-type et comparaison à budget commun. [Calibration scikit-learn 1.9.1](https://scikit-learn.org/1.9/modules/calibration.html)
 
 Le [plan apparié](PAIRED_SUBTYPE.md) et ses contrôles sont exécutables sur
-fixture. La comparaison des modèles à partir de ce plan reste à câbler.
+fixture. Les neuf comparaisons sur 68 CSV et le lecteur des deux bras
+sont en revue. [Résultats #32](https://github.com/keynepekar/u-shield/pull/32) · [Lecteur #36](https://github.com/keynepekar/u-shield/pull/36)
 
 Le [comparatif CPU](CPU_CLASSIFIERS.md) prépare la baseline optionnelle
 HistGradientBoosting et les commandes que le poste avec les CSV peut exécuter.
@@ -81,7 +82,7 @@ HistGradientBoosting et les commandes que le poste avec les CSV peut exécuter.
 
 **Dépendance** — B1 pour le profil CPU, C pour la comparaison. **Périmètre** — expérience optionnelle, hors parcours d’installation principal.
 
-e-means utilise des mini-lots et une moyenne mobile pour le **clustering non supervisé**. Le préprint soumis le 6 novembre 2026 mesure des gains de 10 à 45 fois sur GPU sur ses jeux d’embeddings. Le gain CPU et la qualité du rejet sur CICIoT2023 restent à mesurer. Tester d’abord le support par voisins exact puis une distance à des prototypes MiniBatchKMeans. Si la compression apporte un bénéfice, remplacer seulement l’algorithme qui apprend les prototypes par e-means. Figer le classificateur, apprendre les prototypes sur train, calibrer le support sur validation ID. Comparer le temps CPU de fit et de scoring, la RAM, les métriques par sous-type et la stabilité par seed. L’inertie du clustering reste un diagnostic. Inclure un contrôle d’un groupe rare, car une issue Faiss documente le déplacement de petits centres par la réactivation. Épingler la version réellement testée et vérifier la disponibilité CPU. Décider à l’avance du budget et des écarts de métriques acceptables.
+e-means utilise des mini-lots et une moyenne mobile pour le **clustering non supervisé**. Sur le split UDP documenté, MiniBatchKMeans et e-means accélèrent le scoring CPU avec davantage d’abstentions sur les bénins en test ID. Les deux dépassent la marge exploratoire de deux points. Pour les autres rotations, apprendre les prototypes sur train, calibrer le support sur validation ID et mesurer le temps CPU, le pic RAM et les métriques par sous-type. [Mesures CPU #34](https://github.com/keynepekar/u-shield/pull/34)
 
 **Livrable** — décision documentée avec résultats CPU ou motif du report. [Préprint e-means](https://arxiv.org/abs/2611.09501), [implémentation Faiss](https://github.com/facebookresearch/faiss/blob/14392c952788ca1d6980361cf01d1c8736afc4db/contrib/e_means/README.md), [licence MIT de Faiss](https://github.com/facebookresearch/faiss/blob/main/LICENSE), [issue Faiss #5907](https://github.com/facebookresearch/faiss/issues/5907), [MiniBatchKMeans](https://doi.org/10.1145/1772690.1772862)
 

@@ -2,6 +2,13 @@
 
 Audit on 7 November 2026. The supplied course directory and the U-SHIELD project folder had no Git metadata. The project folder contained a master brief, a six-slide proposal deck dated 26 October, and a reference document. The project folder contained no implementation, scripts, tests, dataset, or run artifacts. The original materials were left in place and a separate working tree was created.
 
+## Results in review
+
+- The paired study reports nine file-disjoint comparisons over ICMP, SYN and UDP at seeds 42–44. The two arms use the same evaluation rows and training class counts. A linked-artifact reader for both arms is in review. [Results #32](https://github.com/keynepekar/u-shield/pull/32) · [Reader #36](https://github.com/keynepekar/u-shield/pull/36)
+- Ten verified public runs support the advisory review report. The separate report for reviewing withheld verdicts is implemented and tested on synthetic runs. Applying it to the saved public runs is the next measurement. [Public review #33](https://github.com/keynepekar/u-shield/pull/33) · [Abstention review #37](https://github.com/keynepekar/u-shield/pull/37)
+- The UDP benchmark reports identical verdicts and a 9.55× median test-scoring speedup for `cdist` on one split. The 68 CSV files have checked hashes, with candidate PCAP paths and capture origins still to verify. [CPU benchmark and provenance #34](https://github.com/keynepekar/u-shield/pull/34)
+- The presentation kit contains the result slides, a speaker guide and an offline replay with a comparison view and the UDP aggregate. [Replay #35](https://github.com/keynepekar/u-shield/pull/35)
+
 ## Integrated evaluation and CPU preflight on 19 November 2026
 
 - [PR #14](https://github.com/keynepekar/u-shield/pull/14) brings together the evaluator, validation threshold selection, calibration diagnostics, deterministic CSV sampling, Windows CPU preflight, and the classifier, support and review experiments. Logistic regression, random forest and exact support remain the default. The histogram classifier and the `cdist`, MiniBatchKMeans and e-means support options are opt-in.
@@ -15,11 +22,10 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 - `PYTHONPATH=src python -m unittest discover -s tests -v` passed 88 tests on Python 3.12.14 with the locked CPU environment. On Python 3.15.2, the same suite ran with one optional Faiss test skipped.
 - `examples/synthetic_pipeline.py --output <run>` produced identical predictions, split manifest and metrics before and after the split validator refactor.
 
-## Pending
+## Remaining checks
 
-- Reproduce ICMP file-disjoint seed 42 from the checked local sources and complete the 68-file matrix. Follow the [pilot commands](PUBLIC_PILOT.md) and report the independent split checks. [Issue #18](https://github.com/keynepekar/u-shield/issues/18)
-- Run the [CPU comparisons on the PC](CPU_RUN_DECISION.md) on the same verified splits. The budgets, paired checks and minimum gains are recorded before running. Record aggregate diagnostics and review workload from the saved artifacts. [Issue #23](https://github.com/keynepekar/u-shield/issues/23)
-- Connect the paired split plan to fit and reporting on the fixture. Run the public comparison once the reference and 68-file sources are verified. [Issue #16](https://github.com/keynepekar/u-shield/issues/16)
+- Attach the reference ICMP check and run-level aggregate records to the tracking issue. Keep sources, predictions and split membership files on the data PC. [Issue #18](https://github.com/keynepekar/u-shield/issues/18)
+- Check `cdist` parity and CPU cost for the ICMP and SYN rotations using the same verified splits and prespecified budget. [Issue #23](https://github.com/keynepekar/u-shield/issues/23)
 - Establish capture independence. The [data inventory](../data/README.md) records the local CSV audit, and the folder labels passed a protocol consistency check on 9 November. Performance across verified independent captures remains to be measured.
 
 ## Initial evaluation candidate on 19 November 2026

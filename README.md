@@ -2,7 +2,11 @@
 
 Uncertainty-aware IoT DDoS detection using Subjective Logic. This research prototype asks whether a detector can use evidence support to decide when to abstain on traffic from attack subtypes withheld from training.
 
-**Status as of 19 November 2026.** The CPU smoke test, shared evaluator and offline replay exercise the same artifact contract. CICIoT2023 results cover exploratory pilots on 16 and 68 CSV files. The labels come from the dataset folders, and capture independence remains unverified. See the [pilot review](docs/PILOT_REVIEW.md) and the [68-file run](docs/EXPANDED_PILOT.md).
+## Results and presentation
+
+In the exploratory 68-file UDP test at seed 42, the random forest flagged 41,997 of 42,000 held-out attacks. With support rejection, 13 alerts were issued and 604 of 1,999 benign records received no verdict. Labels come from dataset folders. Capture-session independence remains unverified. [Result table and provenance](https://github.com/keynepekar/u-shield/pull/34)
+
+The latest results and presentation kit are in open PRs. The paired study covers ICMP, SYN and UDP across three seeds. The offline replay shows three selected records from the 16-file ICMP pilot, plus the aggregate from the separate UDP run. [Paired study](https://github.com/keynepekar/u-shield/pull/32) · [Presentation and replay](https://github.com/keynepekar/u-shield/pull/35)
 
 ## Quick start
 
