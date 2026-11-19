@@ -8,8 +8,8 @@ In the exploratory 68-file UDP run at seed 42, 136,000 rows were sampled across 
 
 The paired study covers ICMP, SYN and UDP across three seeds. The offline replay shows three selected records from the 16-file ICMP pilot, plus the aggregate from the separate UDP run. [Paired study](docs/PAIRED_SUBTYPE_RESULTS.md) · [Offline kit](Pr%C3%A9sentation/Soutenance/README.md)
 
-## Quick start$
-$
+## Quick start
+
 Run from a Git clone of this repository. The evaluator uses the commit in the run manifest to identify the source revision.
 
 ### Linux and macOS
