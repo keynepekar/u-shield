@@ -16,9 +16,9 @@
 | Batch | Condition de départ | À lancer et à vérifier |
 | --- | --- | --- |
 | 1. Tracer les runs de référence | Exports locaux vérifiés | Joindre le contrôle ICMP sur 16 CSV et le récapitulatif des dix runs sur 68 CSV au ticket de reproduction. [#18](https://github.com/keynepekar/u-shield/issues/18) |
-| 2. Revoir les abstentions | Exports de la marge et du support | Mesurer sur UDP les alertes correctes retenues et les bénins qui occupent la file à capacité fixe. Appliquer ensuite le même protocole à ICMP et SYN. [#37](https://github.com/keynepekar/u-shield/pull/37) |
+| 2. Revoir les abstentions | Exports de la marge et du support | Le comparateur a été exécuté sur deux runs UDP. Appliquer le même protocole à ICMP et SYN, puis comparer les alertes émises, les alertes retenues accessibles à la revue et la charge sur le bénin. [Protocole](ADVISORY_REVIEW.md) |
 | 3. Vérifier le support compilé | Référence UDP documentée | Comparer `cdist` et le support exact sur ICMP et SYN. Vérifier la parité des verdicts, puis mesurer le temps par phase et le pic RAM. [#23](https://github.com/keynepekar/u-shield/issues/23) |
-| 4. Vérifier les groupes de capture | Métadonnées du corpus | Chercher le rattachement des fichiers à leurs sessions de capture avant d’évaluer la généralisation par session. [Provenance #34](https://github.com/keynepekar/u-shield/pull/34) |
+| 4. Vérifier les groupes de capture | Métadonnées du corpus | Chercher le rattachement des fichiers à leurs sessions de capture avant d’évaluer la généralisation par session. [Provenance](experiments/capture-provenance/PROVENANCE.md) |
 
 Les plafonds par processus et les critères des comparaisons CPU sont
 définis à l’avance. [Critères des essais CPU](CPU_RUN_DECISION.md)
@@ -39,7 +39,7 @@ Le ZIP local a le SHA-256 attendu e211e878d2f39226ea3a854683f91ae6175b628807ee96
 
 | Étape | Sélection | Critère de passage |
 | --- | --- | --- |
-| B1 | 4 bénins + 27 ICMP + 16 SYN + 21 UDP, soit 68 fichiers | Audit des indicateurs et dix runs documentés sur les branches de résultats. Vérifier les groupes de capture. [Audit initial](EXPANDED_PILOT.md) · [Revue #33](https://github.com/keynepekar/u-shield/pull/33) |
+| B1 | 4 bénins + 27 ICMP + 16 SYN + 21 UDP, soit 68 fichiers | Audit des indicateurs et dix runs documentés dans les rapports de résultats. Vérifier les groupes de capture. [Audit initial](EXPANDED_PILOT.md) · [Revue #33](https://github.com/keynepekar/u-shield/pull/33) |
 | B2 | Candidats équilibrés entre nouvelles familles de profils, par exemple TCP, ACK Fragmentation et ICMP Fragmentation | Origine vérifiée au mieux, échantillonnage par fichier et chaque sous-type testé séparément. |
 | B3 | Revue des 180 fichiers bénins ou DDoS | Documenter les cas peu représentés, notamment HTTP Flood et SlowLoris qui ont chacun un seul fichier. Les réserver à des analyses compatibles avec leur provenance. |
 
@@ -73,7 +73,7 @@ Réserver les mêmes lignes et fichiers de test dans les deux conditions. A excl
 
 Le [plan apparié](PAIRED_SUBTYPE.md) et ses contrôles sont exécutables sur
 fixture. Les neuf comparaisons sur 68 CSV et le lecteur des deux bras
-sont en revue. [Résultats #32](https://github.com/keynepekar/u-shield/pull/32) · [Lecteur #36](https://github.com/keynepekar/u-shield/pull/36)
+sont intégrés. [Résultats](PAIRED_SUBTYPE_RESULTS.md) · [Contrat des artefacts](ARTIFACT_CONTRACT.md)
 
 Le [comparatif CPU](CPU_CLASSIFIERS.md) prépare la baseline optionnelle
 HistGradientBoosting et les commandes que le poste avec les CSV peut exécuter.
@@ -82,7 +82,7 @@ HistGradientBoosting et les commandes que le poste avec les CSV peut exécuter.
 
 **Dépendance** — B1 pour le profil CPU, C pour la comparaison. **Périmètre** — expérience optionnelle, hors parcours d’installation principal.
 
-e-means utilise des mini-lots et une moyenne mobile pour le **clustering non supervisé**. Sur le split UDP documenté, MiniBatchKMeans et e-means accélèrent le scoring CPU avec davantage d’abstentions sur les bénins en test ID. Les deux dépassent la marge exploratoire de deux points. Pour les autres rotations, apprendre les prototypes sur train, calibrer le support sur validation ID et mesurer le temps CPU, le pic RAM et les métriques par sous-type. [Mesures CPU #34](https://github.com/keynepekar/u-shield/pull/34)
+e-means utilise des mini-lots et une moyenne mobile pour le **clustering non supervisé**. Sur le split UDP documenté, MiniBatchKMeans et e-means accélèrent le scoring CPU avec davantage d’abstentions sur les bénins en test ID. Les deux dépassent la marge exploratoire de deux points. Pour les autres rotations, apprendre les prototypes sur train, calibrer le support sur validation ID et mesurer le temps CPU, le pic RAM et les métriques par sous-type. [Mesures CPU](experiments/cpu-support-68/CPU_SUPPORT_68.md)
 
 **Livrable** — décision documentée avec résultats CPU ou motif du report. [Préprint e-means](https://arxiv.org/abs/2611.09501), [implémentation Faiss](https://github.com/facebookresearch/faiss/blob/14392c952788ca1d6980361cf01d1c8736afc4db/contrib/e_means/README.md), [licence MIT de Faiss](https://github.com/facebookresearch/faiss/blob/main/LICENSE), [issue Faiss #5907](https://github.com/facebookresearch/faiss/issues/5907), [MiniBatchKMeans](https://doi.org/10.1145/1772690.1772862)
 
@@ -95,7 +95,7 @@ Les [critères des essais CPU](CPU_RUN_DECISION.md) fixent le budget et les
 
 **Dépendance** — A et C pour les figures de résultats publics. Le [README](../README.md) inclut les parcours Linux/macOS et Windows et les liens vers les pilotes.
 
-Le modèle visé est [Unlearning Audit Toolkit](https://github.com/keynepekar/unlearning-audit-toolkit) avec un parcours court, une reproduction et une section développement. Une figure de résultats traçable pourra suivre C. Garder les règles pour agents dans AGENTS.md, l’état historique dans STATUS.md, et le plan courant ici. Éviter les badges non vérifiés et les licences reprises par analogie. Avant tout déplacement de présentation, vérifier les liens et exclure les versions portant des identifiants étudiants. Le checkpoint du Drive enchaîne format des données, split, classificateur, voisins et opinion avant le replay. Pour la prochaine présentation, conserver ce fil et ajouter le tableau sélectif par sous-type avec les dénominateurs. [Support présenté sur Drive](https://drive.google.com/file/d/1qRuzmQ98do-tCsLgJUor8naLjfNnBROH/view)
+Le modèle visé est [Unlearning Audit Toolkit](https://github.com/keynepekar/unlearning-audit-toolkit) avec un parcours court, une reproduction et une section développement. La figure appariée et le kit sont reliés depuis le README. Garder les règles pour agents dans AGENTS.md, l’état historique dans STATUS.md, et le plan courant ici. Éviter les badges non vérifiés et les licences reprises par analogie. Avant tout déplacement de présentation, vérifier les liens et exclure les versions portant des identifiants étudiants. Le checkpoint du Drive enchaîne format des données, split, classificateur, voisins et opinion avant le replay. Pour la prochaine présentation, conserver ce fil et ajouter le tableau sélectif par sous-type avec les dénominateurs. [Support présenté sur Drive](https://drive.google.com/file/d/1qRuzmQ98do-tCsLgJUor8naLjfNnBROH/view)
 
 **Livrable** — README avec quick start et carte du dépôt, liens vérifiés et règle de contribution commune.
 
@@ -103,5 +103,5 @@ Le modèle visé est [Unlearning Audit Toolkit](https://github.com/keynepekar/un
 
 Au début de chaque lot, lire AGENTS.md et les documents liés. Préciser le lot, le SHA de départ et les fichiers touchés. Garder une branche par lot. À la fin, fournir la PR, les commandes réellement exécutées, les versions, les limites et l’emplacement des artefacts locaux. Étiqueter chaque résultat synthétique ou exploratoire public dans le rapport. La décision d’intégration s’appuie sur les contrôles et les résultats du lot.
 
-Les références ont été consultées le 17 novembre 2026. La page X n’était pas accessible, et l’analyse e-means repose sur le préprint et les sources Faiss. L’article CICIoT2023 et le ZIP ont des conditions distinctes. Confirmer les conditions du ZIP avant toute redistribution. [Subjective Logic, Jøsang, 2016](https://doi.org/10.1007/978-3-319-42337-1)
-
+Les références ont été consultées le 17 novembre 2026. La page X n’était pas accessible, et l’analyse e-means repose sur le préprint et les sources Faiss. L’article CICIoT2023 et le ZIP ont des conditions distinctes. Confirmer les conditions du ZIP avant toute redistribution. [Subjective Logic, Jøsang, 2016](https://doi.org/10.1007/978-3-319-42337-1)$
+$

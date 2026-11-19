@@ -2,13 +2,15 @@
 
 Audit on 7 November 2026. The supplied course directory and the U-SHIELD project folder had no Git metadata. The project folder contained a master brief, a six-slide proposal deck dated 26 October, and a reference document. The project folder contained no implementation, scripts, tests, dataset, or run artifacts. The original materials were left in place and a separate working tree was created.
 
-## Results in review
+## Integrated results on 20 November 2026
 
-- The paired study reports nine file-disjoint comparisons over ICMP, SYN and UDP at seeds 42–44. The two arms use the same evaluation rows and training class counts. A linked-artifact reader for both arms is in review. [Results #32](https://github.com/keynepekar/u-shield/pull/32) · [Reader #36](https://github.com/keynepekar/u-shield/pull/36)
-- Ten verified public runs support the advisory review report. The separate report for reviewing withheld verdicts is implemented and tested on synthetic runs. Applying it to the saved public runs is the next measurement. [Public review #33](https://github.com/keynepekar/u-shield/pull/33) · [Abstention review #37](https://github.com/keynepekar/u-shield/pull/37)
-- The UDP benchmark reports identical verdicts and a 9.55× median test-scoring speedup for `cdist` on one split. The 68 CSV files have checked hashes, with candidate PCAP paths and capture origins still to verify. [CPU benchmark and provenance #34](https://github.com/keynepekar/u-shield/pull/34)
-- The presentation kit contains the result slides, a speaker guide and an offline replay with a comparison view and the UDP aggregate. [Replay #35](https://github.com/keynepekar/u-shield/pull/35)
+- The paired study reports nine file-disjoint comparisons over ICMP, SYN and UDP at seeds 42–44. The two arms use the same evaluation rows and training class counts. The evaluator and replay verified both public UDP arms, including the shared test IDs and the exposure plan. [Paired results](PAIRED_SUBTYPE_RESULTS.md) · [Artifact contract](ARTIFACT_CONTRACT.md)
+- Ten verified public runs support the advisory review report. The abstention-queue comparator also passed on two public UDP runs. At 100, 500 and 1,000 review slots in the 43,999-row OOD cohort, both random-forest queues contain one withheld correct alert per slot. These are retrospective counts before reviewer decisions. [Public review](REVIEW_CAPACITY_RESULTS.md) · [Abstention review](ADVISORY_REVIEW.md)
+- The UDP benchmark reports identical verdicts and a 9.55× median test-scoring speedup for `cdist` on one split. The 68 CSV files have checked hashes, with candidate PCAP paths and capture origins still to verify. [CPU benchmark](experiments/cpu-support-68/CPU_SUPPORT_68.md) · [Capture provenance](experiments/capture-provenance/PROVENANCE.md)
+- The presentation kit contains the result slides, a speaker guide and an offline replay with a comparison view and the UDP aggregate. [Offline kit](../Pr%C3%A9sentation/Soutenance/README.md)
 
+- The combined Git checkout passed 90 unit tests on Windows Python 3.12.10. The six replay views passed keyboard and click checks offline, and PowerPoint 16.0 rendered both result slides.$
+$
 ## Integrated evaluation and CPU preflight on 19 November 2026
 
 - [PR #14](https://github.com/keynepekar/u-shield/pull/14) brings together the evaluator, validation threshold selection, calibration diagnostics, deterministic CSV sampling, Windows CPU preflight, and the classifier, support and review experiments. Logistic regression, random forest and exact support remain the default. The histogram classifier and the `cdist`, MiniBatchKMeans and e-means support options are opt-in.

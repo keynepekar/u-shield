@@ -4,11 +4,13 @@ Uncertainty-aware IoT DDoS detection using Subjective Logic. This research proto
 
 ## Results and presentation
 
-In the exploratory 68-file UDP test at seed 42, the random forest flagged 41,997 of 42,000 held-out attacks. With support rejection, 13 alerts were issued and 604 of 1,999 benign records received no verdict. Labels come from dataset folders. Capture-session independence remains unverified. [Result table and provenance](https://github.com/keynepekar/u-shield/pull/34)
+In the exploratory 68-file UDP run at seed 42, 136,000 rows were sampled across partitions. In the held-out test, the random forest flagged 41,997 of 42,000 held-out attacks. With support rejection, 13 alerts were issued and 604 of 1,999 benign records received no verdict. Labels come from dataset folders. Capture-session independence remains unverified. [Result table and presentation](Pr%C3%A9sentation/Soutenance/README.md) · [Data provenance](docs/experiments/capture-provenance/PROVENANCE.md)
 
-The latest results and presentation kit are in open PRs. The paired study covers ICMP, SYN and UDP across three seeds. The offline replay shows three selected records from the 16-file ICMP pilot, plus the aggregate from the separate UDP run. [Paired study](https://github.com/keynepekar/u-shield/pull/32) · [Presentation and replay](https://github.com/keynepekar/u-shield/pull/35)
+The paired study covers ICMP, SYN and UDP across three seeds. The offline replay shows three selected records from the 16-file ICMP pilot, plus the aggregate from the separate UDP run. [Paired study](docs/PAIRED_SUBTYPE_RESULTS.md) · [Offline kit](Pr%C3%A9sentation/Soutenance/README.md)
 
-## Quick start
+## Quick start$
+$
+Run from a Git clone of this repository. The evaluator uses the commit in the run manifest to identify the source revision.
 
 ### Linux and macOS
 
@@ -46,7 +48,7 @@ For CICIoT2023 on Windows, use the [locked CPU setup and prototype commands](doc
 | Reproduce a public pilot | [16-file pilot](docs/PUBLIC_PILOT.md), [68-file pilot](docs/EXPANDED_PILOT.md) |
 | Compare rejection policies | [Evaluator](docs/EVALUATION.md), [matched coverage](docs/MATCHED_COVERAGE.md) |
 | Compare classifier, support and review methods | [CPU classifiers](docs/CPU_CLASSIFIERS.md), [support variants](docs/SUPPORT_EXPERIMENTS.md), [advisory review](docs/ADVISORY_REVIEW.md), [research ideas](docs/RESEARCH_IDEAS.md) |
-| Open the checkpoint demo | [Offline demo](Pr%C3%A9sentation/Demo/README.md) |
+| Present or replay the results | [Defense kit](Pr%C3%A9sentation/Soutenance/README.md) and [replay generator](Pr%C3%A9sentation/Demo/README.md) |
 | Contribute | [Agent and contributor instructions](AGENTS.md), [status and history](docs/STATUS.md), [ethics](docs/ETHICS_AND_ATTRIBUTION.md) and [references](docs/REFERENCES.md) |
 
 Develop on a short-lived branch and open a pull request against `main`. Keep datasets, private materials, secrets, and generated model files outside Git. Each experimental PR should identify the data mode, report the commands it actually ran, and link its tests or run artifacts.
