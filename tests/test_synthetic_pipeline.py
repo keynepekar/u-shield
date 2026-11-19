@@ -11,6 +11,57 @@ from pathlib import Path
 
 @unittest.skipUnless(importlib.util.find_spec("sklearn"), "install the smoke extra")
 class SyntheticPipelineTests(unittest.TestCase):
+    def test_paired_arms_use_standard_evaluation_and_replay(self):
+        from ushield.data import fixture
+        from ushield.data.paired import build_paired_split
+        from ushield.evaluation.evaluate import check_metrics_file, recompute
+        from ushield.evaluation.run import run_policies
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            records, schema = fixture()
+            arms, plan = build_paired_split(records, feature_schema=schema,
+                                           held_out_subtype="ddos_beta")
+            plan_path = root / "plan.json"
+            raw = json.dumps(plan).encode()
+            plan_path.write_bytes(raw)
+            fingerprint = hashlib.sha256(raw).hexdigest()
+            for arm, partitions in arms.items():
+                model_rows = {p: [{"id": r.record_id, "x": r.features, "y": r.label,
+                                   "subtype": r.subtype} for r in rows]
+                              for p, rows in partitions.items()}
+                metadata = {r.record_id: {"label": r.label, "subtype": r.subtype}
+                            for rows in partitions.values() for r in rows}
+                split = {**plan, "membership": plan["membership"][arm], "record_metadata": metadata}
+                output = root / arm
+                run_policies(model_rows, split, seed=42, output=output,
+                             data_mode="synthetic_smoke_test", description="Paired artifact check.",
+                             extra_manifest={"paired_arm": arm, "paired_plan_sha256": fingerprint})
+                manifest, results = recompute(output)
+                check_metrics_file(output, results)
+                self.assertEqual(manifest["paired_arm"], arm)
+                for module in ("ushield.evaluation", "ushield.replay"):
+                    result = subprocess.run([sys.executable, "-m", module, str(output)],
+                                            check=True, capture_output=True, text=True)
+                    self.assertIn(f"paired_arm={arm} ood=shared_target_test", result.stdout)
+
+            exposed = root / "exposed"
+            plan_path.unlink()
+            with self.assertRaises(FileNotFoundError):
+                recompute(exposed)
+            plan_path.write_bytes(raw + b" ")
+            with self.assertRaisesRegex(ValueError, "paired plan SHA-256 mismatch"):
+                recompute(exposed)
+
+            plan["membership"]["held_out"]["id_test"] = ["other-test"]
+            altered = json.dumps(plan).encode()
+            plan_path.write_bytes(altered)
+            manifest = json.loads((exposed / "manifest.json").read_text(encoding="utf-8"))
+            manifest["paired_plan_sha256"] = hashlib.sha256(altered).hexdigest()
+            (exposed / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "must share calibration, validation and test"):
+                recompute(exposed)
+
     def test_support_scores_validation_and_shared_benign_once(self):
         from examples.synthetic_pipeline import generate
         from ushield.evaluation.run import run_policies

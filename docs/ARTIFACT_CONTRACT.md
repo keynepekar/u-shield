@@ -20,6 +20,8 @@ Partition names are `train`, `calibration`, `validation`, `id_test` and `ood_att
 
 Define `id` evaluation as `id_test` and `ood` evaluation as `ood_attack` plus the benign rows from `id_test`. The reused benign rows are intentional. Each comparison within one evaluation uses identical record IDs.
 
+Paired training runs record `paired_arm` and `paired_plan_sha256` in each arm’s manifest. Keep `plan.json` in the directory that contains the two arm directories. Replay and evaluation verify its digest and shared calibration, validation and test membership. The exposed arm allows exactly the target training IDs added by the plan, with the same training size and class budget. The paired `ood` label denotes the common target test for both arms.
+
 ## Files and validation
 
 | File | Required information |

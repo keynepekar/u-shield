@@ -58,3 +58,5 @@ python "$repo/examples/plot_paired_results.py"
 ```
 
 Le dernier script utilise Matplotlib et produit la figure des trois seeds dans le dossier de sortie courant.
+
+Les outils standard peuvent relire les deux bras avec `python -m ushield.evaluation ICMP/exposed` ou `python -m ushield.replay ICMP/exposed --evaluation ood`. Conserver `ICMP/plan.json` à côté des dossiers `held_out` et `exposed`. Les deux commandes contrôlent l’empreinte du plan et affichent le bras lu. Dans ce contexte `ood` désigne le test cible commun.

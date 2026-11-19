@@ -38,6 +38,8 @@ def main():
 
     print("OFFLINE EVALUATION")
     print(f"mode={manifest['data_mode']} commit={manifest['git_commit']} seed={manifest['seed']}")
+    if "paired_arm" in manifest:
+        print(f"paired_arm={manifest['paired_arm']} ood=shared_target_test")
     if manifest["data_mode"] == "synthetic_smoke_test":
         print("SYNTHETIC SMOKE TEST: values describe the artificial fixture only")
     print(format_table(results))
