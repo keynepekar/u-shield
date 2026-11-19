@@ -11,7 +11,7 @@ On compare les verdicts binaires d’une même forêt à deux politiques d’abs
 ## Projeter et répéter
 
 1. Insérer [les deux diapositives de résultats](Resultats%20U-SHIELD.pptx) après la méthode et le split. La seconde slide affiche [la figure appariée](Resultats%20apparies.png).
-2. Télécharger ce dossier pour la salle. Sur Windows, ouvrir [Lancer le replay.cmd](Lancer%20le%20replay.cmd) ou [le HTML autonome](Replay%20CICIoT2023.html). Taper `0` pour la vue d’ensemble, `1` pour le bénin et `4` pour projeter SYN et ICMP côte à côte. Les touches `2` et `3` isolent SYN et ICMP. Les mêmes vues sont accessibles au clic. Le [PNG de secours](Replay%20CICIoT2023.png) affiche la vue d’ensemble.
+2. Télécharger ce dossier pour la salle. Sur Windows, ouvrir [Lancer le replay.cmd](Lancer%20le%20replay.cmd) ou [le HTML autonome](Replay%20CICIoT2023.html). Taper `0` pour la vue d’ensemble, `1` pour le bénin, `4` pour projeter SYN et ICMP côte à côte et `5` pour afficher le résultat agrégé UDP. Les touches `2` et `3` isolent SYN et ICMP. Les mêmes vues sont accessibles au clic. Le [PNG de secours](Replay%20CICIoT2023.png) affiche la vue d’ensemble.
 3. Suivre [le conducteur 7 + 5 + 5](Conducteur%20soutenance.md). Il reste à faire la répétition parlée en binôme et à vérifier le GIF dans le deck principal.
 
 Le replay affiche trois lignes choisies du pilote public ICMP, 16 CSV, seed 42, 1 000 lignes échantillonnées par fichier avant filtrage. Les trois lignes ont été retrouvées à l’identique dans l’export de test de la forêt. Les résultats des slides viennent d’autres runs.

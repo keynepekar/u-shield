@@ -20,7 +20,25 @@ PRESENTER_CONTROLS = """
     <button type="button" data-view="attack" aria-keyshortcuts="2" aria-pressed="false">SYN <kbd>2</kbd></button>
     <button type="button" data-view="abstain" aria-keyshortcuts="3" aria-pressed="false">ICMP <kbd>3</kbd></button>
     <button type="button" data-view="compare" aria-keyshortcuts="4" aria-pressed="false">Compare SYN and ICMP <kbd>4</kbd></button>
+    <button type="button" data-view="udp" aria-keyshortcuts="5" aria-pressed="false">UDP result <kbd>5</kbd></button>
   </nav>"""
+
+UDP_RESULT = """
+  <section class="result" aria-labelledby="udp-title" hidden>
+    <h2 id="udp-title">Most correct alerts were withheld on held-out UDP</h2>
+    <p>Exploratory CICIoT2023 run · 68 CSV files · seed 42 · 136,000 sampled records</p>
+    <table>
+      <caption>Random forest on the same 43,999 test rows across policies</caption>
+      <thead><tr><th scope="col">Policy</th><th scope="col">UDP alerts / 42,000</th>
+        <th scope="col">Benign abstentions / 1,999</th><th scope="col">Coverage</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Forest alone</th><td>41,997</td><td>0</td><td>100.00%</td></tr>
+        <tr><th scope="row">Margin rejection</th><td>9</td><td>0</td><td>4.57%</td></tr>
+        <tr><th scope="row">SL support rejection</th><td>13</td><td>604</td><td>3.20%</td></tr>
+      </tbody>
+    </table>
+    <p class="result-note">Labels come from dataset folders. Capture independence remains unverified.</p>
+  </section>"""
 
 PRESENTER_SCRIPT = """
 <script>
@@ -30,14 +48,23 @@ PRESENTER_SCRIPT = """
     attack: ['attack'],
     abstain: ['abstain'],
     compare: ['attack', 'abstain'],
+    udp: [],
   };
   const presenter = document.querySelector('.presenter');
   const gallery = document.querySelector('.cards');
+  const result = document.querySelector('.result');
+  const replayContext = document.querySelectorAll('.intro, footer');
   const buttons = Array.from(presenter.querySelectorAll('button'));
   const cards = Array.from(gallery.querySelectorAll('.card'));
 
   function show(view) {
     const visible = views[view];
+    const showResult = view === 'udp';
+    gallery.hidden = showResult;
+    result.hidden = !showResult;
+    for (const element of replayContext) {
+      element.hidden = showResult;
+    }
     gallery.dataset.layout = visible.length === 1 ? 'single' : view;
     for (const card of cards) {
       card.hidden = !visible.some(verdict => card.classList.contains(verdict));
@@ -52,7 +79,7 @@ PRESENTER_SCRIPT = """
   }
   document.addEventListener('keydown', event => {
     if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
-    const key = /^Digit[0-4]$/.test(event.code) ? event.code.slice(-1) : event.key;
+    const key = /^Digit[0-5]$/.test(event.code) ? event.code.slice(-1) : event.key;
     const button = buttons.find(control => control.getAttribute('aria-keyshortcuts') === key);
     if (button) {
       event.preventDefault();
@@ -146,7 +173,7 @@ def render(predictions, public=False):
     if public:
         attack = card(rows["SYN"], "SYN flood", "Known subtype (ID test)")
         abstain = card(rows["ICMP"], "ICMP flood", "Held-out subtype (OOD test)")
-        title = "Three verdicts on CICIoT2023"
+        title = "U-SHIELD on CICIoT2023"
         kicker = ""
         intro = ('<p class="intro">Offline replay · Three selected records · '
                  'Random forest with SL support rejection</p>')
@@ -198,9 +225,17 @@ footer {{margin:9px 0;color:#486358;font-size:14px}}
 .presenter button[aria-pressed="true"] {{background:#19342a;color:#fff;border-color:#19342a}}
 .presenter button:focus-visible {{outline:3px solid #176e8b;outline-offset:2px}}
 .presenter kbd {{margin-left:3px;font-size:12px}}
-.presenter[hidden],.card[hidden] {{display:none}}
+[hidden] {{display:none!important}}
 .cards[data-layout="single"] {{grid-template-columns:minmax(0,620px);justify-content:center}}
 .cards[data-layout="compare"] {{grid-template-columns:repeat(2,minmax(0,515px));justify-content:center}}
+.result {{max-width:930px;margin:auto;background:#fff;border:1px solid #cadbd0;
+          border-radius:18px;padding:clamp(12px,3vw,30px)}}
+.result table {{width:100%;border-collapse:collapse;margin:12px 0}}
+.result caption {{text-align:left;color:#486358;padding:9px 0}}
+.result th,.result td {{padding:clamp(5px,1vw,14px);border-bottom:1px solid #cadbd0}}
+.result th {{text-align:left}} .result td {{text-align:right;font-variant-numeric:tabular-nums}}
+.result thead {{background:#e4f1e8}}
+.result-note {{color:#486358;font-size:14px}}
 @media(max-width:950px) {{.cards {{grid-template-columns:1fr}}}}
 @media(max-width:660px) {{.cards[data-layout="compare"] {{grid-template-columns:minmax(0,515px)}}}}
 </style>
@@ -211,6 +246,7 @@ footer {{margin:9px 0;color:#486358;font-size:14px}}
   {intro}
   {PRESENTER_CONTROLS if public else ""}
   <div class="cards">{benign}{attack}{abstain}</div>
+  {UDP_RESULT if public else ""}
   {footer}
 </main>{PRESENTER_SCRIPT if public else ""}</body></html>"""
     return "\n".join(line.rstrip() for line in page.splitlines()) + "\n"

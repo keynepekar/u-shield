@@ -16,8 +16,8 @@
   "synthetic_recompute_seconds": 2.6036485,
   "synthetic_recompute_predictions": 380,
   "presenter_replay": {
-    "html_sha256": "92189e8f91c95d787e6128ce75931837ec16f57dc97006f2de99b956eb7ce6a0",
-    "overview_png_sha256": "15e890973e4fa139189094c0cde0e422f8434f1f8a048211b99b39732d8bb1d8",
+    "html_sha256": "3bab5d8024997fa4873e8388ebfc94b5ee5f73cb73d6e6f192ae03e9bbcc1cb3",
+    "overview_png_sha256": "f58581663108c4027fa6cb4cf162862b994c40ec96eb22612c9490483848e0ef",
     "browser": "Chromium 156.0.8078.79",
     "browser_input": "HTML loaded in an offline browser context",
     "viewports_px": [
@@ -40,9 +40,11 @@
       "2",
       "3",
       "4",
+      "5",
       "AZERTY number row"
     ],
     "offline_http_requests": 0,
-    "javascript_disabled_visible_cards": 3
+    "javascript_disabled_visible_cards": 3,
+    "udp_view_uses_slide_1_counts": true
   }
 }

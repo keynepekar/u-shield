@@ -15,7 +15,7 @@ Gardez ce fichier ouvert sur le téléphone. Les slides et le replay sont en ang
 
 ## Démo · 5 min
 
-Ouvrir **Lancer le replay.cmd**. Le HTML est autonome. Cliquer sur les vues ou taper `0` pour les trois cartes, `1` pour le bénin, `2` pour SYN, `3` pour ICMP et `4` pour comparer SYN et ICMP. Ouvrir **Replay CICIoT2023.png** si le navigateur ne s’ouvre pas.
+Ouvrir **Lancer le replay.cmd**. Le HTML est autonome. En projection, les touches `0` → `1` → `4` → `5` suivent le déroulé ci-dessous. Les touches `2` et `3` isolent SYN et ICMP. Les boutons donnent accès aux mêmes vues. Ouvrir **Replay CICIoT2023.png** si le navigateur ne s’ouvre pas.
 
 | Chrono | Action | Phrase repère |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Ouvrir **Lancer le replay.cmd**. Le HTML est autonome. Cliquer sur les vues ou t
 | 0:40–1:20 | `1` · Agrandir Benign | “The forest gives this record a low attack score. The support is sufficient, so the final verdict is benign.” Il s’agit d’un exemple du test ID. |
 | 1:20–2:15 | `4` · Comparer SYN et ICMP | “The forest leans strongly toward attack for both records. The SYN example gets an alert. The rule withholds the ICMP alert because it has low training support.” SYN vient du test ID. ICMP est le sous-type réservé pour le test OOD. |
 | 2:15–3:05 | Pointer les deux scores et les valeurs b, d, u | “The forest attack score says how strongly the forest leans toward attack. The SL projection combines belief in attack with half of the uncertainty. The decision to abstain uses support.” C’est la séparation entre le diagnostic et la décision qui compte. |
-| 3:05–4:15 | Revenir au tableau UDP | “A useful individual example and a difficult aggregate result can coexist. In the UDP test, the policy withholds almost all correct attack alerts.” Laisser quelques secondes pour lire le tableau. |
+| 3:05–4:15 | `5` · Montrer le tableau UDP | “This is a separate aggregate test. On 42,000 held-out UDP attack records, the forest flags 41,997. With support rejection, thirteen alerts remain.” Laisser quelques secondes pour lire le coût sur les bénins et la couverture. |
 | 4:15–5:00 | Passer aux questions | “We learned where the current rejection rule is too conservative. Next we would count which alerts a review queue for abstentions could recover at a fixed capacity.” |
 
 Le replay est produit depuis trois prédictions enregistrées du pilote public ICMP, seed 42. Le run a échantillonné 1 000 lignes par fichier sur 16 CSV, soit 16 000 avant filtrage et 15 649 après filtrage. Le test ID compte 2 893 lignes. Le test OOD réunit 4 000 attaques ICMP réservées et les 1 000 lignes bénignes du test ID. Les graphes montrent **une ligne par carte**. Les résultats de benchmark affichés sur les diapositives viennent d’autres runs, avec leurs propres dénominateurs.
