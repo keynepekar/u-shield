@@ -23,6 +23,7 @@ from ushield.evaluation.policies import (
     margin_rejection_scores,
     select_attack_threshold,
 )
+from ushield.evaluation.review import review_report
 from ushield.support import NeighborSupport
 
 TARGET = 0.90
@@ -159,6 +160,10 @@ def compare(seed):
                                    "rejection_costs": rejection_costs(metrics, baseline),
                                    "rare_benign": {"records": len(rare),
                                                    "abstentions": rare.count("ABSTAIN")}}
+                if policy in ("margin", "exact", "exact_by_verdict"):
+                    results[policy]["advisory_review"] = review_report(
+                        labels, base, [decision == "ABSTAIN" for decision in decisions]
+                    )
             model_results[name]["evaluation"][partition] = results
     return {"seed": seed, "features": train_x.shape[1], "train_rows": len(train_x),
             "validation_rows": len(val_x), "models": model_results,

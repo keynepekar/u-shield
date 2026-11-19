@@ -88,10 +88,9 @@ sur les 20 bénins du groupe rare aux trois seeds. Mahalanobis calcule ses
 distances rapidement sur la fixture, et son coût par requête ne dépend
 pas du nombre de lignes train après ajustement.
 
-Priorité à `cdist` pour le témoin CPU. Pour le rejet, le prochain essai
-proposé est de publier **un indicateur d’atypicité à côté du verdict**,
-puis de mesurer ce que coûte le maintien d’alertes dans une file de
-revue : fausses alertes, rappel et charge de revue par classe. Figer ce
-protocole sur validation ID et lire les résultats OOD par sous-type.
+Priorité à `cdist` pour le témoin CPU. Le [rapport de revue](ADVISORY_REVIEW.md)
+teste aussi un indicateur d’atypicité à côté du verdict, avec les seuils
+gelés en validation ID. Il rapporte le rappel, les fausses alertes et la
+charge de revue par scénario.
 La couverture par classe sous changement de distribution reste empirique
 dans U-SHIELD. [Han et al., préprint 2026](https://arxiv.org/abs/2607.18088)

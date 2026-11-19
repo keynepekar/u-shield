@@ -29,6 +29,7 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 - The [CPU decision criteria](CPU_RUN_DECISION.md) record the resource budgets and paired comparisons for the local handoff before the next CICIoT2023 runs.
 - The [support performance check](SUPPORT_PERFORMANCE.md) removed repeated distance passes. The three support modes reproduced the previous synthetic predictions, split manifests and metrics byte for byte. `python -m unittest discover -s tests -v` passed 73 tests in the locked Python 3.12 CPU environment.
 - The [support variants](SUPPORT_EXPERIMENTS.md) compare three numeric kernels, pooled regularized Mahalanobis support and rejection thresholds by predicted verdict. The optional `cdist` mode produces a full run artifact and paired report. All 77 tests passed in the locked Python 3.12 CPU environment. Public-data timing and verdict parity remain to be checked.
+- The [advisory review experiment](ADVISORY_REVIEW.md) keeps all binary verdicts visible and measures workload for two queues. The artifact report reproduced byte for byte on previous synthetic runs. All 80 tests passed in the locked Python 3.12 CPU environment. Public-data review workload remains to be measured.
 
 ## Decisions
 
