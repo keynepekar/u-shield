@@ -2,96 +2,42 @@
 
 import argparse
 import csv
-import hashlib
 import json
-from collections import defaultdict
 from pathlib import Path
 
-from ushield.evaluation.evaluate import (
-    check_metrics_file,
-    evaluate_predictions,
-    evaluation_ids,
-    load_run,
-    partition_by_id,
-    truth_by_id,
-)
-from ushield.evaluation.policies import apply_rejection, binary_decisions
 from ushield.evaluation.review import review_at_capacity, review_report
+from ushield.evaluation.review_artifacts import FLAG_POLICIES, verified_review_cohorts
 
-FLAG_POLICIES = ("margin", "sl_support")
-BASELINE = "no_rejection"
 FLAG_COLUMNS = ("data_mode", "seed", "model", "evaluation", "record_id", "flag_policy", "probability",
                 "issued_verdict", "review_flag", "review_if_predicted_benign")
 
 
 def compare(directory, *, per_record=False, capacity_percentages=()):
-    manifest, split, rows = load_run(directory)
-    truths = truth_by_id(split)
-    expected = evaluation_ids(split, truths)
-    metrics = evaluate_predictions(rows, truths, allowed_ids=expected,
-                                   partitions=partition_by_id(split))
-    check_metrics_file(directory, metrics)
-
-    frozen = manifest["frozen_policies"]
-    fingerprint = hashlib.sha256(json.dumps(frozen, sort_keys=True, allow_nan=False)
-                                 .encode("utf-8")).hexdigest()
-    if fingerprint != manifest["frozen_policies_sha256"] or set(frozen) != set(metrics):
-        raise ValueError("frozen policy digest or model set differs from the manifest")
-
-    groups = defaultdict(dict)
-    for row in rows:
-        if row["policy"] in (BASELINE, *FLAG_POLICIES):
-            groups[row["model"], row["evaluation"], row["policy"]][row["record_id"]] = row
-
+    manifest, split, metrics, cohorts = verified_review_cohorts(directory)
     report = []
     capacity_comparisons = []
-    for model, settings in sorted(frozen.items()):
-        for evaluation, records in sorted(expected.items()):
-            ids = sorted(records)
-            baseline = groups[model, evaluation, BASELINE]
-            if baseline.keys() != records:
-                raise ValueError(f"{model}/{evaluation}: incomplete binary baseline")
-            verdicts = [baseline[rid]["decision"] for rid in ids]
-            labels = [truths[rid] for rid in ids]
-            probabilities = [baseline[rid]["probability"] for rid in ids]
-            scores_for_capacity = {}
-            if verdicts != binary_decisions(probabilities, settings["attack_threshold"]):
-                raise ValueError(f"{model}/{evaluation}: verdicts differ from the frozen attack threshold")
-            for policy in FLAG_POLICIES:
-                recorded = groups[model, evaluation, policy]
-                if recorded.keys() != records:
-                    raise ValueError(f"{model}/{evaluation}/{policy}: incomplete rejection predictions")
-                if verdicts != [recorded[rid]["base_decision"] for rid in ids]:
-                    raise ValueError(f"{model}/{evaluation}/{policy}: unpaired binary verdicts")
-                threshold = settings["policies"][policy]["threshold"]
-                scores = [recorded[rid]["rejection_score"] for rid in ids]
-                decisions = apply_rejection(verdicts, scores, threshold)
-                if capacity_percentages:
-                    scores_for_capacity[policy] = scores
-                if decisions != [recorded[rid]["decision"] for rid in ids]:
-                    raise ValueError(f"{model}/{evaluation}/{policy}: decisions differ from frozen rejection")
-                flags = [d == "ABSTAIN" for d in decisions]
-                if per_record:
-                    report.extend({
-                        "data_mode": manifest["data_mode"], "seed": manifest["seed"],
-                        "model": model, "evaluation": evaluation, "record_id": rid,
-                        "flag_policy": policy, "probability": probability, "issued_verdict": verdict,
-                        "review_flag": int(flag),
-                        "review_if_predicted_benign": int(flag and verdict == "BENIGN"),
-                    } for rid, probability, verdict, flag in zip(ids, probabilities, verdicts, flags))
-                    continue
-                report.append({
-                    "model": model, "evaluation": evaluation, "flag_policy": policy,
-                    "frozen_threshold": threshold,
-                    "issued_with_hard_rejection": metrics[model][policy][evaluation],
-                    "advisory": review_report(labels, verdicts, flags),
-                })
-            if capacity_percentages:
-                capacity_comparisons.append({
-                    "model": model, "evaluation": evaluation,
-                    "points": review_at_capacity(labels, verdicts, ids, scores_for_capacity,
-                                                 capacity_percentages),
-                })
+    for model, evaluation, ids, labels, probabilities, verdicts, decisions, scores in cohorts:
+        for policy in FLAG_POLICIES:
+            flags = [d == "ABSTAIN" for d in decisions[policy]]
+            if per_record:
+                report.extend({
+                    "data_mode": manifest["data_mode"], "seed": manifest["seed"],
+                    "model": model, "evaluation": evaluation, "record_id": rid,
+                    "flag_policy": policy, "probability": probability, "issued_verdict": verdict,
+                    "review_flag": int(flag), "review_if_predicted_benign": int(flag and verdict == "BENIGN"),
+                } for rid, probability, verdict, flag in zip(ids, probabilities, verdicts, flags))
+                continue
+            report.append({
+                "model": model, "evaluation": evaluation, "flag_policy": policy,
+                "frozen_threshold": manifest["frozen_policies"][model]["policies"][policy]["threshold"],
+                "issued_with_hard_rejection": metrics[model][policy][evaluation],
+                "advisory": review_report(labels, verdicts, flags),
+            })
+        if capacity_percentages:
+            capacity_comparisons.append({
+                "model": model, "evaluation": evaluation,
+                "points": review_at_capacity(labels, verdicts, ids, scores, capacity_percentages),
+            })
     if per_record:
         return report
     result = {
@@ -99,7 +45,7 @@ def compare(directory, *, per_record=False, capacity_percentages=()):
         "seed": manifest["seed"], "split_manifest_sha256": manifest["split_manifest_sha256"],
         "held_out_subtype": split["held_out_subtype"], "group_strategy": split["group_strategy"],
         "support_settings": manifest.get("support_settings", {"method": "exact"}),
-        "frozen_policies_sha256": fingerprint,
+        "frozen_policies_sha256": manifest["frozen_policies_sha256"],
         "analysis": "offline_queue_workload_no_review_outcomes",
         "comparisons": report,
     }

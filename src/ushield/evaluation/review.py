@@ -57,13 +57,29 @@ def review_report(truths, decisions, flags):
     }
 
 
-def review_at_capacity(truths, decisions, record_ids, scores_by_policy, percentages):
-    """Compare rank-based BENIGN queues under hard caps fixed before evaluation."""
-    truths, decisions, ids = list(truths), list(decisions), list(record_ids)
-    baseline = _binary_metrics(truths, decisions)
-    if (len(ids) != len(decisions) or any(not isinstance(rid, str) or not rid for rid in ids)
+def _review_ids(record_ids, verdicts):
+    ids = list(record_ids)
+    if (len(ids) != len(verdicts) or any(not isinstance(rid, str) or not rid for rid in ids)
             or len(set(ids)) != len(ids)):
         raise ValueError("review ranks require one unique record ID per verdict")
+    return ids
+
+
+def _boundary(ranked, negative_scores, used, positives):
+    cutoff = negative_scores[used - 1]
+    start = bisect_left(negative_scores, cutoff)
+    stop = bisect_right(negative_scores, cutoff)
+    ties, taken = stop - start, used - start
+    above = sum(positives[i] for i in ranked[:start])
+    tied = sum(positives[i] for i in ranked[start:stop])
+    return ties, taken, above + max(0, taken - (ties - tied)), above + min(taken, tied)
+
+
+def review_at_capacity(truths, decisions, record_ids, scores_by_policy, percentages):
+    """Compare rank-based BENIGN queues under hard caps fixed before evaluation."""
+    truths, decisions = list(truths), list(decisions)
+    baseline = _binary_metrics(truths, decisions)
+    ids = _review_ids(record_ids, decisions)
     percentages = tuple(percentages)
     if (not percentages or any(type(pct) is not int or not 1 <= pct <= 100 for pct in percentages)
             or len(set(percentages)) != len(percentages)):
@@ -89,16 +105,74 @@ def review_at_capacity(truths, decisions, record_ids, scores_by_policy, percenta
             queue = _queue_report(truths, decisions, (i in chosen for i in range(total)), counts)
             boundary = None
             if used:
-                cutoff = negative_scores[used - 1]
-                start = bisect_left(negative_scores, cutoff)
-                stop = bisect_right(negative_scores, cutoff)
-                ties, taken = stop - start, used - start
-                misses_above = sum(truths[i] for i in ranked[:start])
-                misses_tied = sum(truths[i] for i in ranked[start:stop])
+                ties, taken, minimum, maximum = _boundary(ranked, negative_scores, used, truths)
                 boundary = {
                     "size": ties, "reviewed": taken,
-                    "min_missed_attacks_in_review": misses_above + max(0, taken - (ties - misses_tied)),
-                    "max_missed_attacks_in_review": misses_above + min(taken, misses_tied),
+                    "min_missed_attacks_in_review": minimum,
+                    "max_missed_attacks_in_review": maximum,
                 }
             point["policies"][policy] = {"queue": queue, "boundary_tie": boundary}
     return list(points.values())
+
+
+def review_abstentions_at_capacity(truths, verdicts, record_ids, probabilities, decisions_by_policy,
+                                  slots):
+    """Compare withheld verdicts at the same actual number of review slots."""
+    truths, verdicts = list(truths), list(verdicts)
+    counts = _binary_metrics(truths, verdicts)["counts"]
+    ids = _review_ids(record_ids, verdicts)
+    scores = [float(value) for value in probabilities]
+    if len(scores) != len(ids) or any(not 0 <= value <= 1 for value in scores):
+        raise ValueError("abstention review requires one probability in [0, 1] per record")
+    slots = tuple(slots)
+    if (not slots or any(type(value) is not int or value < 1 for value in slots)
+            or len(set(slots)) != len(slots)):
+        raise ValueError("abstention review requires distinct positive slot counts")
+    if len(decisions_by_policy) < 2:
+        raise ValueError("abstention review requires at least two policies")
+
+    correct_alerts = [label == 1 and verdict == "ATTACK" for label, verdict in zip(truths, verdicts)]
+    ranked = sorted(range(len(ids)), key=lambda i: (
+        -scores[i], hashlib.sha256(ids[i].encode("utf-8")).digest(), ids[i]))
+    queues = {}
+    for policy, values in sorted(decisions_by_policy.items()):
+        decisions = list(values)
+        if len(decisions) != len(ids) or any(d not in (v, "ABSTAIN") for d, v in zip(decisions, verdicts)):
+            raise ValueError(f"{policy}: a policy may only withhold its binary verdict")
+        eligible = [i for i in ranked if decisions[i] == "ABSTAIN"]
+        queues[policy] = (eligible, [-scores[i] for i in eligible], sum(correct_alerts[i] for i in eligible))
+
+    def summarize(queue, used):
+        eligible, negative_scores, withheld = queue
+        reviewed = eligible[:used]
+        attacks = sum(truths[i] for i in reviewed)
+        alerts = sum(correct_alerts[i] for i in reviewed)
+        boundary = None
+        if used:
+            ties, taken, minimum, maximum = _boundary(eligible, negative_scores, used, correct_alerts)
+            boundary = {"size": ties, "reviewed": taken,
+                        "min_correct_alerts": minimum, "max_correct_alerts": maximum}
+        return {
+            "slots_used": used,
+            "eligible_abstentions": len(eligible),
+            "withheld_correct_alerts": withheld,
+            "issued_correct_alerts": counts["detected_attacks"] - withheld,
+            "correct_alerts_in_review": alerts,
+            "other_attacks_in_review": attacks - alerts,
+            "benign_in_review": used - attacks,
+            "uniform_expected_correct_alerts": used * withheld / len(eligible) if eligible else None,
+            "boundary_tie": boundary,
+        }
+
+    points = []
+    smallest_queue = min(len(eligible) for eligible, _, _ in queues.values())
+    for limit in sorted(slots):
+        used = min(limit, smallest_queue)
+        matched = {policy: summarize(queue, used) for policy, queue in queues.items()}
+        at_cap = {}
+        for policy, queue in queues.items():
+            capped = min(limit, len(queue[0]))
+            at_cap[policy] = matched[policy] if capped == used else summarize(queue, capped)
+        points.append({"requested_slots": limit, "matched_slots_used": used,
+                       "policies": matched, "policies_at_requested_cap": at_cap})
+    return {"test_counts": counts, "points": points}

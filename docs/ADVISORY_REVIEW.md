@@ -71,6 +71,41 @@ entrer 0, 0 et 3, sur des totaux respectifs de 0, 1 et 3. Les verdicts
 émis restent ceux du classificateur. Les archives CICIoT2023 permettront
 d’estimer la charge et le rendement de cette comparaison pour le pilote.
 
+## Revoir les abstentions après rejet
+
+`examples/compare_abstention_review.py` part des décisions gelées de la
+marge et du support SL. Chaque politique met en file uniquement ses
+propres `ABSTAIN`. Le rapport compte les alertes correctes retenues qui
+entreraient en revue, les autres attaques et les cas bénins qui occupent
+des places. Une alerte correcte retenue est une attaque pour laquelle le
+classificateur aurait émis `ATTACK` avant le rejet. Le résultat mesure la
+population accessible à la revue. Il faut une expérience séparée pour
+mesurer les décisions des réviseurs.
+
+Pour comparer les politiques, fixer les nombres de places avant de lire
+le test. Le tri utilise la probabilité d’attaque calibrée décroissante,
+puis le SHA-256 de l’identifiant et l’identifiant pour les ex æquo. Le
+tableau `policies` compare le même nombre de places utilisées, limité par
+la plus petite file. `policies_at_requested_cap` montre aussi chaque
+politique au plafond demandé. Quand une file est vide, la première
+comparaison utilise zéro place. La seconde montre ce que l’autre file
+permet de revoir au même plafond.
+
+Les comptes incluent les populations de test, les abstentions éligibles,
+les alertes correctes déjà émises et les bornes au départage des ex æquo.
+Le rapport indique aussi le nombre moyen d’alertes correctes en revue
+attendu sous tirage uniforme dans la même file et à la même taille. Il
+recalcule les décisions à partir des seuils gelés et vérifie les métriques
+enregistrées avant de produire le rapport agrégé.
+
+```text
+python examples/compare_abstention_review.py artifacts/expanded-udp-file-42 --slots 100 --slots 500 --slots 1000 --output artifacts/udp-abstention-review.json
+```
+
+L’outil a été vérifié sur des fixtures et des artefacts synthétiques.
+Les chiffres CICIoT2023 attendent les répertoires de runs vérifiés sur
+le PC. L’archive source et les fichiers de prédictions restent locaux.
+
 ## Reproduire et appliquer au pilote
 
 Utiliser l’[environnement CPU](PROTOTYPE_SUPPORT.md), créer un dossier

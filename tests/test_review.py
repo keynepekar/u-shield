@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from ushield.evaluation.review import review_at_capacity, review_report
+from ushield.evaluation.review import review_abstentions_at_capacity, review_at_capacity, review_report
 
 
 class ReviewTests(unittest.TestCase):
@@ -61,6 +61,39 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "finite"):
             review_at_capacity([0], ["BENIGN"], ["a"], {"margin": [float("nan")]}, (50,))
 
+    def test_abstention_review_matches_used_slots_and_counts_withheld_alerts(self):
+        truths = [1, 0, 1, 0, 1]
+        binary = ["ATTACK", "ATTACK", "BENIGN", "BENIGN", "ATTACK"]
+        ids = ["a", "b", "c", "d", "e"]
+        scores = [0.9, 0.9, 0.65, 0.2, 0.95]
+        policies = {"margin": ["ABSTAIN", "ABSTAIN", "ABSTAIN", "BENIGN", "ATTACK"],
+                    "sl_support": ["ABSTAIN", "ATTACK", "BENIGN", "ABSTAIN", "ATTACK"]}
+        result = review_abstentions_at_capacity(truths, binary, ids, scores, policies, (1, 10))
+        self.assertEqual(result["test_counts"]["detected_attacks"], 2)
+        first, capped = result["points"]
+        margin = first["policies"]["margin"]
+        support = first["policies"]["sl_support"]
+        self.assertEqual(margin["uniform_expected_correct_alerts"], 1 / 3)
+        self.assertEqual(margin["boundary_tie"], {"size": 2, "reviewed": 1,
+                                                  "min_correct_alerts": 0, "max_correct_alerts": 1})
+        self.assertEqual(support["correct_alerts_in_review"], 1)
+        self.assertEqual(capped["matched_slots_used"], 2)
+        for queue in capped["policies"].values():
+            self.assertEqual(queue["issued_correct_alerts"], 1)
+            self.assertEqual(queue["withheld_correct_alerts"], 1)
+            self.assertEqual(queue["correct_alerts_in_review"], 1)
+            self.assertEqual(queue["benign_in_review"], 1)
+        self.assertEqual(capped["policies_at_requested_cap"]["margin"]["slots_used"], 3)
+        self.assertEqual(capped["policies_at_requested_cap"]["margin"]["other_attacks_in_review"], 1)
+
+        empty = review_abstentions_at_capacity(
+            truths, binary, ids, scores, {**policies, "margin": binary}, (5,))["points"][0]
+        self.assertEqual(empty["matched_slots_used"], 0)
+        self.assertIsNone(empty["policies"]["margin"]["uniform_expected_correct_alerts"])
+        self.assertEqual(empty["policies"]["sl_support"]["uniform_expected_correct_alerts"], 0)
+        self.assertEqual(empty["policies_at_requested_cap"]["margin"]["slots_used"], 0)
+        self.assertEqual(empty["policies_at_requested_cap"]["sl_support"]["correct_alerts_in_review"], 1)
+
     @unittest.skipUnless(importlib.util.find_spec("sklearn"), "install the smoke extra")
     def test_offline_report_validates_all_frozen_decisions(self):
         root = Path(__file__).resolve().parents[1]
@@ -98,6 +131,22 @@ class ReviewTests(unittest.TestCase):
             self.assertEqual({row["data_mode"] for row in flags}, {"synthetic_smoke_test"})
             self.assertNotIn("truth", flags[0])
 
+            abstention_path = Path(directory) / "abstentions.json"
+            abstention_command = [sys.executable, str(root / "examples" / "compare_abstention_review.py"),
+                                  str(run), "--slots", "1", "--slots", "50",
+                                  "--output", str(abstention_path)]
+            subprocess.run(abstention_command, check=True, capture_output=True, text=True)
+            abstention_report, = json.loads(abstention_path.read_bytes())
+            self.assertEqual(abstention_report["data_mode"], "synthetic_smoke_test")
+            self.assertEqual(len(abstention_report["comparisons"]), 4)
+            for comparison in abstention_report["comparisons"]:
+                for point in comparison["points"]:
+                    for queue in point["policies"].values():
+                        self.assertEqual(point["matched_slots_used"],
+                                         sum(queue[key] for key in ("correct_alerts_in_review",
+                                                                   "other_attacks_in_review",
+                                                                   "benign_in_review")))
+
             path = run / "predictions.csv"
             with path.open(newline="", encoding="utf-8") as stream:
                 rows = list(csv.DictReader(stream))
@@ -113,3 +162,8 @@ class ReviewTests(unittest.TestCase):
             self.assertNotEqual(invalid.returncode, 0)
             self.assertIn("decisions differ from frozen rejection", invalid.stderr)
             self.assertFalse(output.exists())
+            abstention_path.unlink()
+            invalid_abstention = subprocess.run(abstention_command, capture_output=True, text=True)
+            self.assertNotEqual(invalid_abstention.returncode, 0)
+            self.assertIn("decisions differ from frozen rejection", invalid_abstention.stderr)
+            self.assertFalse(abstention_path.exists())
