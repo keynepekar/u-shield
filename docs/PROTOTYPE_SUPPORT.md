@@ -67,13 +67,32 @@ survenir avec la référence exacte. Ce tableau porte sur la fixture gaussienne.
 
 ## Passation au PC avec CICIoT2023
 
+Le prétest GitHub Actions installe les dépendances CPU à partir du
+[verrou Python 3.12](../requirements/windows-cpu-py312.txt) et vérifie les
+empreintes des roues. Pour reproduire cet environnement dans PowerShell,
+lancer depuis la racine du dépôt avec un nouveau venv.
+
+```powershell
+py -3.12 -m venv venv/cpu-312
+$py = ".\venv\cpu-312\Scripts\python.exe"
+& $py -m pip install --only-binary=:all: --require-hashes -r requirements/windows-cpu-py312.txt
+$env:PYTHONPATH = (Resolve-Path src).Path
+& $py -m unittest discover -s tests -v
+```
+
+Le 19 novembre 2026, `pip-audit` 2.10.1 a vérifié les versions résolues
+des environnements Linux `experiment` (17 paquets) et Faiss (9 paquets)
+et n’a signalé aucun avis connu. Ce contrôle porte sur les dépendances
+Python répertoriées, avec les avis disponibles lors du lancement.
+
 1. Récupérer la branche de la PR de support. Elle inclut le comparatif
    [classificateurs CPU](CPU_CLASSIFIERS.md). Reproduire d’abord le
    [pilote ICMP de référence](PUBLIC_PILOT.md) sur les sources vérifiées.
 2. Depuis la racine du dépôt, créer de nouveaux chemins de sortie et
    lancer les trois bras avec la même version Python et scikit-learn.
    Garder les mêmes options de classificateurs pour les trois. Les lignes
-   ci-dessous fonctionnent sous PowerShell avec le venv activé.
+   ci-dessous fonctionnent avec le venv activé. Sous PowerShell, on peut
+   aussi remplacer `python` par `& $py` pour utiliser le venv ci-dessus.
 
 ```text
 python examples/public_pilot.py --raw-root data/raw/icmp-reference --sources data/raw/icmp-reference/pilot_sources_observed.json --split file-disjoint --held-out ICMP --seed 42 --per-file 1000 --support exact --profile --output artifacts/icmp-42-exact
