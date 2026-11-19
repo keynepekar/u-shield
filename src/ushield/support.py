@@ -55,19 +55,23 @@ class NeighborSupport:
     def _fit_reference(self, reference):
         return reference
 
-    def distances(self, rows: Sequence[Sequence[float]]) -> list[float]:
-        """Return each row's distance to its kth training neighbor."""
+    def _normalized_rows(self, rows):
         if self._reference is None:
             raise ValueError("fit must be called on training rows first")
         rows = self._rows(rows)
         if len(rows[0]) != len(self._means):
             raise ValueError("feature width differs from the training reference")
-        result = []
         for row in rows:
             normalized = tuple((v - mean) / scale for v, mean, scale in
                                zip(row, self._means, self._scales))
             if not all(math.isfinite(value) for value in normalized):
                 raise ValueError("normalized features must be finite")
+            yield normalized
+
+    def distances(self, rows: Sequence[Sequence[float]]) -> list[float]:
+        """Return each row's distance to its kth training neighbor."""
+        result = []
+        for normalized in self._normalized_rows(rows):
             distances = (math.dist(normalized, reference) for reference in self._reference)
             distance = heapq.nsmallest(self.neighbors, distances)[-1]
             if not math.isfinite(distance):

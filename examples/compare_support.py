@@ -42,6 +42,7 @@ def read_run(directory):
 
     base = {key(row): (float(row["probability"]), row["decision"])
             for row in rows if row["policy"] == "no_rejection"}
+    support_verdicts = {key(row): row["decision"] for row in rows if row["policy"] == "sl_support"}
     for row in rows:
         probability, verdict = base[key(row)]
         if row["base_decision"] != verdict or row["decision"] not in (verdict, "ABSTAIN"):
@@ -71,26 +72,31 @@ def read_run(directory):
             for model, result in results.items()
         },
     }
-    return paired, base, report
+    return paired, base, support_verdicts, report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("exact_run", type=Path)
-    parser.add_argument("prototype_runs", type=Path, nargs="+")
+    parser.add_argument("variant_runs", type=Path, nargs="+")
     parser.add_argument("--output", type=Path, required=True, help="new JSON output path")
     args = parser.parse_args()
     try:
-        paired, baseline, exact = read_run(args.exact_run)
+        paired, baseline, exact_verdicts, exact = read_run(args.exact_run)
         if exact["support"]["method"] != "exact":
             raise ValueError("the reference run must use exact support")
         reports = [exact]
-        for path in args.prototype_runs:
-            other, scores, report = read_run(path)
+        for path in args.variant_runs:
+            other, scores, verdicts, report = read_run(path)
             if other != paired or scores != baseline:
                 raise ValueError(f"{path}: split, model settings or binary predictions differ")
-            if report["support"]["method"] not in ("minibatch-kmeans", "e-means"):
-                raise ValueError(f"{path}: expected a prototype support run")
+            if report["support"]["method"] not in ("cdist", "minibatch-kmeans", "e-means"):
+                raise ValueError(f"{path}: expected a support variant run")
+            disagreements = {model: dict.fromkeys(evals, 0)
+                             for model, evals in report["metrics"].items()}
+            for (model, evaluation, record_id), decision in exact_verdicts.items():
+                disagreements[model][evaluation] += decision != verdicts[model, evaluation, record_id]
+            report["support_verdict_disagreements_with_exact"] = disagreements
             reports.append(report)
         with args.output.open("x", encoding="utf-8") as stream:
             json.dump({"comparison": paired, "reports": reports}, stream, indent=2, allow_nan=False)

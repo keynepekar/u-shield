@@ -27,3 +27,6 @@ Les 73 tests passent avec Python 3.12.14 et les dépendances CPU verrouillées.
 Les chronos excluent la lecture des vraies données, l’entraînement des
 classificateurs et l’écriture des rapports. Les mesures publiques suivent
 les [critères CPU](CPU_RUN_DECISION.md) sur le poste qui possède les CSV.
+
+Les [essais reproductibles des variantes](SUPPORT_EXPERIMENTS.md) donnent
+les mesures de parité des moteurs et les résultats du rejet par verdict.

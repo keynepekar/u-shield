@@ -78,7 +78,7 @@ def experiment_options(parser):
                         help="add a fixed CPU histogram gradient boosting baseline")
     parser.add_argument("--profile", action="store_true",
                         help="write single-thread process CPU times to profile.json")
-    parser.add_argument("--support", choices=("exact", "minibatch-kmeans", "e-means"),
+    parser.add_argument("--support", choices=("exact", "cdist", "minibatch-kmeans", "e-means"),
                         default="exact", help="choose the train-only support reference")
     parser.add_argument("--prototypes", type=int, help="centroid count for prototype support")
     parser.add_argument("--em-disable-revival", action="store_true",
@@ -86,9 +86,13 @@ def experiment_options(parser):
 
 
 def support_from_options(parser, args):
-    if args.support == "exact":
+    if args.support in ("exact", "cdist"):
         if args.prototypes is not None or args.em_disable_revival:
             parser.error("prototype settings require minibatch-kmeans or e-means support")
+        if args.support == "cdist":
+            from ushield.compiled_support import CdistSupport
+
+            return CdistSupport(neighbors=SUPPORT_NEIGHBORS)
         return None
     from ushield.prototypes import PrototypeSupport
 
