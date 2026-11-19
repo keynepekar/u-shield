@@ -61,6 +61,26 @@ validation was 0.5 with validation balanced accuracy 1.0.
 
 ## Commands
 
+To reproduce the 16-file, file-disjoint ICMP reference on Linux/macOS,
+set `archive` to the checked local ZIP and choose unused output paths.
+`prepare-pilot` verifies the archive digest and extracts the selected members
+with their observed source manifest. The split review reads the raw CSVs
+independently and checks the stored metrics.
+
+```bash
+archive=/path/to/CSV.zip
+raw=data/raw/icmp-reference
+sources="$raw/pilot_sources_observed.json"
+run=artifacts/icmp-file-42
+mkdir -p artifacts
+.venv/bin/python -m ushield.data prepare-pilot --archive "$archive" --raw-root "$raw"
+.venv/bin/python examples/public_pilot.py --raw-root "$raw" --sources "$sources" \
+  --split file-disjoint --held-out ICMP --seed 42 --per-file 1000 --output "$run"
+.venv/bin/python examples/review_pilot.py splits "$run" --raw-root "$raw" \
+  --sources "$sources" --output artifacts/icmp-file-42-check.json
+.venv/bin/python -m ushield.evaluation "$run"
+```
+
 From a checkout with `data/raw/` prepared (about one minute per scenario on CPU):
 
 ```powershell

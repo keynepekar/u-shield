@@ -13,6 +13,13 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 - The 16-file local CSV audit is complete; counts are in the [data inventory](../data/README.md). Folder labels passed a protocol consistency check on 9 November; independent capture groups still require verification. An exploratory record-level pilot ran on a bounded sample; capture-level benchmark performance is **not yet measured**.
 - Checkpoint deck and rehearsal. The October deck covers the proposal. Monday requires a 10-minute presentation with a minimal runnable system.
 
+## Integration candidate on 19 November 2026
+
+- [PR #14](https://github.com/keynepekar/u-shield/pull/14) reconciles main's demo, archive inventory and roadmap with the evaluation branch, including [matched coverage](MATCHED_COVERAGE.md) and the [68-file pilot](EXPANDED_PILOT.md).
+- Linked 76-row smoke artifacts can be replayed and checked against their historical aggregate metrics with `python -m ushield.evaluation <run> --legacy-smoke`. Current 380-row artifacts use the shared evaluator.
+- The combined tree passed 66 tests with `python -m unittest discover -s tests -v` on Python 3.12.14 and 3.15.2, both with scikit-learn 1.9.1. The demo rendered from its recorded CSVs and a fresh synthetic run. The ten-seed controlled synthetic experiment also completed.
+- Reproducing the file-disjoint ICMP reference run requires the checked local ZIP or its prepared CSVs and source manifest. The historical public results remain exploratory.
+
 ## Decisions
 
 | Decision | Reason and impact |
@@ -108,7 +115,7 @@ recomputation. Results and limitations are in [the pilot notes](PUBLIC_PILOT.md)
 Labels remain folder-derived (the archive README does not document the
 folders) and capture groups unverified, so these are exploratory pilot
 measurements, not CICIoT2023 benchmark performance. This run was done by the
-evaluation package and still needs review by the data package.
+evaluation package and was subsequently checked in the [pilot review](PILOT_REVIEW.md).
 
 The pilot exposed a numeric issue: with the validation-median scale
 (0.02–0.07), support underflows and `u` rounds to 1.0 for hundreds of rows,

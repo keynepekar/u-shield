@@ -1,6 +1,6 @@
 # Run artifact contract
 
-This contract is the target for integration. The synthetic example now uses
+The synthetic example uses
 the shared data fixture and emits `split_manifest.json` with a digest linked
 from the run manifest. It retains `split_ids` for compatibility and includes
 per-record label/subtype/group/source metadata in the split manifest. Replay
@@ -8,8 +8,9 @@ validates that linkage and the declared evaluation IDs before display.
 It exports one row per `(model, policy, evaluation, record_id)` for the five
 policies below, and `metrics.json` is produced by the shared evaluator
 `ushield.evaluation` from those rows. `python -m ushield.evaluation <run>`
-recomputes it. The projected-probability decision comparison is not yet
-implemented.
+recomputes it. Linked single-policy smoke runs use
+`python -m ushield.evaluation <run> --legacy-smoke` to verify their original
+aggregate metrics. Unlinked smoke runs can still be opened by the replay.
 
 ## Inputs and partitions
 
