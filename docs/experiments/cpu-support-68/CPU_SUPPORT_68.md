@@ -13,7 +13,7 @@ Mesuré sur CICIoT2023 public le 20 novembre 2026. Trois passages pour chaque m�
 - 1 000 lignes échantillonnées par fichier. Après filtrage, 9 183 lignes de train, 9 273 de calibration, 9 049 de validation ID, 8 197 de test ID (7 198 attaques, 999 bénins) et 21 999 de test OOD (21 000 UDP réservés, mêmes 999 bénins). Les groupes de capture restent à établir.
 - Logistique, Random Forest et HistGradientBoosting sont réentraînés dans chaque processus. Les méthodes à prototypes utilisent 64 centres. Le scale et le seuil de rejet sont établis pour chaque méthode sur la validation ID, à une cible de couverture de 90 %. Les réglages, modèles, scores et prédictions binaires sont identiques dans les trois comparatifs appariés.
 - Code mesuré `5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e`. Source `CSV.zip` SHA-256 `e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd`. Manifeste de split SHA-256 `f4af792849ab09a37370d5064cdbbafeed4b682ad26d2a5effcaf950c64aeb68` pour les 12 runs, identique au run exact UDP seed 42 de la série 68 fichiers antérieure.
-- Temps CPU mesurés par phase dans `profile.json`. Temps écoulé de l’entraînement à la fin de la vérification et de l’export, hors lecture du cache et démarrage Python. Pic du jeu de travail Windows pour le processus entier. Les quatre méthodes tiennent dans le budget de 60 min et 8 Gio par passage.
+- Temps CPU mesurés par phase dans `profile.json`. Temps écoulé de l’entrée de l’évaluateur à la fin de la vérification et de l’export, hors lecture du cache et démarrage Python. Pic du jeu de travail Windows pour le processus entier. Les quatre méthodes tiennent dans le budget de 60 min et 8 Gio par passage.
 
 ## Temps et mémoire
 
@@ -45,13 +45,29 @@ Les trois modèles ont les mêmes comptes et nombre de verdicts modifiés. La fo
 
 ## Reproduction
 
-Le script `support-68-benchmark.py` fabrique une fois le split avec `public_pilot.py`, puis fait tourner les quatre supports dans des processus distincts, avec un ordre décalé à chaque passage. Les sources sont les 68 CSV manifestés, extraits par la [procédure du pilote étendu](../../EXPANDED_PILOT.md). Travaillez dans un dossier de sortie vide et définissez `PYTHONPATH` vers `src` et `examples` du dépôt au commit mesuré.
+Le script construit le split avec `public_pilot.py`, puis lance quatre processus par passage. Le SHA du manifeste vient d’un snapshot local reconstruit. Tous les fichiers de calcul utilisés dans `src/` et `examples/public_pilot.py` correspondent au [commit GitHub 51895da](https://github.com/keynepekar/u-shield/commit/51895da2385cb60ed1385bd03601de3c31e0a40d).
+
+Préparez les 68 CSV selon la [procédure du pilote étendu](../../EXPANDED_PILOT.md). Activez le venv Python 3.12.10 avec les versions ci-dessus. Lancez depuis la racine de la branche qui contient ce rapport et indiquez le chemin du checkout mesuré et du dossier des CSV.
 
 ```powershell
-$env:PYTHONPATH = "<repo>\src;<repo>\examples"
-python <repo>\docs\experiments\cpu-support-68\support-68-benchmark.py <dossier-raw-68>
-foreach ($i in 1..3) {
-    python <repo>\examples\compare_support.py "$i-exact" "$i-cdist" "$i-minibatch-kmeans" "$i-e-means" --output "paired-$i.json"
+$code = (Resolve-Path (Read-Host 'Checkout du commit 51895da')).Path
+$raw = (Resolve-Path (Read-Host 'Dossier des 68 CSV et du manifeste')).Path
+$experiment = Join-Path (Get-Location) 'docs/experiments/cpu-support-68'
+$env:PYTHONPATH = @((Join-Path $code 'src'), (Join-Path $code 'examples')) -join ';'
+$output = Join-Path (Get-Location) "artifacts/support-68-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+New-Item -ItemType Directory -Path $output -ErrorAction Stop | Out-Null
+Push-Location $output
+try {
+    python (Join-Path $experiment 'support-68-benchmark.py') $raw
+    if ($LASTEXITCODE) { throw 'Échec du benchmark' }
+    foreach ($i in 1..3) {
+        python (Join-Path $code 'examples/compare_support.py') "$i-exact" "$i-cdist" "$i-minibatch-kmeans" "$i-e-means" --output "paired-$i.json"
+        if ($LASTEXITCODE) { throw "Échec du comparateur au passage $i" }
+    }
+    python (Join-Path $experiment 'summarize_support.py') $output $output
+    if ($LASTEXITCODE) { throw 'Échec du rapport' }
+} finally {
+    Pop-Location
 }
 ```
 

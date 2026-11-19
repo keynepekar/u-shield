@@ -24,7 +24,7 @@ Le replay affiche trois lignes choisies du pilote public ICMP, 16 CSV, seed 42, 
 | Edge headless, HTML en `file://`, résolution réseau neutralisée | Capture réussie en 0,87 s sur ce PC. Le temps inclut le démarrage et la capture, à titre indicatif pour ce passage. |
 | `python "Présentation/Demo/demo.py" --recalculate --render-only` | Smoke synthétique distinct, 380 prédictions calculées en 2,60 s et HTML généré. |
 | `python -m unittest discover -s tests -v` | 88 tests réussis sur Python 3.12.10, 19,27 s. |
-| Présentation PowerPoint | Deux slides rendues et inspectées. Structure, géométrie, police et réimportation validés. Les chiffres de la première slide ont été recoupés avec les métriques de son run. |
+| Présentation PowerPoint | Deux slides ouvertes et rendues avec PowerPoint 16.0 sur ce PC. Rendu inspecté, structure et réimportation validées. Les chiffres de la première slide ont été recoupés avec les métriques de son run. |
 
 Les empreintes correspondantes sont dans [Repetition-verification.json](Repetition-verification.json). Les chronos concernent les contrôles techniques.
 
@@ -33,4 +33,3 @@ Les empreintes correspondantes sont dans [Repetition-verification.json](Repetiti
 - [Comparatif CPU sur UDP réservé](../../docs/experiments/cpu-support-68/CPU_SUPPORT_68.md). Reproduire avec le ZIP local et les commandes répertoriées. `cdist` est la voie rapide équivalente sur ce split. Les prototypes changent fortement la charge d’abstention bénigne. Les réplications sur ICMP et SYN restent ouvertes.
 - [Provenance des 68 CSV](../../docs/experiments/capture-provenance/PROVENANCE.md). La prochaine preuve utile est un registre des sessions du distributeur. Les correspondances candidates ne renseignent aucun groupe de capture.
 - [Expérience d’exposition appariée](https://github.com/keynepekar/u-shield/pull/32) et [revue à charge fixée](https://github.com/keynepekar/u-shield/pull/33). L’abstention envoie les cas en revue. Elle ne constitue pas une alerte. À budget de revue égal, compter les vraies alertes récupérées, les faux signalements et les cas sans verdict. Garder les tests réservés hors de toute sélection de paramètres.
-
