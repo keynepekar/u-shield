@@ -128,14 +128,14 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
     support_settings = getattr(support, "settings", {"method": "exact"})
     timings["support_fit"] = process_time() - start
     start = process_time()
-    support.calibrate_scale(xs["validation"], quantile=SUPPORT_SCALE_QUANTILE)
+    validation_distances = support.distances(xs["validation"])
+    support.calibrate_scale_from_distances(validation_distances, quantile=SUPPORT_SCALE_QUANTILE)
+    timings["support_validation"] = process_time() - start
 
     def support_features(rows):
         distances = support.distances(rows)
         return distances, [math.exp(-d / support.distance_scale) for d in distances]
 
-    validation_distances, _ = support_features(xs["validation"])
-    timings["support_validation"] = process_time() - start
     log(f"support fitted on {len(xs['train'])} train rows; scale {support.distance_scale:.6g}")
     models, frozen = {}, {}
     for name in model_names:
@@ -160,11 +160,17 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
 
     # Score test rows only after the configuration above is frozen.
     partition_of = {row["id"]: name for name, rows in splits.items() for row in rows}
-    benign_test = [row for row in splits["id_test"] if row["y"] == 0]
+    benign_indices = [i for i, label in enumerate(ys["id_test"]) if label == 0]
+    benign_test = [splits["id_test"][i] for i in benign_indices]
     evaluations = {"id": splits["id_test"], "ood": benign_test + splits["ood_attack"]}
     start = process_time()
-    support_by_evaluation = {split: support_features([r["x"] for r in rows])
-                             for split, rows in evaluations.items()}
+    id_distances, id_supports = support_features(xs["id_test"])
+    ood_distances, ood_supports = support_features(xs["ood_attack"])
+    support_by_evaluation = {
+        "id": (id_distances, id_supports),
+        "ood": ([id_distances[i] for i in benign_indices] + ood_distances,
+                [id_supports[i] for i in benign_indices] + ood_supports),
+    }
     timings["support_test"] = process_time() - start
     predictions = []
     for name, model in models.items():

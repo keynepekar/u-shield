@@ -60,8 +60,13 @@ class SupportTests(unittest.TestCase):
         scale = support.calibrate_scale([[1], [1.5]])
         self.assertAlmostEqual(scale, 0.75)
         self.assertAlmostEqual(support.score([[1]])[0], math.exp(-1 / scale))
+        self.assertEqual(support.calibrate_scale_from_distances(support.distances([[1], [1.5]])),
+                         scale)
         with self.assertRaises(ValueError):
             support.calibrate_scale([[0], [2]])
+        for distances in ([], [-1.0, 1.0], [float("inf")]):
+            with self.subTest(distances=distances), self.assertRaises(ValueError):
+                support.calibrate_scale_from_distances(distances)
         self.assertEqual(support.distance_scale, scale)
 
     def test_validation(self):

@@ -27,6 +27,7 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 - `python -m unittest discover -s tests -v` passed 70 tests on Python 3.12.14 with scikit-learn 1.9.1 and Faiss CPU 1.16.0. The core suite on Python 3.15.2 passed with the optional Faiss test skipped. The CICIoT2023 classifier and support comparisons remain pending local data access.
 - The [rejection report](MATCHED_COVERAGE.md#rejection-costs-and-generalized-risk) adds generalized risk, its descriptive area and paired counts for withheld correct alerts. The existing synthetic run produced byte-identical reports on repeated invocation. The three support modes also produced verified reports from existing profiled artifacts.
 - The [CPU decision criteria](CPU_RUN_DECISION.md) record the resource budgets and paired comparisons for the local handoff before the next CICIoT2023 runs.
+- The [support performance check](SUPPORT_PERFORMANCE.md) removed repeated distance passes. The three support modes reproduced the previous synthetic predictions, split manifests and metrics byte for byte. `python -m unittest discover -s tests -v` passed 73 tests in the locked Python 3.12 CPU environment.
 
 ## Decisions
 

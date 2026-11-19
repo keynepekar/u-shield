@@ -11,6 +11,31 @@ from pathlib import Path
 
 @unittest.skipUnless(importlib.util.find_spec("sklearn"), "install the smoke extra")
 class SyntheticPipelineTests(unittest.TestCase):
+    def test_support_scores_validation_and_shared_benign_once(self):
+        from examples.synthetic_pipeline import generate
+        from ushield.evaluation.run import run_policies
+        from ushield.support import NeighborSupport
+
+        class RecordingSupport(NeighborSupport):
+            def __init__(self):
+                super().__init__()
+                self.batches = []
+
+            def distances(self, rows):
+                self.batches.append(list(rows))
+                return super().distances(rows)
+
+        support = RecordingSupport()
+        splits, split_manifest = generate(42)
+        with tempfile.TemporaryDirectory() as directory:
+            run_policies(splits, split_manifest, seed=42, output=Path(directory) / "run",
+                         data_mode="synthetic_smoke_test", description="Support pass check.",
+                         support=support)
+        self.assertEqual(support.batches, [
+            [row["x"] for row in splits[partition]]
+            for partition in ("validation", "id_test", "ood_attack")
+        ])
+
     def test_optional_histogram_model_and_profile(self):
         script = Path(__file__).resolve().parents[1] / "examples" / "synthetic_pipeline.py"
         with tempfile.TemporaryDirectory() as directory:

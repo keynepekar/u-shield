@@ -87,7 +87,16 @@ class NeighborSupport:
         ``sorted(distances)[ceil(quantile * n) - 1]``. A zero scale has no usable
         distance scale and requires a different predeclared rule or validation set.
         """
-        distances = self.distances(validation_rows)
+        return self.calibrate_scale_from_distances(self.distances(validation_rows), quantile=quantile)
+
+    def calibrate_scale_from_distances(self, distances: Sequence[float], *,
+                                       quantile: float = 0.5) -> float:
+        """Set the scale from previously computed known-validation distances."""
+        if self._reference is None:
+            raise ValueError("fit must be called on training rows first")
+        distances = [float(distance) for distance in distances]
+        if not distances or any(not math.isfinite(d) or d < 0 for d in distances):
+            raise ValueError("validation distances must be nonempty, finite and nonnegative")
         quantile = float(quantile)
         if not 0 < quantile <= 1:
             raise ValueError("quantile must be in (0, 1]")
