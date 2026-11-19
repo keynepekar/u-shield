@@ -11,6 +11,7 @@ requires-python = ">=3.10"
 [project.optional-dependencies]
 smoke = ["scikit-learn>=1.9,<2"]
 experiment = ["scikit-learn>=1.9,<2", "matplotlib>=3.10,<4"]
+e-means = ["scikit-learn>=1.9,<2", "faiss-cpu==1.16.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

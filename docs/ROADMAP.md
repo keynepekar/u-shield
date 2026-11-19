@@ -64,6 +64,9 @@ e-means utilise des mini-lots et une moyenne mobile pour le **clustering non sup
 
 **Livrable** — décision documentée avec résultats CPU ou motif du report. [Préprint e-means](https://arxiv.org/abs/2611.09501), [implémentation Faiss](https://github.com/facebookresearch/faiss/blob/main/benchs/e_means/README.md), [licence MIT de Faiss](https://github.com/facebookresearch/faiss/blob/main/LICENSE), [issue Faiss #5907](https://github.com/facebookresearch/faiss/issues/5907), [MiniBatchKMeans](https://doi.org/10.1145/1772690.1772862)
 
+Le [protocole CPU des prototypes](PROTOTYPE_SUPPORT.md) contient les
+commandes de passation, le contrôle des petits groupes et les lectures utiles.
+
 ### F. Faire du dépôt une porte d’entrée claire
 
 **Dépendance** — aucune pour la navigation. A et C pour les commandes et figures de résultats. Le README de la PR #14 inclut déjà les parcours Linux/macOS et Windows et les liens vers les pilotes.

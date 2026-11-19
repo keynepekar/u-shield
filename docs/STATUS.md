@@ -20,6 +20,12 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 - The combined tree passed 66 tests with `python -m unittest discover -s tests -v` on Python 3.12.14 and 3.15.2, both with scikit-learn 1.9.1. The demo rendered from its recorded CSVs and a fresh synthetic run. The ten-seed controlled synthetic experiment also completed.
 - Reproducing the file-disjoint ICMP reference run requires the checked local ZIP or its prepared CSVs and source manifest. The historical public results remain exploratory.
 
+## CPU experiments on 19 November 2026
+
+- The optional [histogram boosting baseline](CPU_CLASSIFIERS.md) completed the 570-row synthetic run with a checked split and matching recomputation.
+- The [prototype support experiment](PROTOTYPE_SUPPORT.md) ran the exact, MiniBatchKMeans and Faiss e-means paths on the same synthetic split. The paired report verified identical calibrated probabilities and binary verdicts. The three-seed rare-group control also ran with both revival settings.
+- `python -m unittest discover -s tests -v` passed 70 tests on Python 3.12.14 with scikit-learn 1.9.1 and Faiss CPU 1.16.0. The core suite on Python 3.15.2 passed with the optional Faiss test skipped. The CICIoT2023 classifier and support comparisons remain pending local data access.
+
 ## Decisions
 
 | Decision | Reason and impact |

@@ -15,7 +15,7 @@ from pathlib import Path
 
 from ushield.data import build_split, model_inputs, sample_csv
 from ushield.data.audit import SIGNATURE, label_consistency
-from ushield.evaluation.run import experiment_options, run_policies
+from ushield.evaluation.run import experiment_options, run_policies, support_from_options
 
 ARCHIVE_SHA256 = "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd"
 README_SHA256 = "76d79460e416b88a28e9db3573255ea5fb5fca836fc2e3d3f794a4df2b9e7e98"
@@ -44,6 +44,7 @@ def main():
     args = parser.parse_args()
     if args.output.exists():
         parser.error("output already exists; choose a new directory")
+    support = support_from_options(parser, args)
 
     observed = json.loads(args.sources.read_text(encoding="utf-8"))
     if observed.get("archive_sha256") != ARCHIVE_SHA256:
@@ -112,7 +113,7 @@ def main():
                         SPLITS[args.split], "label_consistency": consistency,
                         "limitations": limitations},
         log=lambda message: print(message, flush=True),
-        hist_gradient_boosting=args.hist_gradient_boosting, profile=args.profile)
+        hist_gradient_boosting=args.hist_gradient_boosting, profile=args.profile, support=support)
     print(f"EXPLORATORY PUBLIC PILOT ({args.held_out} held out, {args.split}): wrote {count} predictions "
           f"to {args.output}")
 

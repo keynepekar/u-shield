@@ -46,10 +46,14 @@ class NeighborSupport:
             scales.append(math.sqrt(variance) or 1.0)
         reference = [tuple((value - mean) / scale for value, mean, scale in
                            zip(row, means, scales)) for row in rows]
+        reference = self._fit_reference(reference)
         self._means = means
         self._scales = tuple(scales)
         self._reference = reference
         return self
+
+    def _fit_reference(self, reference):
+        return reference
 
     def distances(self, rows: Sequence[Sequence[float]]) -> list[float]:
         """Return each row's distance to its kth training neighbor."""

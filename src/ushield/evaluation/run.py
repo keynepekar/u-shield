@@ -78,11 +78,33 @@ def experiment_options(parser):
                         help="add a fixed CPU histogram gradient boosting baseline")
     parser.add_argument("--profile", action="store_true",
                         help="write single-thread process CPU times to profile.json")
+    parser.add_argument("--support", choices=("exact", "minibatch-kmeans", "e-means"),
+                        default="exact", help="choose the train-only support reference")
+    parser.add_argument("--prototypes", type=int, help="centroid count for prototype support")
+    parser.add_argument("--em-disable-revival", action="store_true",
+                        help="disable the e-means small-cluster revival rule")
+
+
+def support_from_options(parser, args):
+    if args.support == "exact":
+        if args.prototypes is not None or args.em_disable_revival:
+            parser.error("prototype settings require minibatch-kmeans or e-means support")
+        return None
+    from ushield.prototypes import PrototypeSupport
+
+    if args.prototypes is None:
+        parser.error("--prototypes is required for prototype support")
+    try:
+        return PrototypeSupport(method=args.support, prototypes=args.prototypes, seed=args.seed,
+                                em_disable_revival=args.em_disable_revival)
+    except ValueError as error:
+        parser.error(str(error))
 
 
 @threadpool_limits.wrap(limits=1)
 def run_policies(splits, split_manifest, *, seed, output, data_mode, description,
-                 extra_manifest=None, log=None, hist_gradient_boosting=False, profile=False):
+                 extra_manifest=None, log=None, hist_gradient_boosting=False, profile=False,
+                 support=None):
     """Write split_manifest, manifest, predictions and metrics to a new ``output``.
 
     ``splits`` maps the five partitions to rows ``{"id", "x", "y", "subtype"}``.
@@ -100,7 +122,10 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
 
     # Fit on train, calibrate on calibration, freeze every threshold on validation.
     start = process_time()
-    support = NeighborSupport(neighbors=SUPPORT_NEIGHBORS).fit(xs["train"])
+    if support is None:
+        support = NeighborSupport(neighbors=SUPPORT_NEIGHBORS)
+    support.fit(xs["train"])
+    support_settings = getattr(support, "settings", {"method": "exact"})
     timings["support_fit"] = process_time() - start
     start = process_time()
     support.calibrate_scale(xs["validation"], quantile=SUPPORT_SCALE_QUANTILE)
@@ -201,9 +226,11 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
         "seed": seed, "python": platform.python_version(), "sklearn": sklearn.__version__,
         "git_commit": _git("rev-parse", "HEAD"),
         "git_status_porcelain": _git("status", "--porcelain"),
-        "support_neighbors": SUPPORT_NEIGHBORS, "support_distance_scale": support.distance_scale,
-        "support_scale_rule": f"validation kth-neighbor distance quantile {SUPPORT_SCALE_QUANTILE} "
-                              "(nearest rank)",
+        "support_neighbors": support.neighbors,
+        "support_settings": support_settings,
+        "support_distance_scale": support.distance_scale,
+        "support_scale_rule": (
+            f"validation distance quantile {SUPPORT_SCALE_QUANTILE} (nearest rank)"),
         "evidence_max": EVIDENCE_MAX, "prior_weight": PRIOR_WEIGHT, "base_rate": BASE_RATE,
         "policies": list(POLICIES),
         "attack_threshold_rule": ATTACK_THRESHOLD_RULE,
