@@ -42,7 +42,7 @@ For CICIoT2023 on Windows, use the [locked CPU setup and prototype commands](doc
 
 | Goal | Start here |
 | --- | --- |
-| Pick a work package | [Roadmap and agent handoff](docs/ROADMAP.md) |
+| Resume the project | [Handoff and remaining work](docs/HANDOFF.md), [research roadmap](docs/ROADMAP.md) |
 | Understand the evaluation | [Research protocol](docs/RESEARCH_PROTOCOL.md) and [artifact contract](docs/ARTIFACT_CONTRACT.md) |
 | Prepare data | [Acquisition and provenance](data/README.md) and [data pipeline](docs/DATA_PIPELINE.md) |
 | Reproduce a public pilot | [16-file pilot](docs/PUBLIC_PILOT.md), [68-file pilot](docs/EXPANDED_PILOT.md) |

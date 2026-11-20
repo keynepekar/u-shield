@@ -102,9 +102,25 @@ enregistrées avant de produire le rapport agrégé.
 python examples/compare_abstention_review.py artifacts/expanded-udp-file-42 --slots 100 --slots 500 --slots 1000 --output artifacts/udp-abstention-review.json
 ```
 
-L’outil a été vérifié sur des fixtures et des artefacts synthétiques.
-Les chiffres CICIoT2023 attendent les répertoires de runs vérifiés sur
-le PC. L’archive source et les fichiers de prédictions restent locaux.
+### Premier contrôle sur CICIoT2023
+
+Le comparateur a contrôlé les métriques et les décisions gelées de deux
+exports avec UDP réservé et seed 42, le 20 novembre 2026. Les [sorties
+agrégées](experiments/udp-abstention-review.json) conservent les données
+de chaque classificateur, les empreintes de split et les limites sur les
+ex æquo.
+
+| Test OOD · Random Forest | Places demandées | Places utilisées par politique | Alertes retenues en revue, marge / support |
+| --- | ---: | ---: | ---: |
+| 43 999 lignes, dont 42 000 attaques | 100 / 500 / 1 000 | 100 / 500 / 1 000 | 100 / 100 · 500 / 500 · 1 000 / 1 000 |
+| 21 999 lignes, dont 21 000 attaques | 100 / 500 / 1 000 | 100 / 110 / 110 | 58 / 100 · 58 / 110 · 58 / 110 |
+
+Dans le test de 21 999 lignes, la file de la marge sature à 110 places.
+La marge a déjà émis 20 941 alertes correctes et le support zéro. Lire
+le contenu de chaque file avec les alertes déjà émises. Les labels
+interviennent dans le comptage rétrospectif. Les décisions d’un réviseur
+et la généralisation par session restent à mesurer. Les entrées brutes
+restent locales.
 
 ## Reproduire et appliquer au pilote
 

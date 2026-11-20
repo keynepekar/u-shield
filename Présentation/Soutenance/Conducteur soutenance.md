@@ -24,7 +24,7 @@ Ouvrir **Lancer le replay.cmd**. Le HTML est autonome. En projection, les touche
 | 1:20–2:15 | `4` · Comparer SYN et ICMP | “The forest leans strongly toward attack for both records. The SYN example gets an alert. The rule withholds the ICMP alert because it has low training support.” SYN vient du test ID. ICMP est le sous-type réservé pour le test OOD. |
 | 2:15–3:05 | Pointer les deux scores et les valeurs b, d, u | “The forest attack score says how strongly the forest leans toward attack. The SL projection combines belief in attack with half of the uncertainty. The decision to abstain uses support.” C’est la séparation entre le diagnostic et la décision qui compte. |
 | 3:05–4:15 | `5` · Montrer le tableau UDP | “This is a separate aggregate test. On 42,000 held-out UDP attack records, the forest flags 41,997. With support rejection, thirteen alerts remain.” Laisser quelques secondes pour lire le coût sur les bénins et la couverture. |
-| 4:15–5:00 | Passer aux questions | “We learned where the current rejection rule is too conservative. Next we would count which alerts a review queue for abstentions could recover at a fixed capacity.” |
+| 4:15–5:00 | Passer aux questions | “We learned where the current rejection rule is too conservative. We checked the abstention queues at fixed capacity on UDP. We would repeat the check on ICMP and SYN and measure what a reviewer can recover.” |
 
 Le replay est produit depuis trois prédictions enregistrées du pilote public ICMP, seed 42. Le run a échantillonné 1 000 lignes par fichier sur 16 CSV, soit 16 000 avant filtrage et 15 649 après filtrage. Le test ID compte 2 893 lignes. Le test OOD réunit 4 000 attaques ICMP réservées et les 1 000 lignes bénignes du test ID. Les graphes montrent **une ligne par carte**. Les résultats de benchmark affichés sur les diapositives viennent d’autres runs, avec leurs propres dénominateurs.
 
@@ -39,6 +39,6 @@ Le replay est produit depuis trois prédictions enregistrées du pilote public I
 
 ## Préparation de la salle
 
-1. Suivre les six écrans du conducteur. **Resultats U-SHIELD.pptx** fournit le tableau UDP et la figure appariée à insérer après le split si vous assemblez le deck d’équipe.
+1. Ouvrir **U-SHIELD - Soutenance.pptx** en mode diaporama. Les six écrans suivent le conducteur. Vérifier la lecture du GIF du triangle sur le PC de la salle.
 2. Ouvrir le replay et le garder dans un onglet séparé. Garder aussi le PNG sur le bureau. Le replay et le PNG n’ont aucune dépendance Python.
 3. Faire la répétition orale à deux avec un minuteur **7:00 → 5:00 → 5:00**. Les repères ci-dessus permettent de sauter le détail d’un score si l’on dépasse le temps.
