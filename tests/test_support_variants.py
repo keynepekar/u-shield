@@ -1,3 +1,5 @@
+import csv
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -49,6 +51,8 @@ class SupportVariantTests(unittest.TestCase):
             fit_by_verdict([0], ["ATTACK"])
 
     def test_cdist_cli_pairs_with_exact_on_the_smoke_fixture(self):
+        from ushield.evaluation.evaluate import metrics_document, recompute
+
         examples = Path(__file__).resolve().parents[1] / "examples"
         with tempfile.TemporaryDirectory() as directory:
             paths = [Path(directory) / method for method in ("exact", "cdist")]
@@ -57,11 +61,40 @@ class SupportVariantTests(unittest.TestCase):
                                 "--output", str(path), "--support", path.name, "--profile"],
                                check=True, capture_output=True, text=True)
             output = Path(directory) / "comparison.json"
-            subprocess.run([sys.executable, str(examples / "compare_support.py"),
-                            *map(str, paths), "--output", str(output)],
-                           check=True, capture_output=True, text=True)
+            command = [sys.executable, str(examples / "compare_support.py"), *map(str, paths),
+                       "--require-identical-verdicts", "--output", str(output)]
+            subprocess.run(command, check=True, capture_output=True, text=True)
             exact, compiled = json.loads(output.read_text(encoding="utf-8"))["reports"]
             self.assertEqual(compiled["support"]["method"], "cdist")
             self.assertEqual(compiled["metrics"], exact["metrics"])
             for evaluations in compiled["support_verdict_disagreements_with_exact"].values():
                 self.assertEqual(evaluations, {"id": 0, "ood": 0})
+
+            # A different cutoff can yield internally valid metrics and different verdicts.
+            prediction_path = paths[1] / "predictions.csv"
+            with prediction_path.open(newline="", encoding="utf-8") as stream:
+                rows = list(csv.DictReader(stream))
+            forest_support = [row for row in rows if row["model"] == "random_forest"
+                              and row["policy"] == "sl_support"]
+            for row in forest_support:
+                row["decision"] = "ABSTAIN"
+            with prediction_path.open("w", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+                writer.writeheader()
+                writer.writerows(rows)
+            manifest_path = paths[1] / "manifest.json"
+            manifest = json.loads(manifest_path.read_bytes())
+            frozen = manifest["frozen_policies"]
+            frozen["random_forest"]["policies"]["sl_support"]["threshold"] = (
+                min(float(row["rejection_score"]) for row in forest_support) - 1)
+            manifest["frozen_policies_sha256"] = hashlib.sha256(
+                json.dumps(frozen, sort_keys=True, allow_nan=False).encode()).hexdigest()
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            _, results = recompute(paths[1])
+            (paths[1] / "metrics.json").write_text(json.dumps(metrics_document(manifest, results)),
+                                                   encoding="utf-8")
+            output.unlink()
+            mismatch = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(mismatch.returncode, 1)
+            self.assertIn("verdicts differ", mismatch.stderr)
+            self.assertTrue(output.is_file())

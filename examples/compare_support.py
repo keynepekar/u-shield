@@ -2,7 +2,9 @@
 
 import argparse
 import csv
+import hashlib
 import json
+from collections import defaultdict
 from pathlib import Path
 
 from ushield.evaluation.evaluate import (
@@ -14,6 +16,7 @@ from ushield.evaluation.evaluate import (
     truth_by_id,
 )
 from ushield.evaluation.metrics import rejection_costs
+from ushield.evaluation.policies import apply_rejection
 
 
 def read_run(directory):
@@ -25,6 +28,10 @@ def read_run(directory):
     check_metrics_file(directory, results)
     models = manifest["classifier_settings"]
     policies = manifest["policies"]
+    frozen = manifest["frozen_policies"]
+    digest = hashlib.sha256(json.dumps(frozen, sort_keys=True, allow_nan=False).encode("utf-8"))
+    if digest.hexdigest() != manifest["frozen_policies_sha256"] or set(frozen) != set(models):
+        raise ValueError("support comparison requires verified frozen model policies")
     if set(results) != set(models):
         raise ValueError("prediction models differ from the run manifest")
     for model in results.values():
@@ -43,12 +50,21 @@ def read_run(directory):
     base = {key(row): (float(row["probability"]), row["decision"])
             for row in rows if row["policy"] == "no_rejection"}
     support_verdicts = {key(row): row["decision"] for row in rows if row["policy"] == "sl_support"}
+    support_rows = defaultdict(list)
     for row in rows:
         probability, verdict = base[key(row)]
         if row["base_decision"] != verdict or row["decision"] not in (verdict, "ABSTAIN"):
             raise ValueError("policy changes the frozen binary verdict")
         if float(row["probability"]) != probability or verdict == "ABSTAIN":
             raise ValueError("support comparison requires common binary scores and verdicts")
+        if row["policy"] == "sl_support":
+            support_rows[row["model"]].append(row)
+    for model, scored in support_rows.items():
+        decisions = apply_rejection([r["base_decision"] for r in scored],
+                                    [r["rejection_score"] for r in scored],
+                                    frozen[model]["policies"]["sl_support"]["threshold"])
+        if decisions != [r["decision"] for r in scored]:
+            raise ValueError(f"{model}: support decisions differ from frozen rejection")
     paired = {name: manifest[name] for name in (
         "split_manifest_sha256", "data_mode", "seed", "python", "sklearn",
         "classifier_settings", "calibrator", "validation_target_coverage", "tie_rule",
@@ -80,7 +96,10 @@ def main():
     parser.add_argument("exact_run", type=Path)
     parser.add_argument("variant_runs", type=Path, nargs="+")
     parser.add_argument("--output", type=Path, required=True, help="new JSON output path")
+    parser.add_argument("--require-identical-verdicts", action="store_true",
+                        help="exit nonzero if any sl_support verdict differs from the reference")
     args = parser.parse_args()
+    verdicts_differ = False
     try:
         paired, baseline, exact_verdicts, exact = read_run(args.exact_run)
         if exact["support"]["method"] != "exact":
@@ -97,12 +116,16 @@ def main():
             for (model, evaluation, record_id), decision in exact_verdicts.items():
                 disagreements[model][evaluation] += decision != verdicts[model, evaluation, record_id]
             report["support_verdict_disagreements_with_exact"] = disagreements
+            verdicts_differ |= any(count > 0 for by_eval in disagreements.values()
+                                   for count in by_eval.values())
             reports.append(report)
+        result = json.dumps({"comparison": paired, "reports": reports}, indent=2, allow_nan=False) + "\n"
         with args.output.open("x", encoding="utf-8") as stream:
-            json.dump({"comparison": paired, "reports": reports}, stream, indent=2, allow_nan=False)
-            stream.write("\n")
+            stream.write(result)
     except (OSError, ValueError, KeyError, TypeError, csv.Error) as error:
         parser.error(str(error))
+    if args.require_identical_verdicts and verdicts_differ:
+        parser.exit(1, f"sl_support verdicts differ from the exact reference. See {args.output}\n")
 
 
 if __name__ == "__main__":
