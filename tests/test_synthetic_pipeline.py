@@ -11,6 +11,18 @@ from pathlib import Path
 
 @unittest.skipUnless(importlib.util.find_spec("sklearn"), "install the smoke extra")
 class SyntheticPipelineTests(unittest.TestCase):
+    def test_public_pilot_rejects_invalid_budget_before_opening_sources(self):
+        script = Path(__file__).resolve().parents[1] / "examples" / "public_pilot.py"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "run"
+            result = subprocess.run([sys.executable, str(script), "--held-out", "ICMP",
+                                     "--sources", str(root / "missing.json"), "--output", str(output),
+                                     "--support-budget", "101", "10"], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("support budget percentage must be in [0, 100]", result.stderr)
+            self.assertFalse(output.exists())
+
     def test_optional_support_budget_freezes_caps_and_reuses_the_support_score(self):
         script = Path(__file__).resolve().parents[1] / "examples" / "synthetic_pipeline.py"
         with tempfile.TemporaryDirectory() as directory:

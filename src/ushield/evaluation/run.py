@@ -74,8 +74,18 @@ def _git(*arguments):
         return None
 
 
+def _budget_percentage(value):
+    from argparse import ArgumentTypeError
+
+    pct = int(value)
+    if not 0 <= pct <= 100:
+        raise ArgumentTypeError("support budget percentage must be in [0, 100]")
+    return pct
+
+
 def experiment_options(parser):
-    parser.add_argument("--support-budget", nargs=2, type=int, metavar=("ALERT_PCT", "BENIGN_PCT"),
+    parser.add_argument("--support-budget", nargs=2, type=_budget_percentage,
+                        metavar=("ALERT_PCT", "BENIGN_PCT"),
                         help="add a policy with validation caps on withheld correct alerts and benign rows")
     parser.add_argument("--hist-gradient-boosting", action="store_true",
                         help="add a fixed CPU histogram gradient boosting baseline")
