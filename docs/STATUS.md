@@ -2,6 +2,12 @@
 
 Audit on 7 November 2026. The supplied course directory and the U-SHIELD project folder had no Git metadata. The project folder contained a master brief, a six-slide proposal deck dated 26 October, and a reference document. The project folder contained no implementation, scripts, tests, dataset, or run artifacts. The original materials were left in place and a separate working tree was created.
 
+## PC validation batches on 20 November 2026
+
+- All six ICMP/SYN abstention-review cells passed the source, split and frozen-decision checks. The counts distinguish matched slots from a common review cap and include the alerts already issued.
+- The optional support rejection caps held on known validation for all three tested subtypes. Held-out performance varied substantially across ICMP, SYN and UDP.
+- Exact versus compiled support was tested on ICMP and SYN at seed 42. Results, references, CPU timings and split audits are indexed in the [PC batch report](experiments/pc-batches-2026-11-20/PC_BATCH_RESULTS.md).
+
 ## Integrated results on 20 November 2026
 
 - The paired study reports nine file-disjoint comparisons over ICMP, SYN and UDP at seeds 42–44. The two arms use the same evaluation rows and training class counts. The evaluator and replay verified both public UDP arms, including the shared test IDs and the exposure plan. [Paired results](PAIRED_SUBTYPE_RESULTS.md) · [Artifact contract](ARTIFACT_CONTRACT.md)
