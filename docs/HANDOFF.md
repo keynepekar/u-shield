@@ -6,6 +6,8 @@ Télécharger le [PowerPoint de soutenance](../Pr%C3%A9sentation/Soutenance/U-SH
 
 Le replay montre trois prédictions choisies et calculées à l’avance sur CICIoT2023. La vue UDP rapporte un autre essai et ses propres dénominateurs.
 
+Le [diapo détaillé](../Pr%C3%A9sentation/Soutenance/U-SHIELD%20-%20Soutenance%204%20parties.pptx) reprend les quatre parties du checkpoint en neuf écrans d’oral et une annexe. Le [conducteur détaillé](../Pr%C3%A9sentation/Soutenance/Conducteur%20-%204%20parties.md) commence la démo par un recalcul synthétique en direct. Les consignes écrites du cours demandent 7 + 5 + 5 minutes, un prototype exécutable et un dépôt source. Elles précisent la forme de la proposition d’octobre. Le [papier](PAPER_DRAFT.md) est un brouillon de rapport final dont le format de remise reste à confirmer. [Consignes du cours](https://drive.google.com/file/d/1zeLKxPgIys3OlJ0UIJ0TpEYZE25CPAtQ/view)
+
 ## Comprendre les chiffres
 
 Le projet mesure le coût de l’abstention lorsqu’un sous-type d’attaque est absent du train. Dans le grand test UDP, la forêt seule émet **41 997 alertes correctes sur 42 000**. Le rejet par support en conserve **13**, s’abstient sur **604 bénins sur 1 999** et donne un verdict à **3,20 %** des lignes. L’étude appariée compare deux trains de même taille sur les mêmes lignes de test, avec le sous-type absent ou représenté. Les fichiers sont disjoints. L’indépendance des captures reste à établir. [Résultats appariés](PAIRED_SUBTYPE_RESULTS.md) · [Provenance](experiments/capture-provenance/PROVENANCE.md)
@@ -20,6 +22,8 @@ Le nouveau comparateur a passé un premier contrôle sur deux exports UDP public
 4. Consulter [l’état vérifié](STATUS.md) et [la feuille de route](ROADMAP.md). Prendre un lot sur une branche courte et vérifier le diff avant la PR.
 
 ## Derniers lots
+
+Le [plan de batches PC](PC_BATCHES.md) donne la sélection des exports ICMP/SYN, les commandes et les critères de vérification. Le [brouillon du papier](PAPER_DRAFT.md) reprend les mesures publiées et les limites.
 
 | Lot | Contrôle attendu |
 | --- | --- |

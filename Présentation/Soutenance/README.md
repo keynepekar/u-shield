@@ -1,5 +1,7 @@
 # U-SHIELD · kit de soutenance du 23 novembre
 
+Le [diapo en quatre parties](U-SHIELD%20-%20Soutenance%204%20parties.pptx) propose neuf écrans d’oral et une annexe CPU. Son [conducteur](Conducteur%20-%204%20parties.md) inclut le calcul synthétique en direct, puis le replay public. Le [diapo compact de six écrans](U-SHIELD%20-%20Soutenance.pptx) reste disponible pour l’équipe.
+
 ## Problématique
 
 **Quand un détecteur DDoS IoT rencontre un sous-type absent de son entraînement, l’abstention fondée sur le support d’entraînement concentre-t-elle les cas à revoir sans retenir trop d’alertes correctes ?**

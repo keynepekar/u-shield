@@ -110,7 +110,7 @@ agrégées](experiments/udp-abstention-review.json) conservent les données
 de chaque classificateur, les empreintes de split et les limites sur les
 ex æquo.
 
-| Test OOD · Random Forest | Places demandées | Places utilisées par politique | Alertes retenues en revue, marge / support |
+| Test OOD · Random Forest | Places demandées | Places utilisées à égalité | Alertes retenues en revue, marge / support |
 | --- | ---: | ---: | ---: |
 | 43 999 lignes, dont 42 000 attaques | 100 / 500 / 1 000 | 100 / 500 / 1 000 | 100 / 100 · 500 / 500 · 1 000 / 1 000 |
 | 21 999 lignes, dont 21 000 attaques | 100 / 500 / 1 000 | 100 / 110 / 110 | 58 / 100 · 58 / 110 · 58 / 110 |
@@ -121,6 +121,8 @@ le contenu de chaque file avec les alertes déjà émises. Les labels
 interviennent dans le comptage rétrospectif. Les décisions d’un réviseur
 et la généralisation par session restent à mesurer. Les entrées brutes
 restent locales.
+
+Sur ce petit test, au plafond demandé de 1 000, la marge utilise ses 110 places disponibles et le support en utilise 1 000. Les comparaisons à places effectivement égales restent limitées à 110. Dans le grand test, à 1 000 places, le support a déjà émis 13 alertes correctes et la file en contient 1 000 autres. Les récupérer toutes donnerait au plus 1 013 sur 42 000, soit 2,4 % des attaques.
 
 ## Reproduire et appliquer au pilote
 
