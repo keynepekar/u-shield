@@ -23,6 +23,6 @@ Le nouveau comparateur a passé un premier contrôle sur deux exports UDP public
 
 | Lot | Contrôle attendu |
 | --- | --- |
-| Reproduction indépendante | Refaire le pilote ICMP sur 16 CSV puis rapprocher les agrégats des runs de 68 CSV et leurs dénominateurs. [Issue #18](https://github.com/keynepekar/u-shield/issues/18) |
-| Parité et coût CPU | Comparer `cdist` et le voisinage exact sur les mêmes splits ICMP et SYN. Relever verdicts, temps et pic RAM. [Issue #23](https://github.com/keynepekar/u-shield/issues/23) |
+| Reproduction de la référence | Terminée. Partitions, dénominateurs et couvertures comparés. [Rapport de clôture](experiments/cpu-closeout-2026-11-20/CLOSEOUT.md) |
+| Parité et coût CPU | Terminés. Neuf paires vérifiées et 23 profils CPU/RAM. [Rapport de clôture](experiments/cpu-closeout-2026-11-20/CLOSEOUT.md) |
 | Revue et généralisation | Étendre la revue à capacité égale à ICMP et SYN. Chercher le registre des sessions et répéter le split par session si la provenance le permet. [Revue](ADVISORY_REVIEW.md) · [Provenance](experiments/capture-provenance/PROVENANCE.md) |

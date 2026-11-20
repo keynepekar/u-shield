@@ -1,0 +1,596 @@
+run,files,per_file,subtype,seed,model,evaluation,target,records,matched_coverage,available,policy,total,benign,attacks,accepted,abstained,accepted_errors,false_alerts,missed_attacks,detected_attacks,benign_abstentions,attack_abstentions,coverage,selective_risk,benign_fpr,attack_recall,benign_abstention_rate,attack_abstention_rate,reason
+icmp-file-42,16,1000,ICMP,42,logistic_regression,id,0.25,2893,0.24991358451434498,True,margin,2893,1000,1893,723,2170,0,0,0,156,433,1737,0.24991358451434498,0.0,0.0,0.08240887480190175,0.433,0.9175911251980983,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,id,0.25,2893,0.24991358451434498,True,sl_support,2893,1000,1893,723,2170,0,0,0,723,1000,1170,0.24991358451434498,0.0,0.0,0.38193343898573695,1.0,0.618066561014263,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,id,0.5,2893,0.49982716902868995,True,margin,2893,1000,1893,1446,1447,0,0,0,809,363,1084,0.49982716902868995,0.0,0.0,0.42736397253037506,0.363,0.5726360274696249,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,id,0.5,2893,0.49982716902868995,True,sl_support,2893,1000,1893,1446,1447,0,0,0,1423,977,470,0.49982716902868995,0.0,0.0,0.751716851558373,0.977,0.24828314844162705,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,id,0.75,2893,0.750086415485655,True,margin,2893,1000,1893,2170,723,0,0,0,1402,232,491,0.750086415485655,0.0,0.0,0.7406233491811939,0.232,0.2593766508188061,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,id,0.75,2893,0.750086415485655,True,sl_support,2893,1000,1893,2170,723,0,0,0,1845,675,48,0.750086415485655,0.0,0.0,0.9746434231378764,0.675,0.025356576862123614,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,id,0.9,2893,0.900103698582786,True,margin,2893,1000,1893,2604,289,0,0,0,1802,198,91,0.900103698582786,0.0,0.0,0.9519281563655573,0.198,0.04807184363444268,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,id,0.9,2893,0.900103698582786,True,sl_support,2893,1000,1893,2604,289,0,0,0,1869,265,24,0.900103698582786,0.0,0.0,0.9873217115689382,0.265,0.012678288431061807,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,ood,0.25,5000,0.25,True,margin,5000,1000,4000,1250,3750,163,0,163,88,1,3749,0.25,0.1304,0.0,0.022,0.001,0.93725,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,ood,0.25,5000,0.25,True,sl_support,5000,1000,4000,1250,3750,212,0,212,38,0,3750,0.25,0.1696,0.0,0.0095,0.0,0.9375,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,ood,0.5,5000,0.5,True,margin,5000,1000,4000,2500,2500,1349,0,1349,152,1,2499,0.5,0.5396,0.0,0.038,0.001,0.62475,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,ood,0.5,5000,0.5,True,sl_support,5000,1000,4000,2500,2500,1427,0,1427,73,0,2500,0.5,0.5708,0.0,0.01825,0.0,0.625,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,ood,0.75,5000,0.75,True,margin,5000,1000,4000,3750,1250,2561,0,2561,190,1,1249,0.75,0.6829333333333333,0.0,0.0475,0.001,0.31225,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,ood,0.75,5000,0.75,True,sl_support,5000,1000,4000,3750,1250,2677,0,2677,73,0,1250,0.75,0.7138666666666666,0.0,0.01825,0.0,0.3125,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,ood,0.9,5000,0.9,True,margin,5000,1000,4000,4500,500,3213,0,3213,287,0,500,0.9,0.714,0.0,0.07175,0.0,0.125,
+icmp-file-42,16,1000,ICMP,42,logistic_regression,ood,0.9,5000,0.9,True,sl_support,5000,1000,4000,4500,500,3427,0,3427,73,0,500,0.9,0.7615555555555555,0.0,0.01825,0.0,0.125,
+icmp-file-42,16,1000,ICMP,42,random_forest,id,0.25,2893,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-42,16,1000,ICMP,42,random_forest,id,0.5,2893,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-42,16,1000,ICMP,42,random_forest,id,0.75,2893,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-42,16,1000,ICMP,42,random_forest,id,0.9,2893,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-42,16,1000,ICMP,42,random_forest,ood,0.25,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-42,16,1000,ICMP,42,random_forest,ood,0.5,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-42,16,1000,ICMP,42,random_forest,ood,0.75,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-42,16,1000,ICMP,42,random_forest,ood,0.9,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-43,16,1000,ICMP,43,logistic_regression,id,0.25,2923,0.2500855285665412,True,margin,2923,1000,1923,731,2192,0,0,0,242,511,1681,0.2500855285665412,0.0,0.0,0.12584503380135206,0.511,0.874154966198648,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,id,0.25,2923,0.2500855285665412,True,sl_support,2923,1000,1923,731,2192,0,0,0,731,1000,1192,0.2500855285665412,0.0,0.0,0.3801352054082163,1.0,0.6198647945917837,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,id,0.5,2923,0.49982894286691754,True,margin,2923,1000,1923,1461,1462,0,0,0,879,418,1044,0.49982894286691754,0.0,0.0,0.45709828393135726,0.418,0.5429017160686428,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,id,0.5,2923,0.49982894286691754,True,sl_support,2923,1000,1923,1461,1462,0,0,0,1402,941,521,0.49982894286691754,0.0,0.0,0.7290691627665107,0.941,0.2709308372334893,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,id,0.75,2923,0.7499144714334588,True,margin,2923,1000,1923,2192,731,0,0,0,1361,169,562,0.7499144714334588,0.0,0.0,0.7077483099323973,0.169,0.2922516900676027,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,id,0.75,2923,0.7499144714334588,True,sl_support,2923,1000,1923,2192,731,0,0,0,1867,675,56,0.7499144714334588,0.0,0.0,0.9708788351534061,0.675,0.029121164846593862,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,id,0.9,2923,0.9001026342798495,True,margin,2923,1000,1923,2631,292,0,0,0,1781,150,142,0.9001026342798495,0.0,0.0,0.9261570462818512,0.15,0.07384295371814872,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,id,0.9,2923,0.9001026342798495,True,sl_support,2923,1000,1923,2631,292,0,0,0,1904,273,19,0.9001026342798495,0.0,0.0,0.9901196047841914,0.273,0.009880395215808632,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,ood,0.25,5000,0.25,True,margin,5000,1000,4000,1250,3750,207,0,207,43,0,3750,0.25,0.1656,0.0,0.01075,0.0,0.9375,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,ood,0.25,5000,0.25,True,sl_support,5000,1000,4000,1250,3750,189,0,189,67,6,3744,0.25,0.1512,0.0,0.01675,0.006,0.936,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,ood,0.5,5000,0.5,True,margin,5000,1000,4000,2500,2500,1426,0,1426,74,0,2500,0.5,0.5704,0.0,0.0185,0.0,0.625,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,ood,0.5,5000,0.5,True,sl_support,5000,1000,4000,2500,2500,1412,0,1412,94,6,2494,0.5,0.5648,0.0,0.0235,0.006,0.6235,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,ood,0.75,5000,0.75,True,margin,5000,1000,4000,3750,1250,2641,0,2641,109,0,1250,0.75,0.7042666666666667,0.0,0.02725,0.0,0.3125,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,ood,0.75,5000,0.75,True,sl_support,5000,1000,4000,3750,1250,2660,0,2660,96,6,1244,0.75,0.7093333333333334,0.0,0.024,0.006,0.311,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,ood,0.9,5000,0.9,True,margin,5000,1000,4000,4500,500,3347,0,3347,153,0,500,0.9,0.7437777777777778,0.0,0.03825,0.0,0.125,
+icmp-file-43,16,1000,ICMP,43,logistic_regression,ood,0.9,5000,0.9,True,sl_support,5000,1000,4000,4500,500,3410,0,3410,96,6,494,0.9,0.7577777777777778,0.0,0.024,0.006,0.1235,
+icmp-file-43,16,1000,ICMP,43,random_forest,id,0.25,2923,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-43,16,1000,ICMP,43,random_forest,id,0.5,2923,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-43,16,1000,ICMP,43,random_forest,id,0.75,2923,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-43,16,1000,ICMP,43,random_forest,id,0.9,2923,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-43,16,1000,ICMP,43,random_forest,ood,0.25,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-43,16,1000,ICMP,43,random_forest,ood,0.5,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-43,16,1000,ICMP,43,random_forest,ood,0.75,5000,0.7752,True,margin,5000,1000,4000,3876,1124,0,0,0,3876,1000,124,0.7752,0.0,0.0,0.969,1.0,0.031,
+icmp-file-43,16,1000,ICMP,43,random_forest,ood,0.75,5000,0.7752,True,sl_support,5000,1000,4000,3876,1124,0,0,0,2882,6,1118,0.7752,0.0,0.0,0.7205,0.006,0.2795,
+icmp-file-43,16,1000,ICMP,43,random_forest,ood,0.9,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-44,16,1000,ICMP,44,logistic_regression,id,0.25,2917,0.24991429550908467,True,margin,2917,1000,1917,729,2188,0,0,0,9,280,1908,0.24991429550908467,0.0,0.0,0.004694835680751174,0.28,0.9953051643192489,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,id,0.25,2917,0.24991429550908467,True,sl_support,2917,1000,1917,729,2188,0,0,0,729,1000,1188,0.24991429550908467,0.0,0.0,0.38028169014084506,1.0,0.6197183098591549,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,id,0.5,2917,0.49982859101816934,True,margin,2917,1000,1917,1458,1459,0,0,0,558,100,1359,0.49982859101816934,0.0,0.0,0.29107981220657275,0.1,0.7089201877934272,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,id,0.5,2917,0.49982859101816934,True,sl_support,2917,1000,1917,1458,1459,0,0,0,1360,902,557,0.49982859101816934,0.0,0.0,0.7094418362023995,0.902,0.2905581637976004,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,id,0.75,2917,0.7500857044909153,True,margin,2917,1000,1917,2188,729,0,0,0,1273,85,644,0.7500857044909153,0.0,0.0,0.6640584246218049,0.085,0.3359415753781951,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,id,0.75,2917,0.7500857044909153,True,sl_support,2917,1000,1917,2188,729,0,0,0,1441,253,476,0.7500857044909153,0.0,0.0,0.7516953573291602,0.253,0.24830464267083985,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,id,0.9,2917,0.8998971546109016,True,margin,2917,1000,1917,2625,292,0,0,0,1676,51,241,0.8998971546109016,0.0,0.0,0.874282733437663,0.051,0.12571726656233698,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,id,0.9,2917,0.8998971546109016,True,sl_support,2917,1000,1917,2625,292,0,0,0,1695,70,222,0.8998971546109016,0.0,0.0,0.8841940532081377,0.07,0.11580594679186229,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,ood,0.25,5000,0.25,True,margin,5000,1000,4000,1250,3750,1021,0,1021,0,771,2979,0.25,0.8168,0.0,0.0,0.771,0.74475,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,ood,0.25,5000,0.25,True,sl_support,5000,1000,4000,1250,3750,247,0,247,3,0,3750,0.25,0.1976,0.0,0.00075,0.0,0.9375,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,ood,0.5,5000,0.5,True,margin,5000,1000,4000,2500,2500,2261,0,2261,0,761,1739,0.5,0.9044,0.0,0.0,0.761,0.43475,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,ood,0.5,5000,0.5,True,sl_support,5000,1000,4000,2500,2500,1497,0,1497,3,0,2500,0.5,0.5988,0.0,0.00075,0.0,0.625,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,ood,0.75,5000,0.75,True,margin,5000,1000,4000,3750,1250,3492,0,3492,0,742,508,0.75,0.9312,0.0,0.0,0.742,0.127,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,ood,0.75,5000,0.75,True,sl_support,5000,1000,4000,3750,1250,2747,0,2747,3,0,1250,0.75,0.7325333333333334,0.0,0.00075,0.0,0.3125,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,ood,0.9,5000,0.9,True,margin,5000,1000,4000,4500,500,3979,0,3979,0,479,21,0.9,0.8842222222222222,0.0,0.0,0.479,0.00525,
+icmp-file-44,16,1000,ICMP,44,logistic_regression,ood,0.9,5000,0.9,True,sl_support,5000,1000,4000,4500,500,3497,0,3497,3,0,500,0.9,0.7771111111111111,0.0,0.00075,0.0,0.125,
+icmp-file-44,16,1000,ICMP,44,random_forest,id,0.25,2917,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-44,16,1000,ICMP,44,random_forest,id,0.5,2917,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-44,16,1000,ICMP,44,random_forest,id,0.75,2917,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-44,16,1000,ICMP,44,random_forest,id,0.9,2917,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-44,16,1000,ICMP,44,random_forest,ood,0.25,5000,0.2018,True,margin,5000,1000,4000,1009,3991,0,0,0,23,14,3977,0.2018,0.0,0.0,0.00575,0.014,0.99425,
+icmp-file-44,16,1000,ICMP,44,random_forest,ood,0.25,5000,0.2018,True,sl_support,5000,1000,4000,1009,3991,1,0,1,8,0,3991,0.2018,0.0009910802775024777,0.0,0.002,0.0,0.99775,
+icmp-file-44,16,1000,ICMP,44,random_forest,ood,0.5,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-44,16,1000,ICMP,44,random_forest,ood,0.75,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-file-44,16,1000,ICMP,44,random_forest,ood,0.9,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-42,16,1000,SYN,42,logistic_regression,id,0.25,2885,0.24991334488734834,True,margin,2885,1000,1885,721,2164,0,0,0,119,398,1766,0.24991334488734834,0.0,0.0,0.06312997347480107,0.398,0.9368700265251989,
+syn-file-42,16,1000,SYN,42,logistic_regression,id,0.25,2885,0.24991334488734834,True,sl_support,2885,1000,1885,721,2164,0,0,0,721,1000,1164,0.24991334488734834,0.0,0.0,0.38249336870026523,1.0,0.6175066312997347,
+syn-file-42,16,1000,SYN,42,logistic_regression,id,0.5,2885,0.4998266897746967,True,margin,2885,1000,1885,1442,1443,0,0,0,775,333,1110,0.4998266897746967,0.0,0.0,0.41114058355437666,0.333,0.5888594164456233,
+syn-file-42,16,1000,SYN,42,logistic_regression,id,0.5,2885,0.4998266897746967,True,sl_support,2885,1000,1885,1442,1443,0,0,0,1429,987,456,0.4998266897746967,0.0,0.0,0.7580901856763925,0.987,0.24190981432360742,
+syn-file-42,16,1000,SYN,42,logistic_regression,id,0.75,2885,0.7500866551126516,True,margin,2885,1000,1885,2164,721,0,0,0,1358,194,527,0.7500866551126516,0.0,0.0,0.7204244031830239,0.194,0.27957559681697614,
+syn-file-42,16,1000,SYN,42,logistic_regression,id,0.75,2885,0.7500866551126516,True,sl_support,2885,1000,1885,2164,721,0,0,0,1839,675,46,0.7500866551126516,0.0,0.0,0.9755968169761273,0.675,0.02440318302387268,
+syn-file-42,16,1000,SYN,42,logistic_regression,id,0.9,2885,0.8998266897746967,True,margin,2885,1000,1885,2596,289,0,0,0,1766,170,119,0.8998266897746967,0.0,0.0,0.9368700265251989,0.17,0.06312997347480107,
+syn-file-42,16,1000,SYN,42,logistic_regression,id,0.9,2885,0.8998266897746967,True,sl_support,2885,1000,1885,2596,289,0,0,0,1865,269,20,0.8998266897746967,0.0,0.0,0.9893899204244032,0.269,0.010610079575596816,
+syn-file-42,16,1000,SYN,42,logistic_regression,ood,0.25,5000,0.2468,True,margin,5000,1000,4000,1234,3766,0,0,0,1234,1000,2766,0.2468,0.0,0.0,0.3085,1.0,0.6915,
+syn-file-42,16,1000,SYN,42,logistic_regression,ood,0.25,5000,0.2468,True,sl_support,5000,1000,4000,1234,3766,0,0,0,234,0,3766,0.2468,0.0,0.0,0.0585,0.0,0.9415,
+syn-file-42,16,1000,SYN,42,logistic_regression,ood,0.5,5000,0.4986,True,margin,5000,1000,4000,2493,2507,0,0,0,2493,1000,1507,0.4986,0.0,0.0,0.62325,1.0,0.37675,
+syn-file-42,16,1000,SYN,42,logistic_regression,ood,0.5,5000,0.4986,True,sl_support,5000,1000,4000,2493,2507,0,0,0,1493,0,2507,0.4986,0.0,0.0,0.37325,0.0,0.62675,
+syn-file-42,16,1000,SYN,42,logistic_regression,ood,0.75,5000,0.7498,True,margin,5000,1000,4000,3749,1251,0,0,0,3749,1000,251,0.7498,0.0,0.0,0.93725,1.0,0.06275,
+syn-file-42,16,1000,SYN,42,logistic_regression,ood,0.75,5000,0.7498,True,sl_support,5000,1000,4000,3749,1251,0,0,0,2749,0,1251,0.7498,0.0,0.0,0.68725,0.0,0.31275,
+syn-file-42,16,1000,SYN,42,logistic_regression,ood,0.9,5000,0.9,True,margin,5000,1000,4000,4500,500,0,0,0,3996,496,4,0.9,0.0,0.0,0.999,0.496,0.001,
+syn-file-42,16,1000,SYN,42,logistic_regression,ood,0.9,5000,0.9,True,sl_support,5000,1000,4000,4500,500,0,0,0,3500,0,500,0.9,0.0,0.0,0.875,0.0,0.125,
+syn-file-42,16,1000,SYN,42,random_forest,id,0.25,2885,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-42,16,1000,SYN,42,random_forest,id,0.5,2885,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-42,16,1000,SYN,42,random_forest,id,0.75,2885,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-42,16,1000,SYN,42,random_forest,id,0.9,2885,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-42,16,1000,SYN,42,random_forest,ood,0.25,5000,0.221,True,margin,5000,1000,4000,1105,3895,0,0,0,105,0,3895,0.221,0.0,0.0,0.02625,0.0,0.97375,
+syn-file-42,16,1000,SYN,42,random_forest,ood,0.25,5000,0.221,True,sl_support,5000,1000,4000,1105,3895,0,0,0,105,0,3895,0.221,0.0,0.0,0.02625,0.0,0.97375,
+syn-file-42,16,1000,SYN,42,random_forest,ood,0.5,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-42,16,1000,SYN,42,random_forest,ood,0.75,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-42,16,1000,SYN,42,random_forest,ood,0.9,5000,0.9046,True,margin,5000,1000,4000,4523,477,0,0,0,3523,0,477,0.9046,0.0,0.0,0.88075,0.0,0.11925,
+syn-file-42,16,1000,SYN,42,random_forest,ood,0.9,5000,0.9046,True,sl_support,5000,1000,4000,4523,477,0,0,0,3523,0,477,0.9046,0.0,0.0,0.88075,0.0,0.11925,
+syn-file-43,16,1000,SYN,43,logistic_regression,id,0.25,2922,0.24982888432580425,True,margin,2922,1000,1922,730,2192,0,0,0,59,329,1863,0.24982888432580425,0.0,0.0,0.030697190426638918,0.329,0.9693028095733611,
+syn-file-43,16,1000,SYN,43,logistic_regression,id,0.25,2922,0.24982888432580425,True,sl_support,2922,1000,1922,730,2192,0,0,0,730,1000,1192,0.24982888432580425,0.0,0.0,0.3798126951092612,1.0,0.6201873048907388,
+syn-file-43,16,1000,SYN,43,logistic_regression,id,0.5,2922,0.5,True,margin,2922,1000,1922,1461,1461,0,0,0,700,239,1222,0.5,0.0,0.0,0.36420395421436,0.239,0.63579604578564,
+syn-file-43,16,1000,SYN,43,logistic_regression,id,0.5,2922,0.5,True,sl_support,2922,1000,1922,1461,1461,0,0,0,1450,989,472,0.5,0.0,0.0,0.7544224765868887,0.989,0.24557752341311134,
+syn-file-43,16,1000,SYN,43,logistic_regression,id,0.75,2922,0.7498288843258042,True,margin,2922,1000,1922,2191,731,0,0,0,1285,94,637,0.7498288843258042,0.0,0.0,0.6685744016649323,0.094,0.33142559833506763,
+syn-file-43,16,1000,SYN,43,logistic_regression,id,0.75,2922,0.7498288843258042,True,sl_support,2922,1000,1922,2191,731,0,0,0,1892,701,30,0.7498288843258042,0.0,0.0,0.9843912591050988,0.701,0.015608740894901144,
+syn-file-43,16,1000,SYN,43,logistic_regression,id,0.9,2922,0.9000684462696783,True,margin,2922,1000,1922,2630,292,0,0,0,1703,73,219,0.9000684462696783,0.0,0.0,0.8860561914672217,0.073,0.11394380853277836,
+syn-file-43,16,1000,SYN,43,logistic_regression,id,0.9,2922,0.9000684462696783,True,sl_support,2922,1000,1922,2630,292,0,0,0,1906,276,16,0.9000684462696783,0.0,0.0,0.991675338189386,0.276,0.008324661810613945,
+syn-file-43,16,1000,SYN,43,logistic_regression,ood,0.25,4999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-43,16,1000,SYN,43,logistic_regression,ood,0.5,4999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-43,16,1000,SYN,43,logistic_regression,ood,0.75,4999,0.7971594318863773,True,margin,4999,1000,3999,3985,1014,0,0,0,3985,1000,14,0.7971594318863773,0.0,0.0,0.9964991247811953,1.0,0.003500875218804701,
+syn-file-43,16,1000,SYN,43,logistic_regression,ood,0.75,4999,0.7971594318863773,True,sl_support,4999,1000,3999,3985,1014,1,0,1,2984,0,1014,0.7971594318863773,0.0002509410288582183,0.0,0.7461865466366592,0.0,0.2535633908477119,
+syn-file-43,16,1000,SYN,43,logistic_regression,ood,0.9,4999,0.8999799959991999,True,margin,4999,1000,3999,4499,500,0,0,0,3996,497,3,0.8999799959991999,0.0,0.0,0.9992498124531133,0.497,0.0007501875468867217,
+syn-file-43,16,1000,SYN,43,logistic_regression,ood,0.9,4999,0.8999799959991999,True,sl_support,4999,1000,3999,4499,500,1,0,1,3498,0,500,0.8999799959991999,0.0002222716159146477,0.0,0.8747186796699175,0.0,0.12503125781445362,
+syn-file-43,16,1000,SYN,43,random_forest,id,0.25,2922,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-43,16,1000,SYN,43,random_forest,id,0.5,2922,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-43,16,1000,SYN,43,random_forest,id,0.75,2922,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-43,16,1000,SYN,43,random_forest,id,0.9,2922,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-43,16,1000,SYN,43,random_forest,ood,0.25,4999,0.21964392878575714,True,margin,4999,1000,3999,1098,3901,2,0,2,97,1,3900,0.21964392878575714,0.0018214936247723133,0.0,0.024256064016004,0.001,0.9752438109527382,
+syn-file-43,16,1000,SYN,43,random_forest,ood,0.25,4999,0.21964392878575714,True,sl_support,4999,1000,3999,1098,3901,2,0,2,96,0,3901,0.21964392878575714,0.0018214936247723133,0.0,0.024006001500375095,0.0,0.9754938734683671,
+syn-file-43,16,1000,SYN,43,random_forest,ood,0.5,4999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-43,16,1000,SYN,43,random_forest,ood,0.75,4999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-43,16,1000,SYN,43,random_forest,ood,0.9,4999,0.8931786357271454,True,margin,4999,1000,3999,4465,534,2,0,2,3464,1,533,0.8931786357271454,0.0004479283314669653,0.0,0.8662165541385346,0.001,0.13328332083020755,
+syn-file-43,16,1000,SYN,43,random_forest,ood,0.9,4999,0.8931786357271454,True,sl_support,4999,1000,3999,4465,534,2,0,2,3463,0,534,0.8931786357271454,0.0004479283314669653,0.0,0.8659664916229057,0.0,0.13353338334583645,
+syn-file-44,16,1000,SYN,44,logistic_regression,id,0.25,2873,0.24991298294465716,True,margin,2873,1000,1873,718,2155,0,0,0,7,289,1866,0.24991298294465716,0.0,0.0,0.0037373198077949813,0.289,0.996262680192205,
+syn-file-44,16,1000,SYN,44,logistic_regression,id,0.25,2873,0.24991298294465716,True,sl_support,2873,1000,1873,718,2155,0,0,0,718,1000,1155,0.24991298294465716,0.0,0.0,0.3833422317138281,1.0,0.6166577682861719,
+syn-file-44,16,1000,SYN,44,logistic_regression,id,0.5,2873,0.4998259658893143,True,margin,2873,1000,1873,1436,1437,0,0,0,558,122,1315,0.4998259658893143,0.0,0.0,0.2979177789642285,0.122,0.7020822210357714,
+syn-file-44,16,1000,SYN,44,logistic_regression,id,0.5,2873,0.4998259658893143,True,sl_support,2873,1000,1873,1436,1437,0,0,0,1395,959,478,0.4998259658893143,0.0,0.0,0.7447944474105713,0.959,0.25520555258942873,
+syn-file-44,16,1000,SYN,44,logistic_regression,id,0.75,2873,0.7500870170553429,True,margin,2873,1000,1873,2155,718,0,0,0,1244,89,629,0.7500870170553429,0.0,0.0,0.6641751201281367,0.089,0.3358248798718633,
+syn-file-44,16,1000,SYN,44,logistic_regression,id,0.75,2873,0.7500870170553429,True,sl_support,2873,1000,1873,2155,718,0,0,0,1830,675,43,0.7500870170553429,0.0,0.0,0.9770421783235451,0.675,0.022957821676454885,
+syn-file-44,16,1000,SYN,44,logistic_regression,id,0.9,2873,0.9001044204664114,True,margin,2873,1000,1873,2586,287,0,0,0,1669,83,204,0.9001044204664114,0.0,0.0,0.8910838227442606,0.083,0.10891617725573946,
+syn-file-44,16,1000,SYN,44,logistic_regression,id,0.9,2873,0.9001044204664114,True,sl_support,2873,1000,1873,2586,287,0,0,0,1848,262,25,0.9001044204664114,0.0,0.0,0.9866524292578751,0.262,0.013347570742124934,
+syn-file-44,16,1000,SYN,44,logistic_regression,ood,0.25,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-44,16,1000,SYN,44,logistic_regression,ood,0.5,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-44,16,1000,SYN,44,logistic_regression,ood,0.75,5000,0.7994,True,margin,5000,1000,4000,3997,1003,0,0,0,3997,1000,3,0.7994,0.0,0.0,0.99925,1.0,0.00075,
+syn-file-44,16,1000,SYN,44,logistic_regression,ood,0.75,5000,0.7994,True,sl_support,5000,1000,4000,3997,1003,0,0,0,2997,0,1003,0.7994,0.0,0.0,0.74925,0.0,0.25075,
+syn-file-44,16,1000,SYN,44,logistic_regression,ood,0.9,5000,0.9,True,margin,5000,1000,4000,4500,500,0,0,0,4000,500,0,0.9,0.0,0.0,1.0,0.5,0.0,
+syn-file-44,16,1000,SYN,44,logistic_regression,ood,0.9,5000,0.9,True,sl_support,5000,1000,4000,4500,500,0,0,0,3500,0,500,0.9,0.0,0.0,0.875,0.0,0.125,
+syn-file-44,16,1000,SYN,44,random_forest,id,0.25,2873,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-44,16,1000,SYN,44,random_forest,id,0.5,2873,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-44,16,1000,SYN,44,random_forest,id,0.75,2873,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-44,16,1000,SYN,44,random_forest,id,0.9,2873,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-44,16,1000,SYN,44,random_forest,ood,0.25,5000,0.2058,True,margin,5000,1000,4000,1029,3971,0,0,0,29,0,3971,0.2058,0.0,0.0,0.00725,0.0,0.99275,
+syn-file-44,16,1000,SYN,44,random_forest,ood,0.25,5000,0.2058,True,sl_support,5000,1000,4000,1029,3971,3,0,3,26,0,3971,0.2058,0.0029154518950437317,0.0,0.0065,0.0,0.99275,
+syn-file-44,16,1000,SYN,44,random_forest,ood,0.5,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-44,16,1000,SYN,44,random_forest,ood,0.75,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-file-44,16,1000,SYN,44,random_forest,ood,0.9,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-42,16,1000,UDP,42,logistic_regression,id,0.25,2911,0.25008588114050156,True,margin,2911,1000,1911,728,2183,0,0,0,728,1000,1183,0.25008588114050156,0.0,0.0,0.38095238095238093,1.0,0.6190476190476191,
+udp-file-42,16,1000,UDP,42,logistic_regression,id,0.25,2911,0.25008588114050156,True,sl_support,2911,1000,1911,728,2183,0,0,0,728,1000,1183,0.25008588114050156,0.0,0.0,0.38095238095238093,1.0,0.6190476190476191,
+udp-file-42,16,1000,UDP,42,logistic_regression,id,0.5,2911,0.4998282377189969,True,margin,2911,1000,1911,1455,1456,0,0,0,1455,1000,456,0.4998282377189969,0.0,0.0,0.7613814756671899,1.0,0.23861852433281006,
+udp-file-42,16,1000,UDP,42,logistic_regression,id,0.5,2911,0.4998282377189969,True,sl_support,2911,1000,1911,1455,1456,0,0,0,1434,979,477,0.4998282377189969,0.0,0.0,0.750392464678179,0.979,0.24960753532182103,
+udp-file-42,16,1000,UDP,42,logistic_regression,id,0.75,2911,0.7499141188594984,True,margin,2911,1000,1911,2183,728,3,1,2,1908,727,1,0.7499141188594984,0.001374255611543747,0.001,0.9984301412872841,0.727,0.0005232862375719519,
+udp-file-42,16,1000,UDP,42,logistic_regression,id,0.75,2911,0.7499141188594984,True,sl_support,2911,1000,1911,2183,728,0,0,0,1824,641,87,0.7499141188594984,0.0,0.0,0.9544740973312402,0.641,0.04552590266875981,
+udp-file-42,16,1000,UDP,42,logistic_regression,id,0.9,2911,0.9000343524562007,True,margin,2911,1000,1911,2620,291,3,1,2,1908,290,1,0.9000343524562007,0.0011450381679389313,0.001,0.9984301412872841,0.29,0.0005232862375719519,
+udp-file-42,16,1000,UDP,42,logistic_regression,id,0.9,2911,0.9000343524562007,True,sl_support,2911,1000,1911,2620,291,0,0,0,1848,228,63,0.9000343524562007,0.0,0.0,0.967032967032967,0.228,0.03296703296703297,
+udp-file-42,16,1000,UDP,42,logistic_regression,ood,0.25,5000,0.25,True,margin,5000,1000,4000,1250,3750,0,0,0,1250,1000,2750,0.25,0.0,0.0,0.3125,1.0,0.6875,
+udp-file-42,16,1000,UDP,42,logistic_regression,ood,0.25,5000,0.25,True,sl_support,5000,1000,4000,1250,3750,0,0,0,477,227,3523,0.25,0.0,0.0,0.11925,0.227,0.88075,
+udp-file-42,16,1000,UDP,42,logistic_regression,ood,0.5,5000,0.5,True,margin,5000,1000,4000,2500,2500,0,0,0,2500,1000,1500,0.5,0.0,0.0,0.625,1.0,0.375,
+udp-file-42,16,1000,UDP,42,logistic_regression,ood,0.5,5000,0.5,True,sl_support,5000,1000,4000,2500,2500,0,0,0,1718,218,2282,0.5,0.0,0.0,0.4295,0.218,0.5705,
+udp-file-42,16,1000,UDP,42,logistic_regression,ood,0.75,5000,0.7498,True,margin,5000,1000,4000,3749,1251,0,0,0,3749,1000,251,0.7498,0.0,0.0,0.93725,1.0,0.06275,
+udp-file-42,16,1000,UDP,42,logistic_regression,ood,0.75,5000,0.7498,True,sl_support,5000,1000,4000,3749,1251,0,0,0,2960,211,1040,0.7498,0.0,0.0,0.74,0.211,0.26,
+udp-file-42,16,1000,UDP,42,logistic_regression,ood,0.9,5000,0.9,True,margin,5000,1000,4000,4500,500,2,1,1,3986,487,13,0.9,0.00044444444444444447,0.001,0.9965,0.487,0.00325,
+udp-file-42,16,1000,UDP,42,logistic_regression,ood,0.9,5000,0.9,True,sl_support,5000,1000,4000,4500,500,0,0,0,3691,191,309,0.9,0.0,0.0,0.92275,0.191,0.07725,
+udp-file-42,16,1000,UDP,42,random_forest,id,0.25,2911,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-42,16,1000,UDP,42,random_forest,id,0.5,2911,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-42,16,1000,UDP,42,random_forest,id,0.75,2911,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-42,16,1000,UDP,42,random_forest,id,0.9,2911,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-42,16,1000,UDP,42,random_forest,ood,0.25,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-42,16,1000,UDP,42,random_forest,ood,0.5,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-42,16,1000,UDP,42,random_forest,ood,0.75,5000,0.7804,True,margin,5000,1000,4000,3902,1098,0,0,0,3902,1000,98,0.7804,0.0,0.0,0.9755,1.0,0.0245,
+udp-file-42,16,1000,UDP,42,random_forest,ood,0.75,5000,0.7804,True,sl_support,5000,1000,4000,3902,1098,0,0,0,3113,211,887,0.7804,0.0,0.0,0.77825,0.211,0.22175,
+udp-file-42,16,1000,UDP,42,random_forest,ood,0.9,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-43,16,1000,UDP,43,logistic_regression,id,0.25,2920,0.25,True,margin,2920,1000,1920,730,2190,0,0,0,222,492,1698,0.25,0.0,0.0,0.115625,0.492,0.884375,
+udp-file-43,16,1000,UDP,43,logistic_regression,id,0.25,2920,0.25,True,sl_support,2920,1000,1920,730,2190,0,0,0,730,1000,1190,0.25,0.0,0.0,0.3802083333333333,1.0,0.6197916666666666,
+udp-file-43,16,1000,UDP,43,logistic_regression,id,0.5,2920,0.5,True,margin,2920,1000,1920,1460,1460,0,0,0,948,488,972,0.5,0.0,0.0,0.49375,0.488,0.50625,
+udp-file-43,16,1000,UDP,43,logistic_regression,id,0.5,2920,0.5,True,sl_support,2920,1000,1920,1460,1460,0,0,0,1383,923,537,0.5,0.0,0.0,0.7203125,0.923,0.2796875,
+udp-file-43,16,1000,UDP,43,logistic_regression,id,0.75,2920,0.75,True,margin,2920,1000,1920,2190,730,0,0,0,1449,259,471,0.75,0.0,0.0,0.7546875,0.259,0.2453125,
+udp-file-43,16,1000,UDP,43,logistic_regression,id,0.75,2920,0.75,True,sl_support,2920,1000,1920,2190,730,0,0,0,1461,271,459,0.75,0.0,0.0,0.7609375,0.271,0.2390625,
+udp-file-43,16,1000,UDP,43,logistic_regression,id,0.9,2920,0.9,True,margin,2920,1000,1920,2628,292,0,0,0,1662,34,258,0.9,0.0,0.0,0.865625,0.034,0.134375,
+udp-file-43,16,1000,UDP,43,logistic_regression,id,0.9,2920,0.9,True,sl_support,2920,1000,1920,2628,292,0,0,0,1695,67,225,0.9,0.0,0.0,0.8828125,0.067,0.1171875,
+udp-file-43,16,1000,UDP,43,logistic_regression,ood,0.25,5000,0.25,True,margin,5000,1000,4000,1250,3750,249,0,249,1,0,3750,0.25,0.1992,0.0,0.00025,0.0,0.9375,
+udp-file-43,16,1000,UDP,43,logistic_regression,ood,0.25,5000,0.25,True,sl_support,5000,1000,4000,1250,3750,415,0,415,0,165,3585,0.25,0.332,0.0,0.0,0.165,0.89625,
+udp-file-43,16,1000,UDP,43,logistic_regression,ood,0.5,5000,0.5,True,margin,5000,1000,4000,2500,2500,1499,0,1499,1,0,2500,0.5,0.5996,0.0,0.00025,0.0,0.625,
+udp-file-43,16,1000,UDP,43,logistic_regression,ood,0.5,5000,0.5,True,sl_support,5000,1000,4000,2500,2500,1657,0,1657,0,157,2343,0.5,0.6628,0.0,0.0,0.157,0.58575,
+udp-file-43,16,1000,UDP,43,logistic_regression,ood,0.75,5000,0.75,True,margin,5000,1000,4000,3750,1250,2749,0,2749,1,0,1250,0.75,0.7330666666666666,0.0,0.00025,0.0,0.3125,
+udp-file-43,16,1000,UDP,43,logistic_regression,ood,0.75,5000,0.75,True,sl_support,5000,1000,4000,3750,1250,2899,0,2899,0,149,1101,0.75,0.7730666666666667,0.0,0.0,0.149,0.27525,
+udp-file-43,16,1000,UDP,43,logistic_regression,ood,0.9,5000,0.9,True,margin,5000,1000,4000,4500,500,3499,0,3499,1,0,500,0.9,0.7775555555555556,0.0,0.00025,0.0,0.125,
+udp-file-43,16,1000,UDP,43,logistic_regression,ood,0.9,5000,0.9,True,sl_support,5000,1000,4000,4500,500,3638,0,3638,0,138,362,0.9,0.8084444444444444,0.0,0.0,0.138,0.0905,
+udp-file-43,16,1000,UDP,43,random_forest,id,0.25,2920,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-43,16,1000,UDP,43,random_forest,id,0.5,2920,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-43,16,1000,UDP,43,random_forest,id,0.75,2920,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-43,16,1000,UDP,43,random_forest,id,0.9,2920,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-43,16,1000,UDP,43,random_forest,ood,0.25,5000,0.2286,True,margin,5000,1000,4000,1143,3857,0,0,0,144,1,3856,0.2286,0.0,0.0,0.036,0.001,0.964,
+udp-file-43,16,1000,UDP,43,random_forest,ood,0.25,5000,0.2286,True,sl_support,5000,1000,4000,1143,3857,0,0,0,310,167,3690,0.2286,0.0,0.0,0.0775,0.167,0.9225,
+udp-file-43,16,1000,UDP,43,random_forest,ood,0.5,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-43,16,1000,UDP,43,random_forest,ood,0.75,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-43,16,1000,UDP,43,random_forest,ood,0.9,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-44,16,1000,UDP,44,logistic_regression,id,0.25,2890,0.24982698961937716,True,margin,2890,1000,1890,722,2168,0,0,0,568,846,1322,0.24982698961937716,0.0,0.0,0.30052910052910053,0.846,0.6994708994708995,
+udp-file-44,16,1000,UDP,44,logistic_regression,id,0.25,2890,0.24982698961937716,True,sl_support,2890,1000,1890,722,2168,0,0,0,722,1000,1168,0.24982698961937716,0.0,0.0,0.382010582010582,1.0,0.617989417989418,
+udp-file-44,16,1000,UDP,44,logistic_regression,id,0.5,2890,0.5,True,margin,2890,1000,1890,1445,1445,0,0,0,1260,815,630,0.5,0.0,0.0,0.6666666666666666,0.815,0.3333333333333333,
+udp-file-44,16,1000,UDP,44,logistic_regression,id,0.5,2890,0.5,True,sl_support,2890,1000,1890,1445,1445,0,0,0,1397,952,493,0.5,0.0,0.0,0.7391534391534391,0.952,0.2608465608465608,
+udp-file-44,16,1000,UDP,44,logistic_regression,id,0.75,2890,0.7498269896193772,True,margin,2890,1000,1890,2167,723,0,0,0,1855,688,35,0.7498269896193772,0.0,0.0,0.9814814814814815,0.688,0.018518518518518517,
+udp-file-44,16,1000,UDP,44,logistic_regression,id,0.75,2890,0.7498269896193772,True,sl_support,2890,1000,1890,2167,723,0,0,0,1851,684,39,0.7498269896193772,0.0,0.0,0.9793650793650793,0.684,0.020634920634920634,
+udp-file-44,16,1000,UDP,44,logistic_regression,id,0.9,2890,0.9,True,margin,2890,1000,1890,2601,289,0,0,0,1888,287,2,0.9,0.0,0.0,0.9989417989417989,0.287,0.0010582010582010583,
+udp-file-44,16,1000,UDP,44,logistic_regression,id,0.9,2890,0.9,True,sl_support,2890,1000,1890,2601,289,0,0,0,1867,266,23,0.9,0.0,0.0,0.9878306878306878,0.266,0.01216931216931217,
+udp-file-44,16,1000,UDP,44,logistic_regression,ood,0.25,5000,0.25,True,margin,5000,1000,4000,1250,3750,249,0,249,1,0,3750,0.25,0.1992,0.0,0.00025,0.0,0.9375,
+udp-file-44,16,1000,UDP,44,logistic_regression,ood,0.25,5000,0.25,True,sl_support,5000,1000,4000,1250,3750,379,0,379,0,129,3621,0.25,0.3032,0.0,0.0,0.129,0.90525,
+udp-file-44,16,1000,UDP,44,logistic_regression,ood,0.5,5000,0.5,True,margin,5000,1000,4000,2500,2500,1499,0,1499,1,0,2500,0.5,0.5996,0.0,0.00025,0.0,0.625,
+udp-file-44,16,1000,UDP,44,logistic_regression,ood,0.5,5000,0.5,True,sl_support,5000,1000,4000,2500,2500,1622,0,1622,0,122,2378,0.5,0.6488,0.0,0.0,0.122,0.5945,
+udp-file-44,16,1000,UDP,44,logistic_regression,ood,0.75,5000,0.75,True,margin,5000,1000,4000,3750,1250,2749,0,2749,1,0,1250,0.75,0.7330666666666666,0.0,0.00025,0.0,0.3125,
+udp-file-44,16,1000,UDP,44,logistic_regression,ood,0.75,5000,0.75,True,sl_support,5000,1000,4000,3750,1250,2866,0,2866,0,116,1134,0.75,0.7642666666666666,0.0,0.0,0.116,0.2835,
+udp-file-44,16,1000,UDP,44,logistic_regression,ood,0.9,5000,0.9,True,margin,5000,1000,4000,4500,500,3499,0,3499,1,0,500,0.9,0.7775555555555556,0.0,0.00025,0.0,0.125,
+udp-file-44,16,1000,UDP,44,logistic_regression,ood,0.9,5000,0.9,True,sl_support,5000,1000,4000,4500,500,3611,0,3611,0,111,389,0.9,0.8024444444444444,0.0,0.0,0.111,0.09725,
+udp-file-44,16,1000,UDP,44,random_forest,id,0.25,2890,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-44,16,1000,UDP,44,random_forest,id,0.5,2890,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-44,16,1000,UDP,44,random_forest,id,0.75,2890,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-44,16,1000,UDP,44,random_forest,id,0.9,2890,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-44,16,1000,UDP,44,random_forest,ood,0.25,5000,0.2412,True,margin,5000,1000,4000,1206,3794,7,0,7,199,0,3794,0.2412,0.005804311774461028,0.0,0.04975,0.0,0.9485,
+udp-file-44,16,1000,UDP,44,random_forest,ood,0.25,5000,0.2412,True,sl_support,5000,1000,4000,1206,3794,0,0,0,335,129,3665,0.2412,0.0,0.0,0.08375,0.129,0.91625,
+udp-file-44,16,1000,UDP,44,random_forest,ood,0.5,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-44,16,1000,UDP,44,random_forest,ood,0.75,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-file-44,16,1000,UDP,44,random_forest,ood,0.9,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-42-exact,68,1000,ICMP,42,hist_gradient_boosting,id,0.25,8177,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-42-exact,68,1000,ICMP,42,hist_gradient_boosting,id,0.5,8177,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-42-exact,68,1000,ICMP,42,hist_gradient_boosting,id,0.75,8177,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-42-exact,68,1000,ICMP,42,hist_gradient_boosting,id,0.9,8177,0.8988626635685459,True,margin,8177,999,7178,7350,827,0,0,0,7177,826,1,0.8988626635685459,0.0,0.0,0.9998606854276957,0.8268268268268268,0.00013931457230426304,
+icmp-42-exact,68,1000,ICMP,42,hist_gradient_boosting,id,0.9,8177,0.8988626635685459,True,sl_support,8177,999,7178,7350,827,0,0,0,6940,589,238,0.8988626635685459,0.0,0.0,0.9668431317915854,0.5895895895895896,0.0331568682084146,
+icmp-42-exact,68,1000,ICMP,42,hist_gradient_boosting,ood,0.25,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-42-exact,68,1000,ICMP,42,hist_gradient_boosting,ood,0.5,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-42-exact,68,1000,ICMP,42,hist_gradient_boosting,ood,0.75,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-42-exact,68,1000,ICMP,42,hist_gradient_boosting,ood,0.9,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,id,0.25,8177,0.24996942644001469,True,margin,8177,999,7178,2044,6133,0,0,0,2044,999,5134,0.24996942644001469,0.0,0.0,0.2847589857899136,1.0,0.7152410142100863,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,id,0.25,8177,0.24996942644001469,True,sl_support,8177,999,7178,2044,6133,0,0,0,2044,999,5134,0.24996942644001469,0.0,0.0,0.2847589857899136,1.0,0.7152410142100863,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,id,0.5,8177,0.49993885288002937,True,margin,8177,999,7178,4088,4089,0,0,0,4088,999,3090,0.49993885288002937,0.0,0.0,0.5695179715798272,1.0,0.43048202842017275,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,id,0.5,8177,0.49993885288002937,True,sl_support,8177,999,7178,4088,4089,0,0,0,4087,998,3091,0.49993885288002937,0.0,0.0,0.569378657007523,0.998998998998999,0.430621342992477,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,id,0.75,8177,0.7500305735599854,True,margin,8177,999,7178,6133,2044,0,0,0,6133,999,1045,0.7500305735599854,0.0,0.0,0.8544162719420452,1.0,0.14558372805795486,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,id,0.75,8177,0.7500305735599854,True,sl_support,8177,999,7178,6133,2044,0,0,0,6075,941,1103,0.7500305735599854,0.0,0.0,0.8463360267483979,0.9419419419419419,0.1536639732516021,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,id,0.9,8177,0.8999633117280176,True,margin,8177,999,7178,7359,818,0,0,0,7177,817,1,0.8999633117280176,0.0,0.0,0.9998606854276957,0.8178178178178178,0.00013931457230426304,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,id,0.9,8177,0.8999633117280176,True,sl_support,8177,999,7178,7359,818,0,0,0,6944,584,234,0.8999633117280176,0.0,0.0,0.9674003900808025,0.5845845845845846,0.032599609919197546,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,ood,0.25,27999,0.24997321332904746,True,margin,27999,999,27000,6999,21000,0,0,0,6999,999,20001,0.24997321332904746,0.0,0.0,0.25922222222222224,1.0,0.7407777777777778,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,ood,0.25,27999,0.24997321332904746,True,sl_support,27999,999,27000,6999,21000,2,0,2,6008,10,20990,0.24997321332904746,0.00028575510787255323,0.0,0.22251851851851853,0.01001001001001001,0.7774074074074074,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,ood,0.5,27999,0.499982142219365,True,margin,27999,999,27000,13999,14000,0,0,0,13999,999,13001,0.499982142219365,0.0,0.0,0.5184814814814814,1.0,0.4815185185185185,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,ood,0.5,27999,0.499982142219365,True,sl_support,27999,999,27000,13999,14000,2,0,2,13008,10,13990,0.499982142219365,0.00014286734766769056,0.0,0.4817777777777778,0.01001001001001001,0.5181481481481481,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,ood,0.75,27999,0.7499910711096824,True,margin,27999,999,27000,20999,7000,0,0,0,20999,999,6001,0.7499910711096824,0.0,0.0,0.7777407407407407,1.0,0.22225925925925927,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,ood,0.75,27999,0.7499910711096824,True,sl_support,27999,999,27000,20999,7000,2,0,2,20008,10,6990,0.7499910711096824,9.524263060145721e-05,0.0,0.741037037037037,0.01001001001001001,0.2588888888888889,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,ood,0.9,27999,0.899996428443873,True,margin,27999,999,27000,25199,2800,0,0,0,25199,999,1801,0.899996428443873,0.0,0.0,0.9332962962962963,1.0,0.06670370370370371,
+icmp-42-exact,68,1000,ICMP,42,logistic_regression,ood,0.9,27999,0.899996428443873,True,sl_support,27999,999,27000,25199,2800,2,0,2,24208,10,2790,0.899996428443873,7.936822889797214e-05,0.0,0.8965925925925926,0.01001001001001001,0.10333333333333333,
+icmp-42-exact,68,1000,ICMP,42,random_forest,id,0.25,8177,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-42-exact,68,1000,ICMP,42,random_forest,id,0.5,8177,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-42-exact,68,1000,ICMP,42,random_forest,id,0.75,8177,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-42-exact,68,1000,ICMP,42,random_forest,id,0.9,8177,0.8773388773388774,True,margin,8177,999,7178,7174,1003,0,0,0,7174,999,4,0.8773388773388774,0.0,0.0,0.999442741710783,1.0,0.0005572582892170521,
+icmp-42-exact,68,1000,ICMP,42,random_forest,id,0.9,8177,0.8773388773388774,True,sl_support,8177,999,7178,7174,1003,0,0,0,6893,718,285,0.8773388773388774,0.0,0.0,0.960295346893285,0.7187187187187187,0.03970465310671496,
+icmp-42-exact,68,1000,ICMP,42,random_forest,ood,0.25,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-42-exact,68,1000,ICMP,42,random_forest,ood,0.5,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-42-exact,68,1000,ICMP,42,random_forest,ood,0.75,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-42-exact,68,1000,ICMP,42,random_forest,ood,0.9,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-43-exact,68,1000,ICMP,43,hist_gradient_boosting,id,0.25,8262,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-43-exact,68,1000,ICMP,43,hist_gradient_boosting,id,0.5,8262,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-43-exact,68,1000,ICMP,43,hist_gradient_boosting,id,0.75,8262,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-43-exact,68,1000,ICMP,43,hist_gradient_boosting,id,0.9,8262,0.9207213749697409,True,margin,8262,999,7263,7607,655,0,0,0,6608,0,655,0.9207213749697409,0.0,0.0,0.9098168800771032,0.0,0.09018311992289688,
+icmp-43-exact,68,1000,ICMP,43,hist_gradient_boosting,id,0.9,8262,0.9207213749697409,True,sl_support,8262,999,7263,7607,655,0,0,0,6908,300,355,0.9207213749697409,0.0,0.0,0.9511221258433155,0.3003003003003003,0.04887787415668456,
+icmp-43-exact,68,1000,ICMP,43,hist_gradient_boosting,ood,0.25,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-43-exact,68,1000,ICMP,43,hist_gradient_boosting,ood,0.5,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-43-exact,68,1000,ICMP,43,hist_gradient_boosting,ood,0.75,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-43-exact,68,1000,ICMP,43,hist_gradient_boosting,ood,0.9,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,id,0.25,8262,0.24993948196562576,True,margin,8262,999,7263,2065,6197,0,0,0,2065,999,5198,0.24993948196562576,0.0,0.0,0.2843177750240947,1.0,0.7156822249759053,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,id,0.25,8262,0.24993948196562576,True,sl_support,8262,999,7263,2065,6197,0,0,0,2065,999,5198,0.24993948196562576,0.0,0.0,0.2843177750240947,1.0,0.7156822249759053,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,id,0.5,8262,0.5,True,margin,8262,999,7263,4131,4131,0,0,0,4131,999,3132,0.5,0.0,0.0,0.5687732342007435,1.0,0.4312267657992565,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,id,0.5,8262,0.5,True,sl_support,8262,999,7263,4131,4131,0,0,0,4131,999,3132,0.5,0.0,0.0,0.5687732342007435,1.0,0.4312267657992565,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,id,0.75,8262,0.7499394819656258,True,margin,8262,999,7263,6196,2066,0,0,0,6196,999,1067,0.7499394819656258,0.0,0.0,0.8530910092248383,1.0,0.14690899077516179,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,id,0.75,8262,0.7499394819656258,True,sl_support,8262,999,7263,6196,2066,0,0,0,6138,941,1125,0.7499394819656258,0.0,0.0,0.8451053283767038,0.9419419419419419,0.15489467162329615,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,id,0.9,8262,0.9000242072137496,True,margin,8262,999,7263,7436,826,3,3,0,7262,825,1,0.9000242072137496,0.0004034427111350188,0.003003003003003003,0.999862315847446,0.8258258258258259,0.00013768415255404102,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,id,0.9,8262,0.9000242072137496,True,sl_support,8262,999,7263,7436,826,0,0,0,6808,371,455,0.9000242072137496,0.0,0.0,0.9373537105879113,0.3713713713713714,0.06264628941208866,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,ood,0.25,27999,0.24990178220650738,True,margin,27999,999,27000,6997,21002,1,1,0,6996,998,20004,0.24990178220650738,0.00014291839359725596,0.001001001001001001,0.2591111111111111,0.998998998998999,0.7408888888888889,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,ood,0.25,27999,0.24990178220650738,True,sl_support,27999,999,27000,6997,21002,7,3,4,6001,7,20995,0.24990178220650738,0.0010004287551807919,0.003003003003003003,0.22225925925925927,0.007007007007007007,0.7775925925925926,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,ood,0.5,27999,0.4999464266580949,True,margin,27999,999,27000,13998,14001,1,1,0,13997,998,13003,0.4999464266580949,7.143877696813831e-05,0.001001001001001001,0.5184074074074074,0.998998998998999,0.48159259259259257,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,ood,0.5,27999,0.4999464266580949,True,sl_support,27999,999,27000,13998,14001,7,3,4,13002,7,13994,0.4999464266580949,0.0005000714387769681,0.003003003003003003,0.48155555555555557,0.007007007007007007,0.5182962962962963,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,ood,0.75,27999,0.7500267866709526,True,margin,27999,999,27000,21000,6999,1,1,0,20999,998,6001,0.7500267866709526,4.761904761904762e-05,0.001001001001001001,0.7777407407407407,0.998998998998999,0.22225925925925927,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,ood,0.75,27999,0.7500267866709526,True,sl_support,27999,999,27000,21000,6999,7,3,4,20004,7,6992,0.7500267866709526,0.0003333333333333333,0.003003003003003003,0.7408888888888889,0.007007007007007007,0.25896296296296295,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,ood,0.9,27999,0.899996428443873,True,margin,27999,999,27000,25199,2800,1,1,0,25198,998,1802,0.899996428443873,3.968411444898607e-05,0.001001001001001001,0.9332592592592592,0.998998998998999,0.06674074074074074,
+icmp-43-exact,68,1000,ICMP,43,logistic_regression,ood,0.9,27999,0.899996428443873,True,sl_support,27999,999,27000,25199,2800,7,3,4,24203,7,2793,0.899996428443873,0.0002777888011429025,0.003003003003003003,0.8964074074074074,0.007007007007007007,0.10344444444444445,
+icmp-43-exact,68,1000,ICMP,43,random_forest,id,0.25,8262,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-43-exact,68,1000,ICMP,43,random_forest,id,0.5,8262,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-43-exact,68,1000,ICMP,43,random_forest,id,0.75,8262,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-43-exact,68,1000,ICMP,43,random_forest,id,0.9,8262,0.9343984507383201,True,margin,8262,999,7263,7720,542,0,0,0,6721,0,542,0.9343984507383201,0.0,0.0,0.9253751893157097,0.0,0.07462481068429024,
+icmp-43-exact,68,1000,ICMP,43,random_forest,id,0.9,8262,0.9343984507383201,True,sl_support,8262,999,7263,7720,542,0,0,0,6959,238,304,0.9343984507383201,0.0,0.0,0.9581440176235715,0.23823823823823823,0.04185598237642847,
+icmp-43-exact,68,1000,ICMP,43,random_forest,ood,0.25,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-43-exact,68,1000,ICMP,43,random_forest,ood,0.5,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-43-exact,68,1000,ICMP,43,random_forest,ood,0.75,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-43-exact,68,1000,ICMP,43,random_forest,ood,0.9,27999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-44-exact,68,1000,ICMP,44,hist_gradient_boosting,id,0.25,8270,0.23978234582829505,True,margin,8270,1000,7270,1983,6287,0,0,0,1983,1000,5287,0.23978234582829505,0.0,0.0,0.2727647867950481,1.0,0.7272352132049519,
+icmp-44-exact,68,1000,ICMP,44,hist_gradient_boosting,id,0.25,8270,0.23978234582829505,True,sl_support,8270,1000,7270,1983,6287,0,0,0,1983,1000,5287,0.23978234582829505,0.0,0.0,0.2727647867950481,1.0,0.7272352132049519,
+icmp-44-exact,68,1000,ICMP,44,hist_gradient_boosting,id,0.5,8270,0.5371221281741233,True,margin,8270,1000,7270,4442,3828,0,0,0,4442,1000,2828,0.5371221281741233,0.0,0.0,0.6110041265474553,1.0,0.3889958734525447,
+icmp-44-exact,68,1000,ICMP,44,hist_gradient_boosting,id,0.5,8270,0.5371221281741233,True,sl_support,8270,1000,7270,4442,3828,0,0,0,4442,1000,2828,0.5371221281741233,0.0,0.0,0.6110041265474553,1.0,0.3889958734525447,
+icmp-44-exact,68,1000,ICMP,44,hist_gradient_boosting,id,0.75,8270,0.7078597339782345,True,margin,8270,1000,7270,5854,2416,0,0,0,5854,1000,1416,0.7078597339782345,0.0,0.0,0.8052269601100412,1.0,0.19477303988995873,
+icmp-44-exact,68,1000,ICMP,44,hist_gradient_boosting,id,0.75,8270,0.7078597339782345,True,sl_support,8270,1000,7270,5854,2416,0,0,0,5832,978,1438,0.7078597339782345,0.0,0.0,0.8022008253094911,0.978,0.19779917469050895,
+icmp-44-exact,68,1000,ICMP,44,hist_gradient_boosting,id,0.9,8270,0.8962515114873035,True,margin,8270,1000,7270,7412,858,0,0,0,7270,858,0,0.8962515114873035,0.0,0.0,1.0,0.858,0.0,
+icmp-44-exact,68,1000,ICMP,44,hist_gradient_boosting,id,0.9,8270,0.8962515114873035,True,sl_support,8270,1000,7270,7412,858,0,0,0,7080,668,190,0.8962515114873035,0.0,0.0,0.9738651994497937,0.668,0.026134800550206328,
+icmp-44-exact,68,1000,ICMP,44,hist_gradient_boosting,ood,0.25,28000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-44-exact,68,1000,ICMP,44,hist_gradient_boosting,ood,0.5,28000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-44-exact,68,1000,ICMP,44,hist_gradient_boosting,ood,0.75,28000,0.7541071428571429,True,margin,28000,1000,27000,21115,6885,0,0,0,21115,1000,5885,0.7541071428571429,0.0,0.0,0.7820370370370371,1.0,0.21796296296296297,
+icmp-44-exact,68,1000,ICMP,44,hist_gradient_boosting,ood,0.75,28000,0.7541071428571429,True,sl_support,28000,1000,27000,21115,6885,0,0,0,20125,10,6875,0.7541071428571429,0.0,0.0,0.7453703703703703,0.01,0.25462962962962965,
+icmp-44-exact,68,1000,ICMP,44,hist_gradient_boosting,ood,0.9,28000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,id,0.25,8270,0.24993954050785974,True,margin,8270,1000,7270,2067,6203,3,0,3,1064,0,6203,0.24993954050785974,0.001451378809869376,0.0,0.14635488308115543,0.0,0.8532324621733149,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,id,0.25,8270,0.24993954050785974,True,sl_support,8270,1000,7270,2067,6203,0,0,0,2067,1000,5203,0.24993954050785974,0.0,0.0,0.2843191196698762,1.0,0.7156808803301238,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,id,0.5,8270,0.5,True,margin,8270,1000,7270,4135,4135,3,0,3,3132,0,4135,0.5,0.0007255139056831923,0.0,0.4308115543328748,0.0,0.5687757909215956,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,id,0.5,8270,0.5,True,sl_support,8270,1000,7270,4135,4135,0,0,0,4135,1000,3135,0.5,0.0,0.0,0.5687757909215956,1.0,0.4312242090784044,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,id,0.75,8270,0.7499395405078597,True,margin,8270,1000,7270,6202,2068,3,0,3,5199,0,2068,0.7499395405078597,0.0004837149306675266,0.0,0.715130674002751,0.0,0.2844566712517194,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,id,0.75,8270,0.7499395405078597,True,sl_support,8270,1000,7270,6202,2068,0,0,0,6168,966,1102,0.7499395405078597,0.0,0.0,0.8484181568088033,0.966,0.1515818431911967,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,id,0.9,8270,0.9,True,margin,8270,1000,7270,7443,827,3,0,3,6440,0,827,0.9,0.00040306328093510683,0.0,0.8858321870701513,0.0,0.11375515818431912,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,id,0.9,8270,0.9,True,sl_support,8270,1000,7270,7443,827,0,0,0,7081,638,189,0.9,0.0,0.0,0.9740027510316369,0.638,0.025997248968363137,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,ood,0.25,28000,0.25007142857142856,True,margin,28000,1000,27000,7002,20998,10,0,10,5992,0,20998,0.25007142857142856,0.0014281633818908884,0.0,0.22192592592592592,0.0,0.7777037037037037,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,ood,0.25,28000,0.25007142857142856,True,sl_support,28000,1000,27000,7002,20998,9,0,9,6003,10,20988,0.25007142857142856,0.0012853470437017994,0.0,0.22233333333333333,0.01,0.7773333333333333,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,ood,0.5,28000,0.5,True,margin,28000,1000,27000,14000,14000,10,0,10,12990,0,14000,0.5,0.0007142857142857143,0.0,0.4811111111111111,0.0,0.5185185185185185,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,ood,0.5,28000,0.5,True,sl_support,28000,1000,27000,14000,14000,9,0,9,13001,10,13990,0.5,0.0006428571428571428,0.0,0.4815185185185185,0.01,0.5181481481481481,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,ood,0.75,28000,0.75,True,margin,28000,1000,27000,21000,7000,10,0,10,19990,0,7000,0.75,0.0004761904761904762,0.0,0.7403703703703703,0.0,0.25925925925925924,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,ood,0.75,28000,0.75,True,sl_support,28000,1000,27000,21000,7000,9,0,9,20001,10,6990,0.75,0.00042857142857142855,0.0,0.7407777777777778,0.01,0.2588888888888889,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,ood,0.9,28000,0.9,True,margin,28000,1000,27000,25200,2800,10,0,10,24190,0,2800,0.9,0.0003968253968253968,0.0,0.8959259259259259,0.0,0.1037037037037037,
+icmp-44-exact,68,1000,ICMP,44,logistic_regression,ood,0.9,28000,0.9,True,sl_support,28000,1000,27000,25200,2800,9,0,9,24201,10,2790,0.9,0.00035714285714285714,0.0,0.8963333333333333,0.01,0.10333333333333333,
+icmp-44-exact,68,1000,ICMP,44,random_forest,id,0.25,8270,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-44-exact,68,1000,ICMP,44,random_forest,id,0.5,8270,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-44-exact,68,1000,ICMP,44,random_forest,id,0.75,8270,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-44-exact,68,1000,ICMP,44,random_forest,id,0.9,8270,0.8781136638452237,True,margin,8270,1000,7270,7262,1008,0,0,0,7262,1000,8,0.8781136638452237,0.0,0.0,0.9988995873452545,1.0,0.0011004126547455295,
+icmp-44-exact,68,1000,ICMP,44,random_forest,id,0.9,8270,0.8781136638452237,True,sl_support,8270,1000,7270,7262,1008,0,0,0,7039,777,231,0.8781136638452237,0.0,0.0,0.9682255845942228,0.777,0.03177441540577717,
+icmp-44-exact,68,1000,ICMP,44,random_forest,ood,0.25,28000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-44-exact,68,1000,ICMP,44,random_forest,ood,0.5,28000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-44-exact,68,1000,ICMP,44,random_forest,ood,0.75,28000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+icmp-44-exact,68,1000,ICMP,44,random_forest,ood,0.9,28000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,hist_gradient_boosting,id,0.25,8883,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,hist_gradient_boosting,id,0.5,8883,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,hist_gradient_boosting,id,0.75,8883,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,hist_gradient_boosting,id,0.9,8883,0.8872002701789936,True,margin,8883,1000,7883,7881,1002,0,0,0,7881,1000,2,0.8872002701789936,0.0,0.0,0.9997462894836991,1.0,0.00025371051630090067,
+syn-42-exact,68,1000,SYN,42,hist_gradient_boosting,id,0.9,8883,0.8872002701789936,True,sl_support,8883,1000,7883,7881,1002,0,0,0,7729,848,154,0.8872002701789936,0.0,0.0,0.9804642902448306,0.848,0.019535709755169352,
+syn-42-exact,68,1000,SYN,42,hist_gradient_boosting,ood,0.25,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,hist_gradient_boosting,ood,0.5,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,hist_gradient_boosting,ood,0.75,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,hist_gradient_boosting,ood,0.9,17000,0.9410588235294117,True,margin,17000,1000,16000,15998,1002,0,0,0,15998,1000,2,0.9410588235294117,0.0,0.0,0.999875,1.0,0.000125,
+syn-42-exact,68,1000,SYN,42,hist_gradient_boosting,ood,0.9,17000,0.9410588235294117,True,sl_support,17000,1000,16000,15998,1002,2,0,2,14996,0,1002,0.9410588235294117,0.00012501562695336918,0.0,0.93725,0.0,0.062625,
+syn-42-exact,68,1000,SYN,42,logistic_regression,id,0.25,8883,0.2500281436451649,True,margin,8883,1000,7883,2221,6662,1,0,1,1220,0,6662,0.2500281436451649,0.00045024763619990995,0.0,0.15476341494354942,0.0,0.8451097297983001,
+syn-42-exact,68,1000,SYN,42,logistic_regression,id,0.25,8883,0.2500281436451649,True,sl_support,8883,1000,7883,2221,6662,0,0,0,2221,1000,5662,0.2500281436451649,0.0,0.0,0.2817455283521502,1.0,0.7182544716478498,
+syn-42-exact,68,1000,SYN,42,logistic_regression,id,0.5,8883,0.49994371270967014,True,margin,8883,1000,7883,4441,4442,1,0,1,3440,0,4442,0.49994371270967014,0.00022517451024544022,0.0,0.43638208803754913,0.0,0.5634910567043004,
+syn-42-exact,68,1000,SYN,42,logistic_regression,id,0.5,8883,0.49994371270967014,True,sl_support,8883,1000,7883,4441,4442,0,0,0,4441,1000,3442,0.49994371270967014,0.0,0.0,0.56336420144615,1.0,0.43663579855385004,
+syn-42-exact,68,1000,SYN,42,logistic_regression,id,0.75,8883,0.7499718563548351,True,margin,8883,1000,7883,6662,2221,1,0,1,5661,0,2221,0.7499718563548351,0.00015010507355148604,0.0,0.7181276163896994,0.0,0.2817455283521502,
+syn-42-exact,68,1000,SYN,42,logistic_regression,id,0.75,8883,0.7499718563548351,True,sl_support,8883,1000,7883,6662,2221,0,0,0,6646,984,1237,0.7499718563548351,0.0,0.0,0.843080045667893,0.984,0.15691995433210706,
+syn-42-exact,68,1000,SYN,42,logistic_regression,id,0.9,8883,0.9000337723741979,True,margin,8883,1000,7883,7995,888,1,0,1,6994,0,888,0.9000337723741979,0.00012507817385866166,0.0,0.8872256755042497,0.0,0.1126474692375999,
+syn-42-exact,68,1000,SYN,42,logistic_regression,id,0.9,8883,0.9000337723741979,True,sl_support,8883,1000,7883,7995,888,0,0,0,7754,759,129,0.9000337723741979,0.0,0.0,0.9836356716985919,0.759,0.016364328301408094,
+syn-42-exact,68,1000,SYN,42,logistic_regression,ood,0.25,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,logistic_regression,ood,0.5,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,logistic_regression,ood,0.75,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,logistic_regression,ood,0.9,17000,0.9247058823529412,True,margin,17000,1000,16000,15720,1280,11,0,11,14709,0,1280,0.9247058823529412,0.0006997455470737913,0.0,0.9193125,0.0,0.08,
+syn-42-exact,68,1000,SYN,42,logistic_regression,ood,0.9,17000,0.9247058823529412,True,sl_support,17000,1000,16000,15720,1280,3,0,3,14717,0,1280,0.9247058823529412,0.00019083969465648855,0.0,0.9198125,0.0,0.08,
+syn-42-exact,68,1000,SYN,42,random_forest,id,0.25,8883,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,random_forest,id,0.5,8883,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,random_forest,id,0.75,8883,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,random_forest,id,0.9,8883,0.8861870989530564,True,margin,8883,1000,7883,7872,1011,0,0,0,7872,1000,11,0.8861870989530564,0.0,0.0,0.998604592160345,1.0,0.0013954078396549536,
+syn-42-exact,68,1000,SYN,42,random_forest,id,0.9,8883,0.8861870989530564,True,sl_support,8883,1000,7883,7872,1011,0,0,0,7729,857,154,0.8861870989530564,0.0,0.0,0.9804642902448306,0.857,0.019535709755169352,
+syn-42-exact,68,1000,SYN,42,random_forest,ood,0.25,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,random_forest,ood,0.5,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,random_forest,ood,0.75,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-42-exact,68,1000,SYN,42,random_forest,ood,0.9,17000,0.9124117647058824,True,margin,17000,1000,16000,15511,1489,0,0,0,14524,13,1476,0.9124117647058824,0.0,0.0,0.90775,0.013,0.09225,
+syn-42-exact,68,1000,SYN,42,random_forest,ood,0.9,17000,0.9124117647058824,True,sl_support,17000,1000,16000,15511,1489,2,0,2,14509,0,1489,0.9124117647058824,0.00012894075172458256,0.0,0.9068125,0.0,0.0930625,
+syn-43-exact,68,1000,SYN,43,hist_gradient_boosting,id,0.25,9055,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,hist_gradient_boosting,id,0.5,9055,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,hist_gradient_boosting,id,0.75,9055,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,hist_gradient_boosting,id,0.9,9055,0.8894533406957482,True,margin,9055,1000,8055,8054,1001,0,0,0,8054,1000,1,0.8894533406957482,0.0,0.0,0.9998758535071384,1.0,0.00012414649286157667,
+syn-43-exact,68,1000,SYN,43,hist_gradient_boosting,id,0.9,9055,0.8894533406957482,True,sl_support,9055,1000,8055,8054,1001,0,0,0,7879,825,176,0.8894533406957482,0.0,0.0,0.9781502172563625,0.825,0.021849782743637493,
+syn-43-exact,68,1000,SYN,43,hist_gradient_boosting,ood,0.25,16999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,hist_gradient_boosting,ood,0.5,16999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,hist_gradient_boosting,ood,0.75,16999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,hist_gradient_boosting,ood,0.9,16999,0.9411141831872463,True,margin,16999,1000,15999,15998,1001,0,0,0,15998,1000,1,0.9411141831872463,0.0,0.0,0.9999374960935058,1.0,6.250390649415588e-05,
+syn-43-exact,68,1000,SYN,43,hist_gradient_boosting,ood,0.9,16999,0.9411141831872463,True,sl_support,16999,1000,15999,15998,1001,1,0,1,14997,0,1001,0.9411141831872463,6.250781347668459e-05,0.0,0.9373710856928558,0.0,0.06256641040065004,
+syn-43-exact,68,1000,SYN,43,logistic_regression,id,0.25,9055,0.2500276090557703,True,margin,9055,1000,8055,2264,6791,0,0,0,1540,276,6515,0.2500276090557703,0.0,0.0,0.19118559900682805,0.276,0.8088144009931719,
+syn-43-exact,68,1000,SYN,43,logistic_regression,id,0.25,9055,0.2500276090557703,True,sl_support,9055,1000,8055,2264,6791,0,0,0,2264,1000,5791,0.2500276090557703,0.0,0.0,0.28106765983860954,1.0,0.7189323401613904,
+syn-43-exact,68,1000,SYN,43,logistic_regression,id,0.5,9055,0.4999447818884594,True,margin,9055,1000,8055,4527,4528,0,0,0,3778,251,4277,0.4999447818884594,0.0,0.0,0.46902545003103663,0.251,0.5309745499689634,
+syn-43-exact,68,1000,SYN,43,logistic_regression,id,0.5,9055,0.4999447818884594,True,sl_support,9055,1000,8055,4527,4528,0,0,0,4527,1000,3528,0.4999447818884594,0.0,0.0,0.5620111731843576,1.0,0.43798882681564244,
+syn-43-exact,68,1000,SYN,43,logistic_regression,id,0.75,9055,0.7499723909442297,True,margin,9055,1000,8055,6791,2264,0,0,0,5993,202,2062,0.7499723909442297,0.0,0.0,0.744009931719429,0.202,0.2559900682805711,
+syn-43-exact,68,1000,SYN,43,logistic_regression,id,0.75,9055,0.7499723909442297,True,sl_support,9055,1000,8055,6791,2264,0,0,0,6767,976,1288,0.7499723909442297,0.0,0.0,0.8400993171942892,0.976,0.15990068280571074,
+syn-43-exact,68,1000,SYN,43,logistic_regression,id,0.9,9055,0.8999447818884594,True,margin,9055,1000,8055,8149,906,0,0,0,7340,191,715,0.8999447818884594,0.0,0.0,0.9112352576039727,0.191,0.08876474239602732,
+syn-43-exact,68,1000,SYN,43,logistic_regression,id,0.9,9055,0.8999447818884594,True,sl_support,9055,1000,8055,8149,906,0,0,0,7913,764,142,0.8999447818884594,0.0,0.0,0.9823711980136561,0.764,0.017628801986343885,
+syn-43-exact,68,1000,SYN,43,logistic_regression,ood,0.25,16999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,logistic_regression,ood,0.5,16999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,logistic_regression,ood,0.75,16999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,logistic_regression,ood,0.9,16999,0.9361727160421202,True,margin,16999,1000,15999,15914,1085,0,0,0,15914,1000,85,0.9361727160421202,0.0,0.0,0.9946871679479967,1.0,0.005312832052003251,
+syn-43-exact,68,1000,SYN,43,logistic_regression,ood,0.9,16999,0.9361727160421202,True,sl_support,16999,1000,15999,15914,1085,2,1,1,14913,0,1085,0.9361727160421202,0.00012567550584391103,0.001,0.9321207575473467,0.0,0.06781673854615913,
+syn-43-exact,68,1000,SYN,43,random_forest,id,0.25,9055,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,random_forest,id,0.5,9055,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,random_forest,id,0.75,9055,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,random_forest,id,0.9,9055,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,random_forest,ood,0.25,16999,0.23530795929172305,True,margin,16999,1000,15999,4000,12999,4,0,4,2996,0,12999,0.23530795929172305,0.001,0.0,0.18726170385649102,0.0,0.8124882805175323,
+syn-43-exact,68,1000,SYN,43,random_forest,ood,0.25,16999,0.23530795929172305,True,sl_support,16999,1000,15999,4000,12999,4,0,4,2996,0,12999,0.23530795929172305,0.001,0.0,0.18726170385649102,0.0,0.8124882805175323,
+syn-43-exact,68,1000,SYN,43,random_forest,ood,0.5,16999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,random_forest,ood,0.75,16999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-43-exact,68,1000,SYN,43,random_forest,ood,0.9,16999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,hist_gradient_boosting,id,0.25,8970,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,hist_gradient_boosting,id,0.5,8970,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,hist_gradient_boosting,id,0.75,8970,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,hist_gradient_boosting,id,0.9,8970,0.9464882943143813,True,margin,8970,1000,7970,8490,480,0,0,0,7490,0,480,0.9464882943143813,0.0,0.0,0.9397741530740276,0.0,0.060225846925972396,
+syn-44-exact,68,1000,SYN,44,hist_gradient_boosting,id,0.9,8970,0.9464882943143813,True,sl_support,8970,1000,7970,8490,480,0,0,0,7940,450,30,0.9464882943143813,0.0,0.0,0.9962358845671268,0.45,0.0037641154328732747,
+syn-44-exact,68,1000,SYN,44,hist_gradient_boosting,ood,0.25,17000,0.2107058823529412,True,margin,17000,1000,16000,3582,13418,1,0,1,2581,0,13418,0.2107058823529412,0.00027917364600781687,0.0,0.1613125,0.0,0.838625,
+syn-44-exact,68,1000,SYN,44,hist_gradient_boosting,ood,0.25,17000,0.2107058823529412,True,sl_support,17000,1000,16000,3582,13418,1,0,1,2581,0,13418,0.2107058823529412,0.00027917364600781687,0.0,0.1613125,0.0,0.838625,
+syn-44-exact,68,1000,SYN,44,hist_gradient_boosting,ood,0.5,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,hist_gradient_boosting,ood,0.75,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,hist_gradient_boosting,ood,0.9,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,logistic_regression,id,0.25,8970,0.24994425863991082,True,margin,8970,1000,7970,2242,6728,0,0,0,1242,0,6728,0.24994425863991082,0.0,0.0,0.1558343789209536,0.0,0.8441656210790465,
+syn-44-exact,68,1000,SYN,44,logistic_regression,id,0.25,8970,0.24994425863991082,True,sl_support,8970,1000,7970,2242,6728,0,0,0,2242,1000,5728,0.24994425863991082,0.0,0.0,0.28130489335006276,1.0,0.7186951066499373,
+syn-44-exact,68,1000,SYN,44,logistic_regression,id,0.5,8970,0.5,True,margin,8970,1000,7970,4485,4485,0,0,0,3485,0,4485,0.5,0.0,0.0,0.4372647427854454,0.0,0.5627352572145545,
+syn-44-exact,68,1000,SYN,44,logistic_regression,id,0.5,8970,0.5,True,sl_support,8970,1000,7970,4485,4485,0,0,0,4485,1000,3485,0.5,0.0,0.0,0.5627352572145545,1.0,0.4372647427854454,
+syn-44-exact,68,1000,SYN,44,logistic_regression,id,0.75,8970,0.7500557413600892,True,margin,8970,1000,7970,6728,2242,0,0,0,5728,0,2242,0.7500557413600892,0.0,0.0,0.7186951066499373,0.0,0.28130489335006276,
+syn-44-exact,68,1000,SYN,44,logistic_regression,id,0.75,8970,0.7500557413600892,True,sl_support,8970,1000,7970,6728,2242,0,0,0,6699,971,1271,0.7500557413600892,0.0,0.0,0.8405269761606022,0.971,0.15947302383939774,
+syn-44-exact,68,1000,SYN,44,logistic_regression,id,0.9,8970,0.9,True,margin,8970,1000,7970,8073,897,0,0,0,7073,0,897,0.9,0.0,0.0,0.8874529485570891,0.0,0.11254705144291091,
+syn-44-exact,68,1000,SYN,44,logistic_regression,id,0.9,8970,0.9,True,sl_support,8970,1000,7970,8073,897,0,0,0,7866,793,104,0.9,0.0,0.0,0.9869510664993727,0.793,0.013048933500627352,
+syn-44-exact,68,1000,SYN,44,logistic_regression,ood,0.25,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,logistic_regression,ood,0.5,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,logistic_regression,ood,0.75,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,logistic_regression,ood,0.9,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,random_forest,id,0.25,8970,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,random_forest,id,0.5,8970,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,random_forest,id,0.75,8970,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,random_forest,id,0.9,8970,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,random_forest,ood,0.25,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,random_forest,ood,0.5,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,random_forest,ood,0.75,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+syn-44-exact,68,1000,SYN,44,random_forest,ood,0.9,17000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-exact,68,1000,UDP,42,hist_gradient_boosting,id,0.25,8197,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-exact,68,1000,UDP,42,hist_gradient_boosting,id,0.5,8197,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-exact,68,1000,UDP,42,hist_gradient_boosting,id,0.75,8197,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-exact,68,1000,UDP,42,hist_gradient_boosting,id,0.9,8197,0.8780041478589728,True,margin,8197,999,7198,7197,1000,0,0,0,7197,999,1,0.8780041478589728,0.0,0.0,0.9998610725201444,1.0,0.0001389274798555154,
+udp-42-exact,68,1000,UDP,42,hist_gradient_boosting,id,0.9,8197,0.8780041478589728,True,sl_support,8197,999,7198,7197,1000,0,0,0,6992,794,206,0.8780041478589728,0.0,0.0,0.9713809391497639,0.7947947947947948,0.02861906085023618,
+udp-42-exact,68,1000,UDP,42,hist_gradient_boosting,ood,0.25,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-exact,68,1000,UDP,42,hist_gradient_boosting,ood,0.5,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-exact,68,1000,UDP,42,hist_gradient_boosting,ood,0.75,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-exact,68,1000,UDP,42,hist_gradient_boosting,ood,0.9,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-exact,68,1000,UDP,42,logistic_regression,id,0.25,8197,0.24996950103696475,True,margin,8197,999,7198,2049,6148,0,0,0,1994,944,5204,0.24996950103696475,0.0,0.0,0.27702139483189775,0.944944944944945,0.7229786051681022,
+udp-42-exact,68,1000,UDP,42,logistic_regression,id,0.25,8197,0.24996950103696475,True,sl_support,8197,999,7198,2049,6148,0,0,0,2049,999,5149,0.24996950103696475,0.0,0.0,0.2846624062239511,1.0,0.7153375937760489,
+udp-42-exact,68,1000,UDP,42,logistic_regression,id,0.5,8197,0.4999390020739295,True,margin,8197,999,7198,4098,4099,0,0,0,4034,935,3164,0.4999390020739295,0.0,0.0,0.5604334537371493,0.9359359359359359,0.4395665462628508,
+udp-42-exact,68,1000,UDP,42,logistic_regression,id,0.5,8197,0.4999390020739295,True,sl_support,8197,999,7198,4098,4099,0,0,0,4098,999,3100,0.4999390020739295,0.0,0.0,0.5693248124479022,1.0,0.4306751875520978,
+udp-42-exact,68,1000,UDP,42,logistic_regression,id,0.75,8197,0.7500304989630353,True,margin,8197,999,7198,6148,2049,0,0,0,6079,930,1119,0.7500304989630353,0.0,0.0,0.8445401500416783,0.9309309309309309,0.15545984995832177,
+udp-42-exact,68,1000,UDP,42,logistic_regression,id,0.75,8197,0.7500304989630353,True,sl_support,8197,999,7198,6148,2049,0,0,0,6112,963,1086,0.7500304989630353,0.0,0.0,0.8491247568769102,0.963963963963964,0.15087524312308975,
+udp-42-exact,68,1000,UDP,42,logistic_regression,id,0.9,8197,0.8999634012443577,True,margin,8197,999,7198,7377,820,0,0,0,7192,814,6,0.8999634012443577,0.0,0.0,0.9991664351208669,0.8148148148148148,0.0008335648791330926,
+udp-42-exact,68,1000,UDP,42,logistic_regression,id,0.9,8197,0.8999634012443577,True,sl_support,8197,999,7198,7377,820,0,0,0,7045,667,153,0.8999634012443577,0.0,0.0,0.9787440955821062,0.6676676676676677,0.02125590441789386,
+udp-42-exact,68,1000,UDP,42,logistic_regression,ood,0.25,21999,0.250011364152916,True,margin,21999,999,21000,5500,16499,0,0,0,4566,65,16434,0.250011364152916,0.0,0.0,0.21742857142857142,0.06506506506506507,0.7825714285714286,
+udp-42-exact,68,1000,UDP,42,logistic_regression,ood,0.25,21999,0.250011364152916,True,sl_support,21999,999,21000,5500,16499,6,0,6,4650,155,16344,0.250011364152916,0.001090909090909091,0.0,0.22142857142857142,0.15515515515515516,0.7782857142857142,
+udp-42-exact,68,1000,UDP,42,logistic_regression,ood,0.5,21999,0.4999772716941679,True,margin,21999,999,21000,10999,11000,0,0,0,10058,58,10942,0.4999772716941679,0.0,0.0,0.47895238095238096,0.05805805805805806,0.5210476190476191,
+udp-42-exact,68,1000,UDP,42,logistic_regression,ood,0.5,21999,0.4999772716941679,True,sl_support,21999,999,21000,10999,11000,6,0,6,10148,154,10846,0.4999772716941679,0.0005455041367397036,0.0,0.48323809523809524,0.15415415415415415,0.5164761904761904,
+udp-42-exact,68,1000,UDP,42,logistic_regression,ood,0.75,21999,0.7498977226237556,True,margin,21999,999,21000,16497,5502,0,0,0,15552,54,5448,0.7498977226237556,0.0,0.0,0.7405714285714285,0.05405405405405406,0.25942857142857145,
+udp-42-exact,68,1000,UDP,42,logistic_regression,ood,0.75,21999,0.7498977226237556,True,sl_support,21999,999,21000,16497,5502,6,0,6,15641,149,5353,0.7498977226237556,0.0003637024913620658,0.0,0.7448095238095238,0.14914914914914915,0.2549047619047619,
+udp-42-exact,68,1000,UDP,42,logistic_regression,ood,0.9,21999,0.8999499977271694,True,margin,21999,999,21000,19798,2201,0,0,0,18847,48,2153,0.8999499977271694,0.0,0.0,0.8974761904761904,0.04804804804804805,0.10252380952380952,
+udp-42-exact,68,1000,UDP,42,logistic_regression,ood,0.9,21999,0.8999499977271694,True,sl_support,21999,999,21000,19798,2201,6,0,6,18928,135,2066,0.8999499977271694,0.000303060915243964,0.0,0.9013333333333333,0.13513513513513514,0.09838095238095237,
+udp-42-exact,68,1000,UDP,42,random_forest,id,0.25,8197,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-exact,68,1000,UDP,42,random_forest,id,0.5,8197,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-exact,68,1000,UDP,42,random_forest,id,0.75,8197,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-exact,68,1000,UDP,42,random_forest,id,0.9,8197,0.8778821520068317,True,margin,8197,999,7198,7196,1001,0,0,0,7196,999,2,0.8778821520068317,0.0,0.0,0.999722145040289,1.0,0.0002778549597110308,
+udp-42-exact,68,1000,UDP,42,random_forest,id,0.9,8197,0.8778821520068317,True,sl_support,8197,999,7198,7196,1001,0,0,0,6992,795,206,0.8778821520068317,0.0,0.0,0.9713809391497639,0.7957957957957958,0.02861906085023618,
+udp-42-exact,68,1000,UDP,42,random_forest,ood,0.25,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-exact,68,1000,UDP,42,random_forest,ood,0.5,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-exact,68,1000,UDP,42,random_forest,ood,0.75,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-exact,68,1000,UDP,42,random_forest,ood,0.9,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-43-exact,68,1000,UDP,43,hist_gradient_boosting,id,0.25,8610,0.26062717770034843,True,margin,8610,999,7611,2244,6366,0,0,0,2244,999,5367,0.26062717770034843,0.0,0.0,0.2948364209696492,1.0,0.7051635790303508,
+udp-43-exact,68,1000,UDP,43,hist_gradient_boosting,id,0.25,8610,0.26062717770034843,True,sl_support,8610,999,7611,2244,6366,0,0,0,2244,999,5367,0.26062717770034843,0.0,0.0,0.2948364209696492,1.0,0.7051635790303508,
+udp-43-exact,68,1000,UDP,43,hist_gradient_boosting,id,0.5,8610,0.4969802555168409,True,margin,8610,999,7611,4279,4331,0,0,0,4279,999,3332,0.4969802555168409,0.0,0.0,0.5622125870450664,1.0,0.4377874129549337,
+udp-43-exact,68,1000,UDP,43,hist_gradient_boosting,id,0.5,8610,0.4969802555168409,True,sl_support,8610,999,7611,4279,4331,0,0,0,4279,999,3332,0.4969802555168409,0.0,0.0,0.5622125870450664,1.0,0.4377874129549337,
+udp-43-exact,68,1000,UDP,43,hist_gradient_boosting,id,0.75,8610,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-43-exact,68,1000,UDP,43,hist_gradient_boosting,id,0.9,8610,0.8915214866434379,True,margin,8610,999,7611,7676,934,0,0,0,7607,930,4,0.8915214866434379,0.0,0.0,0.999474444882407,0.9309309309309309,0.0005255551175929575,
+udp-43-exact,68,1000,UDP,43,hist_gradient_boosting,id,0.9,8610,0.8915214866434379,True,sl_support,8610,999,7611,7676,934,0,0,0,6976,299,635,0.8915214866434379,0.0,0.0,0.9165681250821179,0.2992992992992993,0.08343187491788201,
+udp-43-exact,68,1000,UDP,43,hist_gradient_boosting,ood,0.25,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-43-exact,68,1000,UDP,43,hist_gradient_boosting,ood,0.5,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-43-exact,68,1000,UDP,43,hist_gradient_boosting,ood,0.75,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-43-exact,68,1000,UDP,43,hist_gradient_boosting,ood,0.9,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-43-exact,68,1000,UDP,43,logistic_regression,id,0.25,8610,0.24994192799070847,True,margin,8610,999,7611,2152,6458,0,0,0,1156,3,6455,0.24994192799070847,0.0,0.0,0.15188542898436475,0.003003003003003003,0.8481145710156353,
+udp-43-exact,68,1000,UDP,43,logistic_regression,id,0.25,8610,0.24994192799070847,True,sl_support,8610,999,7611,2152,6458,0,0,0,2152,999,5459,0.24994192799070847,0.0,0.0,0.28274865326501114,1.0,0.7172513467349888,
+udp-43-exact,68,1000,UDP,43,logistic_regression,id,0.5,8610,0.5,True,margin,8610,999,7611,4305,4305,0,0,0,3309,3,4302,0.5,0.0,0.0,0.43476547102877416,0.003003003003003003,0.5652345289712258,
+udp-43-exact,68,1000,UDP,43,logistic_regression,id,0.5,8610,0.5,True,sl_support,8610,999,7611,4305,4305,0,0,0,4305,999,3306,0.5,0.0,0.0,0.5656286953094206,1.0,0.43437130469057944,
+udp-43-exact,68,1000,UDP,43,logistic_regression,id,0.75,8610,0.7499419279907085,True,margin,8610,999,7611,6457,2153,0,0,0,5461,3,2150,0.7499419279907085,0.0,0.0,0.7175141242937854,0.003003003003003003,0.2824858757062147,
+udp-43-exact,68,1000,UDP,43,logistic_regression,id,0.75,8610,0.7499419279907085,True,sl_support,8610,999,7611,6457,2153,0,0,0,6387,929,1224,0.7499419279907085,0.0,0.0,0.839180134016555,0.92992992992993,0.16081986598344503,
+udp-43-exact,68,1000,UDP,43,logistic_regression,id,0.9,8610,0.9,True,margin,8610,999,7611,7749,861,0,0,0,6753,3,858,0.9,0.0,0.0,0.8872684272763106,0.003003003003003003,0.1127315727236894,
+udp-43-exact,68,1000,UDP,43,logistic_regression,id,0.9,8610,0.9,True,sl_support,8610,999,7611,7749,861,0,0,0,7049,299,562,0.9,0.0,0.0,0.9261595059781894,0.2992992992992993,0.07384049402181053,
+udp-43-exact,68,1000,UDP,43,logistic_regression,ood,0.25,21999,0.250011364152916,True,margin,21999,999,21000,5500,16499,39,0,39,4462,0,16499,0.250011364152916,0.007090909090909091,0.0,0.21247619047619049,0.0,0.7856666666666666,
+udp-43-exact,68,1000,UDP,43,logistic_regression,ood,0.25,21999,0.250011364152916,True,sl_support,21999,999,21000,5500,16499,2999,0,2999,1690,188,16311,0.250011364152916,0.5452727272727272,0.0,0.08047619047619048,0.1881881881881882,0.7767142857142857,
+udp-43-exact,68,1000,UDP,43,logistic_regression,ood,0.5,21999,0.4999772716941679,True,margin,21999,999,21000,10999,11000,239,0,239,9761,0,11000,0.4999772716941679,0.021729248113464862,0.0,0.4648095238095238,0.0,0.5238095238095238,
+udp-43-exact,68,1000,UDP,43,logistic_regression,ood,0.5,21999,0.4999772716941679,True,sl_support,21999,999,21000,10999,11000,4061,0,4061,6122,183,10817,0.4999772716941679,0.36921538321665603,0.0,0.2915238095238095,0.1831831831831832,0.515095238095238,
+udp-43-exact,68,1000,UDP,43,logistic_regression,ood,0.75,21999,0.749988635847084,True,margin,21999,999,21000,16499,5500,1739,0,1739,13761,0,5500,0.749988635847084,0.10540032729256318,0.0,0.6552857142857142,0.0,0.2619047619047619,
+udp-43-exact,68,1000,UDP,43,logistic_regression,ood,0.75,21999,0.749988635847084,True,sl_support,21999,999,21000,16499,5500,4172,0,4172,11502,174,5326,0.749988635847084,0.25286380992787444,0.0,0.5477142857142857,0.17417417417417416,0.25361904761904763,
+udp-43-exact,68,1000,UDP,43,logistic_regression,ood,0.9,21999,0.8999954543388335,True,margin,21999,999,21000,19799,2200,3266,0,3266,15534,0,2200,0.8999954543388335,0.164957826152836,0.0,0.7397142857142858,0.0,0.10476190476190476,
+udp-43-exact,68,1000,UDP,43,logistic_regression,ood,0.9,21999,0.8999954543388335,True,sl_support,21999,999,21000,19799,2200,4209,0,4209,14761,170,2030,0.8999954543388335,0.21258649426738724,0.0,0.7029047619047619,0.17017017017017017,0.09666666666666666,
+udp-43-exact,68,1000,UDP,43,random_forest,id,0.25,8610,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-43-exact,68,1000,UDP,43,random_forest,id,0.5,8610,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-43-exact,68,1000,UDP,43,random_forest,id,0.75,8610,0.783855981416957,True,margin,8610,999,7611,6749,1861,0,0,0,6749,999,862,0.783855981416957,0.0,0.0,0.8867428721587176,1.0,0.11325712784128235,
+udp-43-exact,68,1000,UDP,43,random_forest,id,0.75,8610,0.783855981416957,True,sl_support,8610,999,7611,6749,1861,0,0,0,6558,808,1053,0.783855981416957,0.0,0.0,0.861647615293654,0.8088088088088088,0.1383523847063461,
+udp-43-exact,68,1000,UDP,43,random_forest,id,0.9,8610,0.8819976771196283,True,margin,8610,999,7611,7594,1016,0,0,0,7594,999,17,0.8819976771196283,0.0,0.0,0.9977663907502299,1.0,0.0022336092497700698,
+udp-43-exact,68,1000,UDP,43,random_forest,id,0.9,8610,0.8819976771196283,True,sl_support,8610,999,7611,7594,1016,0,0,0,6894,299,717,0.8819976771196283,0.0,0.0,0.9057942451714623,0.2992992992992993,0.09420575482853764,
+udp-43-exact,68,1000,UDP,43,random_forest,ood,0.25,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-43-exact,68,1000,UDP,43,random_forest,ood,0.5,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-43-exact,68,1000,UDP,43,random_forest,ood,0.75,21999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-43-exact,68,1000,UDP,43,random_forest,ood,0.9,21999,0.9064502931951453,True,margin,21999,999,21000,19941,2058,0,0,0,19941,999,1059,0.9064502931951453,0.0,0.0,0.9495714285714286,1.0,0.05042857142857143,
+udp-43-exact,68,1000,UDP,43,random_forest,ood,0.9,21999,0.9064502931951453,True,sl_support,21999,999,21000,19941,2058,2,0,2,19109,169,1889,0.9064502931951453,0.00010029587282483326,0.0,0.909952380952381,0.16916916916916916,0.08995238095238095,
+udp-44-exact,68,1000,UDP,44,hist_gradient_boosting,id,0.25,8547,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-44-exact,68,1000,UDP,44,hist_gradient_boosting,id,0.5,8547,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-44-exact,68,1000,UDP,44,hist_gradient_boosting,id,0.75,8547,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-44-exact,68,1000,UDP,44,hist_gradient_boosting,id,0.9,8547,0.9026559026559027,True,margin,8547,1000,7547,7715,832,0,0,0,6717,2,830,0.9026559026559027,0.0,0.0,0.8900225255068239,0.002,0.1099774744931761,
+udp-44-exact,68,1000,UDP,44,hist_gradient_boosting,id,0.9,8547,0.9026559026559027,True,sl_support,8547,1000,7547,7715,832,0,0,0,7202,487,345,0.9026559026559027,0.0,0.0,0.9542864714456075,0.487,0.04571352855439247,
+udp-44-exact,68,1000,UDP,44,hist_gradient_boosting,ood,0.25,22000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-44-exact,68,1000,UDP,44,hist_gradient_boosting,ood,0.5,22000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-44-exact,68,1000,UDP,44,hist_gradient_boosting,ood,0.75,22000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-44-exact,68,1000,UDP,44,hist_gradient_boosting,ood,0.9,22000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-44-exact,68,1000,UDP,44,logistic_regression,id,0.25,8547,0.25002925002925,True,margin,8547,1000,7547,2137,6410,0,0,0,1137,0,6410,0.25002925002925,0.0,0.0,0.15065588975751953,0.0,0.8493441102424805,
+udp-44-exact,68,1000,UDP,44,logistic_regression,id,0.25,8547,0.25002925002925,True,sl_support,8547,1000,7547,2137,6410,0,0,0,2137,1000,5410,0.25002925002925,0.0,0.0,0.2831588710745992,1.0,0.7168411289254009,
+udp-44-exact,68,1000,UDP,44,logistic_regression,id,0.5,8547,0.49994149994149994,True,margin,8547,1000,7547,4273,4274,0,0,0,3273,0,4274,0.49994149994149994,0.0,0.0,0.43368225785080167,0.0,0.5663177421491984,
+udp-44-exact,68,1000,UDP,44,logistic_regression,id,0.5,8547,0.49994149994149994,True,sl_support,8547,1000,7547,4273,4274,0,0,0,4273,1000,3274,0.49994149994149994,0.0,0.0,0.5661852391678813,1.0,0.43381476083211873,
+udp-44-exact,68,1000,UDP,44,logistic_regression,id,0.75,8547,0.74997074997075,True,margin,8547,1000,7547,6410,2137,0,0,0,5410,0,2137,0.74997074997075,0.0,0.0,0.7168411289254009,0.0,0.2831588710745992,
+udp-44-exact,68,1000,UDP,44,logistic_regression,id,0.75,8547,0.74997074997075,True,sl_support,8547,1000,7547,6410,2137,0,0,0,6368,958,1179,0.74997074997075,0.0,0.0,0.8437789850271631,0.958,0.15622101497283689,
+udp-44-exact,68,1000,UDP,44,logistic_regression,id,0.9,8547,0.8999648999648999,True,margin,8547,1000,7547,7692,855,0,0,0,6692,0,855,0.8999648999648999,0.0,0.0,0.8867099509738969,0.0,0.11329004902610308,
+udp-44-exact,68,1000,UDP,44,logistic_regression,id,0.9,8547,0.8999648999648999,True,sl_support,8547,1000,7547,7692,855,0,0,0,7179,487,368,0.8999648999648999,0.0,0.0,0.9512389028753147,0.487,0.04876109712468531,
+udp-44-exact,68,1000,UDP,44,logistic_regression,ood,0.25,22000,0.25,True,margin,22000,1000,21000,5500,16500,4500,0,4500,0,0,16500,0.25,0.8181818181818182,0.0,0.0,0.0,0.7857142857142857,
+udp-44-exact,68,1000,UDP,44,logistic_regression,ood,0.25,22000,0.25,True,sl_support,22000,1000,21000,5500,16500,4790,0,4790,7,297,16203,0.25,0.8709090909090909,0.0,0.0003333333333333333,0.297,0.7715714285714286,
+udp-44-exact,68,1000,UDP,44,logistic_regression,ood,0.5,22000,0.5,True,margin,22000,1000,21000,11000,11000,10000,0,10000,0,0,11000,0.5,0.9090909090909091,0.0,0.0,0.0,0.5238095238095238,
+udp-44-exact,68,1000,UDP,44,logistic_regression,ood,0.5,22000,0.5,True,sl_support,22000,1000,21000,11000,11000,10284,0,10284,7,291,10709,0.5,0.9349090909090909,0.0,0.0003333333333333333,0.291,0.5099523809523809,
+udp-44-exact,68,1000,UDP,44,logistic_regression,ood,0.75,22000,0.75,True,margin,22000,1000,21000,16500,5500,15500,0,15500,0,0,5500,0.75,0.9393939393939394,0.0,0.0,0.0,0.2619047619047619,
+udp-44-exact,68,1000,UDP,44,logistic_regression,ood,0.75,22000,0.75,True,sl_support,22000,1000,21000,16500,5500,15772,0,15772,8,280,5220,0.75,0.9558787878787879,0.0,0.00038095238095238096,0.28,0.24857142857142858,
+udp-44-exact,68,1000,UDP,44,logistic_regression,ood,0.9,22000,0.9,True,margin,22000,1000,21000,19800,2200,18769,0,18769,31,0,2200,0.9,0.947929292929293,0.0,0.0014761904761904762,0.0,0.10476190476190476,
+udp-44-exact,68,1000,UDP,44,logistic_regression,ood,0.9,22000,0.9,True,sl_support,22000,1000,21000,19800,2200,19056,0,19056,10,266,1934,0.9,0.9624242424242424,0.0,0.0004761904761904762,0.266,0.09209523809523809,
+udp-44-exact,68,1000,UDP,44,random_forest,id,0.25,8547,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-44-exact,68,1000,UDP,44,random_forest,id,0.5,8547,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-44-exact,68,1000,UDP,44,random_forest,id,0.75,8547,0.7839007839007839,True,margin,8547,1000,7547,6700,1847,0,0,0,6700,1000,847,0.7839007839007839,0.0,0.0,0.8877699748244335,1.0,0.11223002517556645,
+udp-44-exact,68,1000,UDP,44,random_forest,id,0.75,8547,0.7839007839007839,True,sl_support,8547,1000,7547,6700,1847,0,0,0,6592,892,955,0.7839007839007839,0.0,0.0,0.873459652842189,0.892,0.12654034715781104,
+udp-44-exact,68,1000,UDP,44,random_forest,id,0.9,8547,0.8982098982098982,True,margin,8547,1000,7547,7677,870,0,0,0,6738,61,809,0.8982098982098982,0.0,0.0,0.8928050881144826,0.061,0.10719491188551743,
+udp-44-exact,68,1000,UDP,44,random_forest,id,0.9,8547,0.8982098982098982,True,sl_support,8547,1000,7547,7677,870,0,0,0,7164,487,383,0.8982098982098982,0.0,0.0,0.9492513581555585,0.487,0.0507486418444415,
+udp-44-exact,68,1000,UDP,44,random_forest,ood,0.25,22000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-44-exact,68,1000,UDP,44,random_forest,ood,0.5,22000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-44-exact,68,1000,UDP,44,random_forest,ood,0.75,22000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-44-exact,68,1000,UDP,44,random_forest,ood,0.9,22000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,hist_gradient_boosting,id,0.25,14437,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,hist_gradient_boosting,id,0.5,14437,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,hist_gradient_boosting,id,0.75,14437,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,hist_gradient_boosting,id,0.9,14437,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,hist_gradient_boosting,ood,0.25,43999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,hist_gradient_boosting,ood,0.5,43999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,hist_gradient_boosting,ood,0.75,43999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,hist_gradient_boosting,ood,0.9,43999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,id,0.25,14437,0.2499826833829743,True,margin,14437,1999,12438,3609,10828,0,0,0,3210,1600,9228,0.2499826833829743,0.0,0.0,0.25808007718282683,0.80040020010005,0.7419199228171732,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,id,0.25,14437,0.2499826833829743,True,sl_support,14437,1999,12438,3609,10828,0,0,0,3609,1999,8829,0.2499826833829743,0.0,0.0,0.2901591895803184,1.0,0.7098408104196816,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,id,0.5,14437,0.4999653667659486,True,margin,14437,1999,12438,7218,7219,0,0,0,6795,1576,5643,0.4999653667659486,0.0,0.0,0.5463096960926194,0.7883941970985493,0.45369030390738063,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,id,0.5,14437,0.4999653667659486,True,sl_support,14437,1999,12438,7218,7219,0,0,0,7210,1991,5228,0.4999653667659486,0.0,0.0,0.5796751889371281,0.9959979989994997,0.42032481106287184,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,id,0.75,14437,0.7500173166170258,True,margin,14437,1999,12438,10828,3609,0,0,0,10254,1425,2184,0.7500173166170258,0.0,0.0,0.8244090689821515,0.7128564282141071,0.17559093101784853,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,id,0.75,14437,0.7500173166170258,True,sl_support,14437,1999,12438,10828,3609,0,0,0,10639,1810,1799,0.7500173166170258,0.0,0.0,0.8553625984885029,0.9054527263631816,0.14463740151149704,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,id,0.9,14437,0.8999792200595692,True,margin,14437,1999,12438,12993,1444,0,0,0,12322,1328,116,0.8999792200595692,0.0,0.0,0.9906737417591253,0.6643321660830416,0.009326258240874739,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,id,0.9,14437,0.8999792200595692,True,sl_support,14437,1999,12438,12993,1444,0,0,0,12149,1155,289,0.8999792200595692,0.0,0.0,0.9767647531757517,0.5777888944472236,0.02323524682424827,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,ood,0.25,43999,0.250005681947317,True,margin,43999,1999,42000,11000,32999,27,0,27,8974,0,32999,0.250005681947317,0.0024545454545454545,0.0,0.21366666666666667,0.0,0.7856904761904762,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,ood,0.25,43999,0.250005681947317,True,sl_support,43999,1999,42000,11000,32999,25,0,25,9239,263,32736,0.250005681947317,0.0022727272727272726,0.0,0.21997619047619046,0.13156578289144572,0.7794285714285715,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,ood,0.5,43999,0.4999431805268302,True,margin,43999,1999,42000,21997,22002,27,0,27,19971,0,22002,0.4999431805268302,0.0012274401054689276,0.0,0.4755,0.0,0.5238571428571429,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,ood,0.5,43999,0.4999431805268302,True,sl_support,43999,1999,42000,21997,22002,25,0,25,20228,255,21747,0.4999431805268302,0.001136518616174933,0.0,0.4816190476190476,0.12756378189094547,0.5177857142857143,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,ood,0.75,43999,0.749994318052683,True,margin,43999,1999,42000,32999,11000,27,0,27,30973,0,11000,0.749994318052683,0.0008182066123215855,0.0,0.737452380952381,0.0,0.2619047619047619,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,ood,0.75,43999,0.749994318052683,True,sl_support,43999,1999,42000,32999,11000,25,0,25,31212,237,10763,0.749994318052683,0.0007575987151125791,0.0,0.7431428571428571,0.11855927963981991,0.25626190476190475,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,ood,0.9,43999,0.8999749994318053,True,margin,43999,1999,42000,39598,4401,27,0,27,37572,0,4401,0.8999749994318053,0.0006818526188191323,0.0,0.8945714285714286,0.0,0.10478571428571429,
+udp-42-cdist-136k,68,2000,UDP,42,logistic_regression,ood,0.9,43999,0.8999749994318053,True,sl_support,43999,1999,42000,39598,4401,25,0,25,37804,230,4171,0.8999749994318053,0.0006313450174251225,0.0,0.9000952380952381,0.11505752876438219,0.0993095238095238,
+udp-42-cdist-136k,68,2000,UDP,42,random_forest,id,0.25,14437,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,random_forest,id,0.5,14437,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,random_forest,id,0.75,14437,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,random_forest,id,0.9,14437,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,random_forest,ood,0.25,43999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,random_forest,ood,0.5,43999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,random_forest,ood,0.75,43999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+udp-42-cdist-136k,68,2000,UDP,42,random_forest,ood,0.9,43999,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,hist_gradient_boosting,id,0.25,2893,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,hist_gradient_boosting,id,0.5,2893,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,hist_gradient_boosting,id,0.75,2893,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,hist_gradient_boosting,id,0.9,2893,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,hist_gradient_boosting,ood,0.25,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,hist_gradient_boosting,ood,0.5,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,hist_gradient_boosting,ood,0.75,5000,0.7996,True,margin,5000,1000,4000,3998,1002,0,0,0,3998,1000,2,0.7996,0.0,0.0,0.9995,1.0,0.0005,
+16-icmp-42-exact,16,1000,ICMP,42,hist_gradient_boosting,ood,0.75,5000,0.7996,True,sl_support,5000,1000,4000,3998,1002,1,0,1,2997,0,1002,0.7996,0.0002501250625312656,0.0,0.74925,0.0,0.2505,
+16-icmp-42-exact,16,1000,ICMP,42,hist_gradient_boosting,ood,0.9,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,id,0.25,2893,0.24991358451434498,True,margin,2893,1000,1893,723,2170,0,0,0,156,433,1737,0.24991358451434498,0.0,0.0,0.08240887480190175,0.433,0.9175911251980983,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,id,0.25,2893,0.24991358451434498,True,sl_support,2893,1000,1893,723,2170,0,0,0,723,1000,1170,0.24991358451434498,0.0,0.0,0.38193343898573695,1.0,0.618066561014263,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,id,0.5,2893,0.49982716902868995,True,margin,2893,1000,1893,1446,1447,0,0,0,809,363,1084,0.49982716902868995,0.0,0.0,0.42736397253037506,0.363,0.5726360274696249,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,id,0.5,2893,0.49982716902868995,True,sl_support,2893,1000,1893,1446,1447,0,0,0,1423,977,470,0.49982716902868995,0.0,0.0,0.751716851558373,0.977,0.24828314844162705,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,id,0.75,2893,0.750086415485655,True,margin,2893,1000,1893,2170,723,0,0,0,1402,232,491,0.750086415485655,0.0,0.0,0.7406233491811939,0.232,0.2593766508188061,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,id,0.75,2893,0.750086415485655,True,sl_support,2893,1000,1893,2170,723,0,0,0,1845,675,48,0.750086415485655,0.0,0.0,0.9746434231378764,0.675,0.025356576862123614,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,id,0.9,2893,0.900103698582786,True,margin,2893,1000,1893,2604,289,0,0,0,1802,198,91,0.900103698582786,0.0,0.0,0.9519281563655573,0.198,0.04807184363444268,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,id,0.9,2893,0.900103698582786,True,sl_support,2893,1000,1893,2604,289,0,0,0,1869,265,24,0.900103698582786,0.0,0.0,0.9873217115689382,0.265,0.012678288431061807,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,ood,0.25,5000,0.25,True,margin,5000,1000,4000,1250,3750,163,0,163,88,1,3749,0.25,0.1304,0.0,0.022,0.001,0.93725,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,ood,0.25,5000,0.25,True,sl_support,5000,1000,4000,1250,3750,212,0,212,38,0,3750,0.25,0.1696,0.0,0.0095,0.0,0.9375,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,ood,0.5,5000,0.5,True,margin,5000,1000,4000,2500,2500,1349,0,1349,152,1,2499,0.5,0.5396,0.0,0.038,0.001,0.62475,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,ood,0.5,5000,0.5,True,sl_support,5000,1000,4000,2500,2500,1427,0,1427,73,0,2500,0.5,0.5708,0.0,0.01825,0.0,0.625,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,ood,0.75,5000,0.75,True,margin,5000,1000,4000,3750,1250,2561,0,2561,190,1,1249,0.75,0.6829333333333333,0.0,0.0475,0.001,0.31225,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,ood,0.75,5000,0.75,True,sl_support,5000,1000,4000,3750,1250,2677,0,2677,73,0,1250,0.75,0.7138666666666666,0.0,0.01825,0.0,0.3125,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,ood,0.9,5000,0.9,True,margin,5000,1000,4000,4500,500,3213,0,3213,287,0,500,0.9,0.714,0.0,0.07175,0.0,0.125,
+16-icmp-42-exact,16,1000,ICMP,42,logistic_regression,ood,0.9,5000,0.9,True,sl_support,5000,1000,4000,4500,500,3427,0,3427,73,0,500,0.9,0.7615555555555555,0.0,0.01825,0.0,0.125,
+16-icmp-42-exact,16,1000,ICMP,42,random_forest,id,0.25,2893,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,random_forest,id,0.5,2893,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,random_forest,id,0.75,2893,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,random_forest,id,0.9,2893,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,random_forest,ood,0.25,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,random_forest,ood,0.5,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,random_forest,ood,0.75,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points
+16-icmp-42-exact,16,1000,ICMP,42,random_forest,ood,0.9,5000,,False,,,,,,,,,,,,,,,,,,,no shared whole-tie coverage within 5 percentage points

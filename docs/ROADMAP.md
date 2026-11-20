@@ -15,9 +15,9 @@
 
 | Batch | Condition de départ | À lancer et à vérifier |
 | --- | --- | --- |
-| 1. Tracer les runs de référence | Exports locaux vérifiés | Joindre le contrôle ICMP sur 16 CSV et le récapitulatif des dix runs sur 68 CSV au ticket de reproduction. [#18](https://github.com/keynepekar/u-shield/issues/18) |
+| 1. Tracer les runs de référence | Exports locaux vérifiés | Terminé. Référence ICMP, matrice reproductible et comparaison 16 → 68 CSV. [Rapport de clôture](experiments/cpu-closeout-2026-11-20/CLOSEOUT.md) |
 | 2. Revoir les abstentions | Exports de la marge et du support | Le comparateur a été exécuté sur deux runs UDP. Appliquer le même protocole à ICMP et SYN, puis comparer les alertes émises, les alertes retenues accessibles à la revue et la charge sur le bénin. [Protocole](ADVISORY_REVIEW.md) |
-| 3. Vérifier le support compilé | Référence UDP documentée | Comparer `cdist` et le support exact sur ICMP et SYN. Vérifier la parité des verdicts, puis mesurer le temps par phase et le pic RAM. [#23](https://github.com/keynepekar/u-shield/issues/23) |
+| 3. Vérifier le support compilé | Référence UDP documentée | Terminé. Parité sur les neuf couples sous-type/seed et profils CPU/RAM. [Rapport de clôture](experiments/cpu-closeout-2026-11-20/CLOSEOUT.md) |
 | 4. Vérifier les groupes de capture | Métadonnées du corpus | Chercher le rattachement des fichiers à leurs sessions de capture avant d’évaluer la généralisation par session. [Provenance](experiments/capture-provenance/PROVENANCE.md) |
 
 Les plafonds par processus et les critères des comparaisons CPU sont
@@ -27,7 +27,7 @@ définis à l’avance. [Critères des essais CPU](CPU_RUN_DECISION.md)
 
 **Dépendance** — ZIP local vérifié ou CSV préparés et manifeste associé. **Périmètre** — référence ICMP et contrat d’artefacts.
 
-Le replay et le recalcul des anciens et nouveaux smoke tests sont disponibles. Relancer ICMP file-disjoint seed 42 sur les sources vérifiées et comparer les comptes du run, indépendamment des chemins et horodatages. Les [commandes de préparation et de vérification](PUBLIC_PILOT.md) partent du ZIP attendu. Reporter les écarts dans le [ticket de reproduction #18](https://github.com/keynepekar/u-shield/issues/18).
+Le replay et le recalcul des anciens et nouveaux smoke tests sont disponibles. Relancer ICMP file-disjoint seed 42 sur les sources vérifiées et comparer les comptes du run, indépendamment des chemins et horodatages. Les [commandes de préparation et de vérification](PUBLIC_PILOT.md) partent du ZIP attendu. Les contrôles de la référence et les agrégats sont dans le [Rapport de clôture](experiments/cpu-closeout-2026-11-20/CLOSEOUT.md).
 
 **Livrable** — commandes et versions, run de référence avec manifeste et vérification des splits. La procédure d’accès aux données doit être reproductible sans publier les CSV ou les identifiants de lignes.
 

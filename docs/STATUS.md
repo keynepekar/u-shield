@@ -2,6 +2,11 @@
 
 Audit on 7 November 2026. The supplied course directory and the U-SHIELD project folder had no Git metadata. The project folder contained a master brief, a six-slide proposal deck dated 26 October, and a reference document. The project folder contained no implementation, scripts, tests, dataset, or run artifacts. The original materials were left in place and a separate working tree was created.
 
+## Reference matrix and CPU closeout
+
+- The ICMP reference reproduced on 16 CSV files. The 68-file matrix re-ran with identical split, prediction and metric files. The aggregate comparison records class denominators and unavailable matched-coverage points.
+- Exact and compiled support agree across nine paired ICMP, SYN and UDP cells. The closeout records 23 CPU and peak-memory profiles and the coverage, score and advisory review diagnostics. [Closeout report](experiments/cpu-closeout-2026-11-20/CLOSEOUT.md)
+
 ## PC validation batches on 20 November 2026
 
 - All six ICMP/SYN abstention-review cells passed the source, split and frozen-decision checks. The counts distinguish matched slots from a common review cap and include the alerts already issued.
@@ -32,8 +37,6 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 
 ## Remaining checks
 
-- Attach the reference ICMP check and run-level aggregate records to the tracking issue. Keep sources, predictions and split membership files on the data PC. [Issue #18](https://github.com/keynepekar/u-shield/issues/18)
-- Check `cdist` parity and CPU cost for the ICMP and SYN rotations using the same verified splits and prespecified budget. [Issue #23](https://github.com/keynepekar/u-shield/issues/23)
 - Establish capture independence. The [data inventory](../data/README.md) records the local CSV audit, and the folder labels passed a protocol consistency check on 9 November. Performance across verified independent captures remains to be measured.
 
 ## Initial evaluation candidate on 19 November 2026
