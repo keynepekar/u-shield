@@ -1,0 +1,799 @@
+{
+  "comparison": {
+    "split_manifest_sha256": "9089c271a2672109362a3fccf6dfdbf284e6f4506eca349a6adefe589096f43a",
+    "data_mode": "measured_public_dataset",
+    "seed": 42,
+    "python": "3.12.10",
+    "sklearn": "1.9.1",
+    "classifier_settings": {
+      "logistic_regression": {
+        "preprocessing": "StandardScaler fitted on train",
+        "random_state": 42
+      },
+      "random_forest": {
+        "n_estimators": 50,
+        "random_state": 42,
+        "n_jobs": 1
+      },
+      "hist_gradient_boosting": {
+        "learning_rate": 0.1,
+        "max_iter": 100,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 5,
+        "early_stopping": false,
+        "random_state": 42
+      }
+    },
+    "calibrator": {
+      "method": "sigmoid",
+      "cv": 2,
+      "fit_partition": "calibration",
+      "base_estimator": "frozen"
+    },
+    "validation_target_coverage": 0.9,
+    "tie_rule": "accept entire boundary tie: rejection_score <= threshold",
+    "attack_thresholds": {
+      "logistic_regression": 0.32849558031251247,
+      "random_forest": 0.5,
+      "hist_gradient_boosting": 0.5
+    }
+  },
+  "reports": [
+    {
+      "commit": "dcba7a066fb8c1bcf7a8cd4f4e07c543de0a0bfb",
+      "support": {
+        "method": "exact"
+      },
+      "validation_scale": 2.2980094399683715,
+      "validation_coverage": 0.9000977039570103,
+      "cpu_seconds": {
+        "support_fit": 0.109375,
+        "support_validation": 14.515625,
+        "support_test": 59.296875
+      },
+      "metrics": {
+        "hist_gradient_boosting": {
+          "id": {
+            "counts": {
+              "total": 8177,
+              "benign": 999,
+              "attacks": 7178,
+              "accepted": 7429,
+              "abstained": 748,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 6967,
+              "benign_abstentions": 537,
+              "attack_abstentions": 211
+            },
+            "rates": {
+              "coverage": 0.9085239085239085,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9706046252438005,
+              "benign_abstention_rate": 0.5375375375375375,
+              "attack_abstention_rate": 0.029395374756199497
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 27999,
+              "benign": 999,
+              "attacks": 27000,
+              "accepted": 462,
+              "abstained": 27537,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 537,
+              "attack_abstentions": 27000
+            },
+            "rates": {
+              "coverage": 0.016500589306760956,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.5375375375375375,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        },
+        "logistic_regression": {
+          "id": {
+            "counts": {
+              "total": 8177,
+              "benign": 999,
+              "attacks": 7178,
+              "accepted": 7429,
+              "abstained": 748,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 6967,
+              "benign_abstentions": 537,
+              "attack_abstentions": 211
+            },
+            "rates": {
+              "coverage": 0.9085239085239085,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9706046252438005,
+              "benign_abstention_rate": 0.5375375375375375,
+              "attack_abstention_rate": 0.029395374756199497
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 27999,
+              "benign": 999,
+              "attacks": 27000,
+              "accepted": 462,
+              "abstained": 27537,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 537,
+              "attack_abstentions": 27000
+            },
+            "rates": {
+              "coverage": 0.016500589306760956,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.5375375375375375,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        },
+        "random_forest": {
+          "id": {
+            "counts": {
+              "total": 8177,
+              "benign": 999,
+              "attacks": 7178,
+              "accepted": 7429,
+              "abstained": 748,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 6967,
+              "benign_abstentions": 537,
+              "attack_abstentions": 211
+            },
+            "rates": {
+              "coverage": 0.9085239085239085,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9706046252438005,
+              "benign_abstention_rate": 0.5375375375375375,
+              "attack_abstention_rate": 0.029395374756199497
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 27999,
+              "benign": 999,
+              "attacks": 27000,
+              "accepted": 462,
+              "abstained": 27537,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 537,
+              "attack_abstentions": 27000
+            },
+            "rates": {
+              "coverage": 0.016500589306760956,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.5375375375375375,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        }
+      },
+      "frozen_rejection_costs": {
+        "hist_gradient_boosting": {
+          "id": {
+            "generalized_risk": {
+              "count": 0,
+              "denominator": 8177,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "withheld_correct_alerts": {
+              "count": 211,
+              "denominator": 7178,
+              "rate": 0.029395374756199497,
+              "undefined_reason": null
+            },
+            "accepted_misses": {
+              "count": 0,
+              "denominator": 7178,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_false_alerts": {
+              "count": 0,
+              "denominator": 999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_abstentions": {
+              "count": 537,
+              "denominator": 999,
+              "rate": 0.5375375375375375,
+              "undefined_reason": null
+            }
+          },
+          "ood": {
+            "generalized_risk": {
+              "count": 0,
+              "denominator": 27999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "withheld_correct_alerts": {
+              "count": 27000,
+              "denominator": 27000,
+              "rate": 1.0,
+              "undefined_reason": null
+            },
+            "accepted_misses": {
+              "count": 0,
+              "denominator": 27000,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_false_alerts": {
+              "count": 0,
+              "denominator": 999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_abstentions": {
+              "count": 537,
+              "denominator": 999,
+              "rate": 0.5375375375375375,
+              "undefined_reason": null
+            }
+          }
+        },
+        "logistic_regression": {
+          "id": {
+            "generalized_risk": {
+              "count": 0,
+              "denominator": 8177,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "withheld_correct_alerts": {
+              "count": 211,
+              "denominator": 7178,
+              "rate": 0.029395374756199497,
+              "undefined_reason": null
+            },
+            "accepted_misses": {
+              "count": 0,
+              "denominator": 7178,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_false_alerts": {
+              "count": 0,
+              "denominator": 999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_abstentions": {
+              "count": 537,
+              "denominator": 999,
+              "rate": 0.5375375375375375,
+              "undefined_reason": null
+            }
+          },
+          "ood": {
+            "generalized_risk": {
+              "count": 0,
+              "denominator": 27999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "withheld_correct_alerts": {
+              "count": 26998,
+              "denominator": 26998,
+              "rate": 1.0,
+              "undefined_reason": null
+            },
+            "accepted_misses": {
+              "count": 0,
+              "denominator": 27000,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_false_alerts": {
+              "count": 0,
+              "denominator": 999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_abstentions": {
+              "count": 537,
+              "denominator": 999,
+              "rate": 0.5375375375375375,
+              "undefined_reason": null
+            }
+          }
+        },
+        "random_forest": {
+          "id": {
+            "generalized_risk": {
+              "count": 0,
+              "denominator": 8177,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "withheld_correct_alerts": {
+              "count": 210,
+              "denominator": 7177,
+              "rate": 0.02926013654730389,
+              "undefined_reason": null
+            },
+            "accepted_misses": {
+              "count": 0,
+              "denominator": 7178,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_false_alerts": {
+              "count": 0,
+              "denominator": 999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_abstentions": {
+              "count": 537,
+              "denominator": 999,
+              "rate": 0.5375375375375375,
+              "undefined_reason": null
+            }
+          },
+          "ood": {
+            "generalized_risk": {
+              "count": 0,
+              "denominator": 27999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "withheld_correct_alerts": {
+              "count": 27000,
+              "denominator": 27000,
+              "rate": 1.0,
+              "undefined_reason": null
+            },
+            "accepted_misses": {
+              "count": 0,
+              "denominator": 27000,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_false_alerts": {
+              "count": 0,
+              "denominator": 999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_abstentions": {
+              "count": 537,
+              "denominator": 999,
+              "rate": 0.5375375375375375,
+              "undefined_reason": null
+            }
+          }
+        }
+      },
+      "timing": {
+        "wall_seconds": 149.1567488000146,
+        "peak_working_set_mib": 754.16015625
+      },
+      "repeated_after_standby": true
+    },
+    {
+      "commit": "dcba7a066fb8c1bcf7a8cd4f4e07c543de0a0bfb",
+      "support": {
+        "method": "cdist",
+        "scipy": "1.18.1",
+        "distance_block_bytes": 8388608
+      },
+      "validation_scale": 2.2980094399683715,
+      "validation_coverage": 0.9000977039570103,
+      "cpu_seconds": {
+        "support_fit": 0.125,
+        "support_validation": 1.5625,
+        "support_test": 6.6875
+      },
+      "metrics": {
+        "hist_gradient_boosting": {
+          "id": {
+            "counts": {
+              "total": 8177,
+              "benign": 999,
+              "attacks": 7178,
+              "accepted": 7429,
+              "abstained": 748,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 6967,
+              "benign_abstentions": 537,
+              "attack_abstentions": 211
+            },
+            "rates": {
+              "coverage": 0.9085239085239085,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9706046252438005,
+              "benign_abstention_rate": 0.5375375375375375,
+              "attack_abstention_rate": 0.029395374756199497
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 27999,
+              "benign": 999,
+              "attacks": 27000,
+              "accepted": 462,
+              "abstained": 27537,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 537,
+              "attack_abstentions": 27000
+            },
+            "rates": {
+              "coverage": 0.016500589306760956,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.5375375375375375,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        },
+        "logistic_regression": {
+          "id": {
+            "counts": {
+              "total": 8177,
+              "benign": 999,
+              "attacks": 7178,
+              "accepted": 7429,
+              "abstained": 748,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 6967,
+              "benign_abstentions": 537,
+              "attack_abstentions": 211
+            },
+            "rates": {
+              "coverage": 0.9085239085239085,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9706046252438005,
+              "benign_abstention_rate": 0.5375375375375375,
+              "attack_abstention_rate": 0.029395374756199497
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 27999,
+              "benign": 999,
+              "attacks": 27000,
+              "accepted": 462,
+              "abstained": 27537,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 537,
+              "attack_abstentions": 27000
+            },
+            "rates": {
+              "coverage": 0.016500589306760956,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.5375375375375375,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        },
+        "random_forest": {
+          "id": {
+            "counts": {
+              "total": 8177,
+              "benign": 999,
+              "attacks": 7178,
+              "accepted": 7429,
+              "abstained": 748,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 6967,
+              "benign_abstentions": 537,
+              "attack_abstentions": 211
+            },
+            "rates": {
+              "coverage": 0.9085239085239085,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9706046252438005,
+              "benign_abstention_rate": 0.5375375375375375,
+              "attack_abstention_rate": 0.029395374756199497
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 27999,
+              "benign": 999,
+              "attacks": 27000,
+              "accepted": 462,
+              "abstained": 27537,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 537,
+              "attack_abstentions": 27000
+            },
+            "rates": {
+              "coverage": 0.016500589306760956,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.5375375375375375,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        }
+      },
+      "frozen_rejection_costs": {
+        "hist_gradient_boosting": {
+          "id": {
+            "generalized_risk": {
+              "count": 0,
+              "denominator": 8177,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "withheld_correct_alerts": {
+              "count": 211,
+              "denominator": 7178,
+              "rate": 0.029395374756199497,
+              "undefined_reason": null
+            },
+            "accepted_misses": {
+              "count": 0,
+              "denominator": 7178,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_false_alerts": {
+              "count": 0,
+              "denominator": 999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_abstentions": {
+              "count": 537,
+              "denominator": 999,
+              "rate": 0.5375375375375375,
+              "undefined_reason": null
+            }
+          },
+          "ood": {
+            "generalized_risk": {
+              "count": 0,
+              "denominator": 27999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "withheld_correct_alerts": {
+              "count": 27000,
+              "denominator": 27000,
+              "rate": 1.0,
+              "undefined_reason": null
+            },
+            "accepted_misses": {
+              "count": 0,
+              "denominator": 27000,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_false_alerts": {
+              "count": 0,
+              "denominator": 999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_abstentions": {
+              "count": 537,
+              "denominator": 999,
+              "rate": 0.5375375375375375,
+              "undefined_reason": null
+            }
+          }
+        },
+        "logistic_regression": {
+          "id": {
+            "generalized_risk": {
+              "count": 0,
+              "denominator": 8177,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "withheld_correct_alerts": {
+              "count": 211,
+              "denominator": 7178,
+              "rate": 0.029395374756199497,
+              "undefined_reason": null
+            },
+            "accepted_misses": {
+              "count": 0,
+              "denominator": 7178,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_false_alerts": {
+              "count": 0,
+              "denominator": 999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_abstentions": {
+              "count": 537,
+              "denominator": 999,
+              "rate": 0.5375375375375375,
+              "undefined_reason": null
+            }
+          },
+          "ood": {
+            "generalized_risk": {
+              "count": 0,
+              "denominator": 27999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "withheld_correct_alerts": {
+              "count": 26998,
+              "denominator": 26998,
+              "rate": 1.0,
+              "undefined_reason": null
+            },
+            "accepted_misses": {
+              "count": 0,
+              "denominator": 27000,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_false_alerts": {
+              "count": 0,
+              "denominator": 999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_abstentions": {
+              "count": 537,
+              "denominator": 999,
+              "rate": 0.5375375375375375,
+              "undefined_reason": null
+            }
+          }
+        },
+        "random_forest": {
+          "id": {
+            "generalized_risk": {
+              "count": 0,
+              "denominator": 8177,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "withheld_correct_alerts": {
+              "count": 210,
+              "denominator": 7177,
+              "rate": 0.02926013654730389,
+              "undefined_reason": null
+            },
+            "accepted_misses": {
+              "count": 0,
+              "denominator": 7178,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_false_alerts": {
+              "count": 0,
+              "denominator": 999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_abstentions": {
+              "count": 537,
+              "denominator": 999,
+              "rate": 0.5375375375375375,
+              "undefined_reason": null
+            }
+          },
+          "ood": {
+            "generalized_risk": {
+              "count": 0,
+              "denominator": 27999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "withheld_correct_alerts": {
+              "count": 27000,
+              "denominator": 27000,
+              "rate": 1.0,
+              "undefined_reason": null
+            },
+            "accepted_misses": {
+              "count": 0,
+              "denominator": 27000,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_false_alerts": {
+              "count": 0,
+              "denominator": 999,
+              "rate": 0.0,
+              "undefined_reason": null
+            },
+            "benign_abstentions": {
+              "count": 537,
+              "denominator": 999,
+              "rate": 0.5375375375375375,
+              "undefined_reason": null
+            }
+          }
+        }
+      },
+      "support_verdict_disagreements_with_exact": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      },
+      "timing": {
+        "wall_seconds": 86.76987170000211,
+        "peak_working_set_mib": 741.6015625
+      },
+      "repeated_after_standby": false
+    }
+  ]
+}

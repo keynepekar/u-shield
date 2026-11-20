@@ -1,0 +1,645 @@
+{
+  "data_mode": "measured_public_dataset",
+  "machine": "Intel i7-12700H, 32 GiB, Windows 11",
+  "native_threads": 1,
+  "python": "3.12.10",
+  "packages": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "faiss-cpu": "1.16.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+  "review_code_commit": "dcba7a066fb8c1bcf7a8cd4f4e07c543de0a0bfb",
+  "budget_code_commit": "f40d9fd236f2bef6c74f1271ab7fcb32091b272f",
+  "historic_controls": {
+    "icmp16": {
+      "run": "icmp16",
+      "archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+      "source_count": 16,
+      "sample_max_per_source": 1000,
+      "seed": 42,
+      "held_out_subtype": "ICMP",
+      "python": "3.15.2",
+      "sklearn": "1.9.1",
+      "recorded_git_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_manifest_sha256": "32cd984dd0c10658783911df38fd38c1fc472bfd147ccf6bfb0689310f92cbe2",
+      "local_raw_checks": {
+        "feature_twin_crosses_partitions": 0,
+        "label_differs_from_source": 0,
+        "held_out_outside_ood": 0,
+        "known_inside_ood": 0,
+        "file_crosses_partitions": 0
+      },
+      "metrics_recomputed": true,
+      "metrics_sha256": "eba398059b08f3e524d54ef1e1ed787cbfd05db4eb545b36fe6bfa0aecf3f4d4"
+    },
+    "icmp-42-exact": {
+      "run": "icmp-42-exact",
+      "archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+      "source_count": 68,
+      "sample_max_per_source": 1000,
+      "seed": 42,
+      "held_out_subtype": "ICMP",
+      "python": "3.12.10",
+      "sklearn": "1.9.1",
+      "recorded_git_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_manifest_sha256": "9089c271a2672109362a3fccf6dfdbf284e6f4506eca349a6adefe589096f43a",
+      "local_raw_checks": {
+        "feature_twin_crosses_partitions": 0,
+        "label_differs_from_source": 0,
+        "held_out_outside_ood": 0,
+        "known_inside_ood": 0,
+        "file_crosses_partitions": 0
+      },
+      "metrics_recomputed": true,
+      "metrics_sha256": "c3dcddf7f4fcd4b6b3a3574871222b3ad4d6be3999522b98b21bd37194dbcb56",
+      "cpu_profile": {
+        "clock": "process_cpu_seconds",
+        "native_thread_limit": 1,
+        "models": {
+          "logistic_regression": {
+            "fit_and_calibration": 0.109375,
+            "validation": 0.046875,
+            "test_probabilities": 0.546875
+          },
+          "random_forest": {
+            "fit_and_calibration": 0.21875,
+            "validation": 0.03125,
+            "test_probabilities": 0.375
+          },
+          "hist_gradient_boosting": {
+            "fit_and_calibration": 0.328125,
+            "validation": 0.0625,
+            "test_probabilities": 0.65625
+          }
+        },
+        "support_fit": 0.140625,
+        "support_validation": 20.9375,
+        "support_test": 282.8125
+      }
+    },
+    "icmp-43-exact": {
+      "run": "icmp-43-exact",
+      "archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+      "source_count": 68,
+      "sample_max_per_source": 1000,
+      "seed": 43,
+      "held_out_subtype": "ICMP",
+      "python": "3.12.10",
+      "sklearn": "1.9.1",
+      "recorded_git_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_manifest_sha256": "b533a0b0af3f7c7f8b66b9d08434a8ac60018ad39e7a4cad453205dce0626dee",
+      "local_raw_checks": {
+        "feature_twin_crosses_partitions": 0,
+        "label_differs_from_source": 0,
+        "held_out_outside_ood": 0,
+        "known_inside_ood": 0,
+        "file_crosses_partitions": 0
+      },
+      "metrics_recomputed": true,
+      "metrics_sha256": "71481cf5d273e5c2321a7553b431290b2911836a9a88035d66e0596e3bd920e7",
+      "cpu_profile": {
+        "clock": "process_cpu_seconds",
+        "native_thread_limit": 1,
+        "models": {
+          "logistic_regression": {
+            "fit_and_calibration": 0.140625,
+            "validation": 0.046875,
+            "test_probabilities": 0.625
+          },
+          "random_forest": {
+            "fit_and_calibration": 0.21875,
+            "validation": 0.03125,
+            "test_probabilities": 0.359375
+          },
+          "hist_gradient_boosting": {
+            "fit_and_calibration": 0.453125,
+            "validation": 0.0625,
+            "test_probabilities": 0.703125
+          }
+        },
+        "support_fit": 0.140625,
+        "support_validation": 22.109375,
+        "support_test": 295.515625
+      }
+    },
+    "icmp-44-exact": {
+      "run": "icmp-44-exact",
+      "archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+      "source_count": 68,
+      "sample_max_per_source": 1000,
+      "seed": 44,
+      "held_out_subtype": "ICMP",
+      "python": "3.12.10",
+      "sklearn": "1.9.1",
+      "recorded_git_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_manifest_sha256": "9936ed6f7ae22986f61c02e5d5c66066e43138d0cc43ce5a8430095739ecfa15",
+      "local_raw_checks": {
+        "feature_twin_crosses_partitions": 0,
+        "label_differs_from_source": 0,
+        "held_out_outside_ood": 0,
+        "known_inside_ood": 0,
+        "file_crosses_partitions": 0
+      },
+      "metrics_recomputed": true,
+      "metrics_sha256": "380fcd8a174717c71694bb4fe9d5ebca9bfb14628777d4cd93eb71a48ad72cf9",
+      "cpu_profile": {
+        "clock": "process_cpu_seconds",
+        "native_thread_limit": 1,
+        "models": {
+          "logistic_regression": {
+            "fit_and_calibration": 0.109375,
+            "validation": 0.046875,
+            "test_probabilities": 0.5
+          },
+          "random_forest": {
+            "fit_and_calibration": 0.25,
+            "validation": 0.0625,
+            "test_probabilities": 0.328125
+          },
+          "hist_gradient_boosting": {
+            "fit_and_calibration": 0.4375,
+            "validation": 0.0625,
+            "test_probabilities": 0.640625
+          }
+        },
+        "support_fit": 0.15625,
+        "support_validation": 21.03125,
+        "support_test": 287.328125
+      }
+    },
+    "syn-42-exact": {
+      "run": "syn-42-exact",
+      "archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+      "source_count": 68,
+      "sample_max_per_source": 1000,
+      "seed": 42,
+      "held_out_subtype": "SYN",
+      "python": "3.12.10",
+      "sklearn": "1.9.1",
+      "recorded_git_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_manifest_sha256": "f3d29a0da442ee53b477ea3b5bce838a09ada95aebe3b1b8156bd13524be69a6",
+      "local_raw_checks": {
+        "feature_twin_crosses_partitions": 0,
+        "label_differs_from_source": 0,
+        "held_out_outside_ood": 0,
+        "known_inside_ood": 0,
+        "file_crosses_partitions": 0
+      },
+      "metrics_recomputed": true,
+      "metrics_sha256": "20a8edcb7b0af22832df6f572833e4ef5924363251c85394245e7561acf58520",
+      "cpu_profile": {
+        "clock": "process_cpu_seconds",
+        "native_thread_limit": 1,
+        "models": {
+          "logistic_regression": {
+            "fit_and_calibration": 0.125,
+            "validation": 0.0625,
+            "test_probabilities": 0.3125
+          },
+          "random_forest": {
+            "fit_and_calibration": 0.25,
+            "validation": 0.03125,
+            "test_probabilities": 0.25
+          },
+          "hist_gradient_boosting": {
+            "fit_and_calibration": 0.296875,
+            "validation": 0.0625,
+            "test_probabilities": 0.375
+          }
+        },
+        "support_fit": 0.15625,
+        "support_validation": 28.34375,
+        "support_test": 232.15625
+      }
+    },
+    "syn-43-exact": {
+      "run": "syn-43-exact",
+      "archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+      "source_count": 68,
+      "sample_max_per_source": 1000,
+      "seed": 43,
+      "held_out_subtype": "SYN",
+      "python": "3.12.10",
+      "sklearn": "1.9.1",
+      "recorded_git_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_manifest_sha256": "3f297d9c5b3038f81643e649c8d5def70612c9bae9ce1c9ec4026ff6b6836f6d",
+      "local_raw_checks": {
+        "feature_twin_crosses_partitions": 0,
+        "label_differs_from_source": 0,
+        "held_out_outside_ood": 0,
+        "known_inside_ood": 0,
+        "file_crosses_partitions": 0
+      },
+      "metrics_recomputed": true,
+      "metrics_sha256": "6f4d054ba9ef75a6b09deca1ddca81d034a1169aa3f9a7345d18af780c509bc9",
+      "cpu_profile": {
+        "clock": "process_cpu_seconds",
+        "native_thread_limit": 1,
+        "models": {
+          "logistic_regression": {
+            "fit_and_calibration": 0.125,
+            "validation": 0.078125,
+            "test_probabilities": 0.40625
+          },
+          "random_forest": {
+            "fit_and_calibration": 0.203125,
+            "validation": 0.046875,
+            "test_probabilities": 0.28125
+          },
+          "hist_gradient_boosting": {
+            "fit_and_calibration": 0.34375,
+            "validation": 0.0625,
+            "test_probabilities": 0.359375
+          }
+        },
+        "support_fit": 0.1875,
+        "support_validation": 29.8125,
+        "support_test": 246.109375
+      }
+    },
+    "syn-44-exact": {
+      "run": "syn-44-exact",
+      "archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+      "source_count": 68,
+      "sample_max_per_source": 1000,
+      "seed": 44,
+      "held_out_subtype": "SYN",
+      "python": "3.12.10",
+      "sklearn": "1.9.1",
+      "recorded_git_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_manifest_sha256": "9ef2c12babdf22106000365f40436e77010d9f88c5ed9a87e83bea07a0935749",
+      "local_raw_checks": {
+        "feature_twin_crosses_partitions": 0,
+        "label_differs_from_source": 0,
+        "held_out_outside_ood": 0,
+        "known_inside_ood": 0,
+        "file_crosses_partitions": 0
+      },
+      "metrics_recomputed": true,
+      "metrics_sha256": "299159faf7540971fe7947bdd7ae88a1077852f105075edce80d5a6886297fdd",
+      "cpu_profile": {
+        "clock": "process_cpu_seconds",
+        "native_thread_limit": 1,
+        "models": {
+          "logistic_regression": {
+            "fit_and_calibration": 0.125,
+            "validation": 0.0625,
+            "test_probabilities": 0.359375
+          },
+          "random_forest": {
+            "fit_and_calibration": 0.265625,
+            "validation": 0.046875,
+            "test_probabilities": 0.234375
+          },
+          "hist_gradient_boosting": {
+            "fit_and_calibration": 0.40625,
+            "validation": 0.078125,
+            "test_probabilities": 0.625
+          }
+        },
+        "support_fit": 0.203125,
+        "support_validation": 29.15625,
+        "support_test": 239.015625
+      }
+    },
+    "udp-42-exact": {
+      "run": "udp-42-exact",
+      "archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+      "source_count": 68,
+      "sample_max_per_source": 1000,
+      "seed": 42,
+      "held_out_subtype": "UDP",
+      "python": "3.12.10",
+      "sklearn": "1.9.1",
+      "recorded_git_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_manifest_sha256": "f4af792849ab09a37370d5064cdbbafeed4b682ad26d2a5effcaf950c64aeb68",
+      "local_raw_checks": {
+        "feature_twin_crosses_partitions": 0,
+        "label_differs_from_source": 0,
+        "held_out_outside_ood": 0,
+        "known_inside_ood": 0,
+        "file_crosses_partitions": 0
+      },
+      "metrics_recomputed": true,
+      "metrics_sha256": "196d4e8f7ee70f7b6abb4cde27786ed8c8680734aece95232b77f601566e4ca0",
+      "cpu_profile": {
+        "clock": "process_cpu_seconds",
+        "native_thread_limit": 1,
+        "models": {
+          "logistic_regression": {
+            "fit_and_calibration": 0.515625,
+            "validation": 0.296875,
+            "test_probabilities": 0.453125
+          },
+          "random_forest": {
+            "fit_and_calibration": 1.0,
+            "validation": 0.1875,
+            "test_probabilities": 0.328125
+          },
+          "hist_gradient_boosting": {
+            "fit_and_calibration": 1.1875,
+            "validation": 0.25,
+            "test_probabilities": 0.453125
+          }
+        },
+        "support_fit": 0.78125,
+        "support_validation": 114.5625,
+        "support_test": 335.5625
+      }
+    },
+    "udp-43-exact": {
+      "run": "udp-43-exact",
+      "archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+      "source_count": 68,
+      "sample_max_per_source": 1000,
+      "seed": 43,
+      "held_out_subtype": "UDP",
+      "python": "3.12.10",
+      "sklearn": "1.9.1",
+      "recorded_git_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_manifest_sha256": "5bfd57b7934a1a17177dc53d76dee518ae93a37a31a4074564d36cc946268bf8",
+      "local_raw_checks": {
+        "feature_twin_crosses_partitions": 0,
+        "label_differs_from_source": 0,
+        "held_out_outside_ood": 0,
+        "known_inside_ood": 0,
+        "file_crosses_partitions": 0
+      },
+      "metrics_recomputed": true,
+      "metrics_sha256": "8729dc59a2ac9eeb873663bf4bbfa4ec34ecedf52d9ff645e52f7143c6d91c2d",
+      "cpu_profile": {
+        "clock": "process_cpu_seconds",
+        "native_thread_limit": 1,
+        "models": {
+          "logistic_regression": {
+            "fit_and_calibration": 0.46875,
+            "validation": 0.296875,
+            "test_probabilities": 0.5
+          },
+          "random_forest": {
+            "fit_and_calibration": 0.984375,
+            "validation": 0.1875,
+            "test_probabilities": 0.34375
+          },
+          "hist_gradient_boosting": {
+            "fit_and_calibration": 1.546875,
+            "validation": 0.3125,
+            "test_probabilities": 0.671875
+          }
+        },
+        "support_fit": 0.828125,
+        "support_validation": 116.5,
+        "support_test": 355.109375
+      }
+    },
+    "udp-44-exact": {
+      "run": "udp-44-exact",
+      "archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+      "source_count": 68,
+      "sample_max_per_source": 1000,
+      "seed": 44,
+      "held_out_subtype": "UDP",
+      "python": "3.12.10",
+      "sklearn": "1.9.1",
+      "recorded_git_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_manifest_sha256": "48dd5ae131068ef6c7ab0753336fe4213dae39354579571024525ccb5db89c09",
+      "local_raw_checks": {
+        "feature_twin_crosses_partitions": 0,
+        "label_differs_from_source": 0,
+        "held_out_outside_ood": 0,
+        "known_inside_ood": 0,
+        "file_crosses_partitions": 0
+      },
+      "metrics_recomputed": true,
+      "metrics_sha256": "a081f405c5874c69ce682a45c27069eb8e9de4bba8ecc659ffad56bd29edf658",
+      "cpu_profile": {
+        "clock": "process_cpu_seconds",
+        "native_thread_limit": 1,
+        "models": {
+          "logistic_regression": {
+            "fit_and_calibration": 0.484375,
+            "validation": 0.296875,
+            "test_probabilities": 0.4375
+          },
+          "random_forest": {
+            "fit_and_calibration": 0.9375,
+            "validation": 0.1875,
+            "test_probabilities": 0.34375
+          },
+          "hist_gradient_boosting": {
+            "fit_and_calibration": 1.5,
+            "validation": 0.296875,
+            "test_probabilities": 0.578125
+          }
+        },
+        "support_fit": 0.796875,
+        "support_validation": 115.34375,
+        "support_test": 349.515625
+      }
+    },
+    "udp-42-cdist-136k": {
+      "run": "udp-42-cdist-136k",
+      "archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+      "source_count": 68,
+      "sample_max_per_source": 2000,
+      "seed": 42,
+      "held_out_subtype": "UDP",
+      "python": "3.12.10",
+      "sklearn": "1.9.1",
+      "recorded_git_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_manifest_sha256": "cd1e97307e4e3e7ffadaff85b82fcff6e6ad2093747f350e884db2b8e56357d3",
+      "local_raw_checks": {
+        "feature_twin_crosses_partitions": 0,
+        "label_differs_from_source": 0,
+        "held_out_outside_ood": 0,
+        "known_inside_ood": 0,
+        "file_crosses_partitions": 0
+      },
+      "metrics_recomputed": true,
+      "metrics_sha256": "2f80e4e16d348ed5d8b1238ac5e5cd78c5905f149950fe51d8124e5f8c98c7d9",
+      "cpu_profile": {
+        "clock": "process_cpu_seconds",
+        "native_thread_limit": 1,
+        "models": {
+          "logistic_regression": {
+            "fit_and_calibration": 0.859375,
+            "validation": 0.515625,
+            "test_probabilities": 0.90625
+          },
+          "random_forest": {
+            "fit_and_calibration": 1.640625,
+            "validation": 0.328125,
+            "test_probabilities": 0.640625
+          },
+          "hist_gradient_boosting": {
+            "fit_and_calibration": 2.21875,
+            "validation": 0.5,
+            "test_probabilities": 1.140625
+          }
+        },
+        "support_fit": 1.546875,
+        "support_validation": 28.828125,
+        "support_test": 101.78125
+      }
+    }
+  },
+  "budget_public_runs": {
+    "ICMP": {
+      "split_manifest_sha256": "9089c271a2672109362a3fccf6dfdbf284e6f4506eca349a6adefe589096f43a",
+      "command_git_commit": "f40d9fd236f2bef6c74f1271ab7fcb32091b272f",
+      "metrics_sha256": "6b768e0102d5d62a7e4582ba89dd34457e0600e9a4a495e1d68f46e2ec315582",
+      "cpu_profile": {
+        "clock": "process_cpu_seconds",
+        "native_thread_limit": 1,
+        "models": {
+          "logistic_regression": {
+            "fit_and_calibration": 0.484375,
+            "validation": 0.296875,
+            "test_probabilities": 0.578125
+          },
+          "random_forest": {
+            "fit_and_calibration": 0.96875,
+            "validation": 0.21875,
+            "test_probabilities": 0.390625
+          }
+        },
+        "support_fit": 0.890625,
+        "support_validation": 11.40625,
+        "support_test": 46.140625
+      },
+      "timing": {
+        "wall_seconds": 611.7415593999904,
+        "peak_working_set_mib": 682.296875
+      },
+      "split_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "ICMP",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    "SYN": {
+      "split_manifest_sha256": "f3d29a0da442ee53b477ea3b5bce838a09ada95aebe3b1b8156bd13524be69a6",
+      "command_git_commit": "f40d9fd236f2bef6c74f1271ab7fcb32091b272f",
+      "metrics_sha256": "b4ff1a84ab443643b8db374874c29648cad496ee0052fec9590ad727e2554f4e",
+      "cpu_profile": {
+        "clock": "process_cpu_seconds",
+        "native_thread_limit": 1,
+        "models": {
+          "logistic_regression": {
+            "fit_and_calibration": 0.515625,
+            "validation": 0.375,
+            "test_probabilities": 0.375
+          },
+          "random_forest": {
+            "fit_and_calibration": 1.015625,
+            "validation": 0.25,
+            "test_probabilities": 0.3125
+          }
+        },
+        "support_fit": 0.953125,
+        "support_validation": 14.375,
+        "support_test": 39.140625
+      },
+      "timing": {
+        "wall_seconds": 595.2730165999965,
+        "peak_working_set_mib": 585.46484375
+      },
+      "split_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "SYN",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    "UDP": {
+      "split_manifest_sha256": "f4af792849ab09a37370d5064cdbbafeed4b682ad26d2a5effcaf950c64aeb68",
+      "command_git_commit": "f40d9fd236f2bef6c74f1271ab7fcb32091b272f",
+      "metrics_sha256": "a9585ccf6539bc19f563c07bd2a3c99be4ff9e2c35eb6a7f91bbfe69e05abab0",
+      "cpu_profile": {
+        "clock": "process_cpu_seconds",
+        "native_thread_limit": 1,
+        "models": {
+          "logistic_regression": {
+            "fit_and_calibration": 0.390625,
+            "validation": 0.296875,
+            "test_probabilities": 0.3125
+          },
+          "random_forest": {
+            "fit_and_calibration": 0.84375,
+            "validation": 0.203125,
+            "test_probabilities": 0.296875
+          }
+        },
+        "support_fit": 0.640625,
+        "support_validation": 7.96875,
+        "support_test": 25.75
+      },
+      "timing": {
+        "wall_seconds": 472.72484989999793,
+        "peak_working_set_mib": 630.78515625
+      },
+      "split_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "UDP",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    }
+  },
+  "standby_affected_timing_trace": {
+    "ICMP": {
+      "method": "exact",
+      "original_timing": {
+        "wall_seconds": 1834.360471699998,
+        "peak_working_set_mib": 755.75390625
+      },
+      "original_support_cpu_seconds": {
+        "support_fit": 0.1875,
+        "support_validation": 15.296875,
+        "support_test": 57.71875
+      },
+      "metrics_identical_after_repeat": true
+    },
+    "SYN": {
+      "method": "cdist",
+      "original_timing": {
+        "wall_seconds": 1768.0163232999912,
+        "peak_working_set_mib": 638.7265625
+      },
+      "original_support_cpu_seconds": {
+        "support_fit": 0.234375,
+        "support_validation": 3.734375,
+        "support_test": 5.03125
+      },
+      "metrics_identical_after_repeat": true
+    }
+  }
+}
