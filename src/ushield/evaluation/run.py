@@ -25,7 +25,7 @@ from .evaluate import (evaluate_predictions, evaluation_ids, metrics_document, p
                        truth_by_id)
 from .policies import (ATTACK_THRESHOLD_RULE, POLICIES, TIE_RULE, apply_rejection,
                        binary_decisions, fit_rejection_threshold, margin_rejection_scores,
-                       select_attack_threshold, sl_uncertainty_log_odds)
+                       fit_support_budget, select_attack_threshold, sl_uncertainty_log_odds)
 
 # Laboratory settings declared before any test row is scored.
 EVIDENCE_MAX = 10.0
@@ -37,12 +37,13 @@ SUPPORT_NEIGHBORS = 5
 # support-policy acceptance boundary get support exp(-1). The median let flood
 # repetition shrink the scale until most benign opinions were vacuous.
 SUPPORT_SCALE_QUANTILE = TARGET_COVERAGE
-OPINION_POLICIES = ("sl_fixed_evidence", "sl_support")
-SUPPORT_POLICIES = ("sl_support", "support_distance")
+BUDGET_POLICY = "sl_support_budget"
+OPINION_POLICIES = ("sl_fixed_evidence", "sl_support", BUDGET_POLICY)
+SUPPORT_POLICIES = ("sl_support", "support_distance", BUDGET_POLICY)
 
 
 def evidence(policy, supports):
-    return [EVIDENCE_MAX * (s if policy == "sl_support" else 1.0) for s in supports]
+    return [EVIDENCE_MAX * (s if policy in ("sl_support", BUDGET_POLICY) else 1.0) for s in supports]
 
 
 def rejection_scores(policy, probabilities, attack_threshold, distances, distance_scale):
@@ -56,7 +57,7 @@ def rejection_scores(policy, probabilities, attack_threshold, distances, distanc
     if policy == "sl_fixed_evidence":
         return sl_uncertainty_log_odds([math.log(EVIDENCE_MAX)] * len(probabilities),
                                        prior_weight=PRIOR_WEIGHT)
-    if policy == "sl_support":
+    if policy in ("sl_support", BUDGET_POLICY):
         return sl_uncertainty_log_odds([math.log(EVIDENCE_MAX) - d / distance_scale
                                         for d in distances], prior_weight=PRIOR_WEIGHT)
     if policy == "support_distance":
@@ -73,7 +74,19 @@ def _git(*arguments):
         return None
 
 
+def _budget_percentage(value):
+    from argparse import ArgumentTypeError
+
+    pct = int(value)
+    if not 0 <= pct <= 100:
+        raise ArgumentTypeError("support budget percentage must be in [0, 100]")
+    return pct
+
+
 def experiment_options(parser):
+    parser.add_argument("--support-budget", nargs=2, type=_budget_percentage,
+                        metavar=("ALERT_PCT", "BENIGN_PCT"),
+                        help="add a policy with validation caps on withheld correct alerts and benign rows")
     parser.add_argument("--hist-gradient-boosting", action="store_true",
                         help="add a fixed CPU histogram gradient boosting baseline")
     parser.add_argument("--profile", action="store_true",
@@ -108,7 +121,7 @@ def support_from_options(parser, args):
 @threadpool_limits.wrap(limits=1)
 def run_policies(splits, split_manifest, *, seed, output, data_mode, description,
                  extra_manifest=None, log=None, hist_gradient_boosting=False, profile=False,
-                 support=None):
+                 support=None, support_budget=None):
     """Write split_manifest, manifest, predictions and metrics to a new ``output``.
 
     ``splits`` maps the five partitions to rows ``{"id", "x", "y", "subtype"}``.
@@ -119,6 +132,7 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
     if output.exists():
         raise FileExistsError("output already exists; choose a new directory")
     log = log or (lambda message: None)
+    policy_names = POLICIES if support_budget is None else (*POLICIES, BUDGET_POLICY)
     model_names = (*MODELS, HISTOGRAM_MODEL) if hist_gradient_boosting else MODELS
     timings = {"clock": "process_cpu_seconds", "native_thread_limit": 1, "models": {}}
     xs = {name: [r["x"] for r in rows] for name, rows in splits.items()}
@@ -156,6 +170,13 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
             policies[policy] = fit_rejection_threshold(
                 rejection_scores(policy, probabilities, threshold, validation_distances,
                                  support.distance_scale), TARGET_COVERAGE)
+        if support_budget is not None:
+            alert_pct, benign_pct = support_budget
+            policies[BUDGET_POLICY] = fit_support_budget(
+                rejection_scores(BUDGET_POLICY, probabilities, threshold, validation_distances,
+                                 support.distance_scale),
+                ys["validation"], binary_decisions(probabilities, threshold),
+                alert_pct=alert_pct, benign_pct=benign_pct)
         frozen[name] = {"attack_threshold": threshold, "operating_point": operating,
                         "policies": policies}
         timings["models"][name]["validation"] = process_time() - start
@@ -186,7 +207,7 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
             model_test_time += process_time() - start
             distances, supports = support_by_evaluation[split]
             base = binary_decisions(probabilities, threshold)
-            for policy in POLICIES:
+            for policy in policy_names:
                 if policy == "no_rejection":
                     scores, decisions = [None] * len(rows), base
                 else:
@@ -242,7 +263,7 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
         "support_scale_rule": (
             f"validation distance quantile {SUPPORT_SCALE_QUANTILE} (nearest rank)"),
         "evidence_max": EVIDENCE_MAX, "prior_weight": PRIOR_WEIGHT, "base_rate": BASE_RATE,
-        "policies": list(POLICIES),
+        "policies": list(policy_names),
         "attack_threshold_rule": ATTACK_THRESHOLD_RULE,
         "validation_target_coverage": TARGET_COVERAGE,
         # Support uncertainty is model-independent; kept for earlier readers.

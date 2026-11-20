@@ -115,6 +115,19 @@ class MetricTests(unittest.TestCase):
 
 
 class PolicyTests(unittest.TestCase):
+    def test_validation_support_budget_keeps_ties_and_checks_denominators(self):
+        from ushield.evaluation.policies import fit_support_budget
+
+        result = fit_support_budget([0, 2, 2, 3, 5, 9], [1, 1, 0, 0, 1, 1],
+                                    ["ATTACK", "ATTACK", "BENIGN", "ATTACK", "ATTACK", "BENIGN"],
+                                    alert_pct=34, benign_pct=50)
+        self.assertEqual(result["threshold"], 2)
+        self.assertEqual(result["boundary_tie"], 2)
+        self.assertEqual(result["validation_budget"]["correct_alerts"]["withheld"], 1)
+        self.assertEqual(result["validation_budget"]["benign"]["withheld"], 1)
+        with self.assertRaisesRegex(ValueError, "correct_alerts"):
+            fit_support_budget([0, 1], [0, 1], ["ATTACK", "BENIGN"], alert_pct=2, benign_pct=10)
+
     def test_threshold_accepts_whole_boundary_tie(self):
         fitted = fit_rejection_threshold([0.9, 0.2, 0.2, 0.1, 0.2], 0.5)
         self.assertEqual(fitted["threshold"], 0.2)
