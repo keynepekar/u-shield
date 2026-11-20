@@ -11,6 +11,32 @@ from pathlib import Path
 
 @unittest.skipUnless(importlib.util.find_spec("sklearn"), "install the smoke extra")
 class SyntheticPipelineTests(unittest.TestCase):
+    def test_optional_support_budget_freezes_caps_and_reuses_the_support_score(self):
+        script = Path(__file__).resolve().parents[1] / "examples" / "synthetic_pipeline.py"
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "guarded"
+            subprocess.run([sys.executable, str(script), "--output", str(output),
+                            "--support-budget", "2", "10"],
+                           check=True, capture_output=True, text=True)
+            manifest = json.loads((output / "manifest.json").read_bytes())
+            self.assertEqual(manifest["threshold_partition"], "validation")
+            policy = "sl_support_budget"
+            for model in manifest["frozen_policies"].values():
+                caps = model["policies"][policy]["validation_budget"]
+                self.assertEqual((caps["correct_alerts"]["max_pct"], caps["benign"]["max_pct"]), (2, 10))
+                self.assertTrue(all(v["withheld"] <= v["max_count"] for v in caps.values()))
+            with (output / "predictions.csv").open(newline="", encoding="utf-8") as stream:
+                rows = list(csv.DictReader(stream))
+            group = lambda name: {
+                (r["model"], r["evaluation"], r["record_id"]): r["rejection_score"]
+                for r in rows if r["policy"] == name
+            }
+            self.assertTrue(group(policy))
+            self.assertEqual(group(policy), group("sl_support"))
+            result = subprocess.run([sys.executable, "-m", "ushield.evaluation", str(output)],
+                                    check=True, capture_output=True, text=True)
+            self.assertIn("metrics.json: matches recomputation", result.stdout)
+
     def test_paired_arms_use_standard_evaluation_and_replay(self):
         from ushield.data import fixture
         from ushield.data.paired import build_paired_split

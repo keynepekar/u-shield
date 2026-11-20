@@ -44,7 +44,8 @@ def main():
         data_mode="synthetic_smoke_test",
         description="Shared artificial fixture with validated groups and OOD isolation; "
                     "no detection claims.",
-        hist_gradient_boosting=args.hist_gradient_boosting, profile=args.profile, support=support)
+        hist_gradient_boosting=args.hist_gradient_boosting, profile=args.profile, support=support,
+        support_budget=args.support_budget)
     print(f"SYNTHETIC SMOKE TEST: wrote {count} computed predictions to {args.output}")
 
 

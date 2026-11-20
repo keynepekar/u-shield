@@ -128,3 +128,41 @@ def apply_rejection(decisions, scores, threshold):
     if len(scores) != len(decisions):
         raise ValueError("one rejection score is required per decision")
     return ["ABSTAIN" if s > threshold else d for d, s in zip(decisions, scores)]
+
+
+def fit_support_budget(scores, truths, decisions, *, alert_pct, benign_pct):
+    """Choose the most selective observed cutoff within two validation budgets."""
+    scores = _finite(scores, "rejection scores")
+    truths, decisions = list(truths), list(decisions)
+    if (len(truths) != len(scores) or len(decisions) != len(scores)
+            or any(type(y) is not int or y not in (0, 1) for y in truths)
+            or any(d not in ("ATTACK", "BENIGN") for d in decisions)):
+        raise ValueError("support budget requires one binary truth and verdict per score")
+    if any(type(pct) is not int or not 0 <= pct <= 100 for pct in (alert_pct, benign_pct)):
+        raise ValueError("support budgets must be integer percentages in [0, 100]")
+
+    populations = {
+        "correct_alerts": (alert_pct, [s for s, y, d in zip(scores, truths, decisions)
+                                       if y == 1 and d == "ATTACK"]),
+        "benign": (benign_pct, [s for s, y in zip(scores, truths) if y == 0]),
+    }
+    threshold = min(scores)
+    for name, (pct, values) in populations.items():
+        if not values:
+            raise ValueError(f"support budget requires {name} on validation")
+        required = len(values) - (len(values) * pct // 100)
+        if required:
+            threshold = max(threshold, sorted(values)[required - 1])
+
+    accepted = sum(s <= threshold for s in scores)
+    return {
+        "threshold": threshold, "accepted": accepted, "total": len(scores),
+        "actual_coverage": accepted / len(scores), "boundary_tie": scores.count(threshold),
+        "tie_rule": TIE_RULE,
+        "validation_budget": {
+            name: {"max_pct": pct, "total": len(values),
+                   "max_count": len(values) * pct // 100,
+                   "withheld": sum(s > threshold for s in values)}
+            for name, (pct, values) in populations.items()
+        },
+    }

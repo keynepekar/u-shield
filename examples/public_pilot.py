@@ -114,7 +114,8 @@ def main():
                         SPLITS[args.split], "label_consistency": consistency,
                         "limitations": limitations},
         log=lambda message: print(message, flush=True),
-        hist_gradient_boosting=args.hist_gradient_boosting, profile=args.profile, support=support)
+        hist_gradient_boosting=args.hist_gradient_boosting, profile=args.profile, support=support,
+        support_budget=args.support_budget)
     print(f"EXPLORATORY PUBLIC PILOT ({args.held_out} held out, {args.split}): wrote {count} predictions "
           f"to {args.output}")
 
