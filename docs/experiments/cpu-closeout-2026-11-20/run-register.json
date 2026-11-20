@@ -1,0 +1,3378 @@
+{
+  "archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+  "data_mode": "measured_public_dataset",
+  "hardware": "Intel Core i7-12700H, 32 GiB RAM, Windows 11, one native thread per pilot",
+  "windows_build": 26300,
+  "python": "3.12.10",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "faiss-cpu": "1.16.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "reference_check": {
+    "shared_models_with_identical_metrics": [
+      "logistic_regression",
+      "random_forest"
+    ],
+    "different_split_fields": [
+      "requested_known_partition_ratios"
+    ],
+    "old_split_sha256": "918974fc4bd885a0cfe0d1b2cac8290aa523542b9b059bd4004079cdec89ae24",
+    "reproduced_split_sha256": "32cd984dd0c10658783911df38fd38c1fc472bfd147ccf6bfb0689310f92cbe2"
+  },
+  "analysis_inputs_and_raw_audits": [
+    {
+      "run": "icmp-file-42",
+      "files": 16,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 42,
+      "run_commit": "950a43a05562c31e89339f7327bf21343554fcf6",
+      "split_sha256": "918974fc4bd885a0cfe0d1b2cac8290aa523542b9b059bd4004079cdec89ae24",
+      "metrics_sha256": "eba398059b08f3e524d54ef1e1ed787cbfd05db4eb545b36fe6bfa0aecf3f4d4",
+      "exclusions": {
+        "cross_file_feature_twin": 351
+      },
+      "partition_counts": {
+        "train": 2938,
+        "calibration": 2898,
+        "validation": 2920,
+        "id_test": 2893,
+        "ood_attack": 4000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "ICMP",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "icmp-file-43",
+      "files": 16,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 43,
+      "run_commit": "950a43a05562c31e89339f7327bf21343554fcf6",
+      "split_sha256": "2877426a07f87395a4855bd77ac34d1abf28285b75bdfbdcbdb905e0f4d8a795",
+      "metrics_sha256": "8a61359d2bf24af892e369cbffe41113d797bbe2ca0cbc0563accf23bb19dc87",
+      "exclusions": {
+        "invalid_features": 1,
+        "cross_file_feature_twin": 400
+      },
+      "partition_counts": {
+        "train": 2904,
+        "calibration": 2884,
+        "validation": 2888,
+        "id_test": 2923,
+        "ood_attack": 4000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "ICMP",
+        "seed": 43,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "icmp-file-44",
+      "files": 16,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 44,
+      "run_commit": "950a43a05562c31e89339f7327bf21343554fcf6",
+      "split_sha256": "b41c825c2aac56d721ddd93587daa8953e53d452b193c20bab3a040cb022e8a8",
+      "metrics_sha256": "5491a30402ff9824dfd29f68d89f1e24132481ad9a3245ce561b887a1ffa2fea",
+      "exclusions": {
+        "cross_file_feature_twin": 338
+      },
+      "partition_counts": {
+        "train": 2915,
+        "calibration": 2895,
+        "validation": 2935,
+        "id_test": 2917,
+        "ood_attack": 4000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "ICMP",
+        "seed": 44,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "syn-file-42",
+      "files": 16,
+      "per_file": 1000,
+      "subtype": "SYN",
+      "seed": 42,
+      "run_commit": "950a43a05562c31e89339f7327bf21343554fcf6",
+      "split_sha256": "e7c106bcb10f8ec9227ebcbc7a62e3198682b11d073e58e3ca142393d8aa69b6",
+      "metrics_sha256": "13e181d4a8323b9c15ccb52f8f5c97dd44da26349a03a6e4d1e1aa9c4162a65d",
+      "exclusions": {
+        "cross_file_feature_twin": 467
+      },
+      "partition_counts": {
+        "train": 2903,
+        "calibration": 2868,
+        "validation": 2877,
+        "id_test": 2885,
+        "ood_attack": 4000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "SYN",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "syn-file-43",
+      "files": 16,
+      "per_file": 1000,
+      "subtype": "SYN",
+      "seed": 43,
+      "run_commit": "950a43a05562c31e89339f7327bf21343554fcf6",
+      "split_sha256": "faad021129474337e8dcaccf630367d4d95169b7d9e7843ac2105472bd6353ba",
+      "metrics_sha256": "eeaf174f547e8eba0d78a26a60c1bea42863cd638d2931619af31c94fe4627a1",
+      "exclusions": {
+        "invalid_features": 1,
+        "cross_file_feature_twin": 464
+      },
+      "partition_counts": {
+        "train": 2900,
+        "calibration": 2857,
+        "validation": 2857,
+        "id_test": 2922,
+        "ood_attack": 3999
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "SYN",
+        "seed": 43,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "syn-file-44",
+      "files": 16,
+      "per_file": 1000,
+      "subtype": "SYN",
+      "seed": 44,
+      "run_commit": "950a43a05562c31e89339f7327bf21343554fcf6",
+      "split_sha256": "641db0ed58ce661be9947207c0e5009fc456b2f3af23123a6a005e04c2f4ac71",
+      "metrics_sha256": "3eb28470639292b709a94103c37996044541eea05524d99df0a36d1e4b7c7e9f",
+      "exclusions": {
+        "cross_file_feature_twin": 470
+      },
+      "partition_counts": {
+        "train": 2873,
+        "calibration": 2875,
+        "validation": 2909,
+        "id_test": 2873,
+        "ood_attack": 4000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "SYN",
+        "seed": 44,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "udp-file-42",
+      "files": 16,
+      "per_file": 1000,
+      "subtype": "UDP",
+      "seed": 42,
+      "run_commit": "950a43a05562c31e89339f7327bf21343554fcf6",
+      "split_sha256": "1602b1fe8d730ce5d243c17a1e36db693788eeb32041e465992d347b0f663d01",
+      "metrics_sha256": "fdaa22ab6a709e6bc1b8e7e8037f51fbd422de1a59117f8cd2331b809176998d",
+      "exclusions": {
+        "cross_file_feature_twin": 398
+      },
+      "partition_counts": {
+        "train": 2906,
+        "calibration": 2887,
+        "validation": 2898,
+        "id_test": 2911,
+        "ood_attack": 4000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "UDP",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "udp-file-43",
+      "files": 16,
+      "per_file": 1000,
+      "subtype": "UDP",
+      "seed": 43,
+      "run_commit": "950a43a05562c31e89339f7327bf21343554fcf6",
+      "split_sha256": "6b968d7866ee70542bf5e2b985ff94415f486b92ebe19c6617e141e98b32009e",
+      "metrics_sha256": "d39fdc3c4d56266db40bb4080ccbbb79c3e94b17b94686ef8e7aa5f9c8ca97a3",
+      "exclusions": {
+        "invalid_features": 1,
+        "cross_file_feature_twin": 420
+      },
+      "partition_counts": {
+        "train": 2894,
+        "calibration": 2893,
+        "validation": 2872,
+        "id_test": 2920,
+        "ood_attack": 4000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "UDP",
+        "seed": 43,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "udp-file-44",
+      "files": 16,
+      "per_file": 1000,
+      "subtype": "UDP",
+      "seed": 44,
+      "run_commit": "950a43a05562c31e89339f7327bf21343554fcf6",
+      "split_sha256": "f57413da19b1f546db3b3053f1d1d3e162933b2a7c956351b557c7d8e6688d48",
+      "metrics_sha256": "d2cc728f9e3bd8aedf39d2ac5bf6e6ac7830be7cee6249bd50b9fdc015740888",
+      "exclusions": {
+        "cross_file_feature_twin": 416
+      },
+      "partition_counts": {
+        "train": 2870,
+        "calibration": 2914,
+        "validation": 2910,
+        "id_test": 2890,
+        "ood_attack": 4000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "UDP",
+        "seed": 44,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "icmp-42-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 42,
+      "run_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_sha256": "9089c271a2672109362a3fccf6dfdbf284e6f4506eca349a6adefe589096f43a",
+      "metrics_sha256": "c3dcddf7f4fcd4b6b3a3574871222b3ad4d6be3999522b98b21bd37194dbcb56",
+      "exclusions": {
+        "cross_file_feature_twin": 7195
+      },
+      "partition_counts": {
+        "train": 9114,
+        "calibration": 8326,
+        "validation": 8188,
+        "id_test": 8177,
+        "ood_attack": 27000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "ICMP",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "icmp-43-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 43,
+      "run_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_sha256": "b533a0b0af3f7c7f8b66b9d08434a8ac60018ad39e7a4cad453205dce0626dee",
+      "metrics_sha256": "71481cf5d273e5c2321a7553b431290b2911836a9a88035d66e0596e3bd920e7",
+      "exclusions": {
+        "invalid_features": 1,
+        "cross_file_feature_twin": 7249
+      },
+      "partition_counts": {
+        "train": 9068,
+        "calibration": 8117,
+        "validation": 8303,
+        "id_test": 8262,
+        "ood_attack": 27000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "ICMP",
+        "seed": 43,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "icmp-44-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 44,
+      "run_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_sha256": "9936ed6f7ae22986f61c02e5d5c66066e43138d0cc43ce5a8430095739ecfa15",
+      "metrics_sha256": "380fcd8a174717c71694bb4fe9d5ebca9bfb14628777d4cd93eb71a48ad72cf9",
+      "exclusions": {
+        "cross_file_feature_twin": 7176
+      },
+      "partition_counts": {
+        "train": 9095,
+        "calibration": 8290,
+        "validation": 8169,
+        "id_test": 8270,
+        "ood_attack": 27000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "ICMP",
+        "seed": 44,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "syn-42-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "SYN",
+      "seed": 42,
+      "run_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_sha256": "f3d29a0da442ee53b477ea3b5bce838a09ada95aebe3b1b8156bd13524be69a6",
+      "metrics_sha256": "20a8edcb7b0af22832df6f572833e4ef5924363251c85394245e7561acf58520",
+      "exclusions": {
+        "cross_file_feature_twin": 13373
+      },
+      "partition_counts": {
+        "train": 10374,
+        "calibration": 9809,
+        "validation": 9561,
+        "id_test": 8883,
+        "ood_attack": 16000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "SYN",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "syn-43-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "SYN",
+      "seed": 43,
+      "run_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_sha256": "3f297d9c5b3038f81643e649c8d5def70612c9bae9ce1c9ec4026ff6b6836f6d",
+      "metrics_sha256": "6f4d054ba9ef75a6b09deca1ddca81d034a1169aa3f9a7345d18af780c509bc9",
+      "exclusions": {
+        "invalid_features": 1,
+        "cross_file_feature_twin": 13000
+      },
+      "partition_counts": {
+        "train": 10539,
+        "calibration": 9682,
+        "validation": 9724,
+        "id_test": 9055,
+        "ood_attack": 15999
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "SYN",
+        "seed": 43,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "syn-44-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "SYN",
+      "seed": 44,
+      "run_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_sha256": "9ef2c12babdf22106000365f40436e77010d9f88c5ed9a87e83bea07a0935749",
+      "metrics_sha256": "299159faf7540971fe7947bdd7ae88a1077852f105075edce80d5a6886297fdd",
+      "exclusions": {
+        "cross_file_feature_twin": 13295
+      },
+      "partition_counts": {
+        "train": 10429,
+        "calibration": 9602,
+        "validation": 9704,
+        "id_test": 8970,
+        "ood_attack": 16000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "SYN",
+        "seed": 44,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "udp-42-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "UDP",
+      "seed": 42,
+      "run_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_sha256": "f4af792849ab09a37370d5064cdbbafeed4b682ad26d2a5effcaf950c64aeb68",
+      "metrics_sha256": "196d4e8f7ee70f7b6abb4cde27786ed8c8680734aece95232b77f601566e4ca0",
+      "exclusions": {
+        "cross_file_feature_twin": 11298
+      },
+      "partition_counts": {
+        "train": 9183,
+        "calibration": 9273,
+        "validation": 9049,
+        "id_test": 8197,
+        "ood_attack": 21000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "UDP",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "udp-43-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "UDP",
+      "seed": 43,
+      "run_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_sha256": "5bfd57b7934a1a17177dc53d76dee518ae93a37a31a4074564d36cc946268bf8",
+      "metrics_sha256": "8729dc59a2ac9eeb873663bf4bbfa4ec34ecedf52d9ff645e52f7143c6d91c2d",
+      "exclusions": {
+        "invalid_features": 1,
+        "cross_file_feature_twin": 10943
+      },
+      "partition_counts": {
+        "train": 9226,
+        "calibration": 9072,
+        "validation": 9148,
+        "id_test": 8610,
+        "ood_attack": 21000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "UDP",
+        "seed": 43,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "udp-44-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "UDP",
+      "seed": 44,
+      "run_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_sha256": "48dd5ae131068ef6c7ab0753336fe4213dae39354579571024525ccb5db89c09",
+      "metrics_sha256": "a081f405c5874c69ce682a45c27069eb8e9de4bba8ecc659ffad56bd29edf658",
+      "exclusions": {
+        "cross_file_feature_twin": 11061
+      },
+      "partition_counts": {
+        "train": 9246,
+        "calibration": 9107,
+        "validation": 9039,
+        "id_test": 8547,
+        "ood_attack": 21000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "UDP",
+        "seed": 44,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "udp-42-cdist-136k",
+      "files": 68,
+      "per_file": 2000,
+      "subtype": "UDP",
+      "seed": 42,
+      "run_commit": "5d45e7e77b2ff7afbe1f5c7c032a15d42a4c664e",
+      "split_sha256": "cd1e97307e4e3e7ffadaff85b82fcff6e6ad2093747f350e884db2b8e56357d3",
+      "metrics_sha256": "2f80e4e16d348ed5d8b1238ac5e5cd78c5905f149950fe51d8124e5f8c98c7d9",
+      "exclusions": {
+        "invalid_features": 1,
+        "cross_file_feature_twin": 30534
+      },
+      "partition_counts": {
+        "train": 16488,
+        "calibration": 16407,
+        "validation": 16133,
+        "id_test": 14437,
+        "ood_attack": 42000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "UDP",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "16-icmp-42-exact",
+      "files": 16,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 42,
+      "run_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "32cd984dd0c10658783911df38fd38c1fc472bfd147ccf6bfb0689310f92cbe2",
+      "metrics_sha256": "9a3407dcfb329b4c18f1096b7856808cece829639cb30687ea0ea7f0c7eef4f3",
+      "exclusions": {
+        "cross_file_feature_twin": 351
+      },
+      "partition_counts": {
+        "train": 2938,
+        "calibration": 2898,
+        "validation": 2920,
+        "id_test": 2893,
+        "ood_attack": 4000
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "ICMP",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    }
+  ],
+  "measured_pilots": [
+    {
+      "run": "16-icmp-42-exact",
+      "files": 16,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 42,
+      "support": "exact",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "32cd984dd0c10658783911df38fd38c1fc472bfd147ccf6bfb0689310f92cbe2",
+      "wall_seconds": 24.988588500011247,
+      "peak_working_set_mib": 269.0234375,
+      "support_fit_cpu_seconds": 0.03125,
+      "support_validation_cpu_seconds": 1.546875,
+      "support_test_cpu_seconds": 3.6875,
+      "input_rows_before_exclusions": 16000,
+      "wall_cap_seconds": 1200,
+      "memory_cap_mib": 4096,
+      "excluded_rows": 351,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.03125,
+          "validation": 0.015625,
+          "test_probabilities": 0.015625
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.078125,
+          "validation": 0.0,
+          "test_probabilities": 0.015625
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.09375,
+          "validation": 0.0,
+          "test_probabilities": 0.015625
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 351
+      },
+      "partitions": {
+        "train": {
+          "total": 2938,
+          "by_class": {
+            "1": 1938,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 978,
+            "benign": 1000,
+            "SYN": 960
+          }
+        },
+        "calibration": {
+          "total": 2898,
+          "by_class": {
+            "1": 1899,
+            "0": 999
+          },
+          "by_subtype": {
+            "SYN": 958,
+            "UDP": 941,
+            "benign": 999
+          }
+        },
+        "validation": {
+          "total": 2920,
+          "by_class": {
+            "0": 999,
+            "1": 1921
+          },
+          "by_subtype": {
+            "benign": 999,
+            "UDP": 940,
+            "SYN": 981
+          }
+        },
+        "id_test": {
+          "total": 2893,
+          "by_class": {
+            "1": 1893,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 932,
+            "SYN": 961,
+            "benign": 1000
+          }
+        },
+        "ood_attack": {
+          "total": 4000,
+          "by_class": {
+            "1": 4000
+          },
+          "by_subtype": {
+            "ICMP": 4000
+          }
+        }
+      },
+      "frozen_validation": "23e50557261591429c6a3073c31f71db5eed07aacc9f5f7820db27b0ac30233c",
+      "byte_identical_to_archive": {
+        "split_manifest.json": "32cd984dd0c10658783911df38fd38c1fc472bfd147ccf6bfb0689310f92cbe2",
+        "metrics.json": "9a3407dcfb329b4c18f1096b7856808cece829639cb30687ea0ea7f0c7eef4f3",
+        "predictions.csv": "e29abff16c3fdc85c6c594964bad62e290833126c03ced986b8b9a2eab6a280d"
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "ICMP",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "16-icmp-42-cdist",
+      "files": 16,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 42,
+      "support": "cdist",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "32cd984dd0c10658783911df38fd38c1fc472bfd147ccf6bfb0689310f92cbe2",
+      "wall_seconds": 20.9111644999939,
+      "peak_working_set_mib": 264.97265625,
+      "support_fit_cpu_seconds": 0.03125,
+      "support_validation_cpu_seconds": 0.203125,
+      "support_test_cpu_seconds": 0.453125,
+      "input_rows_before_exclusions": 16000,
+      "wall_cap_seconds": 1200,
+      "memory_cap_mib": 4096,
+      "excluded_rows": 351,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.03125,
+          "validation": 0.0,
+          "test_probabilities": 0.03125
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.078125,
+          "validation": 0.015625,
+          "test_probabilities": 0.015625
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.09375,
+          "validation": 0.0,
+          "test_probabilities": 0.015625
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 351
+      },
+      "partitions": {
+        "train": {
+          "total": 2938,
+          "by_class": {
+            "1": 1938,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 978,
+            "benign": 1000,
+            "SYN": 960
+          }
+        },
+        "calibration": {
+          "total": 2898,
+          "by_class": {
+            "1": 1899,
+            "0": 999
+          },
+          "by_subtype": {
+            "SYN": 958,
+            "UDP": 941,
+            "benign": 999
+          }
+        },
+        "validation": {
+          "total": 2920,
+          "by_class": {
+            "0": 999,
+            "1": 1921
+          },
+          "by_subtype": {
+            "benign": 999,
+            "UDP": 940,
+            "SYN": 981
+          }
+        },
+        "id_test": {
+          "total": 2893,
+          "by_class": {
+            "1": 1893,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 932,
+            "SYN": 961,
+            "benign": 1000
+          }
+        },
+        "ood_attack": {
+          "total": 4000,
+          "by_class": {
+            "1": 4000
+          },
+          "by_subtype": {
+            "ICMP": 4000
+          }
+        }
+      },
+      "frozen_validation": "23e50557261591429c6a3073c31f71db5eed07aacc9f5f7820db27b0ac30233c",
+      "byte_identical_to_archive": {
+        "split_manifest.json": "32cd984dd0c10658783911df38fd38c1fc472bfd147ccf6bfb0689310f92cbe2",
+        "metrics.json": "9a3407dcfb329b4c18f1096b7856808cece829639cb30687ea0ea7f0c7eef4f3",
+        "predictions.csv": "da44e4ef2ac4113daeac2f2f59865b8fe5775198fe3a6aec5c4a1d79dfe6fc68"
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "ICMP",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "16-icmp-42-minibatch-kmeans",
+      "files": 16,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 42,
+      "support": "minibatch-kmeans",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "32cd984dd0c10658783911df38fd38c1fc472bfd147ccf6bfb0689310f92cbe2",
+      "wall_seconds": 20.17478159998427,
+      "peak_working_set_mib": 266.359375,
+      "support_fit_cpu_seconds": 0.078125,
+      "support_validation_cpu_seconds": 0.0625,
+      "support_test_cpu_seconds": 0.125,
+      "input_rows_before_exclusions": 16000,
+      "wall_cap_seconds": 1200,
+      "memory_cap_mib": 4096,
+      "excluded_rows": 351,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.015625,
+          "validation": 0.015625,
+          "test_probabilities": 0.015625
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.078125,
+          "validation": 0.015625,
+          "test_probabilities": 0.015625
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.078125,
+          "validation": 0.015625,
+          "test_probabilities": 0.015625
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 351
+      },
+      "partitions": {
+        "train": {
+          "total": 2938,
+          "by_class": {
+            "1": 1938,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 978,
+            "benign": 1000,
+            "SYN": 960
+          }
+        },
+        "calibration": {
+          "total": 2898,
+          "by_class": {
+            "1": 1899,
+            "0": 999
+          },
+          "by_subtype": {
+            "SYN": 958,
+            "UDP": 941,
+            "benign": 999
+          }
+        },
+        "validation": {
+          "total": 2920,
+          "by_class": {
+            "0": 999,
+            "1": 1921
+          },
+          "by_subtype": {
+            "benign": 999,
+            "UDP": 940,
+            "SYN": 981
+          }
+        },
+        "id_test": {
+          "total": 2893,
+          "by_class": {
+            "1": 1893,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 932,
+            "SYN": 961,
+            "benign": 1000
+          }
+        },
+        "ood_attack": {
+          "total": 4000,
+          "by_class": {
+            "1": 4000
+          },
+          "by_subtype": {
+            "ICMP": 4000
+          }
+        }
+      },
+      "frozen_validation": "5f6f5ab4d5fd6cd8637dd4ad1b0164b1fed50acdefb047847099606f4bbcee2c",
+      "byte_identical_to_archive": {
+        "split_manifest.json": "32cd984dd0c10658783911df38fd38c1fc472bfd147ccf6bfb0689310f92cbe2",
+        "metrics.json": "c28e804b7cb029fcbf698b8d0ce6b02d8c004f08e61f537ff8c1adba4cf5ee29",
+        "predictions.csv": "ccd58a8a74aadaccc8a589c24091efdc01ea8f4ae8387e9be19f0f24deea0004"
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "ICMP",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "16-icmp-42-e-means",
+      "files": 16,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 42,
+      "support": "e-means",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "32cd984dd0c10658783911df38fd38c1fc472bfd147ccf6bfb0689310f92cbe2",
+      "wall_seconds": 19.965667400014354,
+      "peak_working_set_mib": 276.55859375,
+      "support_fit_cpu_seconds": 0.046875,
+      "support_validation_cpu_seconds": 0.0625,
+      "support_test_cpu_seconds": 0.140625,
+      "input_rows_before_exclusions": 16000,
+      "wall_cap_seconds": 1200,
+      "memory_cap_mib": 4096,
+      "excluded_rows": 351,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.03125,
+          "validation": 0.015625,
+          "test_probabilities": 0.015625
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.078125,
+          "validation": 0.0,
+          "test_probabilities": 0.015625
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.09375,
+          "validation": 0.0,
+          "test_probabilities": 0.015625
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 351
+      },
+      "partitions": {
+        "train": {
+          "total": 2938,
+          "by_class": {
+            "1": 1938,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 978,
+            "benign": 1000,
+            "SYN": 960
+          }
+        },
+        "calibration": {
+          "total": 2898,
+          "by_class": {
+            "1": 1899,
+            "0": 999
+          },
+          "by_subtype": {
+            "SYN": 958,
+            "UDP": 941,
+            "benign": 999
+          }
+        },
+        "validation": {
+          "total": 2920,
+          "by_class": {
+            "0": 999,
+            "1": 1921
+          },
+          "by_subtype": {
+            "benign": 999,
+            "UDP": 940,
+            "SYN": 981
+          }
+        },
+        "id_test": {
+          "total": 2893,
+          "by_class": {
+            "1": 1893,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 932,
+            "SYN": 961,
+            "benign": 1000
+          }
+        },
+        "ood_attack": {
+          "total": 4000,
+          "by_class": {
+            "1": 4000
+          },
+          "by_subtype": {
+            "ICMP": 4000
+          }
+        }
+      },
+      "frozen_validation": "9247524ed3f26bc4fa56379e6fa0301ae005920e757b5e1953db0d12a2a776e6",
+      "byte_identical_to_archive": {
+        "split_manifest.json": "32cd984dd0c10658783911df38fd38c1fc472bfd147ccf6bfb0689310f92cbe2",
+        "metrics.json": "c864b8975687ce13ca34ce22fa67a2dae448a51a81aa53ebcbf7f9e07f8920bc",
+        "predictions.csv": "b894e647a0952e512d84875b6a324a3c2dad26b567aa03cb09a633d579bdc76f"
+      },
+      "raw_audit": {
+        "strategy": "exploratory_file_disjoint",
+        "held_out": "ICMP",
+        "seed": 42,
+        "checks": {
+          "feature_twin_crosses_partitions": 0,
+          "label_differs_from_source": 0,
+          "held_out_outside_ood": 0,
+          "known_inside_ood": 0,
+          "file_crosses_partitions": 0
+        },
+        "metrics_recomputed": true,
+        "passed": true
+      }
+    },
+    {
+      "run": "68-icmp-42-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 42,
+      "support": "exact",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "9089c271a2672109362a3fccf6dfdbf284e6f4506eca349a6adefe589096f43a",
+      "wall_seconds": 426.184631799988,
+      "peak_working_set_mib": 753.37109375,
+      "support_fit_cpu_seconds": 0.78125,
+      "support_validation_cpu_seconds": 96.640625,
+      "support_test_cpu_seconds": 211.859375,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 7195,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.484375,
+          "validation": 0.25,
+          "test_probabilities": 0.109375
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.921875,
+          "validation": 0.171875,
+          "test_probabilities": 0.0625
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 1.390625,
+          "validation": 0.234375,
+          "test_probabilities": 0.125
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 7195
+      },
+      "partitions": {
+        "train": {
+          "total": 9114,
+          "by_class": {
+            "1": 8115,
+            "0": 999
+          },
+          "by_subtype": {
+            "SYN": 3488,
+            "UDP": 4627,
+            "benign": 999
+          }
+        },
+        "calibration": {
+          "total": 8326,
+          "by_class": {
+            "1": 7326,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 4007,
+            "SYN": 3319,
+            "benign": 1000
+          }
+        },
+        "validation": {
+          "total": 8188,
+          "by_class": {
+            "1": 7188,
+            "0": 1000
+          },
+          "by_subtype": {
+            "SYN": 3316,
+            "UDP": 3872,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 8177,
+          "by_class": {
+            "1": 7178,
+            "0": 999
+          },
+          "by_subtype": {
+            "SYN": 3318,
+            "UDP": 3860,
+            "benign": 999
+          }
+        },
+        "ood_attack": {
+          "total": 27000,
+          "by_class": {
+            "1": 27000
+          },
+          "by_subtype": {
+            "ICMP": 27000
+          }
+        }
+      },
+      "frozen_validation": "4e7f7578468e07f81968f3f80282a17b77d1c8e9546a316eba41c5ee2cae9ccb",
+      "byte_identical_to_archive": {
+        "split_manifest.json": "9089c271a2672109362a3fccf6dfdbf284e6f4506eca349a6adefe589096f43a",
+        "metrics.json": "c3dcddf7f4fcd4b6b3a3574871222b3ad4d6be3999522b98b21bd37194dbcb56",
+        "predictions.csv": "e19a3c5f46caaf7bfe808c945a143d4b630fbc4d410b811f1edec214b137356a"
+      },
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-icmp-42-cdist",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 42,
+      "support": "cdist",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "9089c271a2672109362a3fccf6dfdbf284e6f4506eca349a6adefe589096f43a",
+      "wall_seconds": 101.01500760001363,
+      "peak_working_set_mib": 743.95703125,
+      "support_fit_cpu_seconds": 0.15625,
+      "support_validation_cpu_seconds": 1.796875,
+      "support_test_cpu_seconds": 7.859375,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 7195,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.09375,
+          "validation": 0.046875,
+          "test_probabilities": 0.09375
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.203125,
+          "validation": 0.03125,
+          "test_probabilities": 0.0625
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.265625,
+          "validation": 0.046875,
+          "test_probabilities": 0.125
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 7195
+      },
+      "partitions": {
+        "train": {
+          "total": 9114,
+          "by_class": {
+            "1": 8115,
+            "0": 999
+          },
+          "by_subtype": {
+            "SYN": 3488,
+            "UDP": 4627,
+            "benign": 999
+          }
+        },
+        "calibration": {
+          "total": 8326,
+          "by_class": {
+            "1": 7326,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 4007,
+            "SYN": 3319,
+            "benign": 1000
+          }
+        },
+        "validation": {
+          "total": 8188,
+          "by_class": {
+            "1": 7188,
+            "0": 1000
+          },
+          "by_subtype": {
+            "SYN": 3316,
+            "UDP": 3872,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 8177,
+          "by_class": {
+            "1": 7178,
+            "0": 999
+          },
+          "by_subtype": {
+            "SYN": 3318,
+            "UDP": 3860,
+            "benign": 999
+          }
+        },
+        "ood_attack": {
+          "total": 27000,
+          "by_class": {
+            "1": 27000
+          },
+          "by_subtype": {
+            "ICMP": 27000
+          }
+        }
+      },
+      "frozen_validation": "4e7f7578468e07f81968f3f80282a17b77d1c8e9546a316eba41c5ee2cae9ccb",
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-icmp-43-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 43,
+      "support": "exact",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "b533a0b0af3f7c7f8b66b9d08434a8ac60018ad39e7a4cad453205dce0626dee",
+      "wall_seconds": 426.9407826999959,
+      "peak_working_set_mib": 755.28515625,
+      "support_fit_cpu_seconds": 0.796875,
+      "support_validation_cpu_seconds": 97.703125,
+      "support_test_cpu_seconds": 207.96875,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 7250,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.46875,
+          "validation": 0.265625,
+          "test_probabilities": 0.109375
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.890625,
+          "validation": 0.140625,
+          "test_probabilities": 0.09375
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 1.375,
+          "validation": 0.203125,
+          "test_probabilities": 0.125
+        }
+      },
+      "exclusions": {
+        "invalid_features": 1,
+        "cross_file_feature_twin": 7249
+      },
+      "partitions": {
+        "train": {
+          "total": 9068,
+          "by_class": {
+            "1": 8069,
+            "0": 999
+          },
+          "by_subtype": {
+            "SYN": 3299,
+            "UDP": 4770,
+            "benign": 999
+          }
+        },
+        "calibration": {
+          "total": 8117,
+          "by_class": {
+            "1": 7117,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 3806,
+            "SYN": 3311,
+            "benign": 1000
+          }
+        },
+        "validation": {
+          "total": 8303,
+          "by_class": {
+            "1": 7303,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 3868,
+            "SYN": 3435,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 8262,
+          "by_class": {
+            "1": 7263,
+            "0": 999
+          },
+          "by_subtype": {
+            "SYN": 3359,
+            "UDP": 3904,
+            "benign": 999
+          }
+        },
+        "ood_attack": {
+          "total": 27000,
+          "by_class": {
+            "1": 27000
+          },
+          "by_subtype": {
+            "ICMP": 27000
+          }
+        }
+      },
+      "frozen_validation": "92eb5329bbe5f39dd8e81d4fede7c0f6339203a8889218bfb1b0723c8d784bb0",
+      "byte_identical_to_archive": {
+        "split_manifest.json": "b533a0b0af3f7c7f8b66b9d08434a8ac60018ad39e7a4cad453205dce0626dee",
+        "metrics.json": "71481cf5d273e5c2321a7553b431290b2911836a9a88035d66e0596e3bd920e7",
+        "predictions.csv": "9b6481b5a5f400d4ff0962cea0c871279dc1c110d0bee8f7908506631dde3bb1"
+      },
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-icmp-43-cdist",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 43,
+      "support": "cdist",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "b533a0b0af3f7c7f8b66b9d08434a8ac60018ad39e7a4cad453205dce0626dee",
+      "wall_seconds": 101.6154811999877,
+      "peak_working_set_mib": 742.57421875,
+      "support_fit_cpu_seconds": 0.15625,
+      "support_validation_cpu_seconds": 1.84375,
+      "support_test_cpu_seconds": 7.796875,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 7250,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.078125,
+          "validation": 0.046875,
+          "test_probabilities": 0.09375
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.15625,
+          "validation": 0.046875,
+          "test_probabilities": 0.0625
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.265625,
+          "validation": 0.046875,
+          "test_probabilities": 0.125
+        }
+      },
+      "exclusions": {
+        "invalid_features": 1,
+        "cross_file_feature_twin": 7249
+      },
+      "partitions": {
+        "train": {
+          "total": 9068,
+          "by_class": {
+            "1": 8069,
+            "0": 999
+          },
+          "by_subtype": {
+            "SYN": 3299,
+            "UDP": 4770,
+            "benign": 999
+          }
+        },
+        "calibration": {
+          "total": 8117,
+          "by_class": {
+            "1": 7117,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 3806,
+            "SYN": 3311,
+            "benign": 1000
+          }
+        },
+        "validation": {
+          "total": 8303,
+          "by_class": {
+            "1": 7303,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 3868,
+            "SYN": 3435,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 8262,
+          "by_class": {
+            "1": 7263,
+            "0": 999
+          },
+          "by_subtype": {
+            "SYN": 3359,
+            "UDP": 3904,
+            "benign": 999
+          }
+        },
+        "ood_attack": {
+          "total": 27000,
+          "by_class": {
+            "1": 27000
+          },
+          "by_subtype": {
+            "ICMP": 27000
+          }
+        }
+      },
+      "frozen_validation": "92eb5329bbe5f39dd8e81d4fede7c0f6339203a8889218bfb1b0723c8d784bb0",
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-icmp-44-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 44,
+      "support": "exact",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "9936ed6f7ae22986f61c02e5d5c66066e43138d0cc43ce5a8430095739ecfa15",
+      "wall_seconds": 193.56936980001046,
+      "peak_working_set_mib": 756.56640625,
+      "support_fit_cpu_seconds": 0.15625,
+      "support_validation_cpu_seconds": 18.8125,
+      "support_test_cpu_seconds": 80.28125,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 7176,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.09375,
+          "validation": 0.046875,
+          "test_probabilities": 0.109375
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.171875,
+          "validation": 0.046875,
+          "test_probabilities": 0.0625
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.28125,
+          "validation": 0.046875,
+          "test_probabilities": 0.125
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 7176
+      },
+      "partitions": {
+        "train": {
+          "total": 9095,
+          "by_class": {
+            "1": 8095,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 4727,
+            "SYN": 3368,
+            "benign": 1000
+          }
+        },
+        "calibration": {
+          "total": 8290,
+          "by_class": {
+            "1": 7290,
+            "0": 1000
+          },
+          "by_subtype": {
+            "SYN": 3415,
+            "benign": 1000,
+            "UDP": 3875
+          }
+        },
+        "validation": {
+          "total": 8169,
+          "by_class": {
+            "1": 7169,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 3893,
+            "benign": 1000,
+            "SYN": 3276
+          }
+        },
+        "id_test": {
+          "total": 8270,
+          "by_class": {
+            "1": 7270,
+            "0": 1000
+          },
+          "by_subtype": {
+            "SYN": 3470,
+            "UDP": 3800,
+            "benign": 1000
+          }
+        },
+        "ood_attack": {
+          "total": 27000,
+          "by_class": {
+            "1": 27000
+          },
+          "by_subtype": {
+            "ICMP": 27000
+          }
+        }
+      },
+      "frozen_validation": "5045134f90d8682542ec39964e6ef49497731fb97ff07a974cd6e6659ea1f292",
+      "byte_identical_to_archive": {
+        "split_manifest.json": "9936ed6f7ae22986f61c02e5d5c66066e43138d0cc43ce5a8430095739ecfa15",
+        "metrics.json": "380fcd8a174717c71694bb4fe9d5ebca9bfb14628777d4cd93eb71a48ad72cf9",
+        "predictions.csv": "c9130c8d3e420ade2dcc014282fae1b6cf62ce3d0e1b90d8d31916cfd391585c"
+      },
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-icmp-44-cdist",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "ICMP",
+      "seed": 44,
+      "support": "cdist",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "9936ed6f7ae22986f61c02e5d5c66066e43138d0cc43ce5a8430095739ecfa15",
+      "wall_seconds": 103.33301790000405,
+      "peak_working_set_mib": 743.03125,
+      "support_fit_cpu_seconds": 0.15625,
+      "support_validation_cpu_seconds": 1.796875,
+      "support_test_cpu_seconds": 7.90625,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 7176,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.078125,
+          "validation": 0.046875,
+          "test_probabilities": 0.109375
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.171875,
+          "validation": 0.03125,
+          "test_probabilities": 0.078125
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.28125,
+          "validation": 0.046875,
+          "test_probabilities": 0.125
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 7176
+      },
+      "partitions": {
+        "train": {
+          "total": 9095,
+          "by_class": {
+            "1": 8095,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 4727,
+            "SYN": 3368,
+            "benign": 1000
+          }
+        },
+        "calibration": {
+          "total": 8290,
+          "by_class": {
+            "1": 7290,
+            "0": 1000
+          },
+          "by_subtype": {
+            "SYN": 3415,
+            "benign": 1000,
+            "UDP": 3875
+          }
+        },
+        "validation": {
+          "total": 8169,
+          "by_class": {
+            "1": 7169,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 3893,
+            "benign": 1000,
+            "SYN": 3276
+          }
+        },
+        "id_test": {
+          "total": 8270,
+          "by_class": {
+            "1": 7270,
+            "0": 1000
+          },
+          "by_subtype": {
+            "SYN": 3470,
+            "UDP": 3800,
+            "benign": 1000
+          }
+        },
+        "ood_attack": {
+          "total": 27000,
+          "by_class": {
+            "1": 27000
+          },
+          "by_subtype": {
+            "ICMP": 27000
+          }
+        }
+      },
+      "frozen_validation": "b7eea5da9c4c6157dfb10f1da4d3a58de45554ba71989c2f2acd283561c2e091",
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-syn-42-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "SYN",
+      "seed": 42,
+      "support": "exact",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "f3d29a0da442ee53b477ea3b5bce838a09ada95aebe3b1b8156bd13524be69a6",
+      "wall_seconds": 413.908282999997,
+      "peak_working_set_mib": 652.76953125,
+      "support_fit_cpu_seconds": 0.765625,
+      "support_validation_cpu_seconds": 128.25,
+      "support_test_cpu_seconds": 170.046875,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 13373,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.5625,
+          "validation": 0.3125,
+          "test_probabilities": 0.09375
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.9375,
+          "validation": 0.203125,
+          "test_probabilities": 0.046875
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 1.21875,
+          "validation": 0.25,
+          "test_probabilities": 0.078125
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 13373
+      },
+      "partitions": {
+        "train": {
+          "total": 10374,
+          "by_class": {
+            "1": 9375,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4686,
+            "UDP": 4689,
+            "benign": 999
+          }
+        },
+        "calibration": {
+          "total": 9809,
+          "by_class": {
+            "1": 8810,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4878,
+            "UDP": 3932,
+            "benign": 999
+          }
+        },
+        "validation": {
+          "total": 9561,
+          "by_class": {
+            "1": 8561,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4676,
+            "UDP": 3885,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 8883,
+          "by_class": {
+            "1": 7883,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4023,
+            "UDP": 3860,
+            "benign": 1000
+          }
+        },
+        "ood_attack": {
+          "total": 16000,
+          "by_class": {
+            "1": 16000
+          },
+          "by_subtype": {
+            "SYN": 16000
+          }
+        }
+      },
+      "frozen_validation": "6c59ec37fb9ff64fd00dafdd558f190401cf6509c1c33ee58a3e03c7345119b6",
+      "byte_identical_to_archive": {
+        "split_manifest.json": "f3d29a0da442ee53b477ea3b5bce838a09ada95aebe3b1b8156bd13524be69a6",
+        "metrics.json": "20a8edcb7b0af22832df6f572833e4ef5924363251c85394245e7561acf58520",
+        "predictions.csv": "4afd753d52439dfdaea750d94fdd1ca133f8a3c997ae15be237dbea2e2f09b4e"
+      },
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-syn-42-cdist",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "SYN",
+      "seed": 42,
+      "support": "cdist",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "f3d29a0da442ee53b477ea3b5bce838a09ada95aebe3b1b8156bd13524be69a6",
+      "wall_seconds": 97.64978939999128,
+      "peak_working_set_mib": 639.24609375,
+      "support_fit_cpu_seconds": 0.15625,
+      "support_validation_cpu_seconds": 2.46875,
+      "support_test_cpu_seconds": 6.28125,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 13373,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.09375,
+          "validation": 0.0625,
+          "test_probabilities": 0.078125
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.171875,
+          "validation": 0.046875,
+          "test_probabilities": 0.046875
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.25,
+          "validation": 0.03125,
+          "test_probabilities": 0.078125
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 13373
+      },
+      "partitions": {
+        "train": {
+          "total": 10374,
+          "by_class": {
+            "1": 9375,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4686,
+            "UDP": 4689,
+            "benign": 999
+          }
+        },
+        "calibration": {
+          "total": 9809,
+          "by_class": {
+            "1": 8810,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4878,
+            "UDP": 3932,
+            "benign": 999
+          }
+        },
+        "validation": {
+          "total": 9561,
+          "by_class": {
+            "1": 8561,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4676,
+            "UDP": 3885,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 8883,
+          "by_class": {
+            "1": 7883,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4023,
+            "UDP": 3860,
+            "benign": 1000
+          }
+        },
+        "ood_attack": {
+          "total": 16000,
+          "by_class": {
+            "1": 16000
+          },
+          "by_subtype": {
+            "SYN": 16000
+          }
+        }
+      },
+      "frozen_validation": "6c59ec37fb9ff64fd00dafdd558f190401cf6509c1c33ee58a3e03c7345119b6",
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-syn-43-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "SYN",
+      "seed": 43,
+      "support": "exact",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "3f297d9c5b3038f81643e649c8d5def70612c9bae9ce1c9ec4026ff6b6836f6d",
+      "wall_seconds": 184.98217360000126,
+      "peak_working_set_mib": 654.71875,
+      "support_fit_cpu_seconds": 0.15625,
+      "support_validation_cpu_seconds": 25.765625,
+      "support_test_cpu_seconds": 66.609375,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 13001,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.109375,
+          "validation": 0.046875,
+          "test_probabilities": 0.0625
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.1875,
+          "validation": 0.046875,
+          "test_probabilities": 0.046875
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.265625,
+          "validation": 0.046875,
+          "test_probabilities": 0.0625
+        }
+      },
+      "exclusions": {
+        "invalid_features": 1,
+        "cross_file_feature_twin": 13000
+      },
+      "partitions": {
+        "train": {
+          "total": 10539,
+          "by_class": {
+            "1": 9540,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4919,
+            "UDP": 4621,
+            "benign": 999
+          }
+        },
+        "calibration": {
+          "total": 9682,
+          "by_class": {
+            "1": 8683,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4785,
+            "UDP": 3898,
+            "benign": 999
+          }
+        },
+        "validation": {
+          "total": 9724,
+          "by_class": {
+            "1": 8724,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4803,
+            "UDP": 3921,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 9055,
+          "by_class": {
+            "1": 8055,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4147,
+            "UDP": 3908,
+            "benign": 1000
+          }
+        },
+        "ood_attack": {
+          "total": 15999,
+          "by_class": {
+            "1": 15999
+          },
+          "by_subtype": {
+            "SYN": 15999
+          }
+        }
+      },
+      "frozen_validation": "29a7b5cfd994c0ac819266ff0eff39d921f858663a270e528dd529556bec65fd",
+      "byte_identical_to_archive": {
+        "split_manifest.json": "3f297d9c5b3038f81643e649c8d5def70612c9bae9ce1c9ec4026ff6b6836f6d",
+        "metrics.json": "6f4d054ba9ef75a6b09deca1ddca81d034a1169aa3f9a7345d18af780c509bc9",
+        "predictions.csv": "eedd6a9181e13f3f2b3f6e0239ae4d4f52c29d106e576214ec626f4a0b8d976f"
+      },
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-syn-43-cdist",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "SYN",
+      "seed": 43,
+      "support": "cdist",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "3f297d9c5b3038f81643e649c8d5def70612c9bae9ce1c9ec4026ff6b6836f6d",
+      "wall_seconds": 100.36707629999728,
+      "peak_working_set_mib": 640.453125,
+      "support_fit_cpu_seconds": 0.1875,
+      "support_validation_cpu_seconds": 2.515625,
+      "support_test_cpu_seconds": 6.40625,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 13001,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.09375,
+          "validation": 0.046875,
+          "test_probabilities": 0.078125
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.1875,
+          "validation": 0.03125,
+          "test_probabilities": 0.046875
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.25,
+          "validation": 0.046875,
+          "test_probabilities": 0.078125
+        }
+      },
+      "exclusions": {
+        "invalid_features": 1,
+        "cross_file_feature_twin": 13000
+      },
+      "partitions": {
+        "train": {
+          "total": 10539,
+          "by_class": {
+            "1": 9540,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4919,
+            "UDP": 4621,
+            "benign": 999
+          }
+        },
+        "calibration": {
+          "total": 9682,
+          "by_class": {
+            "1": 8683,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4785,
+            "UDP": 3898,
+            "benign": 999
+          }
+        },
+        "validation": {
+          "total": 9724,
+          "by_class": {
+            "1": 8724,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4803,
+            "UDP": 3921,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 9055,
+          "by_class": {
+            "1": 8055,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4147,
+            "UDP": 3908,
+            "benign": 1000
+          }
+        },
+        "ood_attack": {
+          "total": 15999,
+          "by_class": {
+            "1": 15999
+          },
+          "by_subtype": {
+            "SYN": 15999
+          }
+        }
+      },
+      "frozen_validation": "29a7b5cfd994c0ac819266ff0eff39d921f858663a270e528dd529556bec65fd",
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-syn-44-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "SYN",
+      "seed": 44,
+      "support": "exact",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "9ef2c12babdf22106000365f40436e77010d9f88c5ed9a87e83bea07a0935749",
+      "wall_seconds": 183.78299969999352,
+      "peak_working_set_mib": 654.26953125,
+      "support_fit_cpu_seconds": 0.140625,
+      "support_validation_cpu_seconds": 25.28125,
+      "support_test_cpu_seconds": 65.421875,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 13295,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.109375,
+          "validation": 0.0625,
+          "test_probabilities": 0.078125
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.1875,
+          "validation": 0.03125,
+          "test_probabilities": 0.046875
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.328125,
+          "validation": 0.0625,
+          "test_probabilities": 0.109375
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 13295
+      },
+      "partitions": {
+        "train": {
+          "total": 10429,
+          "by_class": {
+            "1": 9429,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4834,
+            "UDP": 4595,
+            "benign": 1000
+          }
+        },
+        "calibration": {
+          "total": 9602,
+          "by_class": {
+            "1": 8602,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4681,
+            "UDP": 3921,
+            "benign": 1000
+          }
+        },
+        "validation": {
+          "total": 9704,
+          "by_class": {
+            "1": 8704,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4858,
+            "UDP": 3846,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 8970,
+          "by_class": {
+            "1": 7970,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 3933,
+            "ICMP": 4037,
+            "benign": 1000
+          }
+        },
+        "ood_attack": {
+          "total": 16000,
+          "by_class": {
+            "1": 16000
+          },
+          "by_subtype": {
+            "SYN": 16000
+          }
+        }
+      },
+      "frozen_validation": "40f40df39ebcb584f9d38abf31a453f5774e91b3ad57789adf59e940b63b89e2",
+      "byte_identical_to_archive": {
+        "split_manifest.json": "9ef2c12babdf22106000365f40436e77010d9f88c5ed9a87e83bea07a0935749",
+        "metrics.json": "299159faf7540971fe7947bdd7ae88a1077852f105075edce80d5a6886297fdd",
+        "predictions.csv": "751082dbde3333bbd0afdbb73099db910c39b33a91f8ecfb11bce971c6eb0824"
+      },
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-syn-44-cdist",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "SYN",
+      "seed": 44,
+      "support": "cdist",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "9ef2c12babdf22106000365f40436e77010d9f88c5ed9a87e83bea07a0935749",
+      "wall_seconds": 100.37790970000788,
+      "peak_working_set_mib": 641.90234375,
+      "support_fit_cpu_seconds": 0.171875,
+      "support_validation_cpu_seconds": 2.390625,
+      "support_test_cpu_seconds": 6.40625,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 13295,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.109375,
+          "validation": 0.046875,
+          "test_probabilities": 0.078125
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.1875,
+          "validation": 0.03125,
+          "test_probabilities": 0.046875
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.3125,
+          "validation": 0.0625,
+          "test_probabilities": 0.125
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 13295
+      },
+      "partitions": {
+        "train": {
+          "total": 10429,
+          "by_class": {
+            "1": 9429,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4834,
+            "UDP": 4595,
+            "benign": 1000
+          }
+        },
+        "calibration": {
+          "total": 9602,
+          "by_class": {
+            "1": 8602,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4681,
+            "UDP": 3921,
+            "benign": 1000
+          }
+        },
+        "validation": {
+          "total": 9704,
+          "by_class": {
+            "1": 8704,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4858,
+            "UDP": 3846,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 8970,
+          "by_class": {
+            "1": 7970,
+            "0": 1000
+          },
+          "by_subtype": {
+            "UDP": 3933,
+            "ICMP": 4037,
+            "benign": 1000
+          }
+        },
+        "ood_attack": {
+          "total": 16000,
+          "by_class": {
+            "1": 16000
+          },
+          "by_subtype": {
+            "SYN": 16000
+          }
+        }
+      },
+      "frozen_validation": "b2e24ecd530350e3a02de242b01e32f82c91bacc8d8e08065d771fc4f4040e85",
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-udp-42-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "UDP",
+      "seed": 42,
+      "support": "exact",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "f4af792849ab09a37370d5064cdbbafeed4b682ad26d2a5effcaf950c64aeb68",
+      "wall_seconds": 414.0159057000128,
+      "peak_working_set_mib": 692.015625,
+      "support_fit_cpu_seconds": 0.734375,
+      "support_validation_cpu_seconds": 106.890625,
+      "support_test_cpu_seconds": 187.734375,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 11298,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.53125,
+          "validation": 0.28125,
+          "test_probabilities": 0.09375
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.921875,
+          "validation": 0.203125,
+          "test_probabilities": 0.046875
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 1.140625,
+          "validation": 0.21875,
+          "test_probabilities": 0.078125
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 11298
+      },
+      "partitions": {
+        "train": {
+          "total": 9183,
+          "by_class": {
+            "1": 8183,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4686,
+            "SYN": 3497,
+            "benign": 1000
+          }
+        },
+        "calibration": {
+          "total": 9273,
+          "by_class": {
+            "1": 8274,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4878,
+            "SYN": 3396,
+            "benign": 999
+          }
+        },
+        "validation": {
+          "total": 9049,
+          "by_class": {
+            "1": 8049,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4676,
+            "SYN": 3373,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 8197,
+          "by_class": {
+            "1": 7198,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4023,
+            "SYN": 3175,
+            "benign": 999
+          }
+        },
+        "ood_attack": {
+          "total": 21000,
+          "by_class": {
+            "1": 21000
+          },
+          "by_subtype": {
+            "UDP": 21000
+          }
+        }
+      },
+      "frozen_validation": "e46c2892be9fd298a84b1c6f7fb6c2cad7a0ae35eeeab74db0bd6966e03ae058",
+      "byte_identical_to_archive": {
+        "split_manifest.json": "f4af792849ab09a37370d5064cdbbafeed4b682ad26d2a5effcaf950c64aeb68",
+        "metrics.json": "196d4e8f7ee70f7b6abb4cde27786ed8c8680734aece95232b77f601566e4ca0",
+        "predictions.csv": "1454104c5fedbce66f15fa51047619d61b50dcafe850eff5919ec3c726ef2bc7"
+      },
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-udp-42-cdist",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "UDP",
+      "seed": 42,
+      "support": "cdist",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "f4af792849ab09a37370d5064cdbbafeed4b682ad26d2a5effcaf950c64aeb68",
+      "wall_seconds": 98.44149250001647,
+      "peak_working_set_mib": 683.140625,
+      "support_fit_cpu_seconds": 0.15625,
+      "support_validation_cpu_seconds": 2.0,
+      "support_test_cpu_seconds": 6.515625,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 11298,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.09375,
+          "validation": 0.046875,
+          "test_probabilities": 0.09375
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.1875,
+          "validation": 0.03125,
+          "test_probabilities": 0.046875
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.234375,
+          "validation": 0.03125,
+          "test_probabilities": 0.09375
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 11298
+      },
+      "partitions": {
+        "train": {
+          "total": 9183,
+          "by_class": {
+            "1": 8183,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4686,
+            "SYN": 3497,
+            "benign": 1000
+          }
+        },
+        "calibration": {
+          "total": 9273,
+          "by_class": {
+            "1": 8274,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4878,
+            "SYN": 3396,
+            "benign": 999
+          }
+        },
+        "validation": {
+          "total": 9049,
+          "by_class": {
+            "1": 8049,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4676,
+            "SYN": 3373,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 8197,
+          "by_class": {
+            "1": 7198,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4023,
+            "SYN": 3175,
+            "benign": 999
+          }
+        },
+        "ood_attack": {
+          "total": 21000,
+          "by_class": {
+            "1": 21000
+          },
+          "by_subtype": {
+            "UDP": 21000
+          }
+        }
+      },
+      "frozen_validation": "e46c2892be9fd298a84b1c6f7fb6c2cad7a0ae35eeeab74db0bd6966e03ae058",
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-udp-43-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "UDP",
+      "seed": 43,
+      "support": "exact",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "5bfd57b7934a1a17177dc53d76dee518ae93a37a31a4074564d36cc946268bf8",
+      "wall_seconds": 184.05803819998982,
+      "peak_working_set_mib": 698.5234375,
+      "support_fit_cpu_seconds": 0.140625,
+      "support_validation_cpu_seconds": 20.84375,
+      "support_test_cpu_seconds": 68.890625,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 10944,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.09375,
+          "validation": 0.046875,
+          "test_probabilities": 0.09375
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.203125,
+          "validation": 0.03125,
+          "test_probabilities": 0.0625
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.328125,
+          "validation": 0.0625,
+          "test_probabilities": 0.140625
+        }
+      },
+      "exclusions": {
+        "invalid_features": 1,
+        "cross_file_feature_twin": 10943
+      },
+      "partitions": {
+        "train": {
+          "total": 9226,
+          "by_class": {
+            "1": 8226,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4919,
+            "SYN": 3307,
+            "benign": 1000
+          }
+        },
+        "calibration": {
+          "total": 9072,
+          "by_class": {
+            "1": 8073,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4785,
+            "SYN": 3288,
+            "benign": 999
+          }
+        },
+        "validation": {
+          "total": 9148,
+          "by_class": {
+            "1": 8148,
+            "0": 1000
+          },
+          "by_subtype": {
+            "SYN": 3345,
+            "ICMP": 4803,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 8610,
+          "by_class": {
+            "1": 7611,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4147,
+            "SYN": 3464,
+            "benign": 999
+          }
+        },
+        "ood_attack": {
+          "total": 21000,
+          "by_class": {
+            "1": 21000
+          },
+          "by_subtype": {
+            "UDP": 21000
+          }
+        }
+      },
+      "frozen_validation": "d9e6f2facaa7516032fe70ce305a821b8b145c344e7f15d0f388fe7b39adfe4a",
+      "byte_identical_to_archive": {
+        "split_manifest.json": "5bfd57b7934a1a17177dc53d76dee518ae93a37a31a4074564d36cc946268bf8",
+        "metrics.json": "8729dc59a2ac9eeb873663bf4bbfa4ec34ecedf52d9ff645e52f7143c6d91c2d",
+        "predictions.csv": "820be2598956bbe84d9f91b526156735e9e39543aa7be050e637539250811abe"
+      },
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-udp-43-cdist",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "UDP",
+      "seed": 43,
+      "support": "cdist",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "5bfd57b7934a1a17177dc53d76dee518ae93a37a31a4074564d36cc946268bf8",
+      "wall_seconds": 101.24291950001498,
+      "peak_working_set_mib": 685.4296875,
+      "support_fit_cpu_seconds": 0.140625,
+      "support_validation_cpu_seconds": 2.109375,
+      "support_test_cpu_seconds": 6.703125,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 10944,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.09375,
+          "validation": 0.046875,
+          "test_probabilities": 0.09375
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.171875,
+          "validation": 0.03125,
+          "test_probabilities": 0.046875
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.3125,
+          "validation": 0.0625,
+          "test_probabilities": 0.140625
+        }
+      },
+      "exclusions": {
+        "invalid_features": 1,
+        "cross_file_feature_twin": 10943
+      },
+      "partitions": {
+        "train": {
+          "total": 9226,
+          "by_class": {
+            "1": 8226,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4919,
+            "SYN": 3307,
+            "benign": 1000
+          }
+        },
+        "calibration": {
+          "total": 9072,
+          "by_class": {
+            "1": 8073,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4785,
+            "SYN": 3288,
+            "benign": 999
+          }
+        },
+        "validation": {
+          "total": 9148,
+          "by_class": {
+            "1": 8148,
+            "0": 1000
+          },
+          "by_subtype": {
+            "SYN": 3345,
+            "ICMP": 4803,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 8610,
+          "by_class": {
+            "1": 7611,
+            "0": 999
+          },
+          "by_subtype": {
+            "ICMP": 4147,
+            "SYN": 3464,
+            "benign": 999
+          }
+        },
+        "ood_attack": {
+          "total": 21000,
+          "by_class": {
+            "1": 21000
+          },
+          "by_subtype": {
+            "UDP": 21000
+          }
+        }
+      },
+      "frozen_validation": "d9e6f2facaa7516032fe70ce305a821b8b145c344e7f15d0f388fe7b39adfe4a",
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-udp-44-exact",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "UDP",
+      "seed": 44,
+      "support": "exact",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "48dd5ae131068ef6c7ab0753336fe4213dae39354579571024525ccb5db89c09",
+      "wall_seconds": 149.78270340000745,
+      "peak_working_set_mib": 696.953125,
+      "support_fit_cpu_seconds": 0.109375,
+      "support_validation_cpu_seconds": 16.296875,
+      "support_test_cpu_seconds": 51.828125,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 11061,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.078125,
+          "validation": 0.046875,
+          "test_probabilities": 0.0625
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.140625,
+          "validation": 0.03125,
+          "test_probabilities": 0.046875
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.21875,
+          "validation": 0.03125,
+          "test_probabilities": 0.09375
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 11061
+      },
+      "partitions": {
+        "train": {
+          "total": 9246,
+          "by_class": {
+            "1": 8246,
+            "0": 1000
+          },
+          "by_subtype": {
+            "SYN": 3412,
+            "ICMP": 4834,
+            "benign": 1000
+          }
+        },
+        "calibration": {
+          "total": 9107,
+          "by_class": {
+            "1": 8107,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4681,
+            "SYN": 3426,
+            "benign": 1000
+          }
+        },
+        "validation": {
+          "total": 9039,
+          "by_class": {
+            "1": 8039,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4858,
+            "SYN": 3181,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 8547,
+          "by_class": {
+            "1": 7547,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4037,
+            "SYN": 3510,
+            "benign": 1000
+          }
+        },
+        "ood_attack": {
+          "total": 21000,
+          "by_class": {
+            "1": 21000
+          },
+          "by_subtype": {
+            "UDP": 21000
+          }
+        }
+      },
+      "frozen_validation": "cf22a70a3e45408759847cdfec8bcecbb749e997e11838b70ff052f270dbb9b9",
+      "byte_identical_to_archive": {
+        "split_manifest.json": "48dd5ae131068ef6c7ab0753336fe4213dae39354579571024525ccb5db89c09",
+        "metrics.json": "a081f405c5874c69ce682a45c27069eb8e9de4bba8ecc659ffad56bd29edf658",
+        "predictions.csv": "7843180f913547741618bc3cccef25b0250631f712d39fa6e1c75e7524a4455c"
+      },
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-udp-44-cdist",
+      "files": 68,
+      "per_file": 1000,
+      "subtype": "UDP",
+      "seed": 44,
+      "support": "cdist",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "48dd5ae131068ef6c7ab0753336fe4213dae39354579571024525ccb5db89c09",
+      "wall_seconds": 93.60403240000596,
+      "peak_working_set_mib": 685.7421875,
+      "support_fit_cpu_seconds": 0.109375,
+      "support_validation_cpu_seconds": 1.609375,
+      "support_test_cpu_seconds": 5.21875,
+      "input_rows_before_exclusions": 68000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 11061,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.0625,
+          "validation": 0.046875,
+          "test_probabilities": 0.0625
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.140625,
+          "validation": 0.015625,
+          "test_probabilities": 0.03125
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.234375,
+          "validation": 0.03125,
+          "test_probabilities": 0.078125
+        }
+      },
+      "exclusions": {
+        "cross_file_feature_twin": 11061
+      },
+      "partitions": {
+        "train": {
+          "total": 9246,
+          "by_class": {
+            "1": 8246,
+            "0": 1000
+          },
+          "by_subtype": {
+            "SYN": 3412,
+            "ICMP": 4834,
+            "benign": 1000
+          }
+        },
+        "calibration": {
+          "total": 9107,
+          "by_class": {
+            "1": 8107,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4681,
+            "SYN": 3426,
+            "benign": 1000
+          }
+        },
+        "validation": {
+          "total": 9039,
+          "by_class": {
+            "1": 8039,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4858,
+            "SYN": 3181,
+            "benign": 1000
+          }
+        },
+        "id_test": {
+          "total": 8547,
+          "by_class": {
+            "1": 7547,
+            "0": 1000
+          },
+          "by_subtype": {
+            "ICMP": 4037,
+            "SYN": 3510,
+            "benign": 1000
+          }
+        },
+        "ood_attack": {
+          "total": 21000,
+          "by_class": {
+            "1": 21000
+          },
+          "by_subtype": {
+            "UDP": 21000
+          }
+        }
+      },
+      "frozen_validation": "cf22a70a3e45408759847cdfec8bcecbb749e997e11838b70ff052f270dbb9b9",
+      "support_verdict_differences_in_pair": {
+        "hist_gradient_boosting": {
+          "id": 0,
+          "ood": 0
+        },
+        "logistic_regression": {
+          "id": 0,
+          "ood": 0
+        },
+        "random_forest": {
+          "id": 0,
+          "ood": 0
+        }
+      }
+    },
+    {
+      "run": "68-udp-42-cdist-136k",
+      "files": 68,
+      "per_file": 2000,
+      "subtype": "UDP",
+      "seed": 42,
+      "support": "cdist",
+      "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+      "split_sha256": "cd1e97307e4e3e7ffadaff85b82fcff6e6ad2093747f350e884db2b8e56357d3",
+      "wall_seconds": 114.88496310001938,
+      "peak_working_set_mib": 1212.94140625,
+      "support_fit_cpu_seconds": 0.234375,
+      "support_validation_cpu_seconds": 5.3125,
+      "support_test_cpu_seconds": 18.59375,
+      "input_rows_before_exclusions": 136000,
+      "wall_cap_seconds": 3600,
+      "memory_cap_mib": 8192,
+      "excluded_rows": 30535,
+      "fit_profile_by_model": {
+        "logistic_regression": {
+          "fit_and_calibration": 0.140625,
+          "validation": 0.078125,
+          "test_probabilities": 0.140625
+        },
+        "random_forest": {
+          "fit_and_calibration": 0.265625,
+          "validation": 0.0625,
+          "test_probabilities": 0.109375
+        },
+        "hist_gradient_boosting": {
+          "fit_and_calibration": 0.375,
+          "validation": 0.078125,
+          "test_probabilities": 0.203125
+        }
+      },
+      "exclusions": {
+        "invalid_features": 1,
+        "cross_file_feature_twin": 30534
+      },
+      "partitions": {
+        "train": {
+          "total": 16488,
+          "by_class": {
+            "1": 14488,
+            "0": 2000
+          },
+          "by_subtype": {
+            "ICMP": 8065,
+            "SYN": 6423,
+            "benign": 2000
+          }
+        },
+        "calibration": {
+          "total": 16407,
+          "by_class": {
+            "1": 14408,
+            "0": 1999
+          },
+          "by_subtype": {
+            "ICMP": 8297,
+            "SYN": 6111,
+            "benign": 1999
+          }
+        },
+        "validation": {
+          "total": 16133,
+          "by_class": {
+            "1": 14134,
+            "0": 1999
+          },
+          "by_subtype": {
+            "ICMP": 7974,
+            "SYN": 6160,
+            "benign": 1999
+          }
+        },
+        "id_test": {
+          "total": 14437,
+          "by_class": {
+            "1": 12438,
+            "0": 1999
+          },
+          "by_subtype": {
+            "ICMP": 6920,
+            "SYN": 5518,
+            "benign": 1999
+          }
+        },
+        "ood_attack": {
+          "total": 42000,
+          "by_class": {
+            "1": 42000
+          },
+          "by_subtype": {
+            "UDP": 42000
+          }
+        }
+      },
+      "frozen_validation": "f230b08f7b3fa8d2460fd71d90471d9f254822084e8d6ce8c73c4e83d0051467",
+      "byte_identical_to_archive": {
+        "split_manifest.json": "cd1e97307e4e3e7ffadaff85b82fcff6e6ad2093747f350e884db2b8e56357d3",
+        "metrics.json": "2f80e4e16d348ed5d8b1238ac5e5cd78c5905f149950fe51d8124e5f8c98c7d9",
+        "predictions.csv": "d12f8603aff23d66a25a2a04fa083c5d0b06347605665825cfd78c4f9eb08ec2"
+      }
+    }
+  ]
+}
