@@ -11,7 +11,7 @@ On compare les verdicts binaires d’une même forêt à deux politiques d’abs
 ## Projeter et répéter
 
 1. Projeter [le PowerPoint de soutenance](U-SHIELD%20-%20Soutenance.pptx). Les six slides suivent le conducteur et le GIF du triangle est embarqué. [Les deux slides de résultats](Resultats%20U-SHIELD.pptx) restent disponibles pour réutilisation.
-2. Télécharger ce dossier pour la salle. Sur Windows, ouvrir [Lancer le replay.cmd](Lancer%20le%20replay.cmd) ou [le HTML autonome](Replay%20CICIoT2023.html). Taper `0` pour la vue d’ensemble, `1` pour le bénin, `4` pour projeter SYN et ICMP côte à côte et `5` pour afficher le résultat agrégé UDP. Les touches `2` et `3` isolent SYN et ICMP. Les mêmes vues sont accessibles au clic. Le [PNG de secours](Replay%20CICIoT2023.png) affiche la vue d’ensemble.
+2. Préparer le calcul synthétique en direct dans le clone avec le venv CPU, puis ouvrir [le HTML autonome](Replay%20CICIoT2023.html) dans un onglet séparé. Le replay public enchaîne `0` pour la vue d’ensemble, `1` pour le bénin, `4` pour SYN et ICMP côte à côte et `5` pour le résultat agrégé UDP. Le [PNG de secours](Replay%20CICIoT2023.png) affiche la vue d’ensemble. [Commandes du conducteur](Conducteur%20soutenance.md#démo--5-min)
 3. Suivre [le conducteur 7 + 5 + 5](Conducteur%20soutenance.md). Tester la projection et l’animation du triangle en mode diaporama sur le PC de la salle, puis faire la répétition parlée en binôme.
 
 Le replay affiche trois lignes choisies du pilote public ICMP, 16 CSV, seed 42, 1 000 lignes échantillonnées par fichier avant filtrage. Les trois lignes ont été retrouvées à l’identique dans l’export de test de la forêt. Les résultats des slides viennent d’autres runs.
@@ -32,6 +32,6 @@ Pour régénérer le replay HTML depuis la racine du dépôt, exécuter `python 
 
 ## Reprise par un autre agent
 
-- [Comparatif CPU sur UDP réservé](../../docs/experiments/cpu-support-68/CPU_SUPPORT_68.md). Reproduire avec le ZIP local et les commandes répertoriées. `cdist` est la voie rapide équivalente sur ce split. Les prototypes changent fortement la charge d’abstention bénigne. Les réplications sur ICMP et SYN restent ouvertes.
+- [Clôture de la matrice et du comparatif CPU](../../docs/experiments/cpu-closeout-2026-11-20/CLOSEOUT.md). `cdist` et le support exact ont les mêmes verdicts SL sur les neuf cellules vérifiées. Le rapport sépare le scoring, le temps total et le pic mémoire.
 - [Provenance des 68 CSV](../../docs/experiments/capture-provenance/PROVENANCE.md). La prochaine preuve utile est un registre des sessions du distributeur. Les correspondances candidates ne renseignent aucun groupe de capture.
 - [Expérience d’exposition appariée](https://github.com/keynepekar/u-shield/pull/32) et [revue à charge fixée](https://github.com/keynepekar/u-shield/pull/33). L’abstention envoie les cas en revue. Elle ne constitue pas une alerte. À budget de revue égal, compter les vraies alertes récupérées, les faux signalements et les cas sans verdict. Garder les tests réservés hors de toute sélection de paramètres.

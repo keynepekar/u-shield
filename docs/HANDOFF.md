@@ -25,4 +25,5 @@ Le nouveau comparateur a passé un premier contrôle sur deux exports UDP public
 | --- | --- |
 | Reproduction de la référence | Terminée. Partitions, dénominateurs et couvertures comparés. [Rapport de clôture](experiments/cpu-closeout-2026-11-20/CLOSEOUT.md) |
 | Parité et coût CPU | Terminés. Neuf paires vérifiées et 23 profils CPU/RAM. [Rapport de clôture](experiments/cpu-closeout-2026-11-20/CLOSEOUT.md) |
-| Revue et généralisation | Étendre la revue à capacité égale à ICMP et SYN. Chercher le registre des sessions et répéter le split par session si la provenance le permet. [Revue](ADVISORY_REVIEW.md) · [Provenance](experiments/capture-provenance/PROVENANCE.md) |
+| Revue à capacité fixe | Terminée sur les six exports ICMP/SYN et les deux exports UDP. Les rapports comptent les alertes accessibles dans les files. [Batches PC](experiments/pc-batches-2026-11-20/PC_BATCH_RESULTS.md) · [UDP](ADVISORY_REVIEW.md#premier-contrôle-sur-ciciot2023) |
+| Généralisation par session | Chercher le registre des sessions de capture. Tester un split par session si les identifiants sont vérifiés. [Provenance](experiments/capture-provenance/PROVENANCE.md) |

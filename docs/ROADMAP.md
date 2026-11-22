@@ -16,7 +16,7 @@
 | Batch | Condition de départ | À lancer et à vérifier |
 | --- | --- | --- |
 | 1. Tracer les runs de référence | Exports locaux vérifiés | Terminé. Référence ICMP, matrice reproductible et comparaison 16 → 68 CSV. [Rapport de clôture](experiments/cpu-closeout-2026-11-20/CLOSEOUT.md) |
-| 2. Revoir les abstentions | Exports de la marge et du support | Le comparateur a été exécuté sur deux runs UDP. Appliquer le même protocole à ICMP et SYN, puis comparer les alertes émises, les alertes retenues accessibles à la revue et la charge sur le bénin. [Protocole](ADVISORY_REVIEW.md) |
+| 2. Revoir les abstentions | Exports de la marge et du support | Terminé sur deux runs UDP et six runs ICMP/SYN. Les rapports couvrent les alertes émises, celles accessibles à la revue et la charge sur le bénin. [Protocole](ADVISORY_REVIEW.md) · [Résultats ICMP/SYN](experiments/pc-batches-2026-11-20/PC_BATCH_RESULTS.md) |
 | 3. Vérifier le support compilé | Référence UDP documentée | Terminé. Parité sur les neuf couples sous-type/seed et profils CPU/RAM. [Rapport de clôture](experiments/cpu-closeout-2026-11-20/CLOSEOUT.md) |
 | 4. Vérifier les groupes de capture | Métadonnées du corpus | Chercher le rattachement des fichiers à leurs sessions de capture avant d’évaluer la généralisation par session. [Provenance](experiments/capture-provenance/PROVENANCE.md) |
 
