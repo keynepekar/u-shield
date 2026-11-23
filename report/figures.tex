@@ -1,0 +1,71 @@
+\usetikzlibrary{arrows.meta,positioning,calc}
+\tikzset{
+  stage/.style={draw=bitgreen, fill=bitgreen!6, rounded corners=2pt, align=center,
+                minimum height=9mm, text width=28mm, inner sep=3pt, font=\small},
+  gate/.style={stage, draw=rust, fill=rust!7},
+  edge/.style={-{Stealth[length=2mm]}, draw=bitgreen, semithick},
+}
+\newcommand{\pipelinefigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\node[stage] (input) {Traffic features\\one CSV row};
+\node[stage,right=7mm of input,yshift=10mm] (forest) {Calibrated forest\\attack score \(p\)};
+\node[stage,right=7mm of input,yshift=-10mm] (nn) {Training neighbors\\evidence \(N\)};
+\node[stage,right=7mm of forest] (binary) {Binary verdict\\from \(p\) and \(t_p\)};
+\node[stage,right=7mm of nn] (sl) {SL opinion\\\(b,d,u\)};
+\node[gate,right=7mm of binary,yshift=-10mm] (out) {Final verdict\\or abstain};
+\draw[edge] (input.east) -- (forest.west);
+\draw[edge] (input.east) -- (nn.west);
+\draw[edge] (forest.east) -- (binary.west);
+\draw[edge] (nn.east) -- (sl.west);
+\draw[edge] (forest.south) -- (sl.north west);
+\draw[edge] (binary.east) -- (out.north west);
+\draw[edge] (sl.east) -- (out.south west);
+\end{tikzpicture}
+\caption{The classifier proposes a binary verdict. The support rule can withhold it when \(u\) exceeds the frozen threshold.}
+\label{fig:pipeline}
+\end{figure}}
+\newcommand{\splitfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \left/\right/\colorname/\name/\population in {
+  0/28.16/bitgreen/Train/2938,28.16/55.94/blueink/Calibration/2898,
+  55.94/83.93/bitgreen/Validation/2920,83.93/111.66/blueink/ID test/2893,
+  111.66/150/rust/Held-out ICMP/4000}{
+  \path[fill=\colorname] (\left,0) rectangle (\right,10);
+  \node[font=\small\bfseries,text=white] at ({(\left+\right)/2},5) {\population};
+  \node[font=\small] at ({(\left+\right)/2},-4) {\name};
+}
+\node[font=\small,align=center] at (75,-14)
+  {OOD test: 4,000 held-out ICMP records plus 1,000 benign records reused from ID test.};
+\end{tikzpicture}
+\caption{Split for the 16-file ICMP pilot at seed 42. The bar counts 15,649 unique retained records. The 1,000 reused benign records enter the OOD evaluation without adding to the bar.}
+\label{fig:split}
+\end{figure}}
+\newcommand{\opinionfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\coordinate (D) at (0,0);
+\coordinate (B) at (4.8,0);
+\coordinate (U) at (2.4,4.157);
+\coordinate (P) at ({4.8*.4912085633+2.4*.5067563032},{4.157*.5067563032});
+\filldraw[fill=bitgreen!5,draw=bitgreen,thick] (D)--(B)--(U)--cycle;
+\coordinate (L) at ({2.4*.5067563032},{4.157*.5067563032});
+\draw[bitgreen!45,dashed] (L) -- (P);
+\fill[rust] (P) circle (2.5pt);
+\node[below left,font=\small] at (D) {\(d=1\)};
+\node[below right,font=\small] at (B) {\(b=1\)};
+\node[above,font=\small] at (U) {\(u=1\)};
+\node[anchor=west,align=left,font=\small] at (6.15,2.13)
+  {\textbf{One held-out UDP record}\\[2pt]
+   \(b=49.12\%\), \(d=0.20\%\), \(u=50.68\%\)\\
+   Forest attack score \(p=99.59\%\)\\
+   Rejection threshold \(t_u\approx 35.22\%\)\\[2pt]
+   \textcolor{rust}{\textbf{Final verdict: ABSTAIN}}};
+\end{tikzpicture}
+\caption{Recorded UDP opinion selected by deterministic hash rank independently of the decision. The point is a single case from the test in Table~\ref{tab:udp}.}
+\label{fig:opinion}
+\end{figure}}
