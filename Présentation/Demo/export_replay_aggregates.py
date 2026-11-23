@@ -1,4 +1,4 @@
-"""Export aggregate-only data from the two verified public replay runs."""
+"""Export counts and a UDP opinion from the two verified public replay runs."""
 import argparse
 from collections import Counter
 from hashlib import sha256
@@ -53,6 +53,10 @@ def count(values):
     return [counts[verdict] for verdict in VERDICTS]
 
 
+def sample_rank(row):
+    return sha256(f"replay-42:{row['record_id']}".encode()).digest()
+
+
 def icmp_view(directory):
     provenance, _, rows = verified(directory, "ICMP", 16, 1000)
     baseline = {
@@ -71,7 +75,7 @@ def icmp_view(directory):
         if not group or len(ids) != len(group) or seen_ids.intersection(ids):
             raise ValueError("expected nonempty, disjoint replay groups")
         seen_ids.update(ids)
-        group.sort(key=lambda r: sha256(f"replay-42:{r['record_id']}".encode()).digest())
+        group.sort(key=sample_rank)
 
     def explore(group, size):
         sample = group[:size]
@@ -98,10 +102,18 @@ def icmp_view(directory):
 
 
 def udp_view(directory):
-    provenance, forest, _ = verified(directory, "UDP", 68, 2000)
+    provenance, forest, rows = verified(directory, "UDP", 68, 2000)
+    example = min((row for row in rows
+                   if (row["model"], row["policy"], row["evaluation"], row["subtype"])
+                   == ("random_forest", "sl_support", "ood", "UDP")),
+                  key=sample_rank)
+    fields = ("probability", "belief", "disbelief", "uncertainty", "base_rate",
+              "projected_probability")
+    opinion = {field: float(example[field]) for field in fields}
     counts = forest["no_rejection"]["ood"]["counts"]
     return {
         **provenance, "test_records": counts["total"], "udp_records": counts["attacks"],
+        "example": {**opinion, "decision": example["decision"]},
         "benign_records": counts["benign"],
         "policies": {
             policy: {

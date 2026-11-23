@@ -55,7 +55,7 @@ POLICIES = (
 )
 
 
-def udp_panel(udp):
+def udp_panel(udp, opinion_card):
     attacks = udp["udp_records"]
     rows = []
     for key, label in POLICIES:
@@ -70,21 +70,24 @@ def udp_panel(udp):
     return f"""
 <section id="udp" class="replay-panel" aria-labelledby="udp-title" hidden>
   <h2 id="udp-title">Most correct alerts were withheld on held-out UDP</h2>
-  <div class="comparison">
-    <table>
-      <caption>Same random forest and {udp["test_records"]:,} test records for all three policies</caption>
-      <thead><tr><th scope="col">Policy</th><th scope="col">UDP alerts / {attacks:,}</th>
-        <th scope="col">Benign abstentions / {udp["benign_records"]:,}</th><th scope="col">Coverage</th></tr></thead>
-      <tbody>{"".join(rows)}
-      </tbody>
-    </table>
-    <p class="result-note">Run on {udp["sampled_records"]:,} sampled records</p>
+  <div class="udp-layout">
+    <div class="comparison">
+      <table>
+        <caption>Same random forest and {udp["test_records"]:,} test records for all three policies</caption>
+        <thead><tr><th scope="col">Policy</th><th scope="col">UDP alerts / {attacks:,}</th>
+          <th scope="col">Benign abstentions / {udp["benign_records"]:,}</th><th scope="col">Coverage</th></tr></thead>
+        <tbody>{"".join(rows)}
+        </tbody>
+      </table>
+      <p class="result-note">Run on {udp["sampled_records"]:,} sampled records</p>
+    </div>
+    {opinion_card}
   </div>
 </section>"""
 
 
-def panels(data):
-    return EXPLORE + MIXED + udp_panel(data["udp"])
+def panels(data, udp_card):
+    return EXPLORE + MIXED + udp_panel(data["udp"], udp_card)
 
 
 def script(data):
@@ -235,9 +238,17 @@ STYLE = """
 .comparison th,.comparison td {text-align:left;padding:clamp(4px,1vw,13px);border-bottom:1px solid #cadbd0}
 .comparison thead,.comparison tfoot {background:#e4f1e8}
 .comparison td {font-variant-numeric:tabular-nums}
+#udp {width:min(100%,1260px)}
+.udp-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,34%);gap:16px;align-items:start}
+.udp-layout .card h3 {font-size:22px;margin:0}
+.udp-layout .card svg {height:clamp(160px,25vh,225px)}
 .udp-alerts {min-width:4ch}
 .udp-bar span {background:#14694d}
 .result-note {margin:12px 0 0;color:#52675c;font-size:13px}
+@media(max-width:850px) {
+  .udp-layout {grid-template-columns:minmax(0,1fr)}
+  .udp-layout .card {width:min(100%,460px);justify-self:center}
+}
 @media(max-width:680px) {
   .charts {grid-template-columns:1fr}
   .comparison th,.comparison td {font-size:14px}

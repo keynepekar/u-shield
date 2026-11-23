@@ -23,7 +23,7 @@ Taper **1 → 2 → 3 → 4** pour suivre le [conducteur à deux voix](Conducteu
 | **1. Overview** | Trois cas choisis du pilote public ICMP, un par carte. |
 | **2. Explore** | Les verdicts et la distribution de u par groupe, de 25 lignes par groupe à l’ensemble des 5 961 lignes pour bénin, SYN et ICMP. |
 | **3. Mixed test** | Les décisions de la forêt seule et de la même forêt avec rejet par support sur un lot équilibré, un lot majoritairement bénin ou les 5 961 lignes. Chaque ligne est comptée une fois. |
-| **4. UDP result** | Un autre run, avec UDP réservé. Les barres donnent la part des 42 000 UDP signalés parmi les 43 999 lignes du test OOD. |
+| **4. UDP result** | Un autre run, avec UDP réservé. Le tableau compare les alertes sur les 42 000 UDP du test OOD. Le triangle montre l’opinion de la forêt avec rejet par support pour une seule ligne UDP de ce test. |
 
 Les vues ICMP utilisent les prédictions enregistrées de la forêt du pilote 16 CSV, seed 42, avec 16 000 lignes échantillonnées avant filtrage. Le replay affiche des lignes de caractéristiques et des agrégats, sans ordre temporel. Le navigateur sélectionne des agrégats mesurés, sans recalculer les prédictions. [Provenance et régénération](../Demo/README.md#option-données-réelles--ciciot2023)
 

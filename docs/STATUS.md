@@ -4,7 +4,7 @@ Audit on 7 November 2026. The supplied course directory and the U-SHIELD project
 
 ## Offline defense replay
 
-The standalone CICIoT2023 replay combines three selected opinions, a sample explorer, a paired benign/SYN/ICMP batch, and the separate held-out UDP result. Both policies in the mixed view use identical records and frozen predictions. The browser switches among exported counts with zero network calls. [Defense kit](../Présentation/Soutenance/README.md)
+The standalone CICIoT2023 replay combines three selected opinions, a sample explorer, a paired benign/SYN/ICMP batch, and the separate held-out UDP result with one opinion from that same test. Both policies in the mixed view use identical records and frozen predictions. The browser switches among exported counts with zero network calls. [Defense kit](../Présentation/Soutenance/README.md)
 
 ## Reference matrix and CPU closeout
 

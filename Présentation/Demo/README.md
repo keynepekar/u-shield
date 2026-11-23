@@ -48,7 +48,7 @@ Le pilote ICMP utilise **16 000 lignes échantillonnées dans 16 CSV**, quatre f
 
 L’explorateur choisit des sous-échantillons emboîtés, triés par SHA-256 de l’identifiant avec le préfixe `replay-42:`. Le tri est indépendant des prédictions. Les groupes sont définis par les labels du jeu de test. Dans **Mixed test**, la forêt seule et la règle SL sont évaluées sur les mêmes lignes à chaque composition. La vue UDP utilise un second run sur 68 CSV, avec 136 000 lignes échantillonnées avant filtrage et 43 999 lignes dans le test OOD. Les labels sont dérivés des dossiers et l’indépendance des captures reste à établir.
 
-Les agrégats et les empreintes des deux runs sont dans [public-replay-aggregates.json](public-replay-aggregates.json). L’export vérifie la cohérence des prédictions avec le split et les métriques sauvegardées, puis publie les comptes par groupe et politique, sans identifiants ni données brutes.
+Les agrégats et les empreintes des deux runs sont dans [public-replay-aggregates.json](public-replay-aggregates.json). L’export vérifie la cohérence des prédictions avec le split et les métriques sauvegardées, puis publie les comptes par groupe et politique ainsi qu’une opinion UDP individuelle, sans identifiants ni données brutes. L’exemple UDP vient du même test que le tableau. Il est sélectionné par le même tri SHA-256, indépendamment de la prédiction.
 
 ```powershell
 python "Présentation/Demo/export_replay_aggregates.py" --icmp-run "<run ICMP, 16 CSV, seed 42>" --udp-run "<run UDP, 68 CSV, seed 42, 136k>" --output "Présentation/Demo/public-replay-aggregates.json"

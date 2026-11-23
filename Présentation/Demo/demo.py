@@ -57,7 +57,7 @@ def triangle(masses):
     </svg>"""
 
 
-def card(row, name, subtitle):
+def card(row, name, subtitle, heading="h2"):
     masses = tuple(float(row[key]) for key in ("belief", "disbelief", "uncertainty"))
     if not all(0 <= value <= 1 for value in masses) or not math.isclose(sum(masses), 1):
         raise ValueError(f"Invalid masses for {name}")
@@ -73,7 +73,7 @@ def card(row, name, subtitle):
     decision = row["decision"]
     return f"""
     <section class="card {decision.lower()}">
-      <header><div><h2>{name}</h2><p>{subtitle}</p></div><span class="badge">{decision}</span></header>
+      <header><div><{heading}>{name}</{heading}><p>{subtitle}</p></div><span class="badge">{decision}</span></header>
       {triangle(masses)}
       <div class="meters">{meters}</div>
       <div class="metrics"><span>Forest attack score <b>{float(row["probability"]):.2%}</b></span>
@@ -114,6 +114,7 @@ def render(predictions, public=False):
         import public_replay
 
         data = json.loads((ROOT / "public-replay-aggregates.json").read_text(encoding="utf-8"))
+        udp_card = card(data["udp"]["example"], "UDP flood", "One held-out test record", heading="h3")
     page = f"""<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -151,7 +152,7 @@ footer {{margin:9px 0;color:#486358;font-size:14px}}
   {intro}
   {public_replay.CONTROLS if public else ""}
   <div id="overview" class="cards">{benign}{attack}{abstain}</div>
-  {public_replay.panels(data) if public else ""}
+  {public_replay.panels(data, udp_card) if public else ""}
   {footer}
 </main>{public_replay.script(data) if public else ""}</body></html>"""
     return "\n".join(line.rstrip() for line in page.splitlines()) + "\n"
