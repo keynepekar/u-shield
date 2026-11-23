@@ -10,23 +10,22 @@ On compare les verdicts binaires d’une même forêt à deux politiques d’abs
 
 ## Projeter et répéter
 
-1. Projeter [le PowerPoint de soutenance](U-SHIELD%20-%20Soutenance.pptx). Les six slides suivent le conducteur et le GIF du triangle est embarqué. [Les deux slides de résultats](Resultats%20U-SHIELD.pptx) restent disponibles pour réutilisation.
-2. Télécharger ce dossier pour la salle. Sur Windows, ouvrir [Lancer le replay.cmd](Lancer%20le%20replay.cmd) ou [le HTML autonome](Replay%20CICIoT2023.html). Taper `0` pour la vue d’ensemble, `1` pour le bénin, `4` pour projeter SYN et ICMP côte à côte et `5` pour afficher le résultat agrégé UDP. Les touches `2` et `3` isolent SYN et ICMP. Les mêmes vues sont accessibles au clic. Le [PNG de secours](Replay%20CICIoT2023.png) affiche la vue d’ensemble.
+1. Projeter [le PowerPoint de soutenance](U-SHIELD%20-%20Soutenance.pptx). Les six premières slides suivent le conducteur. Le GIF du triangle est embarqué. La septième introduit la démo. Ensuite, Keyne et Arthur parlent directement sur le site. [Les deux slides de résultats](Resultats%20U-SHIELD.pptx) restent disponibles pour réutilisation.
+2. Télécharger ce dossier pour la salle. Sur Windows, ouvrir [Lancer le replay.cmd](Lancer%20le%20replay.cmd) ou [le HTML autonome](Replay%20CICIoT2023.html). Taper **1 → 2 → 3 → 4** pour suivre le conducteur. Les quatre vues sont aussi accessibles au clic. Le [PNG de secours](Replay%20CICIoT2023.png) affiche la vue d’ensemble.
 3. Suivre [le conducteur 7 + 5 + 5](Conducteur%20soutenance.md). Tester la projection et l’animation du triangle en mode diaporama sur le PC de la salle, puis faire la répétition parlée en binôme.
 
-Le replay affiche trois lignes choisies du pilote public ICMP, 16 CSV, seed 42, 1 000 lignes échantillonnées par fichier avant filtrage. Les trois lignes ont été retrouvées à l’identique dans l’export de test de la forêt. Les résultats des slides viennent d’autres runs.
-
-## Répétition technique exécutée
-
-| Vérification | Résultat |
+| Vue | Ce qu’elle affiche |
 | --- | --- |
-| `python "Présentation/Demo/demo.py" --public --render-only` | HTML généré à partir des prédictions publiques enregistrées. Contrôle HTML sans ressource externe. |
-| Edge headless, HTML en `file://`, résolution réseau neutralisée | Capture réussie en 0,87 s sur ce PC. Le temps inclut le démarrage et la capture, à titre indicatif pour ce passage. |
-| `python "Présentation/Demo/demo.py" --recalculate --render-only` | Smoke synthétique distinct, 380 prédictions calculées en 2,60 s et HTML généré. |
-| `python -m unittest discover -s tests -v` | 88 tests réussis sur Python 3.12.10, 19,27 s. |
-| Présentation PowerPoint | Deux slides ouvertes et rendues avec PowerPoint 16.0 sur ce PC. Rendu inspecté, structure et réimportation validées. Les chiffres de la première slide ont été recoupés avec les métriques de son run. |
+| **1. Overview** | Trois cas choisis du pilote public ICMP, un par carte. |
+| **2. Explore** | Les verdicts et la distribution de u par groupe, de 25 lignes par groupe à l’ensemble des 5 961 lignes pour bénin, SYN et ICMP. |
+| **3. Mixed test** | Les décisions de la forêt seule et de la même forêt avec rejet par support sur un lot équilibré, un lot majoritairement bénin ou les 5 961 lignes. Chaque ligne est comptée une fois. |
+| **4. UDP result** | Un autre run, avec UDP réservé. Les barres donnent la part des 42 000 UDP signalés parmi les 43 999 lignes du test OOD. |
 
-Les chronos concernent la répétition PC du replay initial. Dans Chromium hors ligne, les touches `0` à `5` et le clic ont été vérifiés. Le comparatif tient côte à côte en 1 024 pixels. Les trois cartes restent visibles si JavaScript est désactivé. [Empreintes du kit](Repetition-verification.json)
+Les vues ICMP utilisent les prédictions enregistrées de la forêt du pilote 16 CSV, seed 42, avec 16 000 lignes échantillonnées avant filtrage. Le replay affiche des lignes de caractéristiques et des agrégats, sans ordre temporel. Le navigateur sélectionne des agrégats mesurés, sans recalculer les prédictions. [Provenance et régénération](../Demo/README.md#option-données-réelles--ciciot2023)
+
+## Vérifications du kit
+
+[Empreintes et contrôles exécutés](Repetition-verification.json)
 
 Pour régénérer le replay HTML depuis la racine du dépôt, exécuter `python "Présentation/Demo/demo.py" --public --render-only`. Le script affiche le chemin du fichier à copier dans ce dossier.
 

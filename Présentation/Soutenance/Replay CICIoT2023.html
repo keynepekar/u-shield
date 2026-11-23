@@ -25,46 +25,63 @@ svg {display:block;width:100%;height:clamp(160px,31vh,270px);margin:5px auto}
 .metrics {border-top:1px solid #dce8e0;margin-top:13px;padding-top:8px;display:grid;gap:4px}
 .metrics span {display:flex;gap:8px;align-items:baseline} .metrics b {font-size:18px}
 footer {margin:9px 0;color:#486358;font-size:14px}
+
 .public-demo {min-height:100vh;display:flex;flex-direction:column}
-.public-demo main {margin:auto;padding:20px 0}
-.public-demo h1,.public-demo .intro,.public-demo footer {text-align:center}
-.public-demo h1 {margin:0 0 4px}
-.public-demo .intro {margin-bottom:18px}
-.presenter {display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 16px}
-.presenter button {border:1px solid #829d8e;border-radius:8px;background:#fff;color:#19342a;
-                    font:inherit;font-weight:650;padding:6px 10px;cursor:pointer}
+.public-demo main {margin:auto;padding:24px 0}
+.public-demo h1 {text-align:center;margin:0;font-size:clamp(36px,4.8vw,56px)}
+.offline-label {display:block;text-align:center;color:#486358;font-size:14px}
+.presenter {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 20px}
+.presenter button,.replay-picker select {
+  border:1px solid #829d8e;border-radius:8px;background:#fff;color:#19342a;
+  font:inherit;font-weight:650;padding:7px 10px;cursor:pointer
+}
 .presenter button[aria-pressed="true"] {background:#19342a;color:#fff;border-color:#19342a}
-.presenter button:focus-visible {outline:3px solid #176e8b;outline-offset:2px}
-.presenter kbd {margin-left:3px;font-size:12px}
+.presenter button:focus-visible,.replay-picker select:focus-visible {outline:3px solid #176e8b;outline-offset:2px}
 [hidden] {display:none!important}
-.cards[data-layout="single"] {grid-template-columns:minmax(0,620px);justify-content:center}
-.cards[data-layout="compare"] {grid-template-columns:repeat(2,minmax(0,515px));justify-content:center}
-.result {max-width:930px;margin:auto;background:#fff;border:1px solid #cadbd0;
-          border-radius:18px;padding:clamp(12px,3vw,30px)}
-.result table {width:100%;border-collapse:collapse;margin:12px 0}
-.result caption {text-align:left;color:#486358;padding:9px 0}
-.result th,.result td {padding:clamp(5px,1vw,14px);border-bottom:1px solid #cadbd0}
-.result th {text-align:left} .result td {text-align:right;font-variant-numeric:tabular-nums}
-.result thead {background:#e4f1e8}
-.result-note {color:#486358;font-size:14px}
+.replay-panel {width:min(100%,1030px);margin:auto}
+.replay-panel h2 {font-size:clamp(23px,3vw,32px);letter-spacing:-.025em;margin:0 0 12px}
+.replay-picker {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600}
+.charts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.charts figure,.comparison {margin:0;background:#fff;border:1px solid #cadbd0;border-radius:14px;padding:clamp(10px,2vw,22px)}
+.charts h3 {font-size:21px;margin:0 0 6px}
+.chart-legend {display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 15px;color:#486358;font-size:14px}
+.chart-legend span {display:inline-flex;gap:5px;align-items:center}
+.chart-swatch {width:10px;height:10px;border-radius:2px}
+.chart-group + .chart-group {margin-top:13px}
+.chart-label {display:flex;justify-content:space-between;gap:8px;font-weight:650}
+.chart-detail {display:block;color:#486358;font-size:14px;font-weight:400;font-variant-numeric:tabular-nums}
+.chart-bar {display:flex;height:12px;border-radius:4px;overflow:hidden;margin:5px 0 3px;background:#e5eee8}
+.comparison table {width:100%;border-collapse:collapse}
+.comparison caption {text-align:left;color:#486358;padding:0 0 10px}
+.comparison th,.comparison td {text-align:left;padding:clamp(4px,1vw,13px);border-bottom:1px solid #cadbd0}
+.comparison thead,.comparison tfoot {background:#e4f1e8}
+.comparison td {font-variant-numeric:tabular-nums}
+.udp-alerts {min-width:4ch}
+.udp-bar span {background:#14694d}
+.result-note {margin:12px 0 0;color:#52675c;font-size:13px}
+@media(max-width:680px) {
+  .charts {grid-template-columns:1fr}
+  .comparison th,.comparison td {font-size:14px}
+  .comparison .chart-detail {font-size:12px}
+  #udp table {table-layout:fixed}
+  #udp th {overflow-wrap:anywhere}
+}
+
 @media(max-width:950px) {.cards {grid-template-columns:1fr}}
-@media(max-width:660px) {.cards[data-layout="compare"] {grid-template-columns:minmax(0,515px)}}
 </style>
 <body class="public-demo">
 <main>
 
   <h1>U-SHIELD on CICIoT2023</h1>
-  <p class="intro">Offline replay · Three selected records · Random forest with SL support rejection</p>
+  <small class="offline-label">Offline dataset replay</small>
 
-  <nav class="presenter" aria-label="Replay views" hidden>
-    <button type="button" data-view="all" aria-keyshortcuts="0" aria-pressed="true">Overview <kbd>0</kbd></button>
-    <button type="button" data-view="benign" aria-keyshortcuts="1" aria-pressed="false">Benign <kbd>1</kbd></button>
-    <button type="button" data-view="attack" aria-keyshortcuts="2" aria-pressed="false">SYN <kbd>2</kbd></button>
-    <button type="button" data-view="abstain" aria-keyshortcuts="3" aria-pressed="false">ICMP <kbd>3</kbd></button>
-    <button type="button" data-view="compare" aria-keyshortcuts="4" aria-pressed="false">Compare SYN and ICMP <kbd>4</kbd></button>
-    <button type="button" data-view="udp" aria-keyshortcuts="5" aria-pressed="false">UDP result <kbd>5</kbd></button>
-  </nav>
-  <div class="cards">
+<nav class="presenter" aria-label="Replay views" hidden>
+  <button type="button" aria-keyshortcuts="1" aria-controls="overview" aria-pressed="true">1. Overview</button>
+  <button type="button" aria-keyshortcuts="2" aria-controls="explore" aria-pressed="false">2. Explore</button>
+  <button type="button" aria-keyshortcuts="3" aria-controls="mixed" aria-pressed="false">3. Mixed test</button>
+  <button type="button" aria-keyshortcuts="4" aria-controls="udp" aria-pressed="false">4. UDP result</button>
+</nav>
+  <div id="overview" class="cards">
     <section class="card benign">
       <header><div><h2>Benign</h2><p>Normal traffic (ID test)</p></div><span class="badge">BENIGN</span></header>
 
@@ -117,68 +134,179 @@ footer {margin:9px 0;color:#486358;font-size:14px}
       <span>SL projection <b>50.26%</b></span></div>
     </section></div>
 
-  <section class="result" aria-labelledby="udp-title" hidden>
-    <h2 id="udp-title">Most correct alerts were withheld on held-out UDP</h2>
-    <p>Exploratory CICIoT2023 run · 68 CSV files · seed 42 · 136,000 sampled records</p>
+<section id="explore" class="replay-panel" aria-labelledby="explore-title" hidden>
+  <h2 id="explore-title">Explore the CICIoT2023 replay</h2>
+  <label class="replay-picker">Records per group
+    <select id="sample-size">
+      <option value="25">25</option>
+      <option value="100" selected>100</option>
+      <option value="250">250</option>
+      <option value="500">500</option>
+      <option value="1000">1,000</option>
+      <option value="all">All available</option>
+    </select>
+  </label>
+  <div class="charts">
+    <figure><h3>U-SHIELD verdicts</h3><div class="chart-legend" id="verdicts-legend"></div><div id="verdicts"></div></figure>
+    <figure><h3>Uncertainty (u)</h3><div class="chart-legend" id="uncertainty-legend"></div><div id="uncertainty"></div></figure>
+  </div>
+</section>
+<section id="mixed" class="replay-panel" aria-labelledby="mixed-title" hidden>
+  <h2 id="mixed-title">Benign, known and held-out traffic</h2>
+  <label class="replay-picker">Mix
+    <select id="mix-size">
+      <option value="balanced">Balanced (100 each)</option>
+      <option value="mostly-benign">Mostly benign (1,000 / 100 / 25)</option>
+      <option value="all">All available</option>
+    </select>
+  </label>
+  <div class="comparison">
     <table>
-      <caption>Random forest on the same 43,999 test rows across policies</caption>
+      <caption>Same test records for both policies</caption>
+      <thead><tr><th scope="col">Traffic group</th><th scope="col">Forest alone</th><th scope="col">U-SHIELD</th></tr></thead>
+      <tbody id="mix-body"></tbody>
+      <tfoot id="mix-total"></tfoot>
+    </table>
+  </div>
+</section>
+<section id="udp" class="replay-panel" aria-labelledby="udp-title" hidden>
+  <h2 id="udp-title">Most correct alerts were withheld on held-out UDP</h2>
+  <div class="comparison">
+    <table>
+      <caption>Same random forest and 43,999 test records for all three policies</caption>
       <thead><tr><th scope="col">Policy</th><th scope="col">UDP alerts / 42,000</th>
         <th scope="col">Benign abstentions / 1,999</th><th scope="col">Coverage</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Forest alone</th><td>41,997</td><td>0</td><td>100.00%</td></tr>
-        <tr><th scope="row">Margin rejection</th><td>9</td><td>0</td><td>4.57%</td></tr>
-        <tr><th scope="row">SL support rejection</th><td>13</td><td>604</td><td>3.20%</td></tr>
+        <tr><th scope="row">Forest alone</th>
+          <td><div class="udp-alerts"><strong>41,997</strong>
+            <div class="chart-bar udp-bar" aria-hidden="true"><span style="width:99.992857%"></span></div>
+          </div></td>
+          <td>0</td><td>100.00%</td></tr>
+        <tr><th scope="row">Margin rejection</th>
+          <td><div class="udp-alerts"><strong>9</strong>
+            <div class="chart-bar udp-bar" aria-hidden="true"><span style="width:0.021429%"></span></div>
+          </div></td>
+          <td>0</td><td>4.57%</td></tr>
+        <tr><th scope="row">SL support rejection</th>
+          <td><div class="udp-alerts"><strong>13</strong>
+            <div class="chart-bar udp-bar" aria-hidden="true"><span style="width:0.030952%"></span></div>
+          </div></td>
+          <td>604</td><td>3.20%</td></tr>
       </tbody>
     </table>
-    <p class="result-note">Labels come from dataset folders. Capture independence remains unverified.</p>
-  </section>
-  <footer>ICMP held out · 16 CSV files · seed 42. The forest score informs the binary verdict. Low support can withhold it.</footer>
-</main>
+    <p class="result-note">Run on 136,000 sampled records</p>
+  </div>
+</section>
+
+</main><script type="application/json" id="replay-data">{"explore": {"25": [{"n": 25, "available": 1000, "verdicts": [20, 0, 5], "uncertainty": [15, 9, 1, 0]}, {"n": 25, "available": 961, "verdicts": [0, 25, 0], "uncertainty": [25, 0, 0, 0]}, {"n": 25, "available": 4000, "verdicts": [0, 0, 25], "uncertainty": [0, 0, 0, 25]}], "100": [{"n": 100, "available": 1000, "verdicts": [82, 0, 18], "uncertainty": [60, 33, 7, 0]}, {"n": 100, "available": 961, "verdicts": [0, 97, 3], "uncertainty": [96, 3, 0, 1]}, {"n": 100, "available": 4000, "verdicts": [0, 0, 100], "uncertainty": [0, 0, 0, 100]}], "250": [{"n": 250, "available": 1000, "verdicts": [212, 0, 38], "uncertainty": [156, 76, 16, 2]}, {"n": 250, "available": 961, "verdicts": [0, 247, 3], "uncertainty": [246, 3, 0, 1]}, {"n": 250, "available": 4000, "verdicts": [0, 0, 250], "uncertainty": [0, 0, 0, 250]}], "500": [{"n": 500, "available": 1000, "verdicts": [438, 0, 62], "uncertainty": [331, 141, 25, 3]}, {"n": 500, "available": 961, "verdicts": [0, 497, 3], "uncertainty": [493, 6, 0, 1]}, {"n": 500, "available": 4000, "verdicts": [0, 0, 500], "uncertainty": [0, 0, 0, 500]}], "1000": [{"n": 1000, "available": 1000, "verdicts": [864, 0, 136], "uncertainty": [643, 296, 47, 14]}, {"n": 961, "available": 961, "verdicts": [0, 953, 8], "uncertainty": [945, 10, 4, 2]}, {"n": 1000, "available": 4000, "verdicts": [0, 0, 1000], "uncertainty": [0, 0, 0, 1000]}], "all": [{"n": 1000, "available": 1000, "verdicts": [864, 0, 136], "uncertainty": [643, 296, 47, 14]}, {"n": 961, "available": 961, "verdicts": [0, 953, 8], "uncertainty": [945, 10, 4, 2]}, {"n": 4000, "available": 4000, "verdicts": [0, 0, 4000], "uncertainty": [0, 0, 0, 4000]}]}, "mix": {"balanced": [{"n": 100, "sl_support": [82, 0, 18], "no_rejection": [100, 0, 0]}, {"n": 100, "sl_support": [0, 97, 3], "no_rejection": [0, 100, 0]}, {"n": 100, "sl_support": [0, 0, 100], "no_rejection": [0, 100, 0]}], "mostly-benign": [{"n": 1000, "sl_support": [864, 0, 136], "no_rejection": [1000, 0, 0]}, {"n": 100, "sl_support": [0, 97, 3], "no_rejection": [0, 100, 0]}, {"n": 25, "sl_support": [0, 0, 25], "no_rejection": [0, 25, 0]}], "all": [{"n": 1000, "sl_support": [864, 0, 136], "no_rejection": [1000, 0, 0]}, {"n": 961, "sl_support": [0, 953, 8], "no_rejection": [1, 960, 0]}, {"n": 4000, "sl_support": [0, 0, 4000], "no_rejection": [0, 4000, 0]}]}}</script>
+
 <script>
-  const views = {
-    all: ['benign', 'attack', 'abstain'],
-    benign: ['benign'],
-    attack: ['attack'],
-    abstain: ['abstain'],
-    compare: ['attack', 'abstain'],
-    udp: [],
-  };
   const presenter = document.querySelector('.presenter');
-  const gallery = document.querySelector('.cards');
-  const result = document.querySelector('.result');
-  const replayContext = document.querySelectorAll('.intro, footer');
   const buttons = Array.from(presenter.querySelectorAll('button'));
-  const cards = Array.from(gallery.querySelectorAll('.card'));
-
-  function show(view) {
-    const visible = views[view];
-    const showResult = view === 'udp';
-    gallery.hidden = showResult;
-    result.hidden = !showResult;
-    for (const element of replayContext) {
-      element.hidden = showResult;
-    }
-    gallery.dataset.layout = visible.length === 1 ? 'single' : view;
-    for (const card of cards) {
-      card.hidden = !visible.some(verdict => card.classList.contains(verdict));
-    }
+  function show(selected) {
     for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.view === view));
+      const active = button === selected;
+      button.setAttribute('aria-pressed', String(active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
     }
   }
 
-  for (const button of buttons) {
-    button.addEventListener('click', () => show(button.dataset.view));
-  }
+  for (const button of buttons) button.addEventListener('click', () => show(button));
   document.addEventListener('keydown', event => {
-    if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
-    const key = /^Digit[0-5]$/.test(event.code) ? event.code.slice(-1) : event.key;
+    if (event.ctrlKey || event.altKey || event.metaKey || event.repeat ||
+        event.target.closest('select, input, textarea, [contenteditable]')) return;
+    const key = /^Digit[1-4]$/.test(event.code) ? event.code.slice(-1) : event.key;
     const button = buttons.find(control => control.getAttribute('aria-keyshortcuts') === key);
     if (button) {
       event.preventDefault();
       button.focus({preventScroll: true});
-      show(button.dataset.view);
+      show(button);
     }
   });
+
+  const data = JSON.parse(document.getElementById('replay-data').textContent);
+  const groups = ['Benign (ID)', 'SYN (ID)', 'ICMP (OOD)'];
+  const variants = {
+    verdicts: {names: ['Benign', 'Attack', 'Abstain'], colors: ['#176e8b', '#14694d', '#ab431d']},
+    uncertainty: {names: ['0–<25%', '25–<50%', '50–<75%', '75–100%'],
+                  colors: ['#cee5da', '#8abda8', '#46846d', '#225746']}
+  };
+  const format = new Intl.NumberFormat('en-US');
+  const sampleSize = document.getElementById('sample-size');
+  const mixSize = document.getElementById('mix-size');
+
+  function node(tag, cls, text) {
+    const item = document.createElement(tag);
+    if (cls) item.className = cls;
+    if (text !== undefined) item.textContent = text;
+    return item;
+  }
+  function bar(counts, n, colors) {
+    const track = node('div', 'chart-bar');
+    track.setAttribute('aria-hidden', 'true');
+    counts.forEach((count, i) => {
+      const segment = node('span', '');
+      segment.style.width = (100 * count / n) + '%';
+      segment.style.backgroundColor = colors[i];
+      track.append(segment);
+    });
+    return track;
+  }
+  function details(counts, names) {
+    return counts.map((count, i) => names[i] + ' ' + format.format(count)).join(' · ');
+  }
+  function drawExplore() {
+    for (const [key, {names, colors}] of Object.entries(variants)) {
+      const chart = document.getElementById(key);
+      chart.replaceChildren(...data.explore[sampleSize.value].map((sample, i) => {
+        const group = node('div', 'chart-group');
+        const label = node('div', 'chart-label');
+        label.append(node('span', '', groups[i]),
+          node('span', 'chart-detail', format.format(sample.n) + ' / ' + format.format(sample.available)));
+        group.append(label, bar(sample[key], sample.n, colors),
+                     node('div', 'chart-detail', details(sample[key], names)));
+        return group;
+      }));
+    }
+  }
+  function mixRow(label, n, baseline, support) {
+    const row = node('tr', '');
+    const name = node('th', '', label);
+    name.scope = 'row';
+    name.append(node('small', 'chart-detail', format.format(n) + ' records'));
+    row.append(name);
+    for (const counts of [baseline, support]) {
+      const cell = node('td', '');
+      const {names, colors} = variants.verdicts;
+      cell.append(bar(counts, n, colors), node('div', 'chart-detail', details(counts, names)));
+      row.append(cell);
+    }
+    return row;
+  }
+  function drawMix() {
+    const mix = data.mix[mixSize.value];
+    document.getElementById('mix-body').replaceChildren(...mix.map((group, i) =>
+      mixRow(groups[i], group.n, group.no_rejection, group.sl_support)));
+    const total = mix.reduce((sum, group) => sum + group.n, 0);
+    const sumVerdicts = key => variants.verdicts.names.map((_, i) =>
+      mix.reduce((sum, group) => sum + group[key][i], 0));
+    document.getElementById('mix-total').replaceChildren(
+      mixRow('Total', total, sumVerdicts('no_rejection'), sumVerdicts('sl_support')));
+  }
+  for (const [key, {names, colors}] of Object.entries(variants)) {
+    const legend = document.getElementById(key + '-legend');
+    names.forEach((name, i) => {
+      const item = node('span', '');
+      const swatch = node('i', 'chart-swatch');
+      swatch.style.backgroundColor = colors[i];
+      swatch.setAttribute('aria-hidden', 'true');
+      item.append(swatch, document.createTextNode(name));
+      legend.append(item);
+    });
+  }
+  sampleSize.addEventListener('change', drawExplore);
+  mixSize.addEventListener('change', drawMix);
+  drawExplore();
+  drawMix();
   presenter.hidden = false;
 </script></body></html>

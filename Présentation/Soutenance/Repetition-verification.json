@@ -2,7 +2,7 @@
   "matched_public_replay_rows": 3,
   "replay_manifest_sha256": "8dfad0345137fa3820d070edfce99c39f17f749a24a7744986f6ee550dcc5765",
   "replay_sample_csv_sha256": "e253c17c6a5c4d41f5506a468e0cfb80c6a19d044e0cebcdcfe927c5b86e77db",
-  "replay_html_sha256": "12468e4d51edd95388b920b6d624e72e15d0964c87164fcd294b3900501374fc",
+  "replay_html_sha256": "2a69bb14733f37a9c87016be3b7432940c6898b19448e4c3970f068eb885ca0c",
   "replay_reference_split_sha256": "918974fc4bd885a0cfe0d1b2cac8290aa523542b9b059bd4004079cdec89ae24",
   "slide_1_metrics_sha256": "2f80e4e16d348ed5d8b1238ac5e5cd78c5905f149950fe51d8124e5f8c98c7d9",
   "slide_1_verified_policies": [
@@ -16,14 +16,15 @@
   "synthetic_recompute_seconds": 2.6036485,
   "synthetic_recompute_predictions": 380,
   "presenter_replay": {
-    "html_sha256": "3bab5d8024997fa4873e8388ebfc94b5ee5f73cb73d6e6f192ae03e9bbcc1cb3",
-    "overview_png_sha256": "f58581663108c4027fa6cb4cf162862b994c40ec96eb22612c9490483848e0ef",
-    "browser": "Chromium 156.0.8078.79",
-    "browser_input": "HTML loaded in an offline browser context",
+    "html_sha256": "2a69bb14733f37a9c87016be3b7432940c6898b19448e4c3970f068eb885ca0c",
+    "overview_png_sha256": "377522da1b47c7384718473d2fa13cce8ff02714668115ac5f7d0c8c69a75b9c",
+    "aggregates_sha256": "37e86510f37167b19e1b24232242a267d3580a107db282b25831d96c24b904c9",
+    "browser": "Microsoft Edge 158.0.4370.33",
+    "browser_input": "Standalone file:// HTML in an offline browser context",
     "viewports_px": [
       [
-        1366,
-        768
+        1440,
+        900
       ],
       [
         1024,
@@ -35,16 +36,32 @@
       ]
     ],
     "keyboard_verified": [
-      "0",
       "1",
       "2",
       "3",
       "4",
-      "5",
       "AZERTY number row"
     ],
+    "sample_sizes_verified": 6,
+    "mixed_presets_verified": 3,
     "offline_http_requests": 0,
+    "javascript_errors": 0,
     "javascript_disabled_visible_cards": 3,
     "udp_view_uses_slide_1_counts": true
+  },
+  "defense_deck": {
+    "pptx_sha256": "7a0924bea904ca521f66b8ad9039d944f474f0e1fde42d4ef6eeddd53fd0e9ba",
+    "slides_rendered_in_powerpoint": 7,
+    "original_slides_with_identical_render": 6,
+    "animated_gif_sha256": "e62de074be6be68cdf62abfeead79237042bbab1abb7eb5f23f58c9cb8a2ac73",
+    "package_validation": "pass"
+  },
+  "final_unit_tests": {
+    "command": "python -m unittest discover -s tests -v",
+    "python": "3.12.10",
+    "total": 95,
+    "passed": 94,
+    "skip": "Optional e-means extra is absent from this venv",
+    "duration_seconds": 20.137
   }
 }
