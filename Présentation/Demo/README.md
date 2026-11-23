@@ -42,12 +42,17 @@ En mode recalcul, ajouter “We are fitting and running the models now.” En mo
 
 ## Option données réelles — CICIoT2023
 
-Double-cliquer sur **Lancer la demo CICIoT2023.cmd**. Le navigateur affiche une ligne bénigne acceptée, un SYN flood détecté et un ICMP flood sur lequel le système s’abstient. Ce sont trois exemples choisis pour illustrer les trois verdicts parmi les prédictions de la forêt avec rejet par support SL. La vue embarque seulement les masses et scores dérivés, sans lignes réseau brutes ni identifiants.
+Double-cliquer sur **Lancer la demo CICIoT2023.cmd** ou ouvrir le [HTML autonome du kit](../Soutenance/Replay%20CICIoT2023.html). Cliquer sur une vue ou taper **1 → 2 → 3 → 4**. L’overview garde ses trois cartes quand JavaScript est désactivé. Le [conducteur](../Soutenance/Conducteur%20soutenance.md#démo--5-min--keyne-et-arthur) détaille l’oral de cinq minutes.
 
-Pour projeter, cliquer sur une vue ou taper `0` pour les trois cartes, `1` pour le bénin, `2` pour SYN, `3` pour ICMP, `4` pour comparer SYN et ICMP côte à côte et `5` pour afficher le résultat agrégé d’un autre run, sur UDP réservé. Les trois cartes restent visibles si le navigateur désactive JavaScript. Le [kit de soutenance](../Soutenance/README.md) contient le HTML autonome et une capture de secours.
+Le pilote ICMP utilise **16 000 lignes échantillonnées dans 16 CSV**, quatre fichiers par catégorie (bénin, SYN, UDP, ICMP). Les fichiers connus sont répartis entre train, calibration, validation et test ID. Le type ICMP est réservé au test OOD. Les trois groupes de la démo sont bénin (**1 000**), SYN (**961**) et ICMP (**4 000**). Les 932 UDP du test ID de ce pilote sont hors du lot mixte. Les bénins réutilisés dans l’évaluation OOD sont comptés une fois.
 
-Le run sous-jacent utilise un **échantillon de 16 000 lignes tirées de 16 CSV**, dont quatre fichiers pour chaque catégorie (bénin, SYN, UDP, ICMP). Les fichiers connus sont répartis entre train, calibration, validation et test ID. Les lignes de caractéristiques identiques partagées par plusieurs fichiers connus sont écartées. ICMP est réservé au test OOD. Les trois exemples proviennent du split par fichiers du seed 42, recalculé et revérifié localement au commit e96b22d. Les labels sont dérivés des dossiers et l’indépendance des captures reste à établir.
+L’explorateur choisit des sous-échantillons emboîtés, triés par SHA-256 de l’identifiant avec le préfixe `replay-42:`. Le tri est indépendant des prédictions. Les groupes sont définis par les labels du jeu de test. Dans **Mixed test**, la forêt seule et la règle SL sont évaluées sur les mêmes lignes à chaque composition. La vue UDP utilise un second run sur 68 CSV, avec 136 000 lignes échantillonnées avant filtrage et 43 999 lignes dans le test OOD. Les labels sont dérivés des dossiers et l’indépendance des captures reste à établir.
 
-Avec un seul CSV par catégorie, on ne peut pas séparer par fichier les quatre partitions connues. La démo conserve donc le split vérifié et montre un exemple de chaque verdict. C’est un replay hors ligne de prédictions calculées sur des données enregistrées.
+Les agrégats et les empreintes des deux runs sont dans [public-replay-aggregates.json](public-replay-aggregates.json). L’export vérifie la cohérence des prédictions avec le split et les métriques sauvegardées, puis publie les comptes par groupe et politique, sans identifiants ni données brutes.
 
-> “These are three recorded examples from CICIoT2023. The model accepts the benign record, flags a known SYN flood, and abstains on an ICMP flood it never saw during training. The classifier scores both attacks very highly, but the held-out ICMP example has much higher uncertainty.”
+```powershell
+python "Présentation/Demo/export_replay_aggregates.py" --icmp-run "<run ICMP, 16 CSV, seed 42>" --udp-run "<run UDP, 68 CSV, seed 42, 136k>" --output "Présentation/Demo/public-replay-aggregates.json"
+python "Présentation/Demo/demo.py" --public --render-only
+```
+
+Références des runs. [Pilote ICMP](../../docs/PILOT_REVIEW.md) · [Grand run UDP](../../docs/experiments/cpu-support-68/CPU_SUPPORT_68.md)

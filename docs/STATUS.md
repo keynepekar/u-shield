@@ -2,6 +2,10 @@
 
 Audit on 7 November 2026. The supplied course directory and the U-SHIELD project folder had no Git metadata. The project folder contained a master brief, a six-slide proposal deck dated 26 October, and a reference document. The project folder contained no implementation, scripts, tests, dataset, or run artifacts. The original materials were left in place and a separate working tree was created.
 
+## Offline defense replay
+
+The standalone CICIoT2023 replay combines three selected opinions, a sample explorer, a paired benign/SYN/ICMP batch, and the separate held-out UDP result. Both policies in the mixed view use identical records and frozen predictions. The browser switches among exported counts with zero network calls. [Defense kit](../Présentation/Soutenance/README.md)
+
 ## Reference matrix and CPU closeout
 
 - The ICMP reference reproduced on 16 CSV files. The 68-file matrix re-ran with identical split, prediction and metric files. The aggregate comparison records class denominators and unavailable matched-coverage points.
