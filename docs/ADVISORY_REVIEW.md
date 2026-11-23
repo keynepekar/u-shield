@@ -102,6 +102,8 @@ enregistrées avant de produire le rapport agrégé.
 python examples/compare_abstention_review.py artifacts/expanded-udp-file-42 --slots 100 --slots 500 --slots 1000 --output artifacts/udp-abstention-review.json
 ```
 
+Pour la matrice élargie ICMP/SYN, l’option `--require-expanded-icmp-syn` vérifie les six cellules, le split par fichier, l’échantillonnage et les empreintes communes des sources avant de comparer les files. [Résultats ICMP/SYN](experiments/pc-batches-2026-11-20/PC_BATCH_RESULTS.md)
+
 ### Premier contrôle sur CICIoT2023
 
 Le comparateur a contrôlé les métriques et les décisions gelées de deux

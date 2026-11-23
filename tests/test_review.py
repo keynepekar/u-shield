@@ -6,11 +6,41 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from ushield.evaluation.review import review_abstentions_at_capacity, review_at_capacity, review_report
 
 
 class ReviewTests(unittest.TestCase):
+    def test_expanded_icmp_syn_batch_requires_six_distinct_cells_and_one_source_selection(self):
+        from examples.compare_abstention_review import verify_expanded_icmp_syn
+        from ushield.data.audit import ARCHIVE_SHA256
+
+        manifest = {"data_mode": "measured_public_dataset", "dataset": "CICIoT2023",
+                    "archive_sha256": ARCHIVE_SHA256}
+        runs = [Path(f"{target}-{seed}") for target in ("ICMP", "SYN") for seed in (42, 43, 44)]
+        counts = {"benign": 4, "ICMP": 27, "SYN": 16, "UDP": 21}
+        sources = [{"subtype": subtype, "path": f"{subtype}-{i}.csv", "sha256": f"{i:064x}"}
+                   for subtype, n in counts.items() for i in range(n)]
+        splits = {path: {"group_strategy": "exploratory_file_disjoint",
+                         "held_out_subtype": path.name.split("-")[0],
+                         "seed": int(path.name.split("-")[1]), "sources": sources,
+                         "sampling": {"per_file": 1000, "seed": int(path.name.split("-")[1])}}
+                  for path in runs}
+        with patch("examples.compare_abstention_review._manifest", return_value=manifest), patch(
+                "examples.compare_abstention_review._split_manifest", side_effect=lambda p, _: splits[p]):
+            verify_expanded_icmp_syn(runs)
+            with self.assertRaisesRegex(ValueError, "duplicate held-out subtype/seed"):
+                verify_expanded_icmp_syn([runs[0], *runs[:-1]])
+            final = splits[runs[-1]]
+            final["sampling"]["per_file"] = 2000
+            with self.assertRaisesRegex(ValueError, "expected 1000 sampled rows"):
+                verify_expanded_icmp_syn(runs)
+            final["sampling"]["per_file"] = 1000
+            final["sources"] = [{**sources[0], "sha256": "f" * 64}, *sources[1:]]
+            with self.assertRaisesRegex(ValueError, "source paths or digests differ"):
+                verify_expanded_icmp_syn(runs)
+
     def test_review_routes_leave_issued_verdicts_intact(self):
         report = review_report([1, 0, 1, 0, 1],
                                ["ATTACK", "ATTACK", "BENIGN", "BENIGN", "ATTACK"],

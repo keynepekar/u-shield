@@ -1,14 +1,11 @@
-"""Render the offline synthetic or CICIoT2023 replay in a local browser."""
+"""Build the standalone CICIoT2023 replay from versioned derived data."""
 import argparse
 import csv
 import json
 import math
 from pathlib import Path
-import os
-import subprocess
-import tempfile
-import webbrowser
 
+import views
 
 ROOT = Path(__file__).resolve().parent
 VERTICES = ((355, 276), (65, 276), (210, 276 - 145 * math.sqrt(3)))  # b, d, u
@@ -81,40 +78,14 @@ def card(row, name, subtitle, heading="h2"):
     </section>"""
 
 
-def render(predictions, public=False):
-    with predictions.open(encoding="utf-8-sig", newline="") as source:
-        rows = {
-            row["subtype"]: row
-            for row in csv.DictReader(source)
-            if public or (
-                row["model"] == "random_forest"
-                and row.get("policy", "sl_support") == "sl_support"
-                and (row["evaluation"], row["record_id"]) in {
-                    ("id", "benign-0-0"), ("id", "ddos_alpha-1-0"), ("ood", "ddos_beta-0-0")
-                }
-            )
-        }
+def render():
+    with (ROOT / "cases.csv").open(encoding="utf-8-sig", newline="") as source:
+        rows = {row["subtype"]: row for row in csv.DictReader(source)}
     benign = card(rows["benign"], "Benign", "Normal traffic (ID test)")
-    if public:
-        attack = card(rows["SYN"], "SYN flood", "Known subtype (ID test)")
-        abstain = card(rows["ICMP"], "ICMP flood", "Held-out subtype (OOD test)")
-        title = "U-SHIELD on CICIoT2023"
-        kicker = ""
-        intro = '<small class="offline-label">Offline dataset replay</small>'
-        footer = ""
-    else:
-        attack = card(rows["ddos_alpha"], "Alpha", "Known subtype (ID test)")
-        abstain = card(rows["ddos_beta"], "Beta", "Held-out subtype (OOD test)")
-        kicker = '<div class="kicker">U-SHIELD · OFFLINE REPLAY · SYNTHETIC DATA</div>'
-        title = "Support and abstention in three predictions"
-        intro = '<p class="intro">Alpha was represented in training. Beta was held out until testing.</p>'
-        footer = "<footer>Synthetic smoke test · Recorded predictions · Random Forest · Seed 42 · b + d + u = 1 · SL projection = b + 0.5u</footer>"
-    page_class = ' class="public-demo"' if public else ""
-    if public:
-        import public_replay
-
-        data = json.loads((ROOT / "public-replay-aggregates.json").read_text(encoding="utf-8"))
-        udp_card = card(data["udp"]["example"], "UDP flood", "One held-out test record", heading="h3")
+    attack = card(rows["SYN"], "SYN flood", "Known subtype (ID test)")
+    abstain = card(rows["ICMP"], "ICMP flood", "Held-out subtype (OOD test)")
+    data = json.loads((ROOT / "replay-data.json").read_text(encoding="utf-8"))
+    udp_card = card(data["udp"]["example"], "UDP flood", "One held-out test record", heading="h3")
     page = f"""<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -125,8 +96,6 @@ body {{margin:0;background:#edf4ef;color:#19342a;font:16px/1.4 system-ui,sans-se
 main {{width:min(1260px,96%);margin:18px auto}}
 h1 {{font-size:clamp(25px,4vw,43px);letter-spacing:-.045em;margin:1px 0}}
 h2 {{font-size:26px;margin:0}} p {{margin:2px 0}}
-.kicker {{font-size:13px;font-weight:750;letter-spacing:.12em;color:#46675a}}
-.intro {{margin:0 0 12px;color:#486358}}
 .cards {{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 .card {{background:#fff;border:1px solid #cadbd0;border-radius:18px;padding:14px 20px}}
 header,.meter-label,.metrics {{display:flex;align-items:center;justify-content:space-between;gap:10px}}
@@ -141,54 +110,26 @@ svg {{display:block;width:100%;height:clamp(160px,31vh,270px);margin:5px auto}}
 .dot {{position:absolute;top:50%;left:var(--value);transform:translate(-50%,-50%);width:13px;height:13px;background:var(--color);border:2px solid white;border-radius:50%}}
 .metrics {{border-top:1px solid #dce8e0;margin-top:13px;padding-top:8px;display:grid;gap:4px}}
 .metrics span {{display:flex;gap:8px;align-items:baseline}} .metrics b {{font-size:18px}}
-footer {{margin:9px 0;color:#486358;font-size:14px}}
-{public_replay.STYLE if public else ""}
+{views.STYLE}
 @media(max-width:950px) {{.cards {{grid-template-columns:1fr}}}}
 </style>
-<body{page_class}>
+<body class="public-demo">
 <main>
-  {kicker}
-  <h1>{title}</h1>
-  {intro}
-  {public_replay.CONTROLS if public else ""}
+  <h1>U-SHIELD on CICIoT2023</h1>
+  <small class="offline-label">Offline dataset replay</small>
+  {views.CONTROLS}
   <div id="overview" class="cards">{benign}{attack}{abstain}</div>
-  {public_replay.panels(data, udp_card) if public else ""}
-  {footer}
-</main>{public_replay.script(data) if public else ""}</body></html>"""
+  {views.panels(data, udp_card)}
+</main>{views.script(data)}</body></html>"""
     return "\n".join(line.rstrip() for line in page.splitlines()) + "\n"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    modes = parser.add_mutually_exclusive_group()
-    modes.add_argument("--recalculate", action="store_true", help="fit models and replay a fresh run")
-    modes.add_argument("--public", action="store_true", help="open the CICIoT2023 replay")
-    parser.add_argument("--repo", type=Path, default=ROOT.parent.parent)
-    parser.add_argument("--render-only", action="store_true")
+    parser.add_argument("--output", type=Path, default=ROOT / "index.html")
     args = parser.parse_args()
-    predictions = ROOT / ("public-demo.csv" if args.public else "predictions.csv")
-    if args.recalculate:
-        import sys
-
-        repo = args.repo.resolve()
-        pipeline = repo / "examples" / "synthetic_pipeline.py"
-        if not pipeline.is_file():
-            parser.error("pass --repo with the path of an up-to-date U-SHIELD clone")
-        output = Path(tempfile.mkdtemp(prefix="ushield-demo-")) / "run"
-        env = {**os.environ, "PYTHONPATH": str(repo / "src")}
-        subprocess.run([sys.executable, str(pipeline), "--seed", "42", "--output", str(output)],
-                       cwd=repo, env=env, check=True)
-        predictions = output / "predictions.csv"
-
-    filename = "U-SHIELD - CICIoT2023.html" if args.public else "U-SHIELD - Synthetic.html"
-    page = Path(tempfile.gettempdir()) / filename
-    page.write_text(render(predictions, public=args.public), encoding="utf-8")
-    print(page)
-    if not args.render_only and not webbrowser.open(page.as_uri()):
-        raise SystemExit(f"Open this file in your browser: {page}")
+    args.output.write_text(render(), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
     main()
-
-

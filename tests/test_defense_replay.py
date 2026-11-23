@@ -1,29 +1,27 @@
 """Keep the bundled offline replay in sync with its measured aggregates."""
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 
-PRESENTATION = Path(__file__).resolve().parents[1] / "Présentation"
-DEMO = PRESENTATION / "Demo"
+DEMO = Path(__file__).resolve().parents[1] / "demo"
 
 
 class DefenseReplayTests(unittest.TestCase):
     def test_standalone_html_matches_renderer(self):
-        output = subprocess.check_output(
-            [sys.executable, str(DEMO / "demo.py"), "--public", "--render-only"],
-            text=True, encoding="utf-8", env={**os.environ, "PYTHONUTF8": "1"},
-        )
-        actual = Path(output.strip()).read_text(encoding="utf-8")
-        expected = (PRESENTATION / "Soutenance" / "Replay CICIoT2023.html").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "index.html"
+            subprocess.run([sys.executable, str(DEMO / "render.py"), "--output", str(path)], check=True)
+            actual = path.read_text(encoding="utf-8")
+        expected = (DEMO / "index.html").read_text(encoding="utf-8")
         self.assertEqual(actual, expected)
         self.assertNotIn("record_id", actual)
 
     def test_mixed_policies_count_the_same_cohort(self):
-        data = json.loads((DEMO / "public-replay-aggregates.json").read_text(encoding="utf-8"))
+        data = json.loads((DEMO / "replay-data.json").read_text(encoding="utf-8"))
         icmp = data["icmp"]
         for groups in icmp["explore"].values():
             for group in groups:
