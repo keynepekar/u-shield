@@ -2,9 +2,9 @@
 
 ## Soutenance du 23 novembre 2026
 
-Télécharger le [PowerPoint de soutenance](../Pr%C3%A9sentation/Soutenance/U-SHIELD%20-%20Soutenance.pptx), le [conducteur](../Pr%C3%A9sentation/Soutenance/Conducteur%20soutenance.md) et le [kit hors ligne](../Pr%C3%A9sentation/Soutenance/README.md). Les six slides ont des notes orales. Garder **7 min de présentation, 5 min de démo et 5 min de questions**. Ouvrir le replay autonome et répéter **0 → 1 → 4 → 5**. Garder le PNG comme secours et tester le triangle animé en mode diaporama sur le PC de la salle.
+Le [dossier Drive](https://drive.google.com/drive/u/0/folders/1OZ9oGsWQtUp2jaFryYg5NtnmwLh2dfvW) contient les présentations utilisées. Ouvrir le [replay HTML](../Pr%C3%A9sentation/Soutenance/Replay%20CICIoT2023.html) et le [conducteur à deux voix](../Pr%C3%A9sentation/Soutenance/Conducteur%20soutenance.md) pour la démo. Les quatre onglets suivent **1 → 2 → 3 → 4**. Le [kit hors ligne](../Pr%C3%A9sentation/Soutenance/README.md) réunit le lanceur, la capture de secours et les supports de répétition archivés.
 
-Le replay montre trois prédictions choisies et calculées à l’avance sur CICIoT2023. La vue UDP rapporte un autre essai et ses propres dénominateurs.
+Le replay contient trois prédictions individuelles et des agrégats du pilote ICMP. La vue UDP provient d’un second essai, avec ses propres dénominateurs.
 
 ## Comprendre les chiffres
 
@@ -25,4 +25,5 @@ Le nouveau comparateur a passé un premier contrôle sur deux exports UDP public
 | --- | --- |
 | Reproduction de la référence | Terminée. Partitions, dénominateurs et couvertures comparés. [Rapport de clôture](experiments/cpu-closeout-2026-11-20/CLOSEOUT.md) |
 | Parité et coût CPU | Terminés. Neuf paires vérifiées et 23 profils CPU/RAM. [Rapport de clôture](experiments/cpu-closeout-2026-11-20/CLOSEOUT.md) |
-| Revue et généralisation | Étendre la revue à capacité égale à ICMP et SYN. Chercher le registre des sessions et répéter le split par session si la provenance le permet. [Revue](ADVISORY_REVIEW.md) · [Provenance](experiments/capture-provenance/PROVENANCE.md) |
+| Revue à capacité fixe | Mesures sur deux exports UDP et six exports ICMP/SYN. Les rapports comptent les alertes accessibles dans les files. [UDP](ADVISORY_REVIEW.md#premier-contrôle-sur-ciciot2023) · [ICMP/SYN](experiments/pc-batches-2026-11-20/PC_BATCH_RESULTS.md) |
+| Généralisation par session | Chercher le registre des sessions et tester un split par session si les identifiants sont vérifiés. [Provenance](experiments/capture-provenance/PROVENANCE.md) |

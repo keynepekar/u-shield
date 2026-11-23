@@ -1,4 +1,10 @@
-# U-SHIELD · kit de soutenance du 23 novembre
+# U-SHIELD · démo et supports de répétition
+
+## Ouvrir la démo
+
+Télécharger [Replay CICIoT2023.html](Replay%20CICIoT2023.html) via le bouton de téléchargement du fichier GitHub, puis l’ouvrir dans un navigateur. Dans un clone Windows, le double-clic sur [Lancer le replay.cmd](Lancer%20le%20replay.cmd) ouvre le HTML.
+
+Les présentations utilisées le jour J sont dans le [dossier Drive de l’équipe](https://drive.google.com/drive/u/0/folders/1OZ9oGsWQtUp2jaFryYg5NtnmwLh2dfvW). [Soutenance finale](https://docs.google.com/presentation/d/13khR_CzY5lfQVxydr4NDbZlG1XbNPJON/edit) · [Présentation intermédiaire](https://docs.google.com/presentation/d/1qRuzmQ98do-tCsLgJUor8naLjfNnBROH/edit)
 
 ## Problématique
 
@@ -8,11 +14,9 @@ On compare les verdicts binaires d’une même forêt à deux politiques d’abs
 
 **Réponse actuelle.** Le support indique quels enregistrements ressemblent moins au train. Le réglage exploré retient beaucoup d’alertes correctes sur ces sous-types réservés. Dans le grand test UDP, la forêt signale 41 997 attaques sur 42 000 et la règle SL conserve 13 alertes. Une analyse distincte classe les verdicts bénins émis par le classificateur. À 5 % de capacité, le support place une attaque manquée supplémentaire dans la file dans deux comparaisons sur 30. Un premier [contrôle des files d’abstention](../../docs/ADVISORY_REVIEW.md#premier-contrôle-sur-ciciot2023) couvre deux runs UDP. [Revue à capacité égale](https://github.com/keynepekar/u-shield/pull/33)
 
-## Projeter et répéter
+## Parcours de la démo
 
-1. Projeter [le PowerPoint de soutenance](U-SHIELD%20-%20Soutenance.pptx). Les six premières slides suivent le conducteur. Le GIF du triangle est embarqué. La septième introduit la démo. Ensuite, Keyne et Arthur parlent directement sur le site. [Les deux slides de résultats](Resultats%20U-SHIELD.pptx) restent disponibles pour réutilisation.
-2. Télécharger ce dossier pour la salle. Sur Windows, ouvrir [Lancer le replay.cmd](Lancer%20le%20replay.cmd) ou [le HTML autonome](Replay%20CICIoT2023.html). Taper **1 → 2 → 3 → 4** pour suivre le conducteur. Les quatre vues sont aussi accessibles au clic. Le [PNG de secours](Replay%20CICIoT2023.png) affiche la vue d’ensemble.
-3. Suivre [le conducteur 7 + 5 + 5](Conducteur%20soutenance.md). Tester la projection et l’animation du triangle en mode diaporama sur le PC de la salle, puis faire la répétition parlée en binôme.
+Taper **1 → 2 → 3 → 4** pour suivre le [conducteur à deux voix](Conducteur%20soutenance.md). Les quatre vues sont aussi accessibles au clic. Le [PNG de secours](Replay%20CICIoT2023.png) affiche la vue d’ensemble.
 
 | Vue | Ce qu’elle affiche |
 | --- | --- |
@@ -28,6 +32,10 @@ Les vues ICMP utilisent les prédictions enregistrées de la forêt du pilote 16
 [Empreintes et contrôles exécutés](Repetition-verification.json)
 
 Pour régénérer le replay HTML depuis la racine du dépôt, exécuter `python "Présentation/Demo/demo.py" --public --render-only`. Le script affiche le chemin du fichier à copier dans ce dossier.
+
+## Supports de répétition archivés
+
+[PowerPoint de répétition en sept diapos](U-SHIELD%20-%20Soutenance.pptx) · [Deux diapos de résultats réutilisables](Resultats%20U-SHIELD.pptx). Le premier document conserve le GIF du triangle Subjective Logic.
 
 ## Reprise par un autre agent
 
