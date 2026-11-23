@@ -28,3 +28,7 @@ build/
 dist/
 .idea/
 .vscode/
+!/presentations/project-proposal.pptx
+!/presentations/midterm-presentation.pptx
+!/presentations/final-presentation.pptx
+/report/_build/

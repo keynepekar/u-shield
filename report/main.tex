@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\title{U-SHIELD\\\large Support-Based Abstention for IoT DDoS Detection Under Attack-Subtype Shift}
+\author{U-SHIELD project team\\Introduction to Cybersecurity}
+\date{23 November 2026 \quad|\quad Working draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We evaluate whether training-data support helps a binary IoT DDoS
+detector decide when to abstain on an unseen attack subtype. Using
+recorded CICIoT2023 data, we compare a calibrated random forest with
+margin-based and support-based rejection while keeping the classifier
+and test population fixed. In an exploratory test with UDP held out,
+the forest correctly flags 41,997 of 42,000 UDP records. The
+support policy issues 13 such alerts, withholds 604 of 1,999 benign
+verdicts, and reaches 3.20\% test coverage. A paired study over ICMP,
+SYN and UDP shows that representing the target subtype in training
+substantially changes the fraction of alerts withheld by support.
+We interpret abstention as an explicit decision to defer action and
+report its cost alongside the uncertainty signal.
+\end{abstract}
+
+\section{Research question}
+
+Binary intrusion detectors are trained on a finite set of known attack
+patterns. An unseen subtype can be classified correctly while lying
+far from the examples used to fit the classifier. We ask whether a
+rejection policy based on that distance helps when the entire subtype
+is excluded from training, calibration and validation.
+
+Our evaluation uses CICIoT2023, which was collected on an IoT testbed
+and provides derived traffic features \cite{neto2023}. We compare support
+rejection with a no-rejection baseline and a decision-margin baseline.
+Coverage and risk among accepted decisions follow the selective
+classification framework \cite{geifman2017}. We also count withheld
+correct alerts and total attack recall, because a policy can defer a
+large fraction of attacks.
+
+\section{Method}
+
+\paragraph{Classifier and decision.}
+The primary comparison uses a random forest with sigmoid-calibrated
+attack probability \(p\). The binary decision is attack when \(p\geq
+t_p\), where \(t_p\) maximizes balanced accuracy on known validation
+records. Logistic regression is a second baseline. The wider benchmark
+also includes histogram gradient boosting.
+
+\paragraph{Training-data support.}
+Let \(D_5(x)\) be the distance from a scaled feature vector \(x\) to its
+fifth nearest training neighbor. With a distance scale \(s\) estimated
+on known validation records, the amount of evidence is
+\(N(x)=10\exp(-D_5(x)/s)\). The binomial Subjective Logic opinion
+\cite{josang2016} uses prior weight \(W=2\) and base rate \(a=0.5\):
+\[
+ b=\frac{Np}{N+W},\qquad
+ d=\frac{N(1-p)}{N+W},\qquad
+ u=\frac{W}{N+W},\qquad
+ P_{\mathrm{SL}}=b+au .
+\]
+Here \(u\) denotes uncommitted mass. Distance determines the amount of
+evidence and the classifier score divides the committed mass between
+attack and benign.
+
+\paragraph{Rejection policies.}
+The support policy abstains above its validation-frozen uncertainty
+threshold. The margin policy rejects scores closest to \(t_p\).
+Both policies target 90\% coverage on known validation. Ties at the
+acceptance boundary are retained together. The displayed SL projection
+summarizes the opinion. The classifier score and the support rejection
+rule determine the emitted verdict.
+
+\section{Experimental design}
+
+We use recorded CICIoT2023 CSV files and evaluate each held-out subtype
+separately. Known data are separated by file into training,
+calibration, validation and ID test. The OOD evaluation adds the
+reserved attack subtype to the same benign test reference. We train
+preprocessing, the classifier and the support reference on training
+data. Calibration and threshold selection use their respective known
+partitions. The audit records feature collisions and exclusions.
+
+The expanded comparison samples 68 files. Its nine cells rotate
+ICMP, SYN and UDP over seeds 42--44. A separate, larger UDP test
+samples 2,000 records per file before exclusions. The paired exposure
+study compares equally sized training arms on identical calibration,
+validation and target test populations. In its exposed arm, a
+subset of known training attacks is replaced by target-subtype
+examples from other files.
+
+The reported metrics include coverage, the fraction of records
+receiving a verdict, end-to-end recall over all attack records,
+false alerts on benign records and abstentions by class. We use the
+same population across policies within a run.
+
+\section{Results}
+
+\subsection{Held-out UDP}
+
+The larger UDP run sampled 136,000 records across partitions before
+filtering. Its OOD test contains 42,000 attacks and 1,999 benign
+records. All rows in Table~\ref{tab:udp} use the same forest, calibrated
+scores and test records.
+
+\begin{table}[htbp]
+\centering
+\caption{Random forest policies on the 43,999-record OOD test.}
+\label{tab:udp}
+\begin{tabular}{lrrr}
+\toprule
+Policy & Correct UDP alerts & Benign abstentions & Coverage \\
+\midrule
+No rejection      & 41,997 &   0 & 100.00\% \\
+Margin rejection  &      9 &   0 &   4.57\% \\
+Support rejection &     13 & 604 &   3.20\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three policies issue zero false alerts on the benign rows in this
+test. Support rejection defers 42,590 records, including 41,986 UDP
+records. The remaining UDP records receive 13 attack decisions and one
+benign decision. The no-rejection baseline identifies nearly all UDP
+attacks. Support rejection therefore loses most already-correct
+alerts without reducing observed false alerts in this cohort.
+The two rejection rows attain different test coverages.
+
+\subsection{Training exposure and CPU support}
+
+Across the three seeds in the paired study, support-based attack
+recall is zero with the target held out. When the target is represented
+in training, mean recall is 99.4\% for ICMP, 85.0\% for SYN and 99.1\%
+for UDP. Benign abstention remains substantial. For example, mean benign
+abstention in the SYN experiment rises from 86.0\% to 87.8\%.
+
+Exact and compiled neighbor support agree on all nine matched
+subtype/seed cells. In the separate 68-file CPU comparison on seed 42,
+e-means prototypes accelerate test scoring relative to the reference
+implementation and increase benign abstentions from 448 to 583 out of
+999. This comparison motivates retaining exact neighbor support for
+the main study.
+
+\section{Limitations and conclusion}
+
+The data use folder-derived labels and file-disjoint splits. Capture
+sessions have yet to be independently identified. The attack mix is
+deliberately enriched, and the measured rates describe these test
+cohorts. The review-queue analysis measures which labels occur in
+selected slots. It does not measure reviewer decisions, review
+latency or operational outcomes.
+
+Low training support consistently exposes a change in the evidence
+available for the verdict. In these held-out tests it can also
+withhold many correct alerts. Reporting coverage, class-specific
+abstention and end-to-end recall together makes that cost visible.
+A follow-up should verify capture groups and evaluate a constrained
+review policy at a fixed workload.
+
+\paragraph{Reproducibility.}
+The repository includes a synthetic smoke test, commands for the
+public pilot, aggregate run registers and a standalone replay.
+\href{https://github.com/keynepekar/u-shield/blob/main/docs/experiments/cpu-closeout-2026-11-20/CLOSEOUT.md}{CPU and reference closeout}
+\quad
+\href{https://github.com/keynepekar/u-shield/blob/main/docs/PAIRED_SUBTYPE_RESULTS.md}{Paired study}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
