@@ -186,13 +186,16 @@ otherwise.
 Let \(D_5(x)\) be the Euclidean distance to the fifth training neighbor
 after per-feature standardization fitted on training rows. Let \(s\)
 be the 90th percentile of those distances on known validation rows,
-using the nearest rank. Evidence is \(N(x)=10\exp(-D_5(x)/s)\).
-With prior weight \(W=2\) and base rate \(a=0.5\), the attack opinion is
+using the nearest rank. The evidence \(N\) decreases with distance.
 \[
-  b=\frac{Np}{N+W},\qquad
-  d=\frac{N(1-p)}{N+W},\qquad
-  u=\frac{W}{N+W},\qquad
-  P_{\mathrm{SL}}=b+au .
+  N(x) = 10\,\exp\!\left(-\frac{D_5(x)}{s}\right).
+\]
+With prior weight \(W=2\) and base rate \(a=0.5\), the opinion and its projection are
+\[
+  b = \frac{N p}{N+W},\qquad
+  d = \frac{N(1-p)}{N+W},\qquad
+  u = \frac{W}{N+W},\qquad
+  P_{\mathrm{SL}} = b + a\,u .
 \]
 Here \(b\) is belief in attack, \(d\) is disbelief and \(u\) is
 uncommitted mass. The three masses sum to one. As evidence tends to
@@ -211,18 +214,21 @@ withholds scores with the smallest \(\lvert p-t_p\rvert\).
 Thresholds are frozen on known validation rows at a 90\% target
 coverage. All records tied at the boundary are accepted together.
 
-The evaluator also runs two controls. Direct distance rejection
-returns the same decisions as support rejection, since
+Direct distance rejection returns the same decisions as support rejection
+because the natural log-odds of \(u\) increase with \(D_5(x)\).
 \[
-  \log(u/(1-u)) = \log(W/10)+D_5(x)/s .
+  \ln\!\left(\frac{u}{1-u}\right)
+    = \ln\!\left(\frac{W}{N(x)}\right)
+    = \ln\!\left(\frac{W}{10}\right) + \frac{D_5(x)}{s}.
 \]
-The strictly increasing log-odds expression keeps distances ordered
-under finite precision even when \(u\) rounds to one. With the same
-validation quantile used for the scale and the coverage target, the
-distance boundary is \(D_5=s\), corresponding to
-\(t_u=W/(W+10e^{-1})\approx35.22\%\). The constant-evidence control
-sets \(N=10\) for every record. Its \(u\) values tie, so it accepts
-every verdict under the boundary rule.
+The evaluator computes the final expression from the distance, so the ranking
+holds even when \(u\) rounds to one. Using the same validation quantile for the
+scale and coverage target sets the boundary at \(D_5(x)=s\), or
+\[
+  t_u = \frac{W}{W + 10\,\exp(-1)} \approx 35.22\%.
+\]
+The constant-evidence control sets \(N=10\) for every record. Its \(u\) values
+tie, so it accepts every verdict under the boundary rule.
 
 \newpage
 \section{Experimental protocol}
@@ -447,7 +453,7 @@ provides the command and metric check. Raw traffic and row identifiers stay loca
 \tableheading{Member} & \tableheading{Responsibility recorded in the project} \\
 \rowcolor{mist}
 Robin BENOIST & Data fixtures, split integrity, CSV audit and replay integration. \\
-Arthur BONNEFONT & Slides, animated opinion triangle and co-presentation of the demo. \\
+Arthur BONNEFONT & Prepared slide assets, created the animated Subjective Logic visualization and co-presented the demonstration. \\
 \rowcolor{mist}
 Vignesh MOUROUGANANDAME & Calibrated baselines, rejection policies, shared evaluator and pilot checks. \\
 Keyne PEKAR & Project integration, experiment reproduction, replay package, report and demo. \\
