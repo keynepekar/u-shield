@@ -123,7 +123,7 @@ def apply_rejection(decisions, scores, threshold):
     decisions = list(decisions)
     if any(d not in ("BENIGN", "ATTACK") for d in decisions):
         raise ValueError("rejection applies to binary BENIGN/ATTACK decisions")
-    scores = _finite(scores, "rejection scores") if decisions else []
+    scores = _finite(scores, "rejection scores") if decisions else list(scores)
     threshold = _finite([threshold], "threshold")[0]
     if len(scores) != len(decisions):
         raise ValueError("one rejection score is required per decision")

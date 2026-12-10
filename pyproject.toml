@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "u-shield"
 version = "0.1.0"
 description = "Research prototype for uncertainty-aware IoT DDoS detection"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 
 [project.optional-dependencies]
 smoke = ["scikit-learn>=1.9,<2"]

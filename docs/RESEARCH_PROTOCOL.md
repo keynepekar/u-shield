@@ -1,4 +1,4 @@
-# Research protocol draft
+# Research protocol
 
 ## Question and scope
 
@@ -30,7 +30,7 @@ flowchart TD
 
 1. Audit the source, CSV headers, observed labels, counts, invalid values, provenance, and exact feature-vector collisions before modeling. Define and hash a canonical feature schema. Retain only verified benign and DDoS labels for the binary target. Keep labels and provenance out of model inputs.
 2. Choose a held-out subtype using label availability and scenario diversity before scoring. Assign its rows to OOD test only. Prefer documented capture or campaign groups. Remove cross-partition feature collisions under a written policy that never puts a held-out row or its feature twin in fit. Record exclusions and fail if the remaining partitions lack required classes.
-3. Separate the remaining known rows into train, calibration, validation, and ID test with a fixed seed and disjoint groups. If capture metadata is unavailable, group exact feature hashes and report a weak record-level pilot with possible residual dependence. A CSV part name alone does not establish a capture boundary.
+3. Separate the remaining known rows into train, calibration, validation, and ID test with a fixed seed and disjoint groups. If capture metadata is unavailable, group exact feature hashes and report a weak record-level pilot with possible residual dependence. The reported pilot instead keeps whole files together and excludes known vectors shared across files. Capture boundaries require independent provenance.
 4. Train transforms, models, and the support reference on train. Fit the probability calibrator on calibration. Fix thresholds and any support scaling on known validation. Freeze all settings before test. Use the same held-out benign reference for paired ID and OOD evaluations, and identify this reuse explicitly.
 5. Store dataset hashes, split membership or stable IDs, class counts, exclusion reasons, seed, code SHA, environment, configuration and data mode with each run. Assert disjointness, held-out subtype isolation and feature/provenance separation in tests.
 

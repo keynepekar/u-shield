@@ -131,6 +131,9 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
     output = Path(output)
     if output.exists():
         raise FileExistsError("output already exists; choose a new directory")
+    git_commit = _git("rev-parse", "HEAD")
+    if not git_commit:
+        raise ValueError("run generation requires a Git checkout with a commit. Clone the repository before running an experiment.")
     log = log or (lambda message: None)
     policy_names = POLICIES if support_budget is None else (*POLICIES, BUDGET_POLICY)
     model_names = (*MODELS, HISTOGRAM_MODEL) if hist_gradient_boosting else MODELS
@@ -198,6 +201,7 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
     }
     timings["support_test"] = process_time() - start
     predictions = []
+    equivalent = True
     for name, model in models.items():
         threshold = frozen[name]["attack_threshold"]
         model_test_time = 0.0
@@ -207,6 +211,7 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
             model_test_time += process_time() - start
             distances, supports = support_by_evaluation[split]
             base = binary_decisions(probabilities, threshold)
+            support_decisions = {}
             for policy in policy_names:
                 if policy == "no_rejection":
                     scores, decisions = [None] * len(rows), base
@@ -215,7 +220,9 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
                                               support.distance_scale)
                     decisions = apply_rejection(base, scores,
                                                 frozen[name]["policies"][policy]["threshold"])
-                weights = evidence(policy, supports)
+                if policy in ("sl_support", "support_distance"):
+                    support_decisions[policy] = decisions
+                weights = evidence(policy, supports) if policy in OPINION_POLICIES else None
                 for i, row in enumerate(rows):
                     record = {
                         "model": name, "policy": policy, "evaluation": split,
@@ -229,7 +236,7 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
                         "base_rate": None, "projected_probability": None,
                         "decision": decisions[i],
                     }
-                    if policy in OPINION_POLICIES:
+                    if weights is not None:
                         opinion = opinion_from_probability(probabilities[i], weights[i],
                                                            prior_weight=PRIOR_WEIGHT,
                                                            base_rate=BASE_RATE)
@@ -238,12 +245,9 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
                                       base_rate=opinion.base_rate,
                                       projected_probability=opinion.projected_probability())
                     predictions.append(record)
+            equivalent = equivalent and support_decisions["sl_support"] == support_decisions["support_distance"]
         timings["models"][name]["test_probabilities"] = model_test_time
 
-    decisions = {(r["model"], r["policy"], r["evaluation"], r["record_id"]): r["decision"]
-                 for r in predictions}
-    equivalent = all(decisions[(m, "support_distance", e, rid)] == decision
-                     for (m, p, e, rid), decision in decisions.items() if p == "sl_support")
     truths = truth_by_id(split_manifest)
     results = evaluate_predictions(predictions, truths,
                                    allowed_ids=evaluation_ids(split_manifest, truths),
@@ -255,7 +259,7 @@ def run_policies(splits, split_manifest, *, seed, output, data_mode, description
     manifest = {
         "schema_version": 1, "data_mode": data_mode, "description": description,
         "seed": seed, "python": platform.python_version(), "sklearn": sklearn.__version__,
-        "git_commit": _git("rev-parse", "HEAD"),
+        "git_commit": git_commit,
         "git_status_porcelain": _git("status", "--porcelain"),
         "support_neighbors": support.neighbors,
         "support_settings": support_settings,

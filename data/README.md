@@ -1,5 +1,19 @@
 # Data
 
+## Current data workflow
+
+The final report uses recorded CICIoT2023 features from the checked CSV archive. The 16-file ICMP reference supplies the overview replay examples. The 68-file file-disjoint analysis supplies the main result and checks across ICMP, SYN and UDP.
+
+1. Obtain the CSV archive through the [UNB/CIC dataset page](https://www.unb.ca/cic/datasets/iotdataset-2023.html).
+2. Follow the [68-file reproduction guide](../docs/EXPANDED_PILOT.md#reproduce-the-large-udp-result) to verify and extract the expected files and rerun the result with compiled exact support.
+3. Use the [run register](../docs/experiments/cpu-closeout-2026-11-20/CLOSEOUT.md) for archived settings and measured outputs.
+
+Folder names supply labels, corroborated by protocol indicator checks. Files are disjoint in the primary evaluation. Independent capture sessions remain unverified.
+
+## Historical acquisition notes
+
+The following entries record the progression from candidate files to the first label checks. They describe the state at the time of each audit.
+
 The candidate source is [CICIoT2023 at UNB/CIC](https://www.unb.ca/cic/datasets/iotdataset-2023.html). Follow its download link and use the CSV distribution. Two additional files under `DoS-SYN_Flood/` can inform loader development and are outside the benign/DDoS target. The three files below were audited locally on 7 November 2026. Each has the same 39-column header and no label column. Folder names provide candidate labels, pending source verification. Each category currently has one file. A split across independent captures has yet to be established.
 
 | Folder and filename | Rows | Invalid rows | Exact repeat rows | SHA-256 |
@@ -8,7 +22,7 @@ The candidate source is [CICIoT2023 at UNB/CIC](https://www.unb.ca/cic/datasets/
 | `DDoS-ICMP_Flood/DDoS-ICMP_Flood.pcap.csv` | 268010 | 3 | 135138 | `641a73fa306b129b6b5f5669b84e737bea15243bb3996c37d56248698a4d4cf4` |
 | `DDoS-SYN_Flood/DDoS-SYN_Flood.pcap.csv` | 266024 | 5 | 89936 | `d91942c579cc1a7632ee2d64ae87bab44bfb4eca02467f612763d7a40f3b9ff3` |
 
-Invalid rows have a field that is non-numeric or non-finite. Exact repeats count valid rows beyond the first occurrence of each numeric feature vector within a file. No identical numeric feature vectors were found across the three files in this audit. Independence across captures requires separate evidence. Public benchmark performance remains **not yet measured**.
+Invalid rows have a field that is non-numeric or non-finite. Exact repeats count valid rows beyond the first occurrence of each numeric feature vector within a file. No identical numeric feature vectors were found across the three files in this audit. Independence across captures requires separate evidence. Performance measurement was still pending at this checkpoint.
 
 After obtaining access, save a bounded, documented CSV subset under `data/raw/`. Record the source URL, archive and member names, retrieval date, applicable dataset terms, SHA-256 hashes, and sampling procedure. In PowerShell, `Get-FileHash -Algorithm SHA256 -LiteralPath <file>` computes a file hash. Audit the header, exact label values, counts, missing/invalid values, timestamp semantics, capture provenance and duplicates before fixing the split. The paper documents its feature extraction and experimental removal of the timestamp. Inspect the downloaded version directly.
 
@@ -51,7 +65,7 @@ Capture independence is unverified. Current sources therefore refuse
 verified-capture splitting, and even an exploratory feature-group split
 requires verified labels first. ICMP, SYN and UDP are declared as the three
 candidate held-out scenarios before any performance scoring. No public
-fitting or performance evaluation occurred; performance is **not yet measured**.
+fitting or performance evaluation occurred; performance measurement was still pending at this checkpoint.
 
 ## Peer manifest comparison — 9 November 2026
 
@@ -69,7 +83,7 @@ candidate labels.
 The two manifests name subtypes differently (`DDoS-ICMP_Flood` versus `ICMP`).
 This comparison confirms the bytes, not the labels or capture independence:
 folder labels remain candidates, the split gates are unchanged and public
-performance is **not yet measured**.
+performance measurement was still pending at this checkpoint.
 
 ## Label consistency check — 9 November 2026
 

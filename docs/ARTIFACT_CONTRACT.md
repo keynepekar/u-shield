@@ -14,6 +14,8 @@ aggregate metrics. Unlinked smoke runs can still be opened by the replay.
 
 ## Inputs and partitions
 
+Generate new runs from a Git checkout. The run manifest records its revision and working tree status. Replay and evaluation read existing artifacts from any directory.
+
 Each row has a stable `record_id`, a finite numeric vector in a declared feature order, a binary label (`0` benign, `1` DDoS), and subtype and provenance metadata. For public inputs, derive identifiers from the source file digest and physical record position so they are independent of checkout paths. Record the original relative file path, SHA-256, verified label mapping and evidence for any capture grouping. IDs, labels, subtypes, source names and groups stay outside the feature matrix.
 
 Partition names are `train`, `calibration`, `validation`, `id_test` and `ood_attack`. Known-class fitting stages require both classes. Every record of the held-out subtype is either in `ood_attack` or explicitly excluded. Resolve identical feature vectors before fitting. Keep a duplicate group in one partition, exclude known rows matching held-out features, and report conflicts and exclusions. Preserve known capture groups where verified. A file name alone cannot establish independence. A deliberately chosen record-level pilot must group exact feature vectors and state that rows may still be dependent.

@@ -1,10 +1,10 @@
-# Final report
+# U-SHIELD final report
 
-[main.tex](main.tex) is the English working draft. The bibliography is in [references.bib](references.bib). Confirm the course's final report requirements before freezing the layout and author block.
+The [final PDF](U-SHIELD-Final-Report.pdf) is the repository edition of the course report. The same LaTeX source can produce a course copy with student IDs through a local cover file.
 
 ## Build with MiKTeX
 
-Run these commands from this directory.
+Run from this directory.
 
 ~~~powershell
 New-Item -ItemType Directory -Path _build -Force | Out-Null
@@ -14,12 +14,11 @@ pdflatex -interaction=nonstopmode -halt-on-error -output-directory=_build main.t
 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=_build main.tex
 ~~~
 
-The PDF is written to _build/main.pdf.
+The output is `_build/main.pdf`. The report reads `local/student-details.tex` when present. Keep the generated course copy with student IDs in the course submission folder. The report figures are in [figures.tex](figures.tex), and the bibliography is in [references.bib](references.bib).
 
-## Evidence for review
+## Reproduce the evidence
 
-- [Protocol and data split](../docs/RESEARCH_PROTOCOL.md)
-- [Large UDP result and reference matrix](../docs/experiments/cpu-closeout-2026-11-20/CLOSEOUT.md)
-- [Paired exposure experiment](../docs/PAIRED_SUBTYPE_RESULTS.md)
-- [Exact and prototype support benchmark](../docs/experiments/cpu-support-68/CPU_SUPPORT_68.md)
+- [68-file guide and headline UDP command](../docs/EXPANDED_PILOT.md#reproduce-the-large-udp-result)
+- [Reference matrix, metrics and run register](../docs/experiments/cpu-closeout-2026-11-20/CLOSEOUT.md)
+- [Paired subtype exposure](../docs/PAIRED_SUBTYPE_RESULTS.md) and [CPU support benchmark](../docs/experiments/cpu-support-68/CPU_SUPPORT_68.md)
 - [Capture provenance](../docs/experiments/capture-provenance/PROVENANCE.md) and [retrospective review queues](../docs/ADVISORY_REVIEW.md)

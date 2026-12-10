@@ -81,12 +81,12 @@ mkdir -p artifacts
 .venv/bin/python -m ushield.evaluation "$run"
 ```
 
-From a checkout with `data/raw/` prepared (about one minute per scenario on CPU):
+The following commands reproduce the historical record-level comparison. For report results, use the file-disjoint denominator and thresholds from the [reference register](experiments/cpu-closeout-2026-11-20/CLOSEOUT.md).
 
 ```powershell
-.\.venv\Scripts\python.exe examples/public_pilot.py --held-out ICMP --output artifacts/pilot-icmp
-.\.venv\Scripts\python.exe examples/public_pilot.py --held-out SYN --output artifacts/pilot-syn
-.\.venv\Scripts\python.exe examples/public_pilot.py --held-out UDP --output artifacts/pilot-udp
+.\.venv\Scripts\python.exe examples/public_pilot.py --split feature-hash --held-out ICMP --output artifacts/pilot-icmp
+.\.venv\Scripts\python.exe examples/public_pilot.py --split feature-hash --held-out SYN --output artifacts/pilot-syn
+.\.venv\Scripts\python.exe examples/public_pilot.py --split feature-hash --held-out UDP --output artifacts/pilot-udp
 .\.venv\Scripts\python.exe -m ushield.evaluation artifacts/pilot-icmp --curves artifacts/pilot-icmp-curves.csv
 .\.venv\Scripts\python.exe -m ushield.replay artifacts/pilot-icmp --evaluation ood --decision ABSTAIN --limit 2
 ```

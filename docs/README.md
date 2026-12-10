@@ -10,4 +10,6 @@
 | Project closeout | [Status](STATUS.md), [remaining work](ROADMAP.md), [final report](../report/README.md) |
 | Sources and ethics | [References](REFERENCES.md), [ethics and attribution](ETHICS_AND_ATTRIBUTION.md) |
 
+The exploratory [controlled synthetic experiment](https://github.com/keynepekar/u-shield/blob/991a9190e64b0e28d81ff3e6079a7f02d2813057/examples/controlled_experiment.py) remains available at its archived revision. The public results use the shared evaluator.
+
 Experimental reports preserve the run settings, aggregate evidence and reproduction commands cited by the final report. Draft presentation plans and rehearsal instructions are available in Git history.

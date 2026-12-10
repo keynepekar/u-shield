@@ -2,7 +2,7 @@
 
 Uncertainty-aware DDoS detection for IoT traffic from CICIoT2023. We test whether training-data support helps a binary detector abstain on attack subtypes excluded from training.
 
-[Download the offline demo](https://github.com/keynepekar/u-shield/raw/refs/heads/main/demo/index.html) and open the HTML in a browser. [Presentations](presentations/README.md) · [Research documentation](docs/README.md) · [Final report](report/README.md)
+Read the [final report](report/U-SHIELD-Final-Report.pdf), open [the offline replay](demo/index.html) in a local browser, or see the [final presentation](presentations/final-presentation.pptx). The [report build](report/README.md) and [research documentation](docs/README.md) link the evidence and reproduction commands.
 
 ## What the experiments showed
 
@@ -29,7 +29,7 @@ The public demo uses a calibrated random forest. The research code also supports
 
 ## Run the prototype
 
-In an activated Python 3.12 environment, execute these commands from the repository root.
+Clone the Git repository, activate a Python 3.12 environment, and run these commands from the checkout root. The experiment runner records the Git revision in each run manifest. The standalone replay works independently of Git and Python.
 
 ~~~sh
 python -m pip install -e ".[smoke]"
@@ -39,7 +39,7 @@ python -m ushield.replay artifacts/synthetic-smoke --evaluation ood --limit 5
 python -m unittest discover -s tests -v
 ~~~
 
-Use a fresh output path for each run. The smoke pipeline uses a labeled synthetic fixture. The public metrics above come from CICIoT2023. [Data setup](data/README.md) · [Reproduce the public pilot](docs/PUBLIC_PILOT.md)
+Use a fresh output path for each run. The smoke pipeline uses a labeled synthetic fixture. To reproduce the headline public result on 68 CSVs, use the [68-file guide](docs/EXPANDED_PILOT.md#reproduce-the-large-udp-result) with the file-disjoint split and compiled exact support. The [16-file ICMP pilot](docs/PUBLIC_PILOT.md) supplies the overview cases in the replay.
 
 ## Repository
 
@@ -50,4 +50,4 @@ Use a fresh output path for each run. The smoke pipeline uses a labeled syntheti
 | [demo](demo/README.md) | One standalone public replay and its generator |
 | [docs](docs/README.md) | Protocol, data provenance and measured results |
 | [presentations](presentations/README.md) | Proposal, midterm and final presentation |
-| [report](report/README.md) | Final report draft and LaTeX build |
+| [report](report/README.md) | Final report and LaTeX build |

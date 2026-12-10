@@ -1,0 +1,85 @@
+\usetikzlibrary{arrows.meta,calc}
+\tikzset{
+  stage/.style={draw=structure, fill=mist, rounded corners=2pt,
+                align=center, minimum height=9mm, text width=25mm,
+                inner sep=2.5pt, font=\small\sffamily},
+  flow/.style={-{Stealth[length=1.9mm]}, draw=structure, semithick},
+  chartlabel/.style={font=\small\sffamily, align=center}
+}
+
+\newcommand{\pipelinefigure}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[stage,text width=20mm] (input) at (1.10,0) {One CSV\\feature row};
+\node[stage,text width=31mm] (forest) at (4.53,0.74) {Calibrated classifier\\attack score \(p\)};
+\node[stage,text width=31mm] (distance) at (4.53,-0.74) {Distance to fifth\\training neighbor \(D_5\)};
+\node[stage,text width=29mm] (binary) at (8.56,0.74) {Binary verdict\\using \(p\geq t_p\)};
+\node[stage,text width=29mm] (uncertainty) at (8.56,-0.74) {Uncommitted mass\\\(u(D_5)\)};
+\node[stage,text width=31mm,fill=white,draw=brand,minimum height=23mm] (output) at (13.15,0)
+  {\textbf{Final decision}\\[2pt]\textcolor{rust}{\(u>t_u\) \enspace Abstain}\\\(u\leq t_u\) \enspace Emit verdict};
+\draw[flow] (input.east) -- ++(.28,0) |- (forest.west);
+\draw[flow] (input.east) -- ++(.28,0) |- (distance.west);
+\draw[flow] (forest) -- (binary);
+\draw[flow] (distance) -- (uncertainty);
+\draw[flow] (binary.east) -- ([yshift=5mm]output.west);
+\draw[flow] (uncertainty.east) -- ([yshift=-5mm]output.west);
+\end{tikzpicture}
+\captionof{figure}{Decision flow for support-based abstention. The recorded opinion uses \(p\) to allocate belief and disbelief. Only its uncommitted mass \(u\) enters the rejection rule.}
+\label{fig:pipeline}
+\end{center}}
+
+\newcommand{\splitfigure}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \left/\right/\name/\population/\tone in {
+  0/2.82/Train/{2,938}/structure,
+  2.82/5.60/Calibration/{2,898}/structure,
+  5.60/8.40/Validation/{2,920}/structure,
+  8.40/11.17/ID test/{2,893}/structure,
+  11.17/15.00/Held-out ICMP/{4,000}/rust}{
+  \fill[\tone] (\left,0.80) rectangle (\right,1.49);
+  \ifdim \left pt>0pt \draw[white,line width=.65pt] (\left,.80)--(\left,1.49);\fi
+  \node[chartlabel,text=white,font=\small\sffamily\bfseries] at ({(\left+\right)/2},1.14) {\population};
+  \node[chartlabel] at ({(\left+\right)/2},.55) {\name};
+}
+\node[stage,text width=69mm,minimum height=7mm] (ood) at (10.50,-.85)
+  {\textbf{OOD test} \quad 1,000 benign + 4,000 ICMP};
+\draw[flow] (9.785,.32) -- (9.785,-.43);
+\draw[flow,draw=rust] (13.085,.32) -- (13.085,-.43);
+\end{tikzpicture}
+\captionof{figure}{The 16-file ICMP pilot (seed 42) retained 15,649 rows. The OOD test reuses 1,000 benign rows from the ID test.}
+\label{fig:split}
+\end{center}}
+
+\newcommand{\opinionfigure}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (D) at (0,0);
+\coordinate (B) at (4.75,0);
+\coordinate (U) at (2.375,4.114);
+\coordinate (P) at ({4.75*.4912085633+2.375*.5067563032},{4.114*.5067563032});
+\coordinate (L) at ($(D)!.3522!(U)$);
+\coordinate (R) at ($(B)!.3522!(U)$);
+\fill[mist] (D)--(B)--(U)--cycle;
+\fill[rust!14] (L)--(R)--(U)--cycle;
+\draw[structure,thick] (D)--(B)--(U)--cycle;
+\draw[rust,dashed,thick] (L)--(R);
+\draw[fill=rust,draw=white,line width=.7pt] (P) circle (2.65pt);
+\node[chartlabel,anchor=north east] at (.40,-.05) {Disbelief\\\(d=1\)};
+\node[chartlabel,anchor=north west] at (4.35,-.05) {Belief\\\(b=1\)};
+\node[chartlabel,above] at (U) {Uncertainty \(u=1\)};
+\node[chartlabel,text=rust] at (2.375,2.51) {Abstain};
+\node[chartlabel] at (2.375,.56) {Emit binary verdict};
+\draw[rust,semithick] (R) -- ++(.67,0);
+\node[chartlabel,anchor=west,text=rust] at ($(R)+(.73,0)$) {\(t_u\approx35.22\%\)};
+\node[anchor=west,align=left,font=\small\sffamily] at (6.85,2.18) {
+  \textbf{One held-out UDP record}\\[4pt]
+  Forest score \(p=99.59\%\)\\
+  Attack threshold \(t_p=78.89\%\)\\
+  Opinion \(b=49.12\%,\, d=0.20\%,\, u=50.68\%\)\\[4pt]
+  \textcolor{rust}{\textbf{Final verdict \enspace Abstain}}
+};
+\end{tikzpicture}
+\captionof{figure}{A held-out UDP record selected by deterministic hash rank independently of its verdict. Its forest score passes the attack threshold, but its uncommitted mass exceeds the rejection threshold.}
+\label{fig:opinion}
+\end{center}}

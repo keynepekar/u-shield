@@ -1,4 +1,3 @@
-import csv
 import importlib.util
 import json
 import math
@@ -157,6 +156,9 @@ class PolicyTests(unittest.TestCase):
             apply_rejection(["ABSTAIN"], [0.0], 1.0)
         with self.assertRaises(ValueError):
             apply_rejection(["ATTACK", "BENIGN"], [0.1], 1.0)
+        self.assertEqual(apply_rejection([], [], 1.0), [])
+        with self.assertRaisesRegex(ValueError, "one rejection score"):
+            apply_rejection([], iter([0.1]), 1.0)
 
     def test_binary_decision_and_margin_tie_at_threshold(self):
         self.assertEqual(binary_decisions([0.49, 0.5, 0.51], 0.5), ["BENIGN", "ATTACK", "ATTACK"])

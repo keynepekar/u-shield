@@ -23,7 +23,7 @@ EXPLORE = """
     </select>
   </label>
   <div class="charts">
-    <figure><h3>U-SHIELD verdicts</h3><div class="chart-legend" id="verdicts-legend"></div><div id="verdicts"></div></figure>
+    <figure><h3>Verdicts with support rejection</h3><div class="chart-legend" id="verdicts-legend"></div><div id="verdicts"></div></figure>
     <figure><h3>Uncertainty (u)</h3><div class="chart-legend" id="uncertainty-legend"></div><div id="uncertainty"></div></figure>
   </div>
 </section>"""
@@ -41,7 +41,7 @@ MIXED = """
   <div class="comparison">
     <table>
       <caption>Same test records for both policies</caption>
-      <thead><tr><th scope="col">Traffic group</th><th scope="col">Forest alone</th><th scope="col">U-SHIELD</th></tr></thead>
+      <thead><tr><th scope="col">Traffic group</th><th scope="col">Forest alone</th><th scope="col">Support rejection</th></tr></thead>
       <tbody id="mix-body"></tbody>
       <tfoot id="mix-total"></tfoot>
     </table>
@@ -51,7 +51,7 @@ MIXED = """
 POLICIES = (
     ("no_rejection", "Forest alone"),
     ("margin", "Margin rejection"),
-    ("sl_support", "SL support rejection"),
+    ("sl_support", "Support rejection"),
 )
 
 

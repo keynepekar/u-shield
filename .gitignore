@@ -32,3 +32,5 @@ dist/
 !/presentations/midterm-presentation.pptx
 !/presentations/final-presentation.pptx
 /report/_build/
+/report/local/
+!/report/U-SHIELD-Final-Report.pdf

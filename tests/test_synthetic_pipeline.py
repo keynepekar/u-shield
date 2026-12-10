@@ -100,6 +100,19 @@ class SyntheticPipelineTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "must share calibration, validation and test"):
                 recompute(exposed)
 
+    def test_run_without_git_fails_before_generating_artifacts(self):
+        from unittest.mock import patch
+
+        from ushield.evaluation.run import run_policies
+
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "run"
+            with patch("ushield.evaluation.run._git", return_value=None):
+                with self.assertRaisesRegex(ValueError, "requires a Git checkout"):
+                    run_policies({}, {}, seed=42, output=output,
+                                 data_mode="synthetic_smoke_test", description="test")
+            self.assertFalse(output.exists())
+
     def test_support_scores_validation_and_shared_benign_once(self):
         from examples.synthetic_pipeline import generate
         from ushield.evaluation.run import run_policies
