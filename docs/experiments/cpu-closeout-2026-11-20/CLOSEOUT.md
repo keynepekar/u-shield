@@ -23,6 +23,24 @@ Les cibles sont 25 %, 50 %, 75 % et 90 %, avec une tolérance de cinq points. Le
 
 [Métriques gelées et dénominateurs](frozen-operating-points.csv) · [Points à couverture égale et indisponibilités](matched-coverage.csv) · [Provenance et audits](run-register.json)
 
+## Résultats par sous-type et par seed
+
+Forêt aléatoire sur le test réservé, 68 fichiers, 1 000 lignes échantillonnées par fichier. Les seuils restent ceux de la validation connue. Les neuf cellules partagent le même jeu de données et mesurent la sensibilité au split et à l’échantillonnage.
+
+| Sous-type réservé | Seed | Alertes forêt seule / attaques | Alertes avec support / attaques | Abstentions bénignes avec support | Couverture avec support |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ICMP | 42 | 27,000 / 27,000 | 0 / 27,000 | 537 / 999 | 1.65% |
+| ICMP | 43 | 26,999 / 27,000 | 0 / 27,000 | 324 / 999 | 2.41% |
+| ICMP | 44 | 27,000 / 27,000 | 0 / 27,000 | 663 / 1,000 | 1.20% |
+| SYN | 42 | 15,998 / 16,000 | 0 / 16,000 | 888 / 1,000 | 0.66% |
+| SYN | 43 | 15,995 / 15,999 | 0 / 15,999 | 867 / 1,000 | 0.78% |
+| SYN | 44 | 14,811 / 16,000 | 0 / 16,000 | 826 / 1,000 | 1.02% |
+| UDP | 42 | 20,999 / 21,000 | 0 / 21,000 | 448 / 999 | 2.51% |
+| UDP | 43 | 20,995 / 21,000 | 0 / 21,000 | 282 / 999 | 3.26% |
+| UDP | 44 | 20,999 / 21,000 | 0 / 21,000 | 879 / 1,000 | 0.55% |
+
+[Données du tableau et autres politiques](frozen-operating-points.csv)
+
 ## #23 · Ressources et parité CPU
 
 Les quatre bras de référence tournent en série sur les mêmes 16 CSV, seed 42, avec trois classificateurs et 64 centres pour les méthodes à prototypes. Les profils distinguent entraînement, validation et scoring test. Les temps muraux incluent la lecture et l’échantillonnage. Le pic RAM est le pic du jeu de travail Windows du processus.

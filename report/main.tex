@@ -25,7 +25,7 @@
 \usepackage[
   unicode,colorlinks,linkcolor=brand,citecolor=brand,urlcolor=brand,
   pdftitle={U-SHIELD | Support-Based Abstention for IoT DDoS Detection},
-  pdfauthor={Robin BENOIST, Arthur BONNEFONT, Vignesh MOUROUGANANDAME, Keyne PEKAR, Maéva KOUOMO},
+  pdfauthor={Robin BENOIST, Arthur BONNEFONT, Vignesh MOUROUGANANDAME, Keyne PEKAR},
   pdfsubject={Introduction to Cybersecurity, Beijing Institute of Technology},
   pdfkeywords={IoT, DDoS, selective classification, abstention, CICIoT2023}
 ]{hyperref}
@@ -101,7 +101,6 @@
   Arthur BONNEFONT\par
   Vignesh MOUROUGANANDAME\par
   Keyne PEKAR\par
-  Maéva KOUOMO\par
 }}
 \vspace{8mm}
 {\small\color{muted}11 December 2026\par}
@@ -153,6 +152,8 @@ binary alerts. A record can be unusual and correctly classified.
 The CICIoT2023 benchmark evaluates detection of traffic classes from
 its IoT testbed \cite{neto2023}. This study withholds a complete subtype
 and measures which binary verdicts a rejection policy keeps.
+Arp et al.\ identify evaluation biases that can exaggerate security performance \cite{arp2022}.
+Here, separation by file and feature collision checks address two sources of dependence.
 Subjective Logic \cite{josang2016} gives us a way to display a proposed
 verdict alongside the evidence available for it. The evidence mapping
 and the rejection threshold are choices of this study.
@@ -287,10 +288,9 @@ Large UDP run, held-out UDP & 42,000 & 41,966 & 41,997 \\
 \subsection{Held-out UDP and the cost of abstention}
 
 In the 43,999-row held-out UDP test, support rejection abstains on
-41,986 attack rows and 604 benign rows. Of the fourteen UDP rows
-that receive a verdict, the detector labels thirteen as attacks. Support rejection
-withholds 41,984 alerts that the same forest would have issued correctly.
-Table~\ref{tab:udp} summarizes the three policies on the same test records.
+41,986 attacks and 604 benign rows. The fourteen emitted UDP verdicts
+comprise thirteen correct alerts and one benign verdict. The support rule
+withholds 41,984 alerts that the forest alone would have issued correctly.
 
 \begin{center}
 \small
@@ -315,18 +315,27 @@ OOD & No rejection & 41,997 / 42,000 & 99.993\% & 0 / 1,999 (0\%) & 100.00\% \\
 \tabnote{All six rows have zero false alerts. Recall is shown to three decimals for OOD to distinguish the two small values.}
 \end{center}
 
-At the frozen thresholds, margin and support cover 93.88\% and
-90.00\% on known validation traffic. The large UDP test yields different coverages for
-the two policies. Keeping tied scores together, the descriptive comparison found no common
-coverage within five percentage points of any evaluated target
-(25\%, 50\%, 75\%, 90\%). The nine and thirteen alerts therefore describe different operating
-points. Selective risk on the OOD cohort is 3/43,999 without rejection,
-3/2,011 with margin and 1/1,409 with support.
+Margin and support cover 93.88\% and 90.00\% on known validation traffic.
+Keeping ties intact, the OOD comparison finds no common coverage within
+five points of any target (25\%, 50\%, 75\%, 90\%). The OOD selective risks
+are 3/43,999 without rejection, 3/2,011 with margin and 1/1,409 with support.
 
-Across the nine other 68-file cells (three subtypes, seeds 42--44, and
-1,000 sampled rows per source file), forest recall without rejection
-ranged from 92.57\% to 100\%. Support rejection kept zero correct alerts
-in all nine held-out cohorts, with coverage ranging from 0.55\% to 3.26\%. \mbox{Figure~\ref{fig:opinion}} shows why a high attack score can still lead to abstention.
+The nine reference runs in Table~\ref{tab:reference_matrix} retained zero correct alerts with support rejection.
+
+{\centering\small
+\begin{tabularx}{\linewidth}{@{}lRR@{}}
+\rowcolor{brand}
+\tableheading{Held out} & \tableheading{Forest recall (\%)} & \tableheading{Coverage with support (\%)} \\
+\rowcolor{mist}
+ICMP & 100.000 / 99.996 / 100.000 & 1.65 / 2.41 / 1.20 \\
+SYN & 99.987 / 99.975 / 92.569 & 0.66 / 0.78 / 1.02 \\
+\rowcolor{mist}
+UDP & 99.995 / 99.976 / 99.995 & 2.51 / 3.26 / 0.55 \\
+\arrayrulecolor{ruleline}\bottomrule
+\end{tabularx}
+\captionof{table}{Reference matrix on 68 files with 1,000 sampled rows per file. Each cell lists seeds 42, 43 and 44 in order. Forest recall uses no rejection.}
+\label{tab:reference_matrix}
+\par}
 
 \opinionfigure
 
@@ -403,21 +412,17 @@ compiled exact scoring for the reported CPU configuration.
 \newpage
 \section{Limitations and conclusion}
 
-The CSV files are disjoint across partitions. The
-\projectdoc{docs/experiments/capture-provenance/PROVENANCE.md}{provenance audit}
-could not establish independent capture sessions. Labels come from dataset folders
-and test prevalence is set by the sampled cohorts. The zero false
-alerts observed on these benign rows give no estimate of the false-alert
-load of a deployed network. Results should be checked on independently
-documented capture groups before broader use.
+The \projectdoc{docs/experiments/capture-provenance/PROVENANCE.md}{provenance audit}
+verified file disjointness. Capture-session independence remains unverified.
+The seed sweep measures split and sampling sensitivity within CICIoT2023.
+Labels come from dataset folders, and the sampled cohorts determine test
+prevalence. Estimating deployed false-alert load requires independent
+captures with representative prevalence.
 
-Retrospective queues at fixed capacities of 5\%, 10\% and 20\% rank
-predicted-benign records by margin or support and count the missed attacks
-selected for review. These counts bound potential recoveries in those
-slots. Human accuracy, latency and response outcomes remain unmeasured.
-In the main UDP test, low training support accompanied many correct
-binary alerts. Reporting coverage alongside end-to-end recall makes
-that cost visible.
+The retrospective review queues rank predicted-benign records by margin
+or support at 5\%, 10\% and 20\% capacity. The selected missed attacks give
+an upper bound on recoveries. The main UDP test shows why review workload
+and end-to-end recall matter alongside coverage.
 
 \subsection{Reproducibility}
 
@@ -431,8 +436,8 @@ measured summaries. The reference cohort results use revision
 and \projectdoc{docs/ADVISORY_REVIEW.md}{review study}
 give the configuration and reproduction records. The main UDP experiment
 uses \texttt{cdist} on 68 files, seed 42 and 2,000 sampled rows per file.
-Recompute its metrics from the exported predictions after the run. Raw traffic and
-row identifiers stay outside the shared repository.
+The \href{\repo/blob/a5d84009b0211d1f64d529fec2026d5b11844a2e/docs/EXPANDED_PILOT.md\#reproduce-the-large-udp-result}{reproduction guide}
+provides the command and metric check. Raw traffic and row identifiers stay local.
 
 \subsection{Documented responsibilities}
 
@@ -453,6 +458,10 @@ Keyne PEKAR & Project integration, experiment reproduction, replay package, repo
 {\linespread{1}\fontsize{9.5}{11}\selectfont\raggedright
 \setlength{\parskip}{1pt}
 \pdfbookmark[1]{References}{references}
+\let\originalthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \originalthebibliography{#1}%
+  \setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}}
 \bibliographystyle{unsrt}
 \bibliography{references}
 }
