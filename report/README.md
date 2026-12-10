@@ -2,16 +2,16 @@
 
 The [final PDF](U-SHIELD-Final-Report.pdf) is the repository edition of the course report. The same LaTeX source can produce a course copy with student IDs through a local cover file.
 
-## Build with MiKTeX
+## Build with XeLaTeX
 
-Run from this directory.
+Run from this directory with MiKTeX. The report uses Arial when available and falls back to Latin Modern Sans.
 
 ~~~powershell
 New-Item -ItemType Directory -Path _build -Force | Out-Null
-pdflatex -interaction=nonstopmode -halt-on-error -output-directory=_build main.tex
+xelatex -interaction=nonstopmode -halt-on-error -output-directory=_build main.tex
 bibtex _build/main
-pdflatex -interaction=nonstopmode -halt-on-error -output-directory=_build main.tex
-pdflatex -interaction=nonstopmode -halt-on-error -output-directory=_build main.tex
+xelatex -interaction=nonstopmode -halt-on-error -output-directory=_build main.tex
+xelatex -interaction=nonstopmode -halt-on-error -output-directory=_build main.tex
 ~~~
 
 The output is `_build/main.pdf`. The report reads `local/student-details.tex` when present. Keep the generated course copy with student IDs in the course submission folder. The report figures are in [figures.tex](figures.tex), and the bibliography is in [references.bib](references.bib).
