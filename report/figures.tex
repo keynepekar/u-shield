@@ -53,33 +53,35 @@
 
 \newcommand{\opinionfigure}{%
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
 \coordinate (D) at (0,0);
-\coordinate (B) at (4.75,0);
-\coordinate (U) at (2.375,4.114);
-\coordinate (P) at ({4.75*.4912085633+2.375*.5067563032},{4.114*.5067563032});
+\coordinate (B) at (5.15,0);
+\coordinate (U) at (2.575,4.46);
+\coordinate (P) at ({5.15*.4912085633+2.575*.5067563032},{4.46*.5067563032});
 \coordinate (L) at ($(D)!.3522!(U)$);
 \coordinate (R) at ($(B)!.3522!(U)$);
-\fill[mist] (D)--(B)--(U)--cycle;
-\fill[rust!14] (L)--(R)--(U)--cycle;
-\draw[structure,thick] (D)--(B)--(U)--cycle;
-\draw[rust,dashed,thick] (L)--(R);
-\draw[fill=rust,draw=white,line width=.7pt] (P) circle (2.65pt);
-\node[chartlabel,anchor=north east] at (.40,-.05) {Disbelief\\\(d=1\)};
-\node[chartlabel,anchor=north west] at (4.35,-.05) {Belief\\\(b=1\)};
-\node[chartlabel,above] at (U) {Uncertainty \(u=1\)};
-\node[chartlabel,text=rust] at (2.375,2.51) {Abstain};
-\node[chartlabel] at (2.375,.56) {Emit binary verdict};
-\draw[rust,semithick] (R) -- ++(.67,0);
-\node[chartlabel,anchor=west,text=rust] at ($(R)+(.73,0)$) {\(t_u\approx35.22\%\)};
-\node[anchor=west,align=left,font=\small\sffamily] at (6.85,2.18) {
-  \textbf{One held-out UDP record}\\[4pt]
-  Forest score \(p=99.59\%\)\\
-  Attack threshold \(t_p=78.89\%\)\\
-  Opinion \(b=49.12\%,\, d=0.20\%,\, u=50.68\%\)\\[4pt]
-  \textcolor{rust}{\textbf{Final verdict \enspace Abstain}}
-};
+\fill[brand!8!white] (D)--(B)--(U)--cycle;
+\fill[rust!16!white] (L)--(R)--(U)--cycle;
+\draw[structure,line width=.7pt] (D)--(B)--(U)--cycle;
+\draw[rust,dashed,line width=.8pt] (L)--(R);
+\node[above=2pt] at (U) {Uncommitted mass \(u=1\)};
+\node[below=2pt,align=center] at (.44,0) {Disbelief \(d=1\)};
+\node[below=2pt,align=center] at (4.71,0) {Belief \(b=1\)};
+\node[font=\small\bfseries,text=rust] at (2.575,2.92) {Abstain};
+\node[font=\small\bfseries,text=brand] at (2.575,.65) {Emit verdict};
+
+\node[below=2pt,text=rust,font=\footnotesize] at ($(L)!.5!(R)$) {\(t_u\approx35.22\%\)};
+\draw[structure,semithick] (P) -- (5.65,2.26) -- (5.90,2.52);
+\filldraw[fill=rust,draw=white,line width=.85pt] (P) circle (3.4pt);
+\node[anchor=west,align=left,text width=69mm] at (6.0,2.65) {%
+  \textbf{Held-out UDP record}\\[3pt]
+  \(b=49.12\%\), \(d=0.20\%\), \(u=50.68\%\)};
+\node[anchor=north west,align=left,text width=69mm] at (6.0,1.94) {%
+  \textbf{Proposed verdict: attack}\\
+  \(p=99.59\%\) exceeds \(t_p=78.89\%\).\\[5pt]
+  \textcolor{rust}{\textbf{Final decision: abstain}}\\
+  \(u=50.68\%\) exceeds \(t_u\approx35.22\%\).};
 \end{tikzpicture}
-\captionof{figure}{A held-out UDP record selected by deterministic hash rank independently of its verdict. Its forest score passes the attack threshold, but its uncommitted mass exceeds the rejection threshold.}
+\captionof{figure}{Subjective Logic opinion for a held-out UDP record selected by deterministic hash rank. The dashed line marks the rejection threshold. The point is near the belief--uncertainty edge because disbelief is only 0.20\%.}
 \label{fig:opinion}
 \end{center}}

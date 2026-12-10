@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 \documentclass[11pt,a4paper]{article}
-\usepackage[a4paper,left=24mm,right=24mm,top=25mm,bottom=23mm,
-  headheight=22pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=23mm,
+  headheight=22pt,headsep=7mm,footskip=10mm]{geometry}
 \usepackage{fontspec,microtype}
 \IfFontExistsTF{Arial}{%
   \setmainfont{Arial}\setsansfont{Arial}%
@@ -25,7 +25,7 @@
 \usepackage[
   unicode,colorlinks,linkcolor=brand,citecolor=brand,urlcolor=brand,
   pdftitle={U-SHIELD | Support-Based Abstention for IoT DDoS Detection},
-  pdfauthor={Robin Benoist, Arthur Bonnefont, Vignesh Mourouganandame, Keyne Pekar, Maéva Kouomo},
+  pdfauthor={Robin BENOIST, Arthur BONNEFONT, Vignesh MOUROUGANANDAME, Keyne PEKAR, Maéva KOUOMO},
   pdfsubject={Introduction to Cybersecurity, Beijing Institute of Technology},
   pdfkeywords={IoT, DDoS, selective classification, abstention, CICIoT2023}
 ]{hyperref}
@@ -38,16 +38,20 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\color{muted}Beijing Institute of Technology}
-\fancyhead[R]{\footnotesize\color{muted}Introduction to Cybersecurity}
-\fancyfoot[L]{\footnotesize\color{muted}U-SHIELD \enspace / \enspace Final project report}
+\fancyhead[L]{\vbox{%
+  \hbox to\headwidth{\footnotesize\color{muted}Beijing Institute of Technology%
+    \hfil Introduction to Cybersecurity}%
+  \kern 1.6mm
+  {\color{ruleline}\hrule height 0.45pt width \headwidth}%
+}}
+\fancyfoot[L]{\footnotesize\color{muted}U-SHIELD : Project report}
 \fancyfoot[R]{\footnotesize\color{muted}\thepage}
-\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0.45pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleline}\leaders\hrule height\headrulewidth\hfill}}
 \renewcommand{\footrule}{\hbox to\headwidth{\color{ruleline}\leaders\hrule height\footrulewidth\hfill}}
 
 \makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
 \renewcommand{\section}{\@startsection{section}{1}{\z@}%
   {-2.6ex \@plus -.6ex \@minus -.2ex}{.6ex \@plus .2ex}%
   {\color{brand}\bfseries\fontsize{19}{22}\selectfont}}
@@ -76,28 +80,32 @@
 \hypersetup{pageanchor=false}
 \begin{titlepage}
 \pdfbookmark[0]{U-SHIELD}{cover}
-\raggedright
-\vspace*{7mm}
-\includegraphics[width=65mm]{assets/bit-logo.png}\par
-\vspace{17mm}
-{\large\sffamily Introduction to Cybersecurity\par}
-\vspace{6mm}
-{\color{ruleline}\rule{\linewidth}{0.7pt}\par}
-\vspace{10mm}
-{\fontsize{42}{46}\selectfont\bfseries\color{brand} U-SHIELD\par}
-\vspace{5mm}
-{\LARGE\bfseries Support-Based Abstention for IoT DDoS Detection\\[2pt]
-Under Attack-Subtype Shift\par}
-\vspace{11mm}
-{\small\sffamily\textcolor{muted}{Final project report}\par}
-\vspace{5mm}
-{\renewcommand{\arraystretch}{1.16}
-\IfFileExists{local/student-details.tex}{\input{local/student-details}}{%
-  Robin Benoist, Arthur Bonnefont, Vignesh Mourouganandame,\\
-  Keyne Pekar and Maéva Kouomo\par}}
-\vfill
-{\sffamily Beijing Institute of Technology \quad\textcolor{muted}{/}\quad 11 December 2026\par}
+\centering
+\setlength{\parskip}{0pt}
+\vspace*{\fill}
+\includegraphics[width=67mm]{assets/bit-logo.png}\par
+\vspace{19mm}
+{\fontsize{44}{48}\selectfont\bfseries\color{brand} U-SHIELD\par}
 \vspace{4mm}
+{\Large\bfseries Support-Based Abstention for IoT DDoS Detection\par}
+\vspace{1.5mm}
+{\large Under Attack-Subtype Shift\par}
+\vspace{20mm}
+{\Large\bfseries Introduction to Cybersecurity\par}
+\vspace{2.5mm}
+{\large\color{muted}Project report\par}
+\vspace{8mm}
+{\setlength{\parskip}{2pt}
+\IfFileExists{local/student-details.tex}{\input{local/student-details}}{%
+  Robin BENOIST\par
+  Arthur BONNEFONT\par
+  Vignesh MOUROUGANANDAME\par
+  Keyne PEKAR\par
+  Maéva KOUOMO\par
+}}
+\vspace{8mm}
+{\small\color{muted}11 December 2026\par}
+\vspace*{\fill}
 \end{titlepage}
 \hypersetup{pageanchor=true}
 
@@ -258,8 +266,6 @@ forest to test what rejection does to a detector already issuing
 many correct alerts.
 
 \begin{center}
-\captionof{table}{Correct attack alerts before abstention. Both models issue zero false alerts in each cohort.}
-\label{tab:models}
 \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
 \rowcolor{brand}
 \tableheading{Cohort} & \tableheading{Attack rows} & \tableheading{Logistic regression} & \tableheading{Random forest} \\
@@ -271,6 +277,8 @@ Large UDP run, known attacks & 12,438 & 12,438 & 12,438 \\
 Large UDP run, held-out UDP & 42,000 & 41,966 & 41,997 \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}
+\captionof{table}{Correct attack alerts before abstention. Both models issue zero false alerts in each cohort.}
+\label{tab:models}
 \end{center}
 
 \newpage
@@ -282,12 +290,10 @@ In the 43,999-row held-out UDP test, support rejection abstains on
 41,986 attack rows and 604 benign rows. Of the fourteen UDP rows
 that receive a verdict, the detector labels thirteen as attacks. Support rejection
 withholds 41,984 alerts that the same forest would have issued correctly.
-Table~\ref{tab:udp} reports zero false alerts for all three policies in this cohort.
+Table~\ref{tab:udp} summarizes the three policies on the same test records.
 
 \begin{center}
 \small
-\captionof{table}{Random forest results before and after the UDP subtype shift. The two test cohorts share the 1,999 benign rows.}
-\label{tab:udp}
 \begin{tabularx}{\linewidth}{@{}llRrRr@{}}
 \rowcolor{brand}
 \tableheading{Test} & \tableheading{Policy} & \tableheading{Correct alerts / attacks} & \tableheading{Recall} & \tableheading{Benign abstention} & \tableheading{Coverage} \\
@@ -304,6 +310,8 @@ OOD & No rejection & 41,997 / 42,000 & 99.993\% & 0 / 1,999 (0\%) & 100.00\% \\
     & \textbf{Support} & \textbf{13 / 42,000} & \textbf{0.031\%} & 604 / 1,999 (30.22\%) & \textbf{3.20\%} \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}
+\captionof{table}{Random forest results before and after the UDP subtype shift. The two test cohorts share the 1,999 benign rows.}
+\label{tab:udp}
 \tabnote{All six rows have zero false alerts. Recall is shown to three decimals for OOD to distinguish the two small values.}
 \end{center}
 
@@ -318,7 +326,7 @@ points. Selective risk on the OOD cohort is 3/43,999 without rejection,
 Across the nine other 68-file cells (three subtypes, seeds 42--44, and
 1,000 sampled rows per source file), forest recall without rejection
 ranged from 92.57\% to 100\%. Support rejection kept zero correct alerts
-in all nine held-out cohorts, with coverage ranging from 0.55\% to 3.26\%.
+in all nine held-out cohorts, with coverage ranging from 0.55\% to 3.26\%. \mbox{Figure~\ref{fig:opinion}} shows why a high attack score can still lead to abstention.
 
 \opinionfigure
 
@@ -333,8 +341,6 @@ support reference and operating points.
 
 \begin{center}
 \small
-\captionof{table}{Training exposure and forest recall. Entries are means over seeds 42--44. Benign abstention uses support rejection.}
-\label{tab:exposure}
 \begin{tabularx}{\linewidth}{@{}lRRR@{}}
 \rowcolor{brand}
 \tableheading{Target} & \tableheading{Recall, forest alone} & \tableheading{Recall, support rejection} & \tableheading{Benign abstention} \\
@@ -345,6 +351,8 @@ SYN  & 95.77\% \(\to\) 100.00\% & 0\% \(\to\) 85.0\% [80.7--87.6] & 86.0\% \(\to
 UDP  & 99.99\% \(\to\) 100.00\% & 0\% \(\to\) 99.1\% [98.5--99.6] & 53.7\% \(\to\) 50.3\% \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}
+\captionof{table}{Training exposure and forest recall. Entries are means over seeds 42--44. Benign abstention uses support rejection.}
+\label{tab:exposure}
 \tabnote{Arrows run from target absent to target represented in training. Brackets show the min--max recall with support rejection across seeds.}
 \end{center}
 
@@ -352,8 +360,9 @@ Exposure raises recall with support rejection for all three targets,
 while benign abstention remains substantial. For SYN at seed 44,
 the forest alone goes from 6,989 to 8,000 alerts among 8,000 attacks.
 The paired results therefore measure how the combined pipeline changes
-with training exposure. They leave the isolated effect of updating
-only the support reference open.
+with training exposure. To isolate the support effect, a follow-up could
+keep the classifier, calibration and attack threshold fixed while varying
+the support reference at a matched validation coverage.
 
 \subsection{CPU cost of exact and prototype support}
 
@@ -367,8 +376,6 @@ per file, UDP held out).
 
 \begin{center}
 \small
-\captionof{table}{Median support scoring and measured evaluation time. Benign abstentions are measured on the ID test.}
-\label{tab:cpu}
 \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
 \rowcolor{brand}
 \tableheading{Support backend} & \tableheading{Test CPU (s)} & \tableheading{Eval. elapsed (s)} & \tableheading{Benign abstentions} \\
@@ -380,6 +387,8 @@ MiniBatchKMeans & 0.58 & 7.25 & 519 / 999 (51.95\%) \\
 E-means & 0.59 & 7.33 & 583 / 999 (58.36\%) \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}
+\captionof{table}{Median support scoring and measured evaluation time. Benign abstentions are measured on the ID test.}
+\label{tab:cpu}
 \tabnote{Test CPU covers the support scoring phase. Evaluation elapsed time ends after export and verification and excludes cache reads and Python startup.}
 \end{center}
 
@@ -427,24 +436,21 @@ row identifiers stay outside the shared repository.
 
 \subsection{Documented responsibilities}
 
-The title page credits the complete team. The table lists individually
-documented responsibilities.
-
 {\small
-\noindent\begin{tabularx}{\linewidth}{@{}p{44mm}>{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
 \rowcolor{brand}
 \tableheading{Member} & \tableheading{Responsibility recorded in the project} \\
 \rowcolor{mist}
-Robin Benoist & Data fixtures, split integrity, CSV audit and replay integration. \\
-Arthur Bonnefont & Slides, animated opinion triangle and co-presentation of the demo. \\
+Robin BENOIST & Data fixtures, split integrity, CSV audit and replay integration. \\
+Arthur BONNEFONT & Slides, animated opinion triangle and co-presentation of the demo. \\
 \rowcolor{mist}
-Vignesh Mourouganandame & Calibrated baselines, rejection policies, shared evaluator and pilot checks. \\
-Keyne Pekar & Project integration, experiment reproduction, replay package, report and demo. \\
+Vignesh MOUROUGANANDAME & Calibrated baselines, rejection policies, shared evaluator and pilot checks. \\
+Keyne PEKAR & Project integration, experiment reproduction, replay package, report and demo. \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}\par
 }
 
-{\linespread{1}\fontsize{9.5}{11}\selectfont
+{\linespread{1}\fontsize{9.5}{11}\selectfont\raggedright
 \setlength{\parskip}{1pt}
 \pdfbookmark[1]{References}{references}
 \bibliographystyle{unsrt}

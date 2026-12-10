@@ -2,7 +2,12 @@
 
 Uncertainty-aware DDoS detection for IoT traffic from CICIoT2023. We test whether training-data support helps a binary detector abstain on attack subtypes excluded from training.
 
-Read the [final report](report/U-SHIELD-Final-Report.pdf), open [the offline replay](demo/index.html) in a local browser, or see the [final presentation](presentations/final-presentation.pptx). The [report build](report/README.md) and [research documentation](docs/README.md) link the evidence and reproduction commands.
+## Project deliverables
+
+- [Final report](report/U-SHIELD-Final-Report.pdf) and [LaTeX build instructions](report/README.md)
+- [Offline replay](demo/index.html). Download the HTML and open it in a browser.
+- [Final presentation](presentations/final-presentation.pptx) and [milestone decks](presentations/README.md)
+- [Experiments and reproduction](docs/README.md)
 
 ## What the experiments showed
 
