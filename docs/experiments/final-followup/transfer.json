@@ -1,0 +1,4195 @@
+{
+  "data_mode": "measured_public_dataset",
+  "source_archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+  "script_sha256": "76e393314b2a30916973f228be072b89c44766778bc340bbff406b2823c2c9cd",
+  "source_rows_per_file": 1000,
+  "source_index_sha256": "02389cded13a7be342f2f89e2742019ff12cb1767b2524b9a2ffde7a7fe230ef",
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.9.1",
+  "sample_manifests_sha256": {
+    "42": "f4af792849ab09a37370d5064cdbbafeed4b682ad26d2a5effcaf950c64aeb68",
+    "43": "5bfd57b7934a1a17177dc53d76dee518ae93a37a31a4074564d36cc946268bf8",
+    "44": "48dd5ae131068ef6c7ab0753336fe4213dae39354579571024525ccb5db89c09"
+  },
+  "external_zip_sha256": "0cae9ea6a1b193c6b55cbd1961dbf2190dfc5b9878ad25946010aa11cf55c86a",
+  "external_member": "CIC_IoMT_2024_WiFi_MQTT_test.csv",
+  "external_rows_by_label": {
+    "TCP_IP-DoS-UDP_test": 137553,
+    "TCP_IP-DDoS-TCP_test": 182598,
+    "MQTT-DDoS-Publish_Flood_test": 8416,
+    "TCP_IP-DoS-ICMP_test": 98432,
+    "TCP_IP-DDoS-UDP2_test": 156416,
+    "Recon-Port_Scan_test": 22622,
+    "TCP_IP-DoS-SYN_test": 98595,
+    "TCP_IP-DoS-TCP_test": 82096,
+    "Recon-OS_Scan_test": 3834,
+    "MQTT-DDoS-Connect_Flood_test": 41916,
+    "ARP_Spoofing_test": 1744,
+    "MQTT-Malformed_Data_test": 1747,
+    "Recon-Ping_Sweep_test": 186,
+    "MQTT-DoS-Publish_Flood_test": 8505,
+    "Benign_test": 37607,
+    "Recon-VulScan_test": 1034,
+    "TCP_IP-DDoS-UDP1_test": 205654,
+    "TCP_IP-DDoS-ICMP2_test": 195692,
+    "TCP_IP-DDoS-ICMP1_test": 154007,
+    "TCP_IP-DDoS-SYN_test": 172397,
+    "MQTT-DoS-Connect_Flood_test": 3131
+  },
+  "external_cap_per_label": 10000,
+  "feature_schema": [
+    "Time_To_Live",
+    "TCP",
+    "UDP",
+    "ICMP",
+    "fin_flag_number",
+    "syn_flag_number",
+    "rst_flag_number",
+    "psh_flag_number",
+    "ack_flag_number",
+    "Min",
+    "Max",
+    "AVG",
+    "Std"
+  ],
+  "analysis": "transfer",
+  "results": [
+    {
+      "seed": 42,
+      "attack_threshold": 0.144612928235202,
+      "support_validation": {
+        "threshold": 1.366105745453824,
+        "target_coverage": 0.9,
+        "actual_coverage": 0.90030607783122,
+        "accepted": 2059,
+        "total": 2287,
+        "boundary_tie": 1,
+        "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+      },
+      "margin_validation": {
+        "threshold": -0.1399597704686199,
+        "target_coverage": 0.9,
+        "actual_coverage": 0.9470922606034106,
+        "accepted": 2166,
+        "total": 2287,
+        "boundary_tie": 706,
+        "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+      },
+      "source_exclusions": {
+        "cross_file_feature_twin": 39062,
+        "held_out_feature_collision": 1
+      },
+      "batches": {
+        "source_id": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 1768,
+                "benign": 832,
+                "attacks": 936,
+                "accepted": 1768,
+                "abstained": 0,
+                "accepted_errors": 5,
+                "false_alerts": 4,
+                "missed_attacks": 1,
+                "detected_attacks": 935,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.002828054298642534,
+                "benign_fpr": 0.004807692307692308,
+                "attack_recall": 0.9989316239316239,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 1768,
+                "benign": 832,
+                "attacks": 936,
+                "accepted": 1627,
+                "abstained": 141,
+                "accepted_errors": 1,
+                "false_alerts": 1,
+                "missed_attacks": 0,
+                "detected_attacks": 934,
+                "benign_abstentions": 139,
+                "attack_abstentions": 2
+              },
+              "rates": {
+                "coverage": 0.9202488687782805,
+                "selective_risk": 0.0006146281499692685,
+                "benign_fpr": 0.001201923076923077,
+                "attack_recall": 0.9978632478632479,
+                "benign_abstention_rate": 0.16706730769230768,
+                "attack_abstention_rate": 0.002136752136752137
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 1768,
+                "benign": 832,
+                "attacks": 936,
+                "accepted": 1587,
+                "abstained": 181,
+                "accepted_errors": 3,
+                "false_alerts": 2,
+                "missed_attacks": 1,
+                "detected_attacks": 918,
+                "benign_abstentions": 164,
+                "attack_abstentions": 17
+              },
+              "rates": {
+                "coverage": 0.8976244343891403,
+                "selective_risk": 0.001890359168241966,
+                "benign_fpr": 0.002403846153846154,
+                "attack_recall": 0.9807692307692307,
+                "benign_abstention_rate": 0.1971153846153846,
+                "attack_abstention_rate": 0.018162393162393164
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 1768,
+                "benign": 832,
+                "attacks": 936,
+                "accepted": 1768,
+                "abstained": 0,
+                "accepted_errors": 5,
+                "false_alerts": 4,
+                "missed_attacks": 1,
+                "detected_attacks": 935,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.002828054298642534,
+                "benign_fpr": 0.004807692307692308,
+                "attack_recall": 0.9989316239316239,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 1768,
+                "benign": 832,
+                "attacks": 936,
+                "accepted": 1627,
+                "abstained": 141,
+                "accepted_errors": 1,
+                "false_alerts": 1,
+                "missed_attacks": 0,
+                "detected_attacks": 934,
+                "benign_abstentions": 139,
+                "attack_abstentions": 2
+              },
+              "rates": {
+                "coverage": 0.9202488687782805,
+                "selective_risk": 0.0006146281499692685,
+                "benign_fpr": 0.001201923076923077,
+                "attack_recall": 0.9978632478632479,
+                "benign_abstention_rate": 0.16706730769230768,
+                "attack_abstention_rate": 0.002136752136752137
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 1768,
+                "benign": 832,
+                "attacks": 936,
+                "accepted": 1587,
+                "abstained": 181,
+                "accepted_errors": 3,
+                "false_alerts": 2,
+                "missed_attacks": 1,
+                "detected_attacks": 918,
+                "benign_abstentions": 164,
+                "attack_abstentions": 17
+              },
+              "rates": {
+                "coverage": 0.8976244343891403,
+                "selective_risk": 0.001890359168241966,
+                "benign_fpr": 0.002403846153846154,
+                "attack_recall": 0.9807692307692307,
+                "benign_abstention_rate": 0.1971153846153846,
+                "attack_abstention_rate": 0.018162393162393164
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "source_udp": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 21832,
+                "benign": 832,
+                "attacks": 21000,
+                "accepted": 21832,
+                "abstained": 0,
+                "accepted_errors": 15,
+                "false_alerts": 4,
+                "missed_attacks": 11,
+                "detected_attacks": 20989,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0006870648589226823,
+                "benign_fpr": 0.004807692307692308,
+                "attack_recall": 0.9994761904761905,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 21832,
+                "benign": 832,
+                "attacks": 21000,
+                "accepted": 3073,
+                "abstained": 18759,
+                "accepted_errors": 1,
+                "false_alerts": 1,
+                "missed_attacks": 0,
+                "detected_attacks": 2380,
+                "benign_abstentions": 139,
+                "attack_abstentions": 18620
+              },
+              "rates": {
+                "coverage": 0.14075668743129352,
+                "selective_risk": 0.0003254149040026033,
+                "benign_fpr": 0.001201923076923077,
+                "attack_recall": 0.11333333333333333,
+                "benign_abstention_rate": 0.16706730769230768,
+                "attack_abstention_rate": 0.8866666666666667
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 21832,
+                "benign": 832,
+                "attacks": 21000,
+                "accepted": 21618,
+                "abstained": 214,
+                "accepted_errors": 10,
+                "false_alerts": 2,
+                "missed_attacks": 8,
+                "detected_attacks": 20942,
+                "benign_abstentions": 164,
+                "attack_abstentions": 50
+              },
+              "rates": {
+                "coverage": 0.9901978746793697,
+                "selective_risk": 0.0004625774817281895,
+                "benign_fpr": 0.002403846153846154,
+                "attack_recall": 0.9972380952380953,
+                "benign_abstention_rate": 0.1971153846153846,
+                "attack_abstention_rate": 0.002380952380952381
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 21832,
+                "benign": 832,
+                "attacks": 21000,
+                "accepted": 21832,
+                "abstained": 0,
+                "accepted_errors": 15,
+                "false_alerts": 4,
+                "missed_attacks": 11,
+                "detected_attacks": 20989,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0006870648589226823,
+                "benign_fpr": 0.004807692307692308,
+                "attack_recall": 0.9994761904761905,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 21832,
+                "benign": 832,
+                "attacks": 21000,
+                "accepted": 3073,
+                "abstained": 18759,
+                "accepted_errors": 1,
+                "false_alerts": 1,
+                "missed_attacks": 0,
+                "detected_attacks": 2380,
+                "benign_abstentions": 139,
+                "attack_abstentions": 18620
+              },
+              "rates": {
+                "coverage": 0.14075668743129352,
+                "selective_risk": 0.0003254149040026033,
+                "benign_fpr": 0.001201923076923077,
+                "attack_recall": 0.11333333333333333,
+                "benign_abstention_rate": 0.16706730769230768,
+                "attack_abstention_rate": 0.8866666666666667
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 21832,
+                "benign": 832,
+                "attacks": 21000,
+                "accepted": 21618,
+                "abstained": 214,
+                "accepted_errors": 10,
+                "false_alerts": 2,
+                "missed_attacks": 8,
+                "detected_attacks": 20942,
+                "benign_abstentions": 164,
+                "attack_abstentions": 50
+              },
+              "rates": {
+                "coverage": 0.9901978746793697,
+                "selective_risk": 0.0004625774817281895,
+                "benign_fpr": 0.002403846153846154,
+                "attack_recall": 0.9972380952380953,
+                "benign_abstention_rate": 0.1971153846153846,
+                "attack_abstention_rate": 0.002380952380952381
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_ICMP1": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 936,
+                "false_alerts": 925,
+                "missed_attacks": 11,
+                "detected_attacks": 9989,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0468,
+                "benign_fpr": 0.0925,
+                "attack_recall": 0.9989,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 16569,
+                "abstained": 3431,
+                "accepted_errors": 255,
+                "false_alerts": 255,
+                "missed_attacks": 0,
+                "detected_attacks": 9987,
+                "benign_abstentions": 3418,
+                "attack_abstentions": 13
+              },
+              "rates": {
+                "coverage": 0.82845,
+                "selective_risk": 0.01539018649284809,
+                "benign_fpr": 0.0255,
+                "attack_recall": 0.9987,
+                "benign_abstention_rate": 0.3418,
+                "attack_abstention_rate": 0.0013
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 17967,
+                "abstained": 2033,
+                "accepted_errors": 666,
+                "false_alerts": 658,
+                "missed_attacks": 8,
+                "detected_attacks": 9970,
+                "benign_abstentions": 2011,
+                "attack_abstentions": 22
+              },
+              "rates": {
+                "coverage": 0.89835,
+                "selective_risk": 0.03706795792285857,
+                "benign_fpr": 0.0658,
+                "attack_recall": 0.997,
+                "benign_abstention_rate": 0.2011,
+                "attack_abstention_rate": 0.0022
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 936,
+                "false_alerts": 925,
+                "missed_attacks": 11,
+                "detected_attacks": 9989,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0468,
+                "benign_fpr": 0.0925,
+                "attack_recall": 0.9989,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 16569,
+                "abstained": 3431,
+                "accepted_errors": 255,
+                "false_alerts": 255,
+                "missed_attacks": 0,
+                "detected_attacks": 9987,
+                "benign_abstentions": 3418,
+                "attack_abstentions": 13
+              },
+              "rates": {
+                "coverage": 0.82845,
+                "selective_risk": 0.01539018649284809,
+                "benign_fpr": 0.0255,
+                "attack_recall": 0.9987,
+                "benign_abstention_rate": 0.3418,
+                "attack_abstention_rate": 0.0013
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 17967,
+                "abstained": 2033,
+                "accepted_errors": 666,
+                "false_alerts": 658,
+                "missed_attacks": 8,
+                "detected_attacks": 9970,
+                "benign_abstentions": 2011,
+                "attack_abstentions": 22
+              },
+              "rates": {
+                "coverage": 0.89835,
+                "selective_risk": 0.03706795792285857,
+                "benign_fpr": 0.0658,
+                "attack_recall": 0.997,
+                "benign_abstention_rate": 0.2011,
+                "attack_abstention_rate": 0.0022
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_ICMP2": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 925,
+                "false_alerts": 925,
+                "missed_attacks": 0,
+                "detected_attacks": 10000,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.04625,
+                "benign_fpr": 0.0925,
+                "attack_recall": 1.0,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 16582,
+                "abstained": 3418,
+                "accepted_errors": 255,
+                "false_alerts": 255,
+                "missed_attacks": 0,
+                "detected_attacks": 10000,
+                "benign_abstentions": 3418,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 0.8291,
+                "selective_risk": 0.015378120853938006,
+                "benign_fpr": 0.0255,
+                "attack_recall": 1.0,
+                "benign_abstention_rate": 0.3418,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 17984,
+                "abstained": 2016,
+                "accepted_errors": 658,
+                "false_alerts": 658,
+                "missed_attacks": 0,
+                "detected_attacks": 9995,
+                "benign_abstentions": 2011,
+                "attack_abstentions": 5
+              },
+              "rates": {
+                "coverage": 0.8992,
+                "selective_risk": 0.03658807829181494,
+                "benign_fpr": 0.0658,
+                "attack_recall": 0.9995,
+                "benign_abstention_rate": 0.2011,
+                "attack_abstention_rate": 0.0005
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 925,
+                "false_alerts": 925,
+                "missed_attacks": 0,
+                "detected_attacks": 10000,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.04625,
+                "benign_fpr": 0.0925,
+                "attack_recall": 1.0,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 16582,
+                "abstained": 3418,
+                "accepted_errors": 255,
+                "false_alerts": 255,
+                "missed_attacks": 0,
+                "detected_attacks": 10000,
+                "benign_abstentions": 3418,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 0.8291,
+                "selective_risk": 0.015378120853938006,
+                "benign_fpr": 0.0255,
+                "attack_recall": 1.0,
+                "benign_abstention_rate": 0.3418,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 17984,
+                "abstained": 2016,
+                "accepted_errors": 658,
+                "false_alerts": 658,
+                "missed_attacks": 0,
+                "detected_attacks": 9995,
+                "benign_abstentions": 2011,
+                "attack_abstentions": 5
+              },
+              "rates": {
+                "coverage": 0.8992,
+                "selective_risk": 0.03658807829181494,
+                "benign_fpr": 0.0658,
+                "attack_recall": 0.9995,
+                "benign_abstention_rate": 0.2011,
+                "attack_abstention_rate": 0.0005
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_SYN": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 948,
+                "false_alerts": 925,
+                "missed_attacks": 23,
+                "detected_attacks": 9977,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0474,
+                "benign_fpr": 0.0925,
+                "attack_recall": 0.9977,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 16556,
+                "abstained": 3444,
+                "accepted_errors": 255,
+                "false_alerts": 255,
+                "missed_attacks": 0,
+                "detected_attacks": 9974,
+                "benign_abstentions": 3418,
+                "attack_abstentions": 26
+              },
+              "rates": {
+                "coverage": 0.8278,
+                "selective_risk": 0.015402271079971008,
+                "benign_fpr": 0.0255,
+                "attack_recall": 0.9974,
+                "benign_abstention_rate": 0.3418,
+                "attack_abstention_rate": 0.0026
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 16499,
+                "abstained": 3501,
+                "accepted_errors": 671,
+                "false_alerts": 658,
+                "missed_attacks": 13,
+                "detected_attacks": 8497,
+                "benign_abstentions": 2011,
+                "attack_abstentions": 1490
+              },
+              "rates": {
+                "coverage": 0.82495,
+                "selective_risk": 0.04066913146251288,
+                "benign_fpr": 0.0658,
+                "attack_recall": 0.8497,
+                "benign_abstention_rate": 0.2011,
+                "attack_abstention_rate": 0.149
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 948,
+                "false_alerts": 925,
+                "missed_attacks": 23,
+                "detected_attacks": 9977,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0474,
+                "benign_fpr": 0.0925,
+                "attack_recall": 0.9977,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 16556,
+                "abstained": 3444,
+                "accepted_errors": 255,
+                "false_alerts": 255,
+                "missed_attacks": 0,
+                "detected_attacks": 9974,
+                "benign_abstentions": 3418,
+                "attack_abstentions": 26
+              },
+              "rates": {
+                "coverage": 0.8278,
+                "selective_risk": 0.015402271079971008,
+                "benign_fpr": 0.0255,
+                "attack_recall": 0.9974,
+                "benign_abstention_rate": 0.3418,
+                "attack_abstention_rate": 0.0026
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 16499,
+                "abstained": 3501,
+                "accepted_errors": 671,
+                "false_alerts": 658,
+                "missed_attacks": 13,
+                "detected_attacks": 8497,
+                "benign_abstentions": 2011,
+                "attack_abstentions": 1490
+              },
+              "rates": {
+                "coverage": 0.82495,
+                "selective_risk": 0.04066913146251288,
+                "benign_fpr": 0.0658,
+                "attack_recall": 0.8497,
+                "benign_abstention_rate": 0.2011,
+                "attack_abstention_rate": 0.149
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_UDP1": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 963,
+                "false_alerts": 925,
+                "missed_attacks": 38,
+                "detected_attacks": 9962,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.04815,
+                "benign_fpr": 0.0925,
+                "attack_recall": 0.9962,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 6604,
+                "abstained": 13396,
+                "accepted_errors": 256,
+                "false_alerts": 255,
+                "missed_attacks": 1,
+                "detected_attacks": 21,
+                "benign_abstentions": 3418,
+                "attack_abstentions": 9978
+              },
+              "rates": {
+                "coverage": 0.3302,
+                "selective_risk": 0.03876438522107813,
+                "benign_fpr": 0.0255,
+                "attack_recall": 0.0021,
+                "benign_abstention_rate": 0.3418,
+                "attack_abstention_rate": 0.9978
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 17979,
+                "abstained": 2021,
+                "accepted_errors": 686,
+                "false_alerts": 658,
+                "missed_attacks": 28,
+                "detected_attacks": 9962,
+                "benign_abstentions": 2011,
+                "attack_abstentions": 10
+              },
+              "rates": {
+                "coverage": 0.89895,
+                "selective_risk": 0.038155626008120586,
+                "benign_fpr": 0.0658,
+                "attack_recall": 0.9962,
+                "benign_abstention_rate": 0.2011,
+                "attack_abstention_rate": 0.001
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 963,
+                "false_alerts": 925,
+                "missed_attacks": 38,
+                "detected_attacks": 9962,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.04815,
+                "benign_fpr": 0.0925,
+                "attack_recall": 0.9962,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 6604,
+                "abstained": 13396,
+                "accepted_errors": 256,
+                "false_alerts": 255,
+                "missed_attacks": 1,
+                "detected_attacks": 21,
+                "benign_abstentions": 3418,
+                "attack_abstentions": 9978
+              },
+              "rates": {
+                "coverage": 0.3302,
+                "selective_risk": 0.03876438522107813,
+                "benign_fpr": 0.0255,
+                "attack_recall": 0.0021,
+                "benign_abstention_rate": 0.3418,
+                "attack_abstention_rate": 0.9978
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 17979,
+                "abstained": 2021,
+                "accepted_errors": 686,
+                "false_alerts": 658,
+                "missed_attacks": 28,
+                "detected_attacks": 9962,
+                "benign_abstentions": 2011,
+                "attack_abstentions": 10
+              },
+              "rates": {
+                "coverage": 0.89895,
+                "selective_risk": 0.038155626008120586,
+                "benign_fpr": 0.0658,
+                "attack_recall": 0.9962,
+                "benign_abstention_rate": 0.2011,
+                "attack_abstention_rate": 0.001
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_UDP2": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 1004,
+                "false_alerts": 925,
+                "missed_attacks": 79,
+                "detected_attacks": 9921,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0502,
+                "benign_fpr": 0.0925,
+                "attack_recall": 0.9921,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 6639,
+                "abstained": 13361,
+                "accepted_errors": 256,
+                "false_alerts": 255,
+                "missed_attacks": 1,
+                "detected_attacks": 56,
+                "benign_abstentions": 3418,
+                "attack_abstentions": 9943
+              },
+              "rates": {
+                "coverage": 0.33195,
+                "selective_risk": 0.038560024100015064,
+                "benign_fpr": 0.0255,
+                "attack_recall": 0.0056,
+                "benign_abstention_rate": 0.3418,
+                "attack_abstention_rate": 0.9943
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 17954,
+                "abstained": 2046,
+                "accepted_errors": 709,
+                "false_alerts": 658,
+                "missed_attacks": 51,
+                "detected_attacks": 9914,
+                "benign_abstentions": 2011,
+                "attack_abstentions": 35
+              },
+              "rates": {
+                "coverage": 0.8977,
+                "selective_risk": 0.03948980728528462,
+                "benign_fpr": 0.0658,
+                "attack_recall": 0.9914,
+                "benign_abstention_rate": 0.2011,
+                "attack_abstention_rate": 0.0035
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 1004,
+                "false_alerts": 925,
+                "missed_attacks": 79,
+                "detected_attacks": 9921,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0502,
+                "benign_fpr": 0.0925,
+                "attack_recall": 0.9921,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 6639,
+                "abstained": 13361,
+                "accepted_errors": 256,
+                "false_alerts": 255,
+                "missed_attacks": 1,
+                "detected_attacks": 56,
+                "benign_abstentions": 3418,
+                "attack_abstentions": 9943
+              },
+              "rates": {
+                "coverage": 0.33195,
+                "selective_risk": 0.038560024100015064,
+                "benign_fpr": 0.0255,
+                "attack_recall": 0.0056,
+                "benign_abstention_rate": 0.3418,
+                "attack_abstention_rate": 0.9943
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 17954,
+                "abstained": 2046,
+                "accepted_errors": 709,
+                "false_alerts": 658,
+                "missed_attacks": 51,
+                "detected_attacks": 9914,
+                "benign_abstentions": 2011,
+                "attack_abstentions": 35
+              },
+              "rates": {
+                "coverage": 0.8977,
+                "selective_risk": 0.03948980728528462,
+                "benign_fpr": 0.0658,
+                "attack_recall": 0.9914,
+                "benign_abstention_rate": 0.2011,
+                "attack_abstention_rate": 0.0035
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_ICMP": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 30000,
+                "abstained": 0,
+                "accepted_errors": 936,
+                "false_alerts": 925,
+                "missed_attacks": 11,
+                "detected_attacks": 19989,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0312,
+                "benign_fpr": 0.0925,
+                "attack_recall": 0.99945,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 26569,
+                "abstained": 3431,
+                "accepted_errors": 255,
+                "false_alerts": 255,
+                "missed_attacks": 0,
+                "detected_attacks": 19987,
+                "benign_abstentions": 3418,
+                "attack_abstentions": 13
+              },
+              "rates": {
+                "coverage": 0.8856333333333334,
+                "selective_risk": 0.009597651398246075,
+                "benign_fpr": 0.0255,
+                "attack_recall": 0.99935,
+                "benign_abstention_rate": 0.3418,
+                "attack_abstention_rate": 0.00065
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 27962,
+                "abstained": 2038,
+                "accepted_errors": 666,
+                "false_alerts": 658,
+                "missed_attacks": 8,
+                "detected_attacks": 19965,
+                "benign_abstentions": 2011,
+                "attack_abstentions": 27
+              },
+              "rates": {
+                "coverage": 0.9320666666666667,
+                "selective_risk": 0.023818038766897934,
+                "benign_fpr": 0.0658,
+                "attack_recall": 0.99825,
+                "benign_abstention_rate": 0.2011,
+                "attack_abstention_rate": 0.00135
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 30000,
+                "abstained": 0,
+                "accepted_errors": 936,
+                "false_alerts": 925,
+                "missed_attacks": 11,
+                "detected_attacks": 19989,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0312,
+                "benign_fpr": 0.0925,
+                "attack_recall": 0.99945,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 26569,
+                "abstained": 3431,
+                "accepted_errors": 255,
+                "false_alerts": 255,
+                "missed_attacks": 0,
+                "detected_attacks": 19987,
+                "benign_abstentions": 3418,
+                "attack_abstentions": 13
+              },
+              "rates": {
+                "coverage": 0.8856333333333334,
+                "selective_risk": 0.009597651398246075,
+                "benign_fpr": 0.0255,
+                "attack_recall": 0.99935,
+                "benign_abstention_rate": 0.3418,
+                "attack_abstention_rate": 0.00065
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 27962,
+                "abstained": 2038,
+                "accepted_errors": 666,
+                "false_alerts": 658,
+                "missed_attacks": 8,
+                "detected_attacks": 19965,
+                "benign_abstentions": 2011,
+                "attack_abstentions": 27
+              },
+              "rates": {
+                "coverage": 0.9320666666666667,
+                "selective_risk": 0.023818038766897934,
+                "benign_fpr": 0.0658,
+                "attack_recall": 0.99825,
+                "benign_abstention_rate": 0.2011,
+                "attack_abstention_rate": 0.00135
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_UDP": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 30000,
+                "abstained": 0,
+                "accepted_errors": 1042,
+                "false_alerts": 925,
+                "missed_attacks": 117,
+                "detected_attacks": 19883,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.03473333333333333,
+                "benign_fpr": 0.0925,
+                "attack_recall": 0.99415,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 6661,
+                "abstained": 23339,
+                "accepted_errors": 257,
+                "false_alerts": 255,
+                "missed_attacks": 2,
+                "detected_attacks": 77,
+                "benign_abstentions": 3418,
+                "attack_abstentions": 19921
+              },
+              "rates": {
+                "coverage": 0.22203333333333333,
+                "selective_risk": 0.03858279537606966,
+                "benign_fpr": 0.0255,
+                "attack_recall": 0.00385,
+                "benign_abstention_rate": 0.3418,
+                "attack_abstention_rate": 0.99605
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 27944,
+                "abstained": 2056,
+                "accepted_errors": 737,
+                "false_alerts": 658,
+                "missed_attacks": 79,
+                "detected_attacks": 19876,
+                "benign_abstentions": 2011,
+                "attack_abstentions": 45
+              },
+              "rates": {
+                "coverage": 0.9314666666666667,
+                "selective_risk": 0.02637417692527913,
+                "benign_fpr": 0.0658,
+                "attack_recall": 0.9938,
+                "benign_abstention_rate": 0.2011,
+                "attack_abstention_rate": 0.00225
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 30000,
+                "abstained": 0,
+                "accepted_errors": 1042,
+                "false_alerts": 925,
+                "missed_attacks": 117,
+                "detected_attacks": 19883,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.03473333333333333,
+                "benign_fpr": 0.0925,
+                "attack_recall": 0.99415,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 6661,
+                "abstained": 23339,
+                "accepted_errors": 257,
+                "false_alerts": 255,
+                "missed_attacks": 2,
+                "detected_attacks": 77,
+                "benign_abstentions": 3418,
+                "attack_abstentions": 19921
+              },
+              "rates": {
+                "coverage": 0.22203333333333333,
+                "selective_risk": 0.03858279537606966,
+                "benign_fpr": 0.0255,
+                "attack_recall": 0.00385,
+                "benign_abstention_rate": 0.3418,
+                "attack_abstention_rate": 0.99605
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 27944,
+                "abstained": 2056,
+                "accepted_errors": 737,
+                "false_alerts": 658,
+                "missed_attacks": 79,
+                "detected_attacks": 19876,
+                "benign_abstentions": 2011,
+                "attack_abstentions": 45
+              },
+              "rates": {
+                "coverage": 0.9314666666666667,
+                "selective_risk": 0.02637417692527913,
+                "benign_fpr": 0.0658,
+                "attack_recall": 0.9938,
+                "benign_abstention_rate": 0.2011,
+                "attack_abstention_rate": 0.00225
+              },
+              "undefined": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "attack_threshold": 0.7440841034372205,
+      "support_validation": {
+        "threshold": 2.3520067469057593,
+        "target_coverage": 0.9,
+        "actual_coverage": 0.9004237288135594,
+        "accepted": 2125,
+        "total": 2360,
+        "boundary_tie": 2,
+        "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+      },
+      "margin_validation": {
+        "threshold": -0.24723948703275367,
+        "target_coverage": 0.9,
+        "actual_coverage": 0.9173728813559322,
+        "accepted": 2165,
+        "total": 2360,
+        "boundary_tie": 64,
+        "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+      },
+      "source_exclusions": {
+        "cross_file_feature_twin": 38887,
+        "held_out_feature_collision": 2
+      },
+      "batches": {
+        "source_id": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 1924,
+                "benign": 834,
+                "attacks": 1090,
+                "accepted": 1924,
+                "abstained": 0,
+                "accepted_errors": 15,
+                "false_alerts": 1,
+                "missed_attacks": 14,
+                "detected_attacks": 1076,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.007796257796257797,
+                "benign_fpr": 0.001199040767386091,
+                "attack_recall": 0.9871559633027523,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 1924,
+                "benign": 834,
+                "attacks": 1090,
+                "accepted": 1918,
+                "abstained": 6,
+                "accepted_errors": 13,
+                "false_alerts": 0,
+                "missed_attacks": 13,
+                "detected_attacks": 1072,
+                "benign_abstentions": 1,
+                "attack_abstentions": 5
+              },
+              "rates": {
+                "coverage": 0.9968814968814969,
+                "selective_risk": 0.006777893639207508,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.9834862385321101,
+                "benign_abstention_rate": 0.001199040767386091,
+                "attack_abstention_rate": 0.0045871559633027525
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 1924,
+                "benign": 834,
+                "attacks": 1090,
+                "accepted": 1810,
+                "abstained": 114,
+                "accepted_errors": 12,
+                "false_alerts": 0,
+                "missed_attacks": 12,
+                "detected_attacks": 1014,
+                "benign_abstentions": 50,
+                "attack_abstentions": 64
+              },
+              "rates": {
+                "coverage": 0.9407484407484408,
+                "selective_risk": 0.0066298342541436465,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.9302752293577982,
+                "benign_abstention_rate": 0.05995203836930456,
+                "attack_abstention_rate": 0.05871559633027523
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 1924,
+                "benign": 834,
+                "attacks": 1090,
+                "accepted": 1924,
+                "abstained": 0,
+                "accepted_errors": 15,
+                "false_alerts": 1,
+                "missed_attacks": 14,
+                "detected_attacks": 1076,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.007796257796257797,
+                "benign_fpr": 0.001199040767386091,
+                "attack_recall": 0.9871559633027523,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 1924,
+                "benign": 834,
+                "attacks": 1090,
+                "accepted": 1918,
+                "abstained": 6,
+                "accepted_errors": 13,
+                "false_alerts": 0,
+                "missed_attacks": 13,
+                "detected_attacks": 1072,
+                "benign_abstentions": 1,
+                "attack_abstentions": 5
+              },
+              "rates": {
+                "coverage": 0.9968814968814969,
+                "selective_risk": 0.006777893639207508,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.9834862385321101,
+                "benign_abstention_rate": 0.001199040767386091,
+                "attack_abstention_rate": 0.0045871559633027525
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 1924,
+                "benign": 834,
+                "attacks": 1090,
+                "accepted": 1810,
+                "abstained": 114,
+                "accepted_errors": 12,
+                "false_alerts": 0,
+                "missed_attacks": 12,
+                "detected_attacks": 1014,
+                "benign_abstentions": 50,
+                "attack_abstentions": 64
+              },
+              "rates": {
+                "coverage": 0.9407484407484408,
+                "selective_risk": 0.0066298342541436465,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.9302752293577982,
+                "benign_abstention_rate": 0.05995203836930456,
+                "attack_abstention_rate": 0.05871559633027523
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "source_udp": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 21834,
+                "benign": 834,
+                "attacks": 21000,
+                "accepted": 21834,
+                "abstained": 0,
+                "accepted_errors": 19020,
+                "false_alerts": 1,
+                "missed_attacks": 19019,
+                "detected_attacks": 1981,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.8711184391316296,
+                "benign_fpr": 0.001199040767386091,
+                "attack_recall": 0.09433333333333334,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 21834,
+                "benign": 834,
+                "attacks": 21000,
+                "accepted": 985,
+                "abstained": 20849,
+                "accepted_errors": 150,
+                "false_alerts": 0,
+                "missed_attacks": 150,
+                "detected_attacks": 2,
+                "benign_abstentions": 1,
+                "attack_abstentions": 20848
+              },
+              "rates": {
+                "coverage": 0.04511312631675369,
+                "selective_risk": 0.15228426395939088,
+                "benign_fpr": 0.0,
+                "attack_recall": 9.523809523809524e-05,
+                "benign_abstention_rate": 0.001199040767386091,
+                "attack_abstention_rate": 0.9927619047619047
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 21834,
+                "benign": 834,
+                "attacks": 21000,
+                "accepted": 21761,
+                "abstained": 73,
+                "accepted_errors": 19006,
+                "false_alerts": 0,
+                "missed_attacks": 19006,
+                "detected_attacks": 1971,
+                "benign_abstentions": 50,
+                "attack_abstentions": 23
+              },
+              "rates": {
+                "coverage": 0.9966565906384538,
+                "selective_risk": 0.8733973622535729,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.09385714285714286,
+                "benign_abstention_rate": 0.05995203836930456,
+                "attack_abstention_rate": 0.0010952380952380953
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 21834,
+                "benign": 834,
+                "attacks": 21000,
+                "accepted": 21834,
+                "abstained": 0,
+                "accepted_errors": 19020,
+                "false_alerts": 1,
+                "missed_attacks": 19019,
+                "detected_attacks": 1981,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.8711184391316296,
+                "benign_fpr": 0.001199040767386091,
+                "attack_recall": 0.09433333333333334,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 21834,
+                "benign": 834,
+                "attacks": 21000,
+                "accepted": 985,
+                "abstained": 20849,
+                "accepted_errors": 150,
+                "false_alerts": 0,
+                "missed_attacks": 150,
+                "detected_attacks": 2,
+                "benign_abstentions": 1,
+                "attack_abstentions": 20848
+              },
+              "rates": {
+                "coverage": 0.04511312631675369,
+                "selective_risk": 0.15228426395939088,
+                "benign_fpr": 0.0,
+                "attack_recall": 9.523809523809524e-05,
+                "benign_abstention_rate": 0.001199040767386091,
+                "attack_abstention_rate": 0.9927619047619047
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 21834,
+                "benign": 834,
+                "attacks": 21000,
+                "accepted": 21761,
+                "abstained": 73,
+                "accepted_errors": 19006,
+                "false_alerts": 0,
+                "missed_attacks": 19006,
+                "detected_attacks": 1971,
+                "benign_abstentions": 50,
+                "attack_abstentions": 23
+              },
+              "rates": {
+                "coverage": 0.9966565906384538,
+                "selective_risk": 0.8733973622535729,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.09385714285714286,
+                "benign_abstention_rate": 0.05995203836930456,
+                "attack_abstention_rate": 0.0010952380952380953
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_ICMP1": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 47,
+                "false_alerts": 14,
+                "missed_attacks": 33,
+                "detected_attacks": 9967,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.00235,
+                "benign_fpr": 0.0014,
+                "attack_recall": 0.9967,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 19932,
+                "abstained": 68,
+                "accepted_errors": 19,
+                "false_alerts": 0,
+                "missed_attacks": 19,
+                "detected_attacks": 9954,
+                "benign_abstentions": 41,
+                "attack_abstentions": 27
+              },
+              "rates": {
+                "coverage": 0.9966,
+                "selective_risk": 0.000953241019466185,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.9954,
+                "benign_abstention_rate": 0.0041,
+                "attack_abstention_rate": 0.0027
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 18702,
+                "abstained": 1298,
+                "accepted_errors": 32,
+                "false_alerts": 9,
+                "missed_attacks": 23,
+                "detected_attacks": 9966,
+                "benign_abstentions": 1287,
+                "attack_abstentions": 11
+              },
+              "rates": {
+                "coverage": 0.9351,
+                "selective_risk": 0.0017110469468506041,
+                "benign_fpr": 0.0009,
+                "attack_recall": 0.9966,
+                "benign_abstention_rate": 0.1287,
+                "attack_abstention_rate": 0.0011
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 47,
+                "false_alerts": 14,
+                "missed_attacks": 33,
+                "detected_attacks": 9967,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.00235,
+                "benign_fpr": 0.0014,
+                "attack_recall": 0.9967,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 19932,
+                "abstained": 68,
+                "accepted_errors": 19,
+                "false_alerts": 0,
+                "missed_attacks": 19,
+                "detected_attacks": 9954,
+                "benign_abstentions": 41,
+                "attack_abstentions": 27
+              },
+              "rates": {
+                "coverage": 0.9966,
+                "selective_risk": 0.000953241019466185,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.9954,
+                "benign_abstention_rate": 0.0041,
+                "attack_abstention_rate": 0.0027
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 18702,
+                "abstained": 1298,
+                "accepted_errors": 32,
+                "false_alerts": 9,
+                "missed_attacks": 23,
+                "detected_attacks": 9966,
+                "benign_abstentions": 1287,
+                "attack_abstentions": 11
+              },
+              "rates": {
+                "coverage": 0.9351,
+                "selective_risk": 0.0017110469468506041,
+                "benign_fpr": 0.0009,
+                "attack_recall": 0.9966,
+                "benign_abstention_rate": 0.1287,
+                "attack_abstention_rate": 0.0011
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_ICMP2": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 26,
+                "false_alerts": 14,
+                "missed_attacks": 12,
+                "detected_attacks": 9988,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0013,
+                "benign_fpr": 0.0014,
+                "attack_recall": 0.9988,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 19945,
+                "abstained": 55,
+                "accepted_errors": 3,
+                "false_alerts": 0,
+                "missed_attacks": 3,
+                "detected_attacks": 9983,
+                "benign_abstentions": 41,
+                "attack_abstentions": 14
+              },
+              "rates": {
+                "coverage": 0.99725,
+                "selective_risk": 0.00015041363750313363,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.9983,
+                "benign_abstention_rate": 0.0041,
+                "attack_abstention_rate": 0.0014
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 18713,
+                "abstained": 1287,
+                "accepted_errors": 21,
+                "false_alerts": 9,
+                "missed_attacks": 12,
+                "detected_attacks": 9988,
+                "benign_abstentions": 1287,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 0.93565,
+                "selective_risk": 0.0011222145032864853,
+                "benign_fpr": 0.0009,
+                "attack_recall": 0.9988,
+                "benign_abstention_rate": 0.1287,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 26,
+                "false_alerts": 14,
+                "missed_attacks": 12,
+                "detected_attacks": 9988,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0013,
+                "benign_fpr": 0.0014,
+                "attack_recall": 0.9988,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 19945,
+                "abstained": 55,
+                "accepted_errors": 3,
+                "false_alerts": 0,
+                "missed_attacks": 3,
+                "detected_attacks": 9983,
+                "benign_abstentions": 41,
+                "attack_abstentions": 14
+              },
+              "rates": {
+                "coverage": 0.99725,
+                "selective_risk": 0.00015041363750313363,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.9983,
+                "benign_abstention_rate": 0.0041,
+                "attack_abstention_rate": 0.0014
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 18713,
+                "abstained": 1287,
+                "accepted_errors": 21,
+                "false_alerts": 9,
+                "missed_attacks": 12,
+                "detected_attacks": 9988,
+                "benign_abstentions": 1287,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 0.93565,
+                "selective_risk": 0.0011222145032864853,
+                "benign_fpr": 0.0009,
+                "attack_recall": 0.9988,
+                "benign_abstention_rate": 0.1287,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_SYN": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 62,
+                "false_alerts": 14,
+                "missed_attacks": 48,
+                "detected_attacks": 9952,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0031,
+                "benign_fpr": 0.0014,
+                "attack_recall": 0.9952,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 19922,
+                "abstained": 78,
+                "accepted_errors": 35,
+                "false_alerts": 0,
+                "missed_attacks": 35,
+                "detected_attacks": 9928,
+                "benign_abstentions": 41,
+                "attack_abstentions": 37
+              },
+              "rates": {
+                "coverage": 0.9961,
+                "selective_risk": 0.0017568517217146872,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.9928,
+                "benign_abstention_rate": 0.0041,
+                "attack_abstention_rate": 0.0037
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 15460,
+                "abstained": 4540,
+                "accepted_errors": 35,
+                "false_alerts": 9,
+                "missed_attacks": 26,
+                "detected_attacks": 6721,
+                "benign_abstentions": 1287,
+                "attack_abstentions": 3253
+              },
+              "rates": {
+                "coverage": 0.773,
+                "selective_risk": 0.002263906856403622,
+                "benign_fpr": 0.0009,
+                "attack_recall": 0.6721,
+                "benign_abstention_rate": 0.1287,
+                "attack_abstention_rate": 0.3253
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 62,
+                "false_alerts": 14,
+                "missed_attacks": 48,
+                "detected_attacks": 9952,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0031,
+                "benign_fpr": 0.0014,
+                "attack_recall": 0.9952,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 19922,
+                "abstained": 78,
+                "accepted_errors": 35,
+                "false_alerts": 0,
+                "missed_attacks": 35,
+                "detected_attacks": 9928,
+                "benign_abstentions": 41,
+                "attack_abstentions": 37
+              },
+              "rates": {
+                "coverage": 0.9961,
+                "selective_risk": 0.0017568517217146872,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.9928,
+                "benign_abstention_rate": 0.0041,
+                "attack_abstention_rate": 0.0037
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 15460,
+                "abstained": 4540,
+                "accepted_errors": 35,
+                "false_alerts": 9,
+                "missed_attacks": 26,
+                "detected_attacks": 6721,
+                "benign_abstentions": 1287,
+                "attack_abstentions": 3253
+              },
+              "rates": {
+                "coverage": 0.773,
+                "selective_risk": 0.002263906856403622,
+                "benign_fpr": 0.0009,
+                "attack_recall": 0.6721,
+                "benign_abstention_rate": 0.1287,
+                "attack_abstention_rate": 0.3253
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_UDP1": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 9963,
+                "false_alerts": 14,
+                "missed_attacks": 9949,
+                "detected_attacks": 51,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.49815,
+                "benign_fpr": 0.0014,
+                "attack_recall": 0.0051,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 10013,
+                "abstained": 9987,
+                "accepted_errors": 54,
+                "false_alerts": 0,
+                "missed_attacks": 54,
+                "detected_attacks": 0,
+                "benign_abstentions": 41,
+                "attack_abstentions": 9946
+              },
+              "rates": {
+                "coverage": 0.50065,
+                "selective_risk": 0.005392989114151603,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.0,
+                "benign_abstention_rate": 0.0041,
+                "attack_abstention_rate": 0.9946
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 18707,
+                "abstained": 1293,
+                "accepted_errors": 9952,
+                "false_alerts": 9,
+                "missed_attacks": 9943,
+                "detected_attacks": 51,
+                "benign_abstentions": 1287,
+                "attack_abstentions": 6
+              },
+              "rates": {
+                "coverage": 0.93535,
+                "selective_risk": 0.531993371465227,
+                "benign_fpr": 0.0009,
+                "attack_recall": 0.0051,
+                "benign_abstention_rate": 0.1287,
+                "attack_abstention_rate": 0.0006
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 9963,
+                "false_alerts": 14,
+                "missed_attacks": 9949,
+                "detected_attacks": 51,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.49815,
+                "benign_fpr": 0.0014,
+                "attack_recall": 0.0051,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 10013,
+                "abstained": 9987,
+                "accepted_errors": 54,
+                "false_alerts": 0,
+                "missed_attacks": 54,
+                "detected_attacks": 0,
+                "benign_abstentions": 41,
+                "attack_abstentions": 9946
+              },
+              "rates": {
+                "coverage": 0.50065,
+                "selective_risk": 0.005392989114151603,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.0,
+                "benign_abstention_rate": 0.0041,
+                "attack_abstention_rate": 0.9946
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 18707,
+                "abstained": 1293,
+                "accepted_errors": 9952,
+                "false_alerts": 9,
+                "missed_attacks": 9943,
+                "detected_attacks": 51,
+                "benign_abstentions": 1287,
+                "attack_abstentions": 6
+              },
+              "rates": {
+                "coverage": 0.93535,
+                "selective_risk": 0.531993371465227,
+                "benign_fpr": 0.0009,
+                "attack_recall": 0.0051,
+                "benign_abstention_rate": 0.1287,
+                "attack_abstention_rate": 0.0006
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_UDP2": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 9996,
+                "false_alerts": 14,
+                "missed_attacks": 9982,
+                "detected_attacks": 18,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.4998,
+                "benign_fpr": 0.0014,
+                "attack_recall": 0.0018,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 10080,
+                "abstained": 9920,
+                "accepted_errors": 121,
+                "false_alerts": 0,
+                "missed_attacks": 121,
+                "detected_attacks": 0,
+                "benign_abstentions": 41,
+                "attack_abstentions": 9879
+              },
+              "rates": {
+                "coverage": 0.504,
+                "selective_risk": 0.012003968253968255,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.0,
+                "benign_abstention_rate": 0.0041,
+                "attack_abstention_rate": 0.9879
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 18700,
+                "abstained": 1300,
+                "accepted_errors": 9978,
+                "false_alerts": 9,
+                "missed_attacks": 9969,
+                "detected_attacks": 18,
+                "benign_abstentions": 1287,
+                "attack_abstentions": 13
+              },
+              "rates": {
+                "coverage": 0.935,
+                "selective_risk": 0.5335828877005347,
+                "benign_fpr": 0.0009,
+                "attack_recall": 0.0018,
+                "benign_abstention_rate": 0.1287,
+                "attack_abstention_rate": 0.0013
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 19999,
+                "benign": 10000,
+                "attacks": 9999,
+                "accepted": 19999,
+                "abstained": 0,
+                "accepted_errors": 9995,
+                "false_alerts": 14,
+                "missed_attacks": 9981,
+                "detected_attacks": 18,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.4997749887494375,
+                "benign_fpr": 0.0014,
+                "attack_recall": 0.0018001800180018,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 19999,
+                "benign": 10000,
+                "attacks": 9999,
+                "accepted": 10079,
+                "abstained": 9920,
+                "accepted_errors": 120,
+                "false_alerts": 0,
+                "missed_attacks": 120,
+                "detected_attacks": 0,
+                "benign_abstentions": 41,
+                "attack_abstentions": 9879
+              },
+              "rates": {
+                "coverage": 0.503975198759938,
+                "selective_risk": 0.011905943049905745,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.0,
+                "benign_abstention_rate": 0.0041,
+                "attack_abstention_rate": 0.987998799879988
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 19999,
+                "benign": 10000,
+                "attacks": 9999,
+                "accepted": 18700,
+                "abstained": 1299,
+                "accepted_errors": 9978,
+                "false_alerts": 9,
+                "missed_attacks": 9969,
+                "detected_attacks": 18,
+                "benign_abstentions": 1287,
+                "attack_abstentions": 12
+              },
+              "rates": {
+                "coverage": 0.9350467523376169,
+                "selective_risk": 0.5335828877005347,
+                "benign_fpr": 0.0009,
+                "attack_recall": 0.0018001800180018,
+                "benign_abstention_rate": 0.1287,
+                "attack_abstention_rate": 0.0012001200120012002
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_ICMP": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 30000,
+                "abstained": 0,
+                "accepted_errors": 59,
+                "false_alerts": 14,
+                "missed_attacks": 45,
+                "detected_attacks": 19955,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0019666666666666665,
+                "benign_fpr": 0.0014,
+                "attack_recall": 0.99775,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 29918,
+                "abstained": 82,
+                "accepted_errors": 22,
+                "false_alerts": 0,
+                "missed_attacks": 22,
+                "detected_attacks": 19937,
+                "benign_abstentions": 41,
+                "attack_abstentions": 41
+              },
+              "rates": {
+                "coverage": 0.9972666666666666,
+                "selective_risk": 0.0007353432716090647,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.99685,
+                "benign_abstention_rate": 0.0041,
+                "attack_abstention_rate": 0.00205
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 28702,
+                "abstained": 1298,
+                "accepted_errors": 44,
+                "false_alerts": 9,
+                "missed_attacks": 35,
+                "detected_attacks": 19954,
+                "benign_abstentions": 1287,
+                "attack_abstentions": 11
+              },
+              "rates": {
+                "coverage": 0.9567333333333333,
+                "selective_risk": 0.0015329942164309107,
+                "benign_fpr": 0.0009,
+                "attack_recall": 0.9977,
+                "benign_abstention_rate": 0.1287,
+                "attack_abstention_rate": 0.00055
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 30000,
+                "abstained": 0,
+                "accepted_errors": 59,
+                "false_alerts": 14,
+                "missed_attacks": 45,
+                "detected_attacks": 19955,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0019666666666666665,
+                "benign_fpr": 0.0014,
+                "attack_recall": 0.99775,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 29918,
+                "abstained": 82,
+                "accepted_errors": 22,
+                "false_alerts": 0,
+                "missed_attacks": 22,
+                "detected_attacks": 19937,
+                "benign_abstentions": 41,
+                "attack_abstentions": 41
+              },
+              "rates": {
+                "coverage": 0.9972666666666666,
+                "selective_risk": 0.0007353432716090647,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.99685,
+                "benign_abstention_rate": 0.0041,
+                "attack_abstention_rate": 0.00205
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 28702,
+                "abstained": 1298,
+                "accepted_errors": 44,
+                "false_alerts": 9,
+                "missed_attacks": 35,
+                "detected_attacks": 19954,
+                "benign_abstentions": 1287,
+                "attack_abstentions": 11
+              },
+              "rates": {
+                "coverage": 0.9567333333333333,
+                "selective_risk": 0.0015329942164309107,
+                "benign_fpr": 0.0009,
+                "attack_recall": 0.9977,
+                "benign_abstention_rate": 0.1287,
+                "attack_abstention_rate": 0.00055
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_UDP": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 30000,
+                "abstained": 0,
+                "accepted_errors": 19945,
+                "false_alerts": 14,
+                "missed_attacks": 19931,
+                "detected_attacks": 69,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.6648333333333334,
+                "benign_fpr": 0.0014,
+                "attack_recall": 0.00345,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 10134,
+                "abstained": 19866,
+                "accepted_errors": 175,
+                "false_alerts": 0,
+                "missed_attacks": 175,
+                "detected_attacks": 0,
+                "benign_abstentions": 41,
+                "attack_abstentions": 19825
+              },
+              "rates": {
+                "coverage": 0.3378,
+                "selective_risk": 0.017268600749950663,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.0,
+                "benign_abstention_rate": 0.0041,
+                "attack_abstention_rate": 0.99125
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 28694,
+                "abstained": 1306,
+                "accepted_errors": 19921,
+                "false_alerts": 9,
+                "missed_attacks": 19912,
+                "detected_attacks": 69,
+                "benign_abstentions": 1287,
+                "attack_abstentions": 19
+              },
+              "rates": {
+                "coverage": 0.9564666666666667,
+                "selective_risk": 0.6942566390186101,
+                "benign_fpr": 0.0009,
+                "attack_recall": 0.00345,
+                "benign_abstention_rate": 0.1287,
+                "attack_abstention_rate": 0.00095
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 29999,
+                "benign": 10000,
+                "attacks": 19999,
+                "accepted": 29999,
+                "abstained": 0,
+                "accepted_errors": 19944,
+                "false_alerts": 14,
+                "missed_attacks": 19930,
+                "detected_attacks": 69,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.6648221607386913,
+                "benign_fpr": 0.0014,
+                "attack_recall": 0.0034501725086254313,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 29999,
+                "benign": 10000,
+                "attacks": 19999,
+                "accepted": 10133,
+                "abstained": 19866,
+                "accepted_errors": 174,
+                "false_alerts": 0,
+                "missed_attacks": 174,
+                "detected_attacks": 0,
+                "benign_abstentions": 41,
+                "attack_abstentions": 19825
+              },
+              "rates": {
+                "coverage": 0.33777792593086436,
+                "selective_risk": 0.01717161748741735,
+                "benign_fpr": 0.0,
+                "attack_recall": 0.0,
+                "benign_abstention_rate": 0.0041,
+                "attack_abstention_rate": 0.9912995649782489
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 29999,
+                "benign": 10000,
+                "attacks": 19999,
+                "accepted": 28694,
+                "abstained": 1305,
+                "accepted_errors": 19921,
+                "false_alerts": 9,
+                "missed_attacks": 19912,
+                "detected_attacks": 69,
+                "benign_abstentions": 1287,
+                "attack_abstentions": 18
+              },
+              "rates": {
+                "coverage": 0.9564985499516651,
+                "selective_risk": 0.6942566390186101,
+                "benign_fpr": 0.0009,
+                "attack_recall": 0.0034501725086254313,
+                "benign_abstention_rate": 0.1287,
+                "attack_abstention_rate": 0.0009000450022501125
+              },
+              "undefined": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "attack_threshold": 0.13191313243471214,
+      "support_validation": {
+        "threshold": 1.3639972510642437,
+        "target_coverage": 0.9,
+        "actual_coverage": 0.9004764425622023,
+        "accepted": 1701,
+        "total": 1889,
+        "boundary_tie": 1,
+        "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+      },
+      "margin_validation": {
+        "threshold": -0.12687289688818362,
+        "target_coverage": 0.9,
+        "actual_coverage": 0.9311805187930122,
+        "accepted": 1759,
+        "total": 1889,
+        "boundary_tie": 728,
+        "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+      },
+      "source_exclusions": {
+        "cross_file_feature_twin": 38961,
+        "held_out_feature_collision": 2
+      },
+      "batches": {
+        "source_id": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 1843,
+                "benign": 897,
+                "attacks": 946,
+                "accepted": 1843,
+                "abstained": 0,
+                "accepted_errors": 20,
+                "false_alerts": 18,
+                "missed_attacks": 2,
+                "detected_attacks": 944,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.010851871947911014,
+                "benign_fpr": 0.020066889632107024,
+                "attack_recall": 0.9978858350951374,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 1843,
+                "benign": 897,
+                "attacks": 946,
+                "accepted": 1612,
+                "abstained": 231,
+                "accepted_errors": 11,
+                "false_alerts": 11,
+                "missed_attacks": 0,
+                "detected_attacks": 944,
+                "benign_abstentions": 229,
+                "attack_abstentions": 2
+              },
+              "rates": {
+                "coverage": 0.8746608790016278,
+                "selective_risk": 0.006823821339950372,
+                "benign_fpr": 0.012263099219620958,
+                "attack_recall": 0.9978858350951374,
+                "benign_abstention_rate": 0.2552954292084727,
+                "attack_abstention_rate": 0.0021141649048625794
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 1843,
+                "benign": 897,
+                "attacks": 946,
+                "accepted": 1569,
+                "abstained": 274,
+                "accepted_errors": 9,
+                "false_alerts": 8,
+                "missed_attacks": 1,
+                "detected_attacks": 939,
+                "benign_abstentions": 268,
+                "attack_abstentions": 6
+              },
+              "rates": {
+                "coverage": 0.8513293543136191,
+                "selective_risk": 0.0057361376673040155,
+                "benign_fpr": 0.008918617614269788,
+                "attack_recall": 0.992600422832981,
+                "benign_abstention_rate": 0.2987736900780379,
+                "attack_abstention_rate": 0.006342494714587738
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 1843,
+                "benign": 897,
+                "attacks": 946,
+                "accepted": 1843,
+                "abstained": 0,
+                "accepted_errors": 20,
+                "false_alerts": 18,
+                "missed_attacks": 2,
+                "detected_attacks": 944,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.010851871947911014,
+                "benign_fpr": 0.020066889632107024,
+                "attack_recall": 0.9978858350951374,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 1843,
+                "benign": 897,
+                "attacks": 946,
+                "accepted": 1612,
+                "abstained": 231,
+                "accepted_errors": 11,
+                "false_alerts": 11,
+                "missed_attacks": 0,
+                "detected_attacks": 944,
+                "benign_abstentions": 229,
+                "attack_abstentions": 2
+              },
+              "rates": {
+                "coverage": 0.8746608790016278,
+                "selective_risk": 0.006823821339950372,
+                "benign_fpr": 0.012263099219620958,
+                "attack_recall": 0.9978858350951374,
+                "benign_abstention_rate": 0.2552954292084727,
+                "attack_abstention_rate": 0.0021141649048625794
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 1843,
+                "benign": 897,
+                "attacks": 946,
+                "accepted": 1569,
+                "abstained": 274,
+                "accepted_errors": 9,
+                "false_alerts": 8,
+                "missed_attacks": 1,
+                "detected_attacks": 939,
+                "benign_abstentions": 268,
+                "attack_abstentions": 6
+              },
+              "rates": {
+                "coverage": 0.8513293543136191,
+                "selective_risk": 0.0057361376673040155,
+                "benign_fpr": 0.008918617614269788,
+                "attack_recall": 0.992600422832981,
+                "benign_abstention_rate": 0.2987736900780379,
+                "attack_abstention_rate": 0.006342494714587738
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "source_udp": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 21897,
+                "benign": 897,
+                "attacks": 21000,
+                "accepted": 21897,
+                "abstained": 0,
+                "accepted_errors": 30,
+                "false_alerts": 18,
+                "missed_attacks": 12,
+                "detected_attacks": 20988,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0013700506918755994,
+                "benign_fpr": 0.020066889632107024,
+                "attack_recall": 0.9994285714285714,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 21897,
+                "benign": 897,
+                "attacks": 21000,
+                "accepted": 21645,
+                "abstained": 252,
+                "accepted_errors": 11,
+                "false_alerts": 11,
+                "missed_attacks": 0,
+                "detected_attacks": 20977,
+                "benign_abstentions": 229,
+                "attack_abstentions": 23
+              },
+              "rates": {
+                "coverage": 0.988491574188245,
+                "selective_risk": 0.0005082005082005083,
+                "benign_fpr": 0.012263099219620958,
+                "attack_recall": 0.9989047619047619,
+                "benign_abstention_rate": 0.2552954292084727,
+                "attack_abstention_rate": 0.0010952380952380953
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 21897,
+                "benign": 897,
+                "attacks": 21000,
+                "accepted": 891,
+                "abstained": 21006,
+                "accepted_errors": 16,
+                "false_alerts": 8,
+                "missed_attacks": 8,
+                "detected_attacks": 254,
+                "benign_abstentions": 268,
+                "attack_abstentions": 20738
+              },
+              "rates": {
+                "coverage": 0.040690505548705305,
+                "selective_risk": 0.017957351290684626,
+                "benign_fpr": 0.008918617614269788,
+                "attack_recall": 0.012095238095238095,
+                "benign_abstention_rate": 0.2987736900780379,
+                "attack_abstention_rate": 0.9875238095238095
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 21897,
+                "benign": 897,
+                "attacks": 21000,
+                "accepted": 21897,
+                "abstained": 0,
+                "accepted_errors": 30,
+                "false_alerts": 18,
+                "missed_attacks": 12,
+                "detected_attacks": 20988,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0013700506918755994,
+                "benign_fpr": 0.020066889632107024,
+                "attack_recall": 0.9994285714285714,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 21897,
+                "benign": 897,
+                "attacks": 21000,
+                "accepted": 21645,
+                "abstained": 252,
+                "accepted_errors": 11,
+                "false_alerts": 11,
+                "missed_attacks": 0,
+                "detected_attacks": 20977,
+                "benign_abstentions": 229,
+                "attack_abstentions": 23
+              },
+              "rates": {
+                "coverage": 0.988491574188245,
+                "selective_risk": 0.0005082005082005083,
+                "benign_fpr": 0.012263099219620958,
+                "attack_recall": 0.9989047619047619,
+                "benign_abstention_rate": 0.2552954292084727,
+                "attack_abstention_rate": 0.0010952380952380953
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 21897,
+                "benign": 897,
+                "attacks": 21000,
+                "accepted": 891,
+                "abstained": 21006,
+                "accepted_errors": 16,
+                "false_alerts": 8,
+                "missed_attacks": 8,
+                "detected_attacks": 254,
+                "benign_abstentions": 268,
+                "attack_abstentions": 20738
+              },
+              "rates": {
+                "coverage": 0.040690505548705305,
+                "selective_risk": 0.017957351290684626,
+                "benign_fpr": 0.008918617614269788,
+                "attack_recall": 0.012095238095238095,
+                "benign_abstention_rate": 0.2987736900780379,
+                "attack_abstention_rate": 0.9875238095238095
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_ICMP1": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 1146,
+                "false_alerts": 1138,
+                "missed_attacks": 8,
+                "detected_attacks": 9992,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0573,
+                "benign_fpr": 0.1138,
+                "attack_recall": 0.9992,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 13622,
+                "abstained": 6378,
+                "accepted_errors": 954,
+                "false_alerts": 954,
+                "missed_attacks": 0,
+                "detected_attacks": 9991,
+                "benign_abstentions": 6369,
+                "attack_abstentions": 9
+              },
+              "rates": {
+                "coverage": 0.6811,
+                "selective_risk": 0.07003376890324475,
+                "benign_fpr": 0.0954,
+                "attack_recall": 0.9991,
+                "benign_abstention_rate": 0.6369,
+                "attack_abstention_rate": 0.0009
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 17129,
+                "abstained": 2871,
+                "accepted_errors": 30,
+                "false_alerts": 22,
+                "missed_attacks": 8,
+                "detected_attacks": 9974,
+                "benign_abstentions": 2853,
+                "attack_abstentions": 18
+              },
+              "rates": {
+                "coverage": 0.85645,
+                "selective_risk": 0.0017514157277132348,
+                "benign_fpr": 0.0022,
+                "attack_recall": 0.9974,
+                "benign_abstention_rate": 0.2853,
+                "attack_abstention_rate": 0.0018
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 1146,
+                "false_alerts": 1138,
+                "missed_attacks": 8,
+                "detected_attacks": 9992,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.0573,
+                "benign_fpr": 0.1138,
+                "attack_recall": 0.9992,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 13622,
+                "abstained": 6378,
+                "accepted_errors": 954,
+                "false_alerts": 954,
+                "missed_attacks": 0,
+                "detected_attacks": 9991,
+                "benign_abstentions": 6369,
+                "attack_abstentions": 9
+              },
+              "rates": {
+                "coverage": 0.6811,
+                "selective_risk": 0.07003376890324475,
+                "benign_fpr": 0.0954,
+                "attack_recall": 0.9991,
+                "benign_abstention_rate": 0.6369,
+                "attack_abstention_rate": 0.0009
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 17129,
+                "abstained": 2871,
+                "accepted_errors": 30,
+                "false_alerts": 22,
+                "missed_attacks": 8,
+                "detected_attacks": 9974,
+                "benign_abstentions": 2853,
+                "attack_abstentions": 18
+              },
+              "rates": {
+                "coverage": 0.85645,
+                "selective_risk": 0.0017514157277132348,
+                "benign_fpr": 0.0022,
+                "attack_recall": 0.9974,
+                "benign_abstention_rate": 0.2853,
+                "attack_abstention_rate": 0.0018
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_ICMP2": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 1139,
+                "false_alerts": 1138,
+                "missed_attacks": 1,
+                "detected_attacks": 9999,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.05695,
+                "benign_fpr": 0.1138,
+                "attack_recall": 0.9999,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 13630,
+                "abstained": 6370,
+                "accepted_errors": 954,
+                "false_alerts": 954,
+                "missed_attacks": 0,
+                "detected_attacks": 9999,
+                "benign_abstentions": 6369,
+                "attack_abstentions": 1
+              },
+              "rates": {
+                "coverage": 0.6815,
+                "selective_risk": 0.06999266324284666,
+                "benign_fpr": 0.0954,
+                "attack_recall": 0.9999,
+                "benign_abstention_rate": 0.6369,
+                "attack_abstention_rate": 0.0001
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 17143,
+                "abstained": 2857,
+                "accepted_errors": 22,
+                "false_alerts": 22,
+                "missed_attacks": 0,
+                "detected_attacks": 9996,
+                "benign_abstentions": 2853,
+                "attack_abstentions": 4
+              },
+              "rates": {
+                "coverage": 0.85715,
+                "selective_risk": 0.0012833226389780085,
+                "benign_fpr": 0.0022,
+                "attack_recall": 0.9996,
+                "benign_abstention_rate": 0.2853,
+                "attack_abstention_rate": 0.0004
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 1139,
+                "false_alerts": 1138,
+                "missed_attacks": 1,
+                "detected_attacks": 9999,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.05695,
+                "benign_fpr": 0.1138,
+                "attack_recall": 0.9999,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 13630,
+                "abstained": 6370,
+                "accepted_errors": 954,
+                "false_alerts": 954,
+                "missed_attacks": 0,
+                "detected_attacks": 9999,
+                "benign_abstentions": 6369,
+                "attack_abstentions": 1
+              },
+              "rates": {
+                "coverage": 0.6815,
+                "selective_risk": 0.06999266324284666,
+                "benign_fpr": 0.0954,
+                "attack_recall": 0.9999,
+                "benign_abstention_rate": 0.6369,
+                "attack_abstention_rate": 0.0001
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 17143,
+                "abstained": 2857,
+                "accepted_errors": 22,
+                "false_alerts": 22,
+                "missed_attacks": 0,
+                "detected_attacks": 9996,
+                "benign_abstentions": 2853,
+                "attack_abstentions": 4
+              },
+              "rates": {
+                "coverage": 0.85715,
+                "selective_risk": 0.0012833226389780085,
+                "benign_fpr": 0.0022,
+                "attack_recall": 0.9996,
+                "benign_abstention_rate": 0.2853,
+                "attack_abstention_rate": 0.0004
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_SYN": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 1159,
+                "false_alerts": 1138,
+                "missed_attacks": 21,
+                "detected_attacks": 9979,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.05795,
+                "benign_fpr": 0.1138,
+                "attack_recall": 0.9979,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 13608,
+                "abstained": 6392,
+                "accepted_errors": 954,
+                "false_alerts": 954,
+                "missed_attacks": 0,
+                "detected_attacks": 9977,
+                "benign_abstentions": 6369,
+                "attack_abstentions": 23
+              },
+              "rates": {
+                "coverage": 0.6804,
+                "selective_risk": 0.0701058201058201,
+                "benign_fpr": 0.0954,
+                "attack_recall": 0.9977,
+                "benign_abstention_rate": 0.6369,
+                "attack_abstention_rate": 0.0023
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 17040,
+                "abstained": 2960,
+                "accepted_errors": 35,
+                "false_alerts": 22,
+                "missed_attacks": 13,
+                "detected_attacks": 9880,
+                "benign_abstentions": 2853,
+                "attack_abstentions": 107
+              },
+              "rates": {
+                "coverage": 0.852,
+                "selective_risk": 0.0020539906103286387,
+                "benign_fpr": 0.0022,
+                "attack_recall": 0.988,
+                "benign_abstention_rate": 0.2853,
+                "attack_abstention_rate": 0.0107
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 1159,
+                "false_alerts": 1138,
+                "missed_attacks": 21,
+                "detected_attacks": 9979,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.05795,
+                "benign_fpr": 0.1138,
+                "attack_recall": 0.9979,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 13608,
+                "abstained": 6392,
+                "accepted_errors": 954,
+                "false_alerts": 954,
+                "missed_attacks": 0,
+                "detected_attacks": 9977,
+                "benign_abstentions": 6369,
+                "attack_abstentions": 23
+              },
+              "rates": {
+                "coverage": 0.6804,
+                "selective_risk": 0.0701058201058201,
+                "benign_fpr": 0.0954,
+                "attack_recall": 0.9977,
+                "benign_abstention_rate": 0.6369,
+                "attack_abstention_rate": 0.0023
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 17040,
+                "abstained": 2960,
+                "accepted_errors": 35,
+                "false_alerts": 22,
+                "missed_attacks": 13,
+                "detected_attacks": 9880,
+                "benign_abstentions": 2853,
+                "attack_abstentions": 107
+              },
+              "rates": {
+                "coverage": 0.852,
+                "selective_risk": 0.0020539906103286387,
+                "benign_fpr": 0.0022,
+                "attack_recall": 0.988,
+                "benign_abstention_rate": 0.2853,
+                "attack_abstention_rate": 0.0107
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_UDP1": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 1153,
+                "false_alerts": 1138,
+                "missed_attacks": 15,
+                "detected_attacks": 9985,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.05765,
+                "benign_fpr": 0.1138,
+                "attack_recall": 0.9985,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 13614,
+                "abstained": 6386,
+                "accepted_errors": 954,
+                "false_alerts": 954,
+                "missed_attacks": 0,
+                "detected_attacks": 9983,
+                "benign_abstentions": 6369,
+                "attack_abstentions": 17
+              },
+              "rates": {
+                "coverage": 0.6807,
+                "selective_risk": 0.07007492287351257,
+                "benign_fpr": 0.0954,
+                "attack_recall": 0.9983,
+                "benign_abstention_rate": 0.6369,
+                "attack_abstention_rate": 0.0017
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 7187,
+                "abstained": 12813,
+                "accepted_errors": 29,
+                "false_alerts": 22,
+                "missed_attacks": 7,
+                "detected_attacks": 33,
+                "benign_abstentions": 2853,
+                "attack_abstentions": 9960
+              },
+              "rates": {
+                "coverage": 0.35935,
+                "selective_risk": 0.004035063308751913,
+                "benign_fpr": 0.0022,
+                "attack_recall": 0.0033,
+                "benign_abstention_rate": 0.2853,
+                "attack_abstention_rate": 0.996
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 1153,
+                "false_alerts": 1138,
+                "missed_attacks": 15,
+                "detected_attacks": 9985,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.05765,
+                "benign_fpr": 0.1138,
+                "attack_recall": 0.9985,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 13614,
+                "abstained": 6386,
+                "accepted_errors": 954,
+                "false_alerts": 954,
+                "missed_attacks": 0,
+                "detected_attacks": 9983,
+                "benign_abstentions": 6369,
+                "attack_abstentions": 17
+              },
+              "rates": {
+                "coverage": 0.6807,
+                "selective_risk": 0.07007492287351257,
+                "benign_fpr": 0.0954,
+                "attack_recall": 0.9983,
+                "benign_abstention_rate": 0.6369,
+                "attack_abstention_rate": 0.0017
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 7187,
+                "abstained": 12813,
+                "accepted_errors": 29,
+                "false_alerts": 22,
+                "missed_attacks": 7,
+                "detected_attacks": 33,
+                "benign_abstentions": 2853,
+                "attack_abstentions": 9960
+              },
+              "rates": {
+                "coverage": 0.35935,
+                "selective_risk": 0.004035063308751913,
+                "benign_fpr": 0.0022,
+                "attack_recall": 0.0033,
+                "benign_abstention_rate": 0.2853,
+                "attack_abstention_rate": 0.996
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_UDP2": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 1169,
+                "false_alerts": 1138,
+                "missed_attacks": 31,
+                "detected_attacks": 9969,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.05845,
+                "benign_fpr": 0.1138,
+                "attack_recall": 0.9969,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 13588,
+                "abstained": 6412,
+                "accepted_errors": 954,
+                "false_alerts": 954,
+                "missed_attacks": 0,
+                "detected_attacks": 9957,
+                "benign_abstentions": 6369,
+                "attack_abstentions": 43
+              },
+              "rates": {
+                "coverage": 0.6794,
+                "selective_risk": 0.07020900794818957,
+                "benign_fpr": 0.0954,
+                "attack_recall": 0.9957,
+                "benign_abstention_rate": 0.6369,
+                "attack_abstention_rate": 0.0043
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 7231,
+                "abstained": 12769,
+                "accepted_errors": 33,
+                "false_alerts": 22,
+                "missed_attacks": 11,
+                "detected_attacks": 73,
+                "benign_abstentions": 2853,
+                "attack_abstentions": 9916
+              },
+              "rates": {
+                "coverage": 0.36155,
+                "selective_risk": 0.004563684137740285,
+                "benign_fpr": 0.0022,
+                "attack_recall": 0.0073,
+                "benign_abstention_rate": 0.2853,
+                "attack_abstention_rate": 0.9916
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 20000,
+                "abstained": 0,
+                "accepted_errors": 1169,
+                "false_alerts": 1138,
+                "missed_attacks": 31,
+                "detected_attacks": 9969,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.05845,
+                "benign_fpr": 0.1138,
+                "attack_recall": 0.9969,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 13588,
+                "abstained": 6412,
+                "accepted_errors": 954,
+                "false_alerts": 954,
+                "missed_attacks": 0,
+                "detected_attacks": 9957,
+                "benign_abstentions": 6369,
+                "attack_abstentions": 43
+              },
+              "rates": {
+                "coverage": 0.6794,
+                "selective_risk": 0.07020900794818957,
+                "benign_fpr": 0.0954,
+                "attack_recall": 0.9957,
+                "benign_abstention_rate": 0.6369,
+                "attack_abstention_rate": 0.0043
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 20000,
+                "benign": 10000,
+                "attacks": 10000,
+                "accepted": 7231,
+                "abstained": 12769,
+                "accepted_errors": 33,
+                "false_alerts": 22,
+                "missed_attacks": 11,
+                "detected_attacks": 73,
+                "benign_abstentions": 2853,
+                "attack_abstentions": 9916
+              },
+              "rates": {
+                "coverage": 0.36155,
+                "selective_risk": 0.004563684137740285,
+                "benign_fpr": 0.0022,
+                "attack_recall": 0.0073,
+                "benign_abstention_rate": 0.2853,
+                "attack_abstention_rate": 0.9916
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_ICMP": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 30000,
+                "abstained": 0,
+                "accepted_errors": 1147,
+                "false_alerts": 1138,
+                "missed_attacks": 9,
+                "detected_attacks": 19991,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.038233333333333334,
+                "benign_fpr": 0.1138,
+                "attack_recall": 0.99955,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 23621,
+                "abstained": 6379,
+                "accepted_errors": 954,
+                "false_alerts": 954,
+                "missed_attacks": 0,
+                "detected_attacks": 19990,
+                "benign_abstentions": 6369,
+                "attack_abstentions": 10
+              },
+              "rates": {
+                "coverage": 0.7873666666666667,
+                "selective_risk": 0.04038779052537996,
+                "benign_fpr": 0.0954,
+                "attack_recall": 0.9995,
+                "benign_abstention_rate": 0.6369,
+                "attack_abstention_rate": 0.0005
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 27125,
+                "abstained": 2875,
+                "accepted_errors": 30,
+                "false_alerts": 22,
+                "missed_attacks": 8,
+                "detected_attacks": 19970,
+                "benign_abstentions": 2853,
+                "attack_abstentions": 22
+              },
+              "rates": {
+                "coverage": 0.9041666666666667,
+                "selective_risk": 0.0011059907834101382,
+                "benign_fpr": 0.0022,
+                "attack_recall": 0.9985,
+                "benign_abstention_rate": 0.2853,
+                "attack_abstention_rate": 0.0011
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 30000,
+                "abstained": 0,
+                "accepted_errors": 1147,
+                "false_alerts": 1138,
+                "missed_attacks": 9,
+                "detected_attacks": 19991,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.038233333333333334,
+                "benign_fpr": 0.1138,
+                "attack_recall": 0.99955,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 23621,
+                "abstained": 6379,
+                "accepted_errors": 954,
+                "false_alerts": 954,
+                "missed_attacks": 0,
+                "detected_attacks": 19990,
+                "benign_abstentions": 6369,
+                "attack_abstentions": 10
+              },
+              "rates": {
+                "coverage": 0.7873666666666667,
+                "selective_risk": 0.04038779052537996,
+                "benign_fpr": 0.0954,
+                "attack_recall": 0.9995,
+                "benign_abstention_rate": 0.6369,
+                "attack_abstention_rate": 0.0005
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 27125,
+                "abstained": 2875,
+                "accepted_errors": 30,
+                "false_alerts": 22,
+                "missed_attacks": 8,
+                "detected_attacks": 19970,
+                "benign_abstentions": 2853,
+                "attack_abstentions": 22
+              },
+              "rates": {
+                "coverage": 0.9041666666666667,
+                "selective_risk": 0.0011059907834101382,
+                "benign_fpr": 0.0022,
+                "attack_recall": 0.9985,
+                "benign_abstention_rate": 0.2853,
+                "attack_abstention_rate": 0.0011
+              },
+              "undefined": {}
+            }
+          }
+        },
+        "external_UDP": {
+          "all": {
+            "forest": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 30000,
+                "abstained": 0,
+                "accepted_errors": 1184,
+                "false_alerts": 1138,
+                "missed_attacks": 46,
+                "detected_attacks": 19954,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.039466666666666664,
+                "benign_fpr": 0.1138,
+                "attack_recall": 0.9977,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 23571,
+                "abstained": 6429,
+                "accepted_errors": 954,
+                "false_alerts": 954,
+                "missed_attacks": 0,
+                "detected_attacks": 19940,
+                "benign_abstentions": 6369,
+                "attack_abstentions": 60
+              },
+              "rates": {
+                "coverage": 0.7857,
+                "selective_risk": 0.040473463153875525,
+                "benign_fpr": 0.0954,
+                "attack_recall": 0.997,
+                "benign_abstention_rate": 0.6369,
+                "attack_abstention_rate": 0.003
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 7271,
+                "abstained": 22729,
+                "accepted_errors": 40,
+                "false_alerts": 22,
+                "missed_attacks": 18,
+                "detected_attacks": 106,
+                "benign_abstentions": 2853,
+                "attack_abstentions": 19876
+              },
+              "rates": {
+                "coverage": 0.24236666666666667,
+                "selective_risk": 0.0055013065603080735,
+                "benign_fpr": 0.0022,
+                "attack_recall": 0.0053,
+                "benign_abstention_rate": 0.2853,
+                "attack_abstention_rate": 0.9938
+              },
+              "undefined": {}
+            }
+          },
+          "novel": {
+            "forest": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 30000,
+                "abstained": 0,
+                "accepted_errors": 1184,
+                "false_alerts": 1138,
+                "missed_attacks": 46,
+                "detected_attacks": 19954,
+                "benign_abstentions": 0,
+                "attack_abstentions": 0
+              },
+              "rates": {
+                "coverage": 1.0,
+                "selective_risk": 0.039466666666666664,
+                "benign_fpr": 0.1138,
+                "attack_recall": 0.9977,
+                "benign_abstention_rate": 0.0,
+                "attack_abstention_rate": 0.0
+              },
+              "undefined": {}
+            },
+            "margin": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 23571,
+                "abstained": 6429,
+                "accepted_errors": 954,
+                "false_alerts": 954,
+                "missed_attacks": 0,
+                "detected_attacks": 19940,
+                "benign_abstentions": 6369,
+                "attack_abstentions": 60
+              },
+              "rates": {
+                "coverage": 0.7857,
+                "selective_risk": 0.040473463153875525,
+                "benign_fpr": 0.0954,
+                "attack_recall": 0.997,
+                "benign_abstention_rate": 0.6369,
+                "attack_abstention_rate": 0.003
+              },
+              "undefined": {}
+            },
+            "support": {
+              "counts": {
+                "total": 30000,
+                "benign": 10000,
+                "attacks": 20000,
+                "accepted": 7271,
+                "abstained": 22729,
+                "accepted_errors": 40,
+                "false_alerts": 22,
+                "missed_attacks": 18,
+                "detected_attacks": 106,
+                "benign_abstentions": 2853,
+                "attack_abstentions": 19876
+              },
+              "rates": {
+                "coverage": 0.24236666666666667,
+                "selective_risk": 0.0055013065603080735,
+                "benign_fpr": 0.0022,
+                "attack_recall": 0.0053,
+                "benign_abstention_rate": 0.2853,
+                "attack_abstention_rate": 0.9938
+              },
+              "undefined": {}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "executed_script_sha256": "f62ea87e1ef98a86f3f6d5a1452490b278ef94b268634eb1163a7e682ac6ae23"
+}

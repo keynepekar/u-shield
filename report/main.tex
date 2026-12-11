@@ -3,6 +3,8 @@
 \usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=23mm,
   headheight=22pt,headsep=7mm,footskip=10mm]{geometry}
 \usepackage{fontspec,microtype}
+\newfontfamily\displayfont{Poppins-Regular.ttf}[
+  Path=assets/fonts/,BoldFont=Poppins-SemiBold.ttf]
 \IfFontExistsTF{Arial}{%
   \setmainfont{Arial}\setsansfont{Arial}%
 }{%
@@ -54,10 +56,10 @@
 \renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
 \renewcommand{\section}{\@startsection{section}{1}{\z@}%
   {-2.6ex \@plus -.6ex \@minus -.2ex}{.6ex \@plus .2ex}%
-  {\color{brand}\bfseries\fontsize{19}{22}\selectfont}}
+  {\displayfont\color{brand}\bfseries\fontsize{19}{22}\selectfont}}
 \renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
   {-1.8ex \@plus -.35ex \@minus -.2ex}{.4ex \@plus .15ex}%
-  {\color{brand}\bfseries\fontsize{13}{16}\selectfont}}
+  {\displayfont\color{brand}\bfseries\fontsize{13}{16}\selectfont}}
 \makeatother
 \newcolumntype{R}{>{\raggedleft\arraybackslash}X}
 \renewcommand{\arraystretch}{1.10}
@@ -82,6 +84,7 @@
 \begin{titlepage}
 \pdfbookmark[0]{U-SHIELD}{cover}
 \centering
+\displayfont
 \setlength{\parskip}{0pt}
 \vspace*{\fill}
 \includegraphics[width=67mm]{assets/bit-logo.png}\par
@@ -127,13 +130,14 @@ All three policies issue zero false alerts on these benign records.
 At the operating points set on known validation traffic, rejecting
 low-support records removes almost all correct attack alerts.
 
-Paired tests on ICMP, SYN and UDP show substantially higher recall
-under support rejection when the training set includes examples of the
-target subtype. The experiment measures the effect on the whole
-pipeline. A separate CPU benchmark shows that a compiled exact distance
-calculation reduces support scoring time while preserving verdicts.
-The results motivate tracking end-to-end recall, coverage and review
-workload together.
+A controlled ablation recovers most held-out alerts by changing only
+the support reference at matched validation coverage. Transfer to
+CICIoMT2024 shows stable forest recall for ICMP and SYN but pronounced
+seed sensitivity for UDP and benign false alerts. At one minute per
+reviewed record, eight analyst-hours would recover at most 480 of the
+41,984 correct alerts withheld by support on the main UDP test.
+A compiled exact distance calculation speeds up support scoring while
+preserving verdicts in the CPU benchmark.
 
 \section{Introduction and related work}
 
@@ -166,9 +170,9 @@ The evaluation uses CSV features from the CICIoT2023 laboratory testbed
 ICMP, SYN or UDP flood subtype reaching a detector trained on other
 subtypes and benign traffic. The detector receives extracted numeric
 features and emits an alert, a benign verdict or an abstention.
-The study concerns subtype shift on recorded traffic. Adaptive evasion,
-performance on independent networks and live packet processing remain
-unmeasured.
+The main experiment concerns subtype shift on recorded traffic. A separate
+transfer test uses a second laboratory corpus and a reduced feature set.
+Adaptive evasion and live packet processing remain unmeasured.
 
 \newpage
 \section{Method}
@@ -375,10 +379,8 @@ UDP  & 99.99\% \(\to\) 100.00\% & 0\% \(\to\) 99.1\% [98.5--99.6] & 53.7\% \(\to
 Exposure raises recall with support rejection for all three targets,
 while benign abstention remains substantial. For SYN at seed 44,
 the forest alone goes from 6,989 to 8,000 alerts among 8,000 attacks.
-The paired results therefore measure how the combined pipeline changes
-with training exposure. To isolate the support effect, a follow-up could
-keep the classifier, calibration and attack threshold fixed while varying
-the support reference at a matched validation coverage.
+The paired results measure how the combined pipeline changes with training
+exposure. The frozen-forest experiment below isolates reference composition.
 
 \subsection{CPU cost of exact and prototype support}
 
@@ -416,21 +418,72 @@ evaluation. It raises benign abstention by 13.51 percentage points,
 above the project's exploratory tolerance of two points. We select
 compiled exact scoring for the reported CPU configuration.
 
-\newpage
+\clearpage
+\input{followup}
+
+\clearpage
+\section{Human review at fixed capacity}
+
+We replay the main UDP test with the original validation thresholds. Each
+policy queues its own abstentions, ranked by decreasing calibrated attack
+probability. A stable hash of the record ID breaks ties. Labels count how many correct
+forest alerts each policy had withheld and how many of those enter review.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lrrRR@{}}
+\rowcolor{brand}
+\tableheading{Time per row} & \tableheading{Slots} & \tableheading{In review\textsuperscript{a}} &
+\tableheading{Margin: total / recall} & \tableheading{Support: total / recall} \\
+\rowcolor{mist}
+120 s & 240 & 240 & 249 / 0.59\% & 253 / 0.60\% \\
+60 s & 480 & 480 & 489 / 1.16\% & 493 / 1.17\% \\
+\rowcolor{mist}
+30 s & 960 & 960 & 969 / 2.31\% & 973 / 2.32\% \\
+\arrayrulecolor{ruleline}\bottomrule
+\end{tabularx}
+\captionof{table}{Eight analyst-hours on the held-out UDP batch: maximum correct alerts from the detector and review combined, assuming perfect review of the selected rows. Recall uses all 42,000 attacks.}
+\label{tab:review-capacity}
+\tabnote{\textsuperscript{a}Withheld correct alerts selected by either policy. Both queues fill the allotted slots. None of these counts change under other tie breaks.}
+\end{center}
+
+The support queue contains 42,590 rows: 41,984 withheld correct alerts,
+two other attacks and 604 benign rows. At one minute per row, clearing this
+single replay batch would take about 710 staff-hours, including ten hours
+on benign records. One eight-hour shift leaves 42,110 rows in the queue.
+Even 90\% overall recall would require 37,787 recoveries beyond the
+13 alerts already emitted, or at least 630 staff-hours at this pace.
+If reviewers correctly escalate only 80\% of the selected attacks, the
+480-slot scenario gives an expected 397 correct alerts in total (0.95\%).
+These are workload scenarios. Neither review times nor reviewer accuracy
+were measured.
+
+The known-traffic test illustrates a different cost. At the same 480-slot
+cap, margin fills its 97 available places with withheld correct alerts.
+Support fills 480 places with 189 withheld alerts and 291 benign rows.
+At one minute per row, those 291 reviews take nearly five hours. With
+perfect review, both policies reach 12,438 correct alerts in this cohort.
+A reviewer false-escalation rate of 5\% on those 291 benign reviews
+would add about 15 false alerts in expectation.
+
+An operational queue would group related records into cases and rank them
+using the context available when the alert arrives. Our replay uses an entire
+batch, with many rows from the same flood. It provides neither an arrival
+rate nor an incident count. A timed, blinded review of grouped cases would
+measure time to disposition, correct escalations and false escalations at a
+fixed analyst budget. For the main UDP test, keeping the forest verdict
+and showing support as a separate advisory flag avoids the alert loss
+measured under automatic rejection.
+
 \section{Limitations and conclusion}
 
-The \projectdoc{docs/experiments/capture-provenance/PROVENANCE.md}{provenance audit}
-verified file disjointness. Capture-session independence remains unverified.
-The seed sweep measures split and sampling sensitivity within CICIoT2023.
-Labels come from dataset folders, and the sampled cohorts determine test
-prevalence. Estimating deployed false-alert load requires independent
-captures with representative prevalence.
+The original \projectdoc{docs/experiments/capture-provenance/PROVENANCE.md}{provenance audit}
+establishes file disjointness within CICIoT2023. The parent capture sessions
+remain unverified. The external test addresses transfer between two
+laboratory corpora with harmonized inputs. Estimating false-alert loads
+in operation requires measured traffic volumes and class prevalence.
 
-The retrospective review queues rank predicted-benign records by margin
-or support at 5\%, 10\% and 20\% capacity. The selected missed attacks give
-an upper bound on recoveries. The main UDP test shows why review workload
-and end-to-end recall matter alongside coverage.
-
+\clearpage
 \subsection{Reproducibility}
 
 The \href{\repo}{project repository} includes a synthetic smoke test, a
@@ -445,6 +498,9 @@ give the configuration and reproduction records. The main UDP experiment
 uses \texttt{cdist} on 68 files, seed 42 and 2,000 sampled rows per file.
 The \href{\repo/blob/a5d84009b0211d1f64d529fec2026d5b11844a2e/docs/EXPANDED_PILOT.md\#reproduce-the-large-udp-result}{reproduction guide}
 provides the command and metric check. Raw traffic and row identifiers stay local.
+The \href{\repo/tree/main/docs/experiments/final-followup}{follow-up archive}
+contains the ablation, transfer and review results, including the input
+fingerprints and commands used to reproduce the tables.
 
 \subsection{Documented responsibilities}
 

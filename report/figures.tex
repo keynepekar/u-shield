@@ -53,7 +53,9 @@
 
 \newcommand{\opinionfigure}{%
 \begin{center}
+\makebox[\linewidth][c]{\hspace*{12mm}%
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\begin{scope}[xshift=8mm]
 \coordinate (D) at (0,0);
 \coordinate (B) at (5.15,0);
 \coordinate (U) at (2.575,4.46);
@@ -71,6 +73,7 @@
 \node[font=\small\bfseries,text=brand] at (2.575,.65) {Emit verdict};
 
 \node[below=2pt,text=rust,font=\footnotesize] at ($(L)!.5!(R)$) {\(t_u\approx35.22\%\)};
+\end{scope}
 \draw[structure,semithick] (P) -- (5.65,2.26) -- (5.90,2.52);
 \filldraw[fill=rust,draw=white,line width=.85pt] (P) circle (3.4pt);
 \node[anchor=west,align=left,text width=69mm] at (6.0,2.65) {%
@@ -81,7 +84,7 @@
   \(p=99.59\%\) exceeds \(t_p=78.89\%\).\\[5pt]
   \textcolor{rust}{\textbf{Final decision: abstain}}\\
   \(u=50.68\%\) exceeds \(t_u\approx35.22\%\).};
-\end{tikzpicture}
+\end{tikzpicture}}%
 \captionof{figure}{Subjective Logic opinion for a held-out UDP record selected by deterministic hash rank. The dashed line marks the rejection threshold. The point is near the belief--uncertainty edge because disbelief is only 0.20\%.}
 \label{fig:opinion}
 \end{center}}

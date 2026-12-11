@@ -1,0 +1,72 @@
+\subsection{Ablation with a fixed forest}
+
+We reuse the ICMP, SYN and UDP pairs for seeds 42--44. In each cell, we
+freeze the forest, calibrator, attack threshold and support standardization
+with the target absent. We replace up to one quarter of the support attack
+rows with target examples from files outside the test, keeping reference
+size and class counts fixed. The pair excludes test feature twins of these
+examples. Each arm sets its own distance cutoff at 90\% coverage on the
+same validation set.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\rowcolor{brand}
+\tableheading{Target} & \tableheading{Test attacks per seed} &
+\tableheading{Target absent} & \tableheading{Target in support} \\
+\rowcolor{mist}
+ICMP & 14,000 & 0\% & 99.17--99.52\% \\
+SYN & 7,999--8,000 & 0\% & 76.56--83.75\% \\
+\rowcolor{mist}
+UDP & 11,000 & 0\% & 98.71--99.58\% \\
+\arrayrulecolor{ruleline}\bottomrule
+\end{tabularx}
+\captionof{table}{Attack recall with support rejection at matched validation coverage. Ranges are the minima and maxima across three seeds.}
+\label{tab:support-ablation}
+\end{center}
+
+Both arms achieve identical validation coverage within each pair.
+The reference change recovers alerts in all nine comparisons. Benign
+abstention changes by at most 2.30 percentage points and remains substantial.
+
+\subsection{Transfer to a second laboratory corpus}
+
+We train with ICMP, SYN and benign data from CICIoT2023 and freeze the
+forest, calibration, thresholds and support before scoring the
+CICIoMT2024 Wi-Fi/MQTT test release \cite{dadkhah2024}. The transfer model
+uses 13 shared inputs: TTL, transport indicators, TCP flag statistics and
+packet-size summaries. A published schema audit motivated the TTL mapping
+and the exclusion of capture-dependent fields such as IAT and window
+count \cite{eltaief2026}. The source split checks feature collisions again
+after projection to these inputs.
+
+The target sample comprises 60,000 rows, 10,000 per published test label.
+It includes one benign label, two ICMP labels, one SYN label and two UDP
+labels. Each attack evaluation reuses the same benign sample.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}XRR@{}}
+\rowcolor{brand}
+\tableheading{Test set} & \tableheading{Forest recall (\%)} &
+\tableheading{Recall with support (\%)} \\
+\rowcolor{mist}
+CICIoT2023 UDP & 99.95 / 9.43 / 99.94 & 99.72 / 9.39 / 1.21 \\
+CICIoMT2024 ICMP & 99.95 / 99.78 / 99.96 & 99.83 / 99.77 / 99.85 \\
+\rowcolor{mist}
+CICIoMT2024 SYN & 99.77 / 99.52 / 99.79 & 84.97 / 67.21 / 98.80 \\
+CICIoMT2024 UDP & 99.42 / 0.35 / 99.77 & 99.38 / 0.35 / 0.53 \\
+\arrayrulecolor{ruleline}\bottomrule
+\end{tabularx}
+\captionof{table}{Transfer recall, seeds 42, 43 and 44. Source UDP uses 21,000 attacks. External ICMP and UDP use 20,000 attacks each, and SYN uses 10,000.}
+\label{tab:transfer}
+\end{center}
+
+The forest detects external ICMP and SYN consistently in this sample,
+but UDP recall is unstable even on source data. On external UDP,
+seed 43 largely fails at the binary stage, while seed 44 detects
+19,954 of 20,000 attacks before rejection and keeps just 106 after it.
+The forest flags 0.14--11.38\% of external benign rows, compared with
+0.12--2.01\% on source benign rows. Excluding exact twins of source
+development rows removes at most one external record per cohort.
+Changes in devices and extraction pipelines may both contribute.

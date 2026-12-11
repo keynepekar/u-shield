@@ -1,0 +1,1676 @@
+{
+  "data_mode": "measured_public_dataset",
+  "source_archive_sha256": "e211e878d2f39226ea3a854683f91ae6175b628807ee96eeecb7a04a36a28dbd",
+  "script_sha256": "76e393314b2a30916973f228be072b89c44766778bc340bbff406b2823c2c9cd",
+  "source_rows_per_file": 1000,
+  "source_index_sha256": "02389cded13a7be342f2f89e2742019ff12cb1767b2524b9a2ffde7a7fe230ef",
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.9.1",
+  "sample_manifests_sha256": {
+    "42": "f4af792849ab09a37370d5064cdbbafeed4b682ad26d2a5effcaf950c64aeb68",
+    "43": "5bfd57b7934a1a17177dc53d76dee518ae93a37a31a4074564d36cc946268bf8",
+    "44": "48dd5ae131068ef6c7ab0753336fe4213dae39354579571024525ccb5db89c09"
+  },
+  "analysis": "ablation",
+  "results": [
+    {
+      "seed": 42,
+      "target": "ICMP",
+      "attack_threshold": 0.5,
+      "exposure": {
+        "reference_train_attacks": 8115,
+        "pool_rows": 13000,
+        "pool_test_twins_excluded": 3021,
+        "replacements": 2028
+      },
+      "reference_rows": 9114,
+      "target_test_files": 14,
+      "reference_exposure_files": 13,
+      "baseline": {
+        "id": {
+          "counts": {
+            "total": 8177,
+            "benign": 999,
+            "attacks": 7178,
+            "accepted": 8177,
+            "abstained": 0,
+            "accepted_errors": 1,
+            "false_alerts": 0,
+            "missed_attacks": 1,
+            "detected_attacks": 7177,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.00012229423994129877,
+            "benign_fpr": 0.0,
+            "attack_recall": 0.9998606854276957,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        },
+        "ood": {
+          "counts": {
+            "total": 14999,
+            "benign": 999,
+            "attacks": 14000,
+            "accepted": 14999,
+            "abstained": 0,
+            "accepted_errors": 0,
+            "false_alerts": 0,
+            "missed_attacks": 0,
+            "detected_attacks": 14000,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.0,
+            "benign_fpr": 0.0,
+            "attack_recall": 1.0,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        }
+      },
+      "arms": {
+        "held_out": {
+          "validation": {
+            "threshold": 2.298009439968518,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.9000977039570103,
+            "accepted": 7370,
+            "total": 8188,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8177,
+              "benign": 999,
+              "attacks": 7178,
+              "accepted": 7429,
+              "abstained": 748,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 6967,
+              "benign_abstentions": 537,
+              "attack_abstentions": 211
+            },
+            "rates": {
+              "coverage": 0.9085239085239085,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9706046252438005,
+              "benign_abstention_rate": 0.5375375375375375,
+              "attack_abstention_rate": 0.029395374756199497
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 14999,
+              "benign": 999,
+              "attacks": 14000,
+              "accepted": 462,
+              "abstained": 14537,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 537,
+              "attack_abstentions": 14000
+            },
+            "rates": {
+              "coverage": 0.03080205347023135,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.5375375375375375,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        },
+        "exposed": {
+          "validation": {
+            "threshold": 2.378060324116523,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.9000977039570103,
+            "accepted": 7370,
+            "total": 8188,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8177,
+              "benign": 999,
+              "attacks": 7178,
+              "accepted": 7420,
+              "abstained": 757,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 6935,
+              "benign_abstentions": 514,
+              "attack_abstentions": 243
+            },
+            "rates": {
+              "coverage": 0.9074232603644369,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9661465589300641,
+              "benign_abstention_rate": 0.5145145145145145,
+              "attack_abstention_rate": 0.033853441069935916
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 14999,
+              "benign": 999,
+              "attacks": 14000,
+              "accepted": 14369,
+              "abstained": 630,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 13884,
+              "benign_abstentions": 514,
+              "attack_abstentions": 116
+            },
+            "rates": {
+              "coverage": 0.9579971998133209,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9917142857142857,
+              "benign_abstention_rate": 0.5145145145145145,
+              "attack_abstention_rate": 0.008285714285714285
+            },
+            "undefined": {}
+          }
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "target": "SYN",
+      "attack_threshold": 0.5,
+      "exposure": {
+        "reference_train_attacks": 9375,
+        "pool_rows": 8000,
+        "pool_test_twins_excluded": 808,
+        "replacements": 2343
+      },
+      "reference_rows": 10374,
+      "target_test_files": 8,
+      "reference_exposure_files": 8,
+      "baseline": {
+        "id": {
+          "counts": {
+            "total": 8883,
+            "benign": 1000,
+            "attacks": 7883,
+            "accepted": 8883,
+            "abstained": 0,
+            "accepted_errors": 1,
+            "false_alerts": 0,
+            "missed_attacks": 1,
+            "detected_attacks": 7882,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.00011257458065968704,
+            "benign_fpr": 0.0,
+            "attack_recall": 0.9998731447418495,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        },
+        "ood": {
+          "counts": {
+            "total": 9000,
+            "benign": 1000,
+            "attacks": 8000,
+            "accepted": 9000,
+            "abstained": 0,
+            "accepted_errors": 2,
+            "false_alerts": 0,
+            "missed_attacks": 2,
+            "detected_attacks": 7998,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.00022222222222222223,
+            "benign_fpr": 0.0,
+            "attack_recall": 0.99975,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        }
+      },
+      "arms": {
+        "held_out": {
+          "validation": {
+            "threshold": 1.40150312123859,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.900010459156992,
+            "accepted": 8605,
+            "total": 9561,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8883,
+              "benign": 1000,
+              "attacks": 7883,
+              "accepted": 7827,
+              "abstained": 1056,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 7715,
+              "benign_abstentions": 888,
+              "attack_abstentions": 168
+            },
+            "rates": {
+              "coverage": 0.8811212428233705,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9786883166307243,
+              "benign_abstention_rate": 0.888,
+              "attack_abstention_rate": 0.021311683369275657
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 9000,
+              "benign": 1000,
+              "attacks": 8000,
+              "accepted": 112,
+              "abstained": 8888,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 888,
+              "attack_abstentions": 8000
+            },
+            "rates": {
+              "coverage": 0.012444444444444444,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.888,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        },
+        "exposed": {
+          "validation": {
+            "threshold": 1.4345321604179644,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.900010459156992,
+            "accepted": 8605,
+            "total": 9561,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8883,
+              "benign": 1000,
+              "attacks": 7883,
+              "accepted": 7825,
+              "abstained": 1058,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 7712,
+              "benign_abstentions": 887,
+              "attack_abstentions": 171
+            },
+            "rates": {
+              "coverage": 0.8808960936620511,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.978307750856273,
+              "benign_abstention_rate": 0.887,
+              "attack_abstention_rate": 0.021692249143727006
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 9000,
+              "benign": 1000,
+              "attacks": 8000,
+              "accepted": 6813,
+              "abstained": 2187,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 6700,
+              "benign_abstentions": 887,
+              "attack_abstentions": 1300
+            },
+            "rates": {
+              "coverage": 0.757,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.8375,
+              "benign_abstention_rate": 0.887,
+              "attack_abstention_rate": 0.1625
+            },
+            "undefined": {}
+          }
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "target": "UDP",
+      "attack_threshold": 0.5,
+      "exposure": {
+        "reference_train_attacks": 8183,
+        "pool_rows": 10000,
+        "pool_test_twins_excluded": 1372,
+        "replacements": 2045
+      },
+      "reference_rows": 9183,
+      "target_test_files": 11,
+      "reference_exposure_files": 10,
+      "baseline": {
+        "id": {
+          "counts": {
+            "total": 8197,
+            "benign": 999,
+            "attacks": 7198,
+            "accepted": 8197,
+            "abstained": 0,
+            "accepted_errors": 0,
+            "false_alerts": 0,
+            "missed_attacks": 0,
+            "detected_attacks": 7198,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.0,
+            "benign_fpr": 0.0,
+            "attack_recall": 1.0,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        },
+        "ood": {
+          "counts": {
+            "total": 11999,
+            "benign": 999,
+            "attacks": 11000,
+            "accepted": 11999,
+            "abstained": 0,
+            "accepted_errors": 0,
+            "false_alerts": 0,
+            "missed_attacks": 0,
+            "detected_attacks": 11000,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.0,
+            "benign_fpr": 0.0,
+            "attack_recall": 1.0,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        }
+      },
+      "arms": {
+        "held_out": {
+          "validation": {
+            "threshold": 3.0311971720180018,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.9000994585037021,
+            "accepted": 8145,
+            "total": 9049,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8197,
+              "benign": 999,
+              "attacks": 7198,
+              "accepted": 7634,
+              "abstained": 563,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 7083,
+              "benign_abstentions": 448,
+              "attack_abstentions": 115
+            },
+            "rates": {
+              "coverage": 0.9313163352446017,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9840233398166157,
+              "benign_abstention_rate": 0.44844844844844844,
+              "attack_abstention_rate": 0.015976660183384273
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 11999,
+              "benign": 999,
+              "attacks": 11000,
+              "accepted": 551,
+              "abstained": 11448,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 448,
+              "attack_abstentions": 11000
+            },
+            "rates": {
+              "coverage": 0.04592049337444787,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.44844844844844844,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        },
+        "exposed": {
+          "validation": {
+            "threshold": 3.0722479189343317,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.9000994585037021,
+            "accepted": 8145,
+            "total": 9049,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8197,
+              "benign": 999,
+              "attacks": 7198,
+              "accepted": 7638,
+              "abstained": 559,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 7076,
+              "benign_abstentions": 437,
+              "attack_abstentions": 122
+            },
+            "rates": {
+              "coverage": 0.9318043186531658,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9830508474576272,
+              "benign_abstention_rate": 0.43743743743743746,
+              "attack_abstention_rate": 0.01694915254237288
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 11999,
+              "benign": 999,
+              "attacks": 11000,
+              "accepted": 11516,
+              "abstained": 483,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 10954,
+              "benign_abstentions": 437,
+              "attack_abstentions": 46
+            },
+            "rates": {
+              "coverage": 0.9597466455537962,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9958181818181818,
+              "benign_abstention_rate": 0.43743743743743746,
+              "attack_abstention_rate": 0.0041818181818181815
+            },
+            "undefined": {}
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "target": "ICMP",
+      "attack_threshold": 0.9013873914663342,
+      "exposure": {
+        "reference_train_attacks": 8069,
+        "pool_rows": 13000,
+        "pool_test_twins_excluded": 2888,
+        "replacements": 2017
+      },
+      "reference_rows": 9068,
+      "target_test_files": 14,
+      "reference_exposure_files": 13,
+      "baseline": {
+        "id": {
+          "counts": {
+            "total": 8262,
+            "benign": 999,
+            "attacks": 7263,
+            "accepted": 8262,
+            "abstained": 0,
+            "accepted_errors": 0,
+            "false_alerts": 0,
+            "missed_attacks": 0,
+            "detected_attacks": 7263,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.0,
+            "benign_fpr": 0.0,
+            "attack_recall": 1.0,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        },
+        "ood": {
+          "counts": {
+            "total": 14999,
+            "benign": 999,
+            "attacks": 14000,
+            "accepted": 14999,
+            "abstained": 0,
+            "accepted_errors": 0,
+            "false_alerts": 0,
+            "missed_attacks": 0,
+            "detected_attacks": 14000,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.0,
+            "benign_fpr": 0.0,
+            "attack_recall": 1.0,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        }
+      },
+      "arms": {
+        "held_out": {
+          "validation": {
+            "threshold": 3.9187671972563183,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.9000361315187282,
+            "accepted": 7473,
+            "total": 8303,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8262,
+              "benign": 999,
+              "attacks": 7263,
+              "accepted": 7554,
+              "abstained": 708,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 6879,
+              "benign_abstentions": 324,
+              "attack_abstentions": 384
+            },
+            "rates": {
+              "coverage": 0.9143064633260711,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9471292854192482,
+              "benign_abstention_rate": 0.32432432432432434,
+              "attack_abstention_rate": 0.05287071458075176
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 14999,
+              "benign": 999,
+              "attacks": 14000,
+              "accepted": 675,
+              "abstained": 14324,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 324,
+              "attack_abstentions": 14000
+            },
+            "rates": {
+              "coverage": 0.045003000200013334,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.32432432432432434,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        },
+        "exposed": {
+          "validation": {
+            "threshold": 3.9291393846698193,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.9000361315187282,
+            "accepted": 7473,
+            "total": 8303,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8262,
+              "benign": 999,
+              "attacks": 7263,
+              "accepted": 7543,
+              "abstained": 719,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 6868,
+              "benign_abstentions": 324,
+              "attack_abstentions": 395
+            },
+            "rates": {
+              "coverage": 0.9129750665698378,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9456147597411538,
+              "benign_abstention_rate": 0.32432432432432434,
+              "attack_abstention_rate": 0.05438524025884621
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 14999,
+              "benign": 999,
+              "attacks": 14000,
+              "accepted": 14574,
+              "abstained": 425,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 13899,
+              "benign_abstentions": 324,
+              "attack_abstentions": 101
+            },
+            "rates": {
+              "coverage": 0.9716647776518434,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9927857142857143,
+              "benign_abstention_rate": 0.32432432432432434,
+              "attack_abstention_rate": 0.007214285714285714
+            },
+            "undefined": {}
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "target": "SYN",
+      "attack_threshold": 0.890930991757596,
+      "exposure": {
+        "reference_train_attacks": 9540,
+        "pool_rows": 8000,
+        "pool_test_twins_excluded": 829,
+        "replacements": 2385
+      },
+      "reference_rows": 10539,
+      "target_test_files": 8,
+      "reference_exposure_files": 8,
+      "baseline": {
+        "id": {
+          "counts": {
+            "total": 9055,
+            "benign": 1000,
+            "attacks": 8055,
+            "accepted": 9055,
+            "abstained": 0,
+            "accepted_errors": 1,
+            "false_alerts": 0,
+            "missed_attacks": 1,
+            "detected_attacks": 8054,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.00011043622308117063,
+            "benign_fpr": 0.0,
+            "attack_recall": 0.9998758535071384,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        },
+        "ood": {
+          "counts": {
+            "total": 8999,
+            "benign": 1000,
+            "attacks": 7999,
+            "accepted": 8999,
+            "abstained": 0,
+            "accepted_errors": 2,
+            "false_alerts": 0,
+            "missed_attacks": 2,
+            "detected_attacks": 7997,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.00022224691632403602,
+            "benign_fpr": 0.0,
+            "attack_recall": 0.9997499687460932,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        }
+      },
+      "arms": {
+        "held_out": {
+          "validation": {
+            "threshold": 1.21960779561984,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.900041135335253,
+            "accepted": 8752,
+            "total": 9724,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 9055,
+              "benign": 1000,
+              "attacks": 8055,
+              "accepted": 7986,
+              "abstained": 1069,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 7853,
+              "benign_abstentions": 867,
+              "attack_abstentions": 202
+            },
+            "rates": {
+              "coverage": 0.8819436775262286,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9749224084419615,
+              "benign_abstention_rate": 0.867,
+              "attack_abstention_rate": 0.025077591558038487
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 8999,
+              "benign": 1000,
+              "attacks": 7999,
+              "accepted": 133,
+              "abstained": 8866,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 867,
+              "attack_abstentions": 7999
+            },
+            "rates": {
+              "coverage": 0.014779419935548394,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.867,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        },
+        "exposed": {
+          "validation": {
+            "threshold": 1.303186843646469,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.900041135335253,
+            "accepted": 8752,
+            "total": 9724,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 9055,
+              "benign": 1000,
+              "attacks": 8055,
+              "accepted": 7990,
+              "abstained": 1065,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 7845,
+              "benign_abstentions": 855,
+              "attack_abstentions": 210
+            },
+            "rates": {
+              "coverage": 0.8823854224185533,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9739292364990689,
+              "benign_abstention_rate": 0.855,
+              "attack_abstention_rate": 0.0260707635009311
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 8999,
+              "benign": 1000,
+              "attacks": 7999,
+              "accepted": 6777,
+              "abstained": 2222,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 6632,
+              "benign_abstentions": 855,
+              "attack_abstentions": 1367
+            },
+            "rates": {
+              "coverage": 0.753083675963996,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.8291036379547443,
+              "benign_abstention_rate": 0.855,
+              "attack_abstention_rate": 0.17089636204525566
+            },
+            "undefined": {}
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "target": "UDP",
+      "attack_threshold": 0.5,
+      "exposure": {
+        "reference_train_attacks": 8226,
+        "pool_rows": 10000,
+        "pool_test_twins_excluded": 1546,
+        "replacements": 2056
+      },
+      "reference_rows": 9226,
+      "target_test_files": 11,
+      "reference_exposure_files": 10,
+      "baseline": {
+        "id": {
+          "counts": {
+            "total": 8610,
+            "benign": 999,
+            "attacks": 7611,
+            "accepted": 8610,
+            "abstained": 0,
+            "accepted_errors": 0,
+            "false_alerts": 0,
+            "missed_attacks": 0,
+            "detected_attacks": 7611,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.0,
+            "benign_fpr": 0.0,
+            "attack_recall": 1.0,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        },
+        "ood": {
+          "counts": {
+            "total": 11999,
+            "benign": 999,
+            "attacks": 11000,
+            "accepted": 11999,
+            "abstained": 0,
+            "accepted_errors": 3,
+            "false_alerts": 0,
+            "missed_attacks": 3,
+            "detected_attacks": 10997,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.00025002083506958916,
+            "benign_fpr": 0.0,
+            "attack_recall": 0.9997272727272727,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        }
+      },
+      "arms": {
+        "held_out": {
+          "validation": {
+            "threshold": 4.088889690344746,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.9000874508089199,
+            "accepted": 8234,
+            "total": 9148,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8610,
+              "benign": 999,
+              "attacks": 7611,
+              "accepted": 8182,
+              "abstained": 428,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 7465,
+              "benign_abstentions": 282,
+              "attack_abstentions": 146
+            },
+            "rates": {
+              "coverage": 0.9502903600464576,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.980817238207857,
+              "benign_abstention_rate": 0.2822822822822823,
+              "attack_abstention_rate": 0.01918276179214295
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 11999,
+              "benign": 999,
+              "attacks": 11000,
+              "accepted": 717,
+              "abstained": 11282,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 282,
+              "attack_abstentions": 11000
+            },
+            "rates": {
+              "coverage": 0.059754979581631805,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.2822822822822823,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        },
+        "exposed": {
+          "validation": {
+            "threshold": 4.1439757652624465,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.9000874508089199,
+            "accepted": 8234,
+            "total": 9148,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8610,
+              "benign": 999,
+              "attacks": 7611,
+              "accepted": 8179,
+              "abstained": 431,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 7456,
+              "benign_abstentions": 276,
+              "attack_abstentions": 155
+            },
+            "rates": {
+              "coverage": 0.9499419279907084,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9796347391932729,
+              "benign_abstention_rate": 0.27627627627627627,
+              "attack_abstention_rate": 0.020365260806727105
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 11999,
+              "benign": 999,
+              "attacks": 11000,
+              "accepted": 11646,
+              "abstained": 353,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 10923,
+              "benign_abstentions": 276,
+              "attack_abstentions": 77
+            },
+            "rates": {
+              "coverage": 0.970580881740145,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.993,
+              "benign_abstention_rate": 0.27627627627627627,
+              "attack_abstention_rate": 0.007
+            },
+            "undefined": {}
+          }
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "target": "ICMP",
+      "attack_threshold": 0.5,
+      "exposure": {
+        "reference_train_attacks": 8095,
+        "pool_rows": 13000,
+        "pool_test_twins_excluded": 2836,
+        "replacements": 2023
+      },
+      "reference_rows": 9095,
+      "target_test_files": 14,
+      "reference_exposure_files": 13,
+      "baseline": {
+        "id": {
+          "counts": {
+            "total": 8270,
+            "benign": 1000,
+            "attacks": 7270,
+            "accepted": 8270,
+            "abstained": 0,
+            "accepted_errors": 1,
+            "false_alerts": 1,
+            "missed_attacks": 0,
+            "detected_attacks": 7270,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.00012091898428053205,
+            "benign_fpr": 0.001,
+            "attack_recall": 1.0,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        },
+        "ood": {
+          "counts": {
+            "total": 15000,
+            "benign": 1000,
+            "attacks": 14000,
+            "accepted": 15000,
+            "abstained": 0,
+            "accepted_errors": 1,
+            "false_alerts": 1,
+            "missed_attacks": 0,
+            "detected_attacks": 14000,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 6.666666666666667e-05,
+            "benign_fpr": 0.001,
+            "attack_recall": 1.0,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        }
+      },
+      "arms": {
+        "held_out": {
+          "validation": {
+            "threshold": 2.5232646018214133,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.9001101726037458,
+            "accepted": 7353,
+            "total": 8169,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8270,
+              "benign": 1000,
+              "attacks": 7270,
+              "accepted": 7417,
+              "abstained": 853,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 7080,
+              "benign_abstentions": 663,
+              "attack_abstentions": 190
+            },
+            "rates": {
+              "coverage": 0.8968561064087062,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9738651994497937,
+              "benign_abstention_rate": 0.663,
+              "attack_abstention_rate": 0.026134800550206328
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 15000,
+              "benign": 1000,
+              "attacks": 14000,
+              "accepted": 337,
+              "abstained": 14663,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 663,
+              "attack_abstentions": 14000
+            },
+            "rates": {
+              "coverage": 0.022466666666666666,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.663,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        },
+        "exposed": {
+          "validation": {
+            "threshold": 2.6006287653851428,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.9001101726037458,
+            "accepted": 7353,
+            "total": 8169,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8270,
+              "benign": 1000,
+              "attacks": 7270,
+              "accepted": 7409,
+              "abstained": 861,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 7058,
+              "benign_abstentions": 649,
+              "attack_abstentions": 212
+            },
+            "rates": {
+              "coverage": 0.8958887545344619,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9708390646492435,
+              "benign_abstention_rate": 0.649,
+              "attack_abstention_rate": 0.029160935350756534
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 15000,
+              "benign": 1000,
+              "attacks": 14000,
+              "accepted": 14284,
+              "abstained": 716,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 13933,
+              "benign_abstentions": 649,
+              "attack_abstentions": 67
+            },
+            "rates": {
+              "coverage": 0.9522666666666667,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9952142857142857,
+              "benign_abstention_rate": 0.649,
+              "attack_abstention_rate": 0.0047857142857142855
+            },
+            "undefined": {}
+          }
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "target": "SYN",
+      "attack_threshold": 0.8510247538006597,
+      "exposure": {
+        "reference_train_attacks": 9429,
+        "pool_rows": 8000,
+        "pool_test_twins_excluded": 802,
+        "replacements": 2357
+      },
+      "reference_rows": 10429,
+      "target_test_files": 8,
+      "reference_exposure_files": 8,
+      "baseline": {
+        "id": {
+          "counts": {
+            "total": 8970,
+            "benign": 1000,
+            "attacks": 7970,
+            "accepted": 8970,
+            "abstained": 0,
+            "accepted_errors": 0,
+            "false_alerts": 0,
+            "missed_attacks": 0,
+            "detected_attacks": 7970,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.0,
+            "benign_fpr": 0.0,
+            "attack_recall": 1.0,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        },
+        "ood": {
+          "counts": {
+            "total": 9000,
+            "benign": 1000,
+            "attacks": 8000,
+            "accepted": 9000,
+            "abstained": 0,
+            "accepted_errors": 1011,
+            "false_alerts": 0,
+            "missed_attacks": 1011,
+            "detected_attacks": 6989,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.11233333333333333,
+            "benign_fpr": 0.0,
+            "attack_recall": 0.873625,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        }
+      },
+      "arms": {
+        "held_out": {
+          "validation": {
+            "threshold": 1.3694971105714528,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.9000412201154163,
+            "accepted": 8734,
+            "total": 9704,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8970,
+              "benign": 1000,
+              "attacks": 7970,
+              "accepted": 8029,
+              "abstained": 941,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 7855,
+              "benign_abstentions": 826,
+              "attack_abstentions": 115
+            },
+            "rates": {
+              "coverage": 0.8950947603121516,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9855708908406524,
+              "benign_abstention_rate": 0.826,
+              "attack_abstention_rate": 0.014429109159347553
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 9000,
+              "benign": 1000,
+              "attacks": 8000,
+              "accepted": 174,
+              "abstained": 8826,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 826,
+              "attack_abstentions": 8000
+            },
+            "rates": {
+              "coverage": 0.019333333333333334,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.826,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        },
+        "exposed": {
+          "validation": {
+            "threshold": 1.4480477896738373,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.9000412201154163,
+            "accepted": 8734,
+            "total": 9704,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8970,
+              "benign": 1000,
+              "attacks": 7970,
+              "accepted": 8022,
+              "abstained": 948,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 7843,
+              "benign_abstentions": 821,
+              "attack_abstentions": 127
+            },
+            "rates": {
+              "coverage": 0.894314381270903,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9840652446675031,
+              "benign_abstention_rate": 0.821,
+              "attack_abstention_rate": 0.015934755332496862
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 9000,
+              "benign": 1000,
+              "attacks": 8000,
+              "accepted": 6470,
+              "abstained": 2530,
+              "accepted_errors": 166,
+              "false_alerts": 0,
+              "missed_attacks": 166,
+              "detected_attacks": 6125,
+              "benign_abstentions": 821,
+              "attack_abstentions": 1709
+            },
+            "rates": {
+              "coverage": 0.7188888888888889,
+              "selective_risk": 0.025656877897990725,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.765625,
+              "benign_abstention_rate": 0.821,
+              "attack_abstention_rate": 0.213625
+            },
+            "undefined": {}
+          }
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "target": "UDP",
+      "attack_threshold": 0.5,
+      "exposure": {
+        "reference_train_attacks": 8246,
+        "pool_rows": 10000,
+        "pool_test_twins_excluded": 1459,
+        "replacements": 2061
+      },
+      "reference_rows": 9246,
+      "target_test_files": 11,
+      "reference_exposure_files": 10,
+      "baseline": {
+        "id": {
+          "counts": {
+            "total": 8547,
+            "benign": 1000,
+            "attacks": 7547,
+            "accepted": 8547,
+            "abstained": 0,
+            "accepted_errors": 1,
+            "false_alerts": 1,
+            "missed_attacks": 0,
+            "detected_attacks": 7547,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 0.000117000117000117,
+            "benign_fpr": 0.001,
+            "attack_recall": 1.0,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        },
+        "ood": {
+          "counts": {
+            "total": 12000,
+            "benign": 1000,
+            "attacks": 11000,
+            "accepted": 12000,
+            "abstained": 0,
+            "accepted_errors": 1,
+            "false_alerts": 1,
+            "missed_attacks": 0,
+            "detected_attacks": 11000,
+            "benign_abstentions": 0,
+            "attack_abstentions": 0
+          },
+          "rates": {
+            "coverage": 1.0,
+            "selective_risk": 8.333333333333333e-05,
+            "benign_fpr": 0.001,
+            "attack_recall": 1.0,
+            "benign_abstention_rate": 0.0,
+            "attack_abstention_rate": 0.0
+          },
+          "undefined": {}
+        }
+      },
+      "arms": {
+        "held_out": {
+          "validation": {
+            "threshold": 1.4284219840708332,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.9000995685363425,
+            "accepted": 8136,
+            "total": 9039,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8547,
+              "benign": 1000,
+              "attacks": 7547,
+              "accepted": 6725,
+              "abstained": 1822,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 6604,
+              "benign_abstentions": 879,
+              "attack_abstentions": 943
+            },
+            "rates": {
+              "coverage": 0.7868257868257869,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.8750496886179939,
+              "benign_abstention_rate": 0.879,
+              "attack_abstention_rate": 0.1249503113820061
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 12000,
+              "benign": 1000,
+              "attacks": 11000,
+              "accepted": 121,
+              "abstained": 11879,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 0,
+              "benign_abstentions": 879,
+              "attack_abstentions": 11000
+            },
+            "rates": {
+              "coverage": 0.010083333333333333,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.0,
+              "benign_abstention_rate": 0.879,
+              "attack_abstention_rate": 1.0
+            },
+            "undefined": {}
+          }
+        },
+        "exposed": {
+          "validation": {
+            "threshold": 1.466339325569914,
+            "target_coverage": 0.9,
+            "actual_coverage": 0.9000995685363425,
+            "accepted": 8136,
+            "total": 9039,
+            "boundary_tie": 1,
+            "tie_rule": "accept entire boundary tie: rejection_score <= threshold"
+          },
+          "id": {
+            "counts": {
+              "total": 8547,
+              "benign": 1000,
+              "attacks": 7547,
+              "accepted": 6721,
+              "abstained": 1826,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 6596,
+              "benign_abstentions": 875,
+              "attack_abstentions": 951
+            },
+            "rates": {
+              "coverage": 0.7863577863577863,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.8739896647674573,
+              "benign_abstention_rate": 0.875,
+              "attack_abstention_rate": 0.12601033523254274
+            },
+            "undefined": {}
+          },
+          "ood": {
+            "counts": {
+              "total": 12000,
+              "benign": 1000,
+              "attacks": 11000,
+              "accepted": 10983,
+              "abstained": 1017,
+              "accepted_errors": 0,
+              "false_alerts": 0,
+              "missed_attacks": 0,
+              "detected_attacks": 10858,
+              "benign_abstentions": 875,
+              "attack_abstentions": 142
+            },
+            "rates": {
+              "coverage": 0.91525,
+              "selective_risk": 0.0,
+              "benign_fpr": 0.0,
+              "attack_recall": 0.9870909090909091,
+              "benign_abstention_rate": 0.875,
+              "attack_abstention_rate": 0.012909090909090908
+            },
+            "undefined": {}
+          }
+        }
+      }
+    }
+  ],
+  "executed_script_sha256": "f62ea87e1ef98a86f3f6d5a1452490b278ef94b268634eb1163a7e682ac6ae23"
+}

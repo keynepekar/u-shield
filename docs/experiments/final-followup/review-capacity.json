@@ -1,0 +1,1425 @@
+[
+  {
+    "analysis": "retrospective_abstention_review_workload",
+    "data_mode": "measured_public_dataset",
+    "git_commit": "ceff233283630c61716992d2dafb179a71e34144",
+    "seed": 42,
+    "held_out_subtype": "UDP",
+    "group_strategy": "exploratory_file_disjoint",
+    "split_manifest_sha256": "cd1e97307e4e3e7ffadaff85b82fcff6e6ad2093747f350e884db2b8e56357d3",
+    "frozen_policies_sha256": "f230b08f7b3fa8d2460fd71d90471d9f254822084e8d6ce8c73c4e83d0051467",
+    "ranking": "descending calibrated attack probability, then SHA-256 of record ID, then ID",
+    "comparisons": [
+      {
+        "model": "hist_gradient_boosting",
+        "evaluation": "id",
+        "test_counts": {
+          "total": 14437,
+          "benign": 1999,
+          "attacks": 12438,
+          "accepted": 14437,
+          "abstained": 0,
+          "accepted_errors": 1,
+          "false_alerts": 0,
+          "missed_attacks": 1,
+          "detected_attacks": 12437,
+          "benign_abstentions": 0,
+          "attack_abstentions": 0
+        },
+        "points": [
+          {
+            "requested_slots": 240,
+            "matched_slots_used": 240,
+            "policies": {
+              "margin": {
+                "slots_used": 240,
+                "eligible_abstentions": 293,
+                "withheld_correct_alerts": 292,
+                "issued_correct_alerts": 12145,
+                "correct_alerts_in_review": 240,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 239.18088737201364,
+                "boundary_tie": {
+                  "size": 12,
+                  "reviewed": 6,
+                  "min_correct_alerts": 240,
+                  "max_correct_alerts": 240
+                }
+              },
+              "sl_support": {
+                "slots_used": 240,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 188,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 188,
+                "other_attacks_in_review": 1,
+                "benign_in_review": 51,
+                "uniform_expected_correct_alerts": 56.897856242118536,
+                "boundary_tie": {
+                  "size": 586,
+                  "reviewed": 39,
+                  "min_correct_alerts": 188,
+                  "max_correct_alerts": 188
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 240,
+                "eligible_abstentions": 293,
+                "withheld_correct_alerts": 292,
+                "issued_correct_alerts": 12145,
+                "correct_alerts_in_review": 240,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 239.18088737201364,
+                "boundary_tie": {
+                  "size": 12,
+                  "reviewed": 6,
+                  "min_correct_alerts": 240,
+                  "max_correct_alerts": 240
+                }
+              },
+              "sl_support": {
+                "slots_used": 240,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 188,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 188,
+                "other_attacks_in_review": 1,
+                "benign_in_review": 51,
+                "uniform_expected_correct_alerts": 56.897856242118536,
+                "boundary_tie": {
+                  "size": 586,
+                  "reviewed": 39,
+                  "min_correct_alerts": 188,
+                  "max_correct_alerts": 188
+                }
+              }
+            }
+          },
+          {
+            "requested_slots": 480,
+            "matched_slots_used": 293,
+            "policies": {
+              "margin": {
+                "slots_used": 293,
+                "eligible_abstentions": 293,
+                "withheld_correct_alerts": 292,
+                "issued_correct_alerts": 12145,
+                "correct_alerts_in_review": 292,
+                "other_attacks_in_review": 1,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 292.0,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 292,
+                  "max_correct_alerts": 292
+                }
+              },
+              "sl_support": {
+                "slots_used": 293,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 188,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 188,
+                "other_attacks_in_review": 1,
+                "benign_in_review": 104,
+                "uniform_expected_correct_alerts": 69.46279949558638,
+                "boundary_tie": {
+                  "size": 586,
+                  "reviewed": 92,
+                  "min_correct_alerts": 188,
+                  "max_correct_alerts": 188
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 293,
+                "eligible_abstentions": 293,
+                "withheld_correct_alerts": 292,
+                "issued_correct_alerts": 12145,
+                "correct_alerts_in_review": 292,
+                "other_attacks_in_review": 1,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 292.0,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 292,
+                  "max_correct_alerts": 292
+                }
+              },
+              "sl_support": {
+                "slots_used": 480,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 188,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 188,
+                "other_attacks_in_review": 1,
+                "benign_in_review": 291,
+                "uniform_expected_correct_alerts": 113.79571248423707,
+                "boundary_tie": {
+                  "size": 586,
+                  "reviewed": 279,
+                  "min_correct_alerts": 188,
+                  "max_correct_alerts": 188
+                }
+              }
+            }
+          },
+          {
+            "requested_slots": 960,
+            "matched_slots_used": 293,
+            "policies": {
+              "margin": {
+                "slots_used": 293,
+                "eligible_abstentions": 293,
+                "withheld_correct_alerts": 292,
+                "issued_correct_alerts": 12145,
+                "correct_alerts_in_review": 292,
+                "other_attacks_in_review": 1,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 292.0,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 292,
+                  "max_correct_alerts": 292
+                }
+              },
+              "sl_support": {
+                "slots_used": 293,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 188,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 188,
+                "other_attacks_in_review": 1,
+                "benign_in_review": 104,
+                "uniform_expected_correct_alerts": 69.46279949558638,
+                "boundary_tie": {
+                  "size": 586,
+                  "reviewed": 92,
+                  "min_correct_alerts": 188,
+                  "max_correct_alerts": 188
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 293,
+                "eligible_abstentions": 293,
+                "withheld_correct_alerts": 292,
+                "issued_correct_alerts": 12145,
+                "correct_alerts_in_review": 292,
+                "other_attacks_in_review": 1,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 292.0,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 292,
+                  "max_correct_alerts": 292
+                }
+              },
+              "sl_support": {
+                "slots_used": 793,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 188,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 188,
+                "other_attacks_in_review": 1,
+                "benign_in_review": 604,
+                "uniform_expected_correct_alerts": 188.0,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 188,
+                  "max_correct_alerts": 188
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "model": "hist_gradient_boosting",
+        "evaluation": "ood",
+        "test_counts": {
+          "total": 43999,
+          "benign": 1999,
+          "attacks": 42000,
+          "accepted": 43999,
+          "abstained": 0,
+          "accepted_errors": 2,
+          "false_alerts": 0,
+          "missed_attacks": 2,
+          "detected_attacks": 41998,
+          "benign_abstentions": 0,
+          "attack_abstentions": 0
+        },
+        "points": [
+          {
+            "requested_slots": 240,
+            "matched_slots_used": 240,
+            "policies": {
+              "margin": {
+                "slots_used": 240,
+                "eligible_abstentions": 41910,
+                "withheld_correct_alerts": 41910,
+                "issued_correct_alerts": 88,
+                "correct_alerts_in_review": 240,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 240.0,
+                "boundary_tie": {
+                  "size": 184,
+                  "reviewed": 150,
+                  "min_correct_alerts": 240,
+                  "max_correct_alerts": 240
+                }
+              },
+              "sl_support": {
+                "slots_used": 240,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41985,
+                "issued_correct_alerts": 13,
+                "correct_alerts_in_review": 240,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 236.59074900211317,
+                "boundary_tie": {
+                  "size": 184,
+                  "reviewed": 70,
+                  "min_correct_alerts": 240,
+                  "max_correct_alerts": 240
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 240,
+                "eligible_abstentions": 41910,
+                "withheld_correct_alerts": 41910,
+                "issued_correct_alerts": 88,
+                "correct_alerts_in_review": 240,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 240.0,
+                "boundary_tie": {
+                  "size": 184,
+                  "reviewed": 150,
+                  "min_correct_alerts": 240,
+                  "max_correct_alerts": 240
+                }
+              },
+              "sl_support": {
+                "slots_used": 240,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41985,
+                "issued_correct_alerts": 13,
+                "correct_alerts_in_review": 240,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 236.59074900211317,
+                "boundary_tie": {
+                  "size": 184,
+                  "reviewed": 70,
+                  "min_correct_alerts": 240,
+                  "max_correct_alerts": 240
+                }
+              }
+            }
+          },
+          {
+            "requested_slots": 480,
+            "matched_slots_used": 480,
+            "policies": {
+              "margin": {
+                "slots_used": 480,
+                "eligible_abstentions": 41910,
+                "withheld_correct_alerts": 41910,
+                "issued_correct_alerts": 88,
+                "correct_alerts_in_review": 480,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 480.0,
+                "boundary_tie": {
+                  "size": 40790,
+                  "reviewed": 170,
+                  "min_correct_alerts": 480,
+                  "max_correct_alerts": 480
+                }
+              },
+              "sl_support": {
+                "slots_used": 480,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41985,
+                "issued_correct_alerts": 13,
+                "correct_alerts_in_review": 480,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 473.18149800422634,
+                "boundary_tie": {
+                  "size": 40785,
+                  "reviewed": 90,
+                  "min_correct_alerts": 480,
+                  "max_correct_alerts": 480
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 480,
+                "eligible_abstentions": 41910,
+                "withheld_correct_alerts": 41910,
+                "issued_correct_alerts": 88,
+                "correct_alerts_in_review": 480,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 480.0,
+                "boundary_tie": {
+                  "size": 40790,
+                  "reviewed": 170,
+                  "min_correct_alerts": 480,
+                  "max_correct_alerts": 480
+                }
+              },
+              "sl_support": {
+                "slots_used": 480,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41985,
+                "issued_correct_alerts": 13,
+                "correct_alerts_in_review": 480,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 473.18149800422634,
+                "boundary_tie": {
+                  "size": 40785,
+                  "reviewed": 90,
+                  "min_correct_alerts": 480,
+                  "max_correct_alerts": 480
+                }
+              }
+            }
+          },
+          {
+            "requested_slots": 960,
+            "matched_slots_used": 960,
+            "policies": {
+              "margin": {
+                "slots_used": 960,
+                "eligible_abstentions": 41910,
+                "withheld_correct_alerts": 41910,
+                "issued_correct_alerts": 88,
+                "correct_alerts_in_review": 960,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 960.0,
+                "boundary_tie": {
+                  "size": 40790,
+                  "reviewed": 650,
+                  "min_correct_alerts": 960,
+                  "max_correct_alerts": 960
+                }
+              },
+              "sl_support": {
+                "slots_used": 960,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41985,
+                "issued_correct_alerts": 13,
+                "correct_alerts_in_review": 960,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 946.3629960084527,
+                "boundary_tie": {
+                  "size": 40785,
+                  "reviewed": 570,
+                  "min_correct_alerts": 960,
+                  "max_correct_alerts": 960
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 960,
+                "eligible_abstentions": 41910,
+                "withheld_correct_alerts": 41910,
+                "issued_correct_alerts": 88,
+                "correct_alerts_in_review": 960,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 960.0,
+                "boundary_tie": {
+                  "size": 40790,
+                  "reviewed": 650,
+                  "min_correct_alerts": 960,
+                  "max_correct_alerts": 960
+                }
+              },
+              "sl_support": {
+                "slots_used": 960,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41985,
+                "issued_correct_alerts": 13,
+                "correct_alerts_in_review": 960,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 946.3629960084527,
+                "boundary_tie": {
+                  "size": 40785,
+                  "reviewed": 570,
+                  "min_correct_alerts": 960,
+                  "max_correct_alerts": 960
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "model": "logistic_regression",
+        "evaluation": "id",
+        "test_counts": {
+          "total": 14437,
+          "benign": 1999,
+          "attacks": 12438,
+          "accepted": 14437,
+          "abstained": 0,
+          "accepted_errors": 0,
+          "false_alerts": 0,
+          "missed_attacks": 0,
+          "detected_attacks": 12438,
+          "benign_abstentions": 0,
+          "attack_abstentions": 0
+        },
+        "points": [
+          {
+            "requested_slots": 240,
+            "matched_slots_used": 240,
+            "policies": {
+              "margin": {
+                "slots_used": 240,
+                "eligible_abstentions": 1576,
+                "withheld_correct_alerts": 222,
+                "issued_correct_alerts": 12216,
+                "correct_alerts_in_review": 222,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 18,
+                "uniform_expected_correct_alerts": 33.807106598984774,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 222,
+                  "max_correct_alerts": 222
+                }
+              },
+              "sl_support": {
+                "slots_used": 240,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 189,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 189,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 51,
+                "uniform_expected_correct_alerts": 57.200504413619164,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 189,
+                  "max_correct_alerts": 189
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 240,
+                "eligible_abstentions": 1576,
+                "withheld_correct_alerts": 222,
+                "issued_correct_alerts": 12216,
+                "correct_alerts_in_review": 222,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 18,
+                "uniform_expected_correct_alerts": 33.807106598984774,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 222,
+                  "max_correct_alerts": 222
+                }
+              },
+              "sl_support": {
+                "slots_used": 240,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 189,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 189,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 51,
+                "uniform_expected_correct_alerts": 57.200504413619164,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 189,
+                  "max_correct_alerts": 189
+                }
+              }
+            }
+          },
+          {
+            "requested_slots": 480,
+            "matched_slots_used": 480,
+            "policies": {
+              "margin": {
+                "slots_used": 480,
+                "eligible_abstentions": 1576,
+                "withheld_correct_alerts": 222,
+                "issued_correct_alerts": 12216,
+                "correct_alerts_in_review": 222,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 258,
+                "uniform_expected_correct_alerts": 67.61421319796955,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 222,
+                  "max_correct_alerts": 222
+                }
+              },
+              "sl_support": {
+                "slots_used": 480,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 189,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 189,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 291,
+                "uniform_expected_correct_alerts": 114.40100882723833,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 189,
+                  "max_correct_alerts": 189
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 480,
+                "eligible_abstentions": 1576,
+                "withheld_correct_alerts": 222,
+                "issued_correct_alerts": 12216,
+                "correct_alerts_in_review": 222,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 258,
+                "uniform_expected_correct_alerts": 67.61421319796955,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 222,
+                  "max_correct_alerts": 222
+                }
+              },
+              "sl_support": {
+                "slots_used": 480,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 189,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 189,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 291,
+                "uniform_expected_correct_alerts": 114.40100882723833,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 189,
+                  "max_correct_alerts": 189
+                }
+              }
+            }
+          },
+          {
+            "requested_slots": 960,
+            "matched_slots_used": 793,
+            "policies": {
+              "margin": {
+                "slots_used": 793,
+                "eligible_abstentions": 1576,
+                "withheld_correct_alerts": 222,
+                "issued_correct_alerts": 12216,
+                "correct_alerts_in_review": 222,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 571,
+                "uniform_expected_correct_alerts": 111.70431472081218,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 222,
+                  "max_correct_alerts": 222
+                }
+              },
+              "sl_support": {
+                "slots_used": 793,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 189,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 189,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 604,
+                "uniform_expected_correct_alerts": 189.0,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 189,
+                  "max_correct_alerts": 189
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 960,
+                "eligible_abstentions": 1576,
+                "withheld_correct_alerts": 222,
+                "issued_correct_alerts": 12216,
+                "correct_alerts_in_review": 222,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 738,
+                "uniform_expected_correct_alerts": 135.2284263959391,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 222,
+                  "max_correct_alerts": 222
+                }
+              },
+              "sl_support": {
+                "slots_used": 793,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 189,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 189,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 604,
+                "uniform_expected_correct_alerts": 189.0,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 189,
+                  "max_correct_alerts": 189
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "model": "logistic_regression",
+        "evaluation": "ood",
+        "test_counts": {
+          "total": 43999,
+          "benign": 1999,
+          "attacks": 42000,
+          "accepted": 43999,
+          "abstained": 0,
+          "accepted_errors": 34,
+          "false_alerts": 0,
+          "missed_attacks": 34,
+          "detected_attacks": 41966,
+          "benign_abstentions": 0,
+          "attack_abstentions": 0
+        },
+        "points": [
+          {
+            "requested_slots": 240,
+            "matched_slots_used": 240,
+            "policies": {
+              "margin": {
+                "slots_used": 240,
+                "eligible_abstentions": 43321,
+                "withheld_correct_alerts": 41933,
+                "issued_correct_alerts": 33,
+                "correct_alerts_in_review": 240,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 232.31042681378545,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 240,
+                  "max_correct_alerts": 240
+                }
+              },
+              "sl_support": {
+                "slots_used": 240,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41966,
+                "issued_correct_alerts": 0,
+                "correct_alerts_in_review": 240,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 236.48368161540267,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 240,
+                  "max_correct_alerts": 240
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 240,
+                "eligible_abstentions": 43321,
+                "withheld_correct_alerts": 41933,
+                "issued_correct_alerts": 33,
+                "correct_alerts_in_review": 240,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 232.31042681378545,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 240,
+                  "max_correct_alerts": 240
+                }
+              },
+              "sl_support": {
+                "slots_used": 240,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41966,
+                "issued_correct_alerts": 0,
+                "correct_alerts_in_review": 240,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 236.48368161540267,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 240,
+                  "max_correct_alerts": 240
+                }
+              }
+            }
+          },
+          {
+            "requested_slots": 480,
+            "matched_slots_used": 480,
+            "policies": {
+              "margin": {
+                "slots_used": 480,
+                "eligible_abstentions": 43321,
+                "withheld_correct_alerts": 41933,
+                "issued_correct_alerts": 33,
+                "correct_alerts_in_review": 480,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 464.6208536275709,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 480,
+                  "max_correct_alerts": 480
+                }
+              },
+              "sl_support": {
+                "slots_used": 480,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41966,
+                "issued_correct_alerts": 0,
+                "correct_alerts_in_review": 480,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 472.96736323080535,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 480,
+                  "max_correct_alerts": 480
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 480,
+                "eligible_abstentions": 43321,
+                "withheld_correct_alerts": 41933,
+                "issued_correct_alerts": 33,
+                "correct_alerts_in_review": 480,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 464.6208536275709,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 480,
+                  "max_correct_alerts": 480
+                }
+              },
+              "sl_support": {
+                "slots_used": 480,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41966,
+                "issued_correct_alerts": 0,
+                "correct_alerts_in_review": 480,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 472.96736323080535,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 480,
+                  "max_correct_alerts": 480
+                }
+              }
+            }
+          },
+          {
+            "requested_slots": 960,
+            "matched_slots_used": 960,
+            "policies": {
+              "margin": {
+                "slots_used": 960,
+                "eligible_abstentions": 43321,
+                "withheld_correct_alerts": 41933,
+                "issued_correct_alerts": 33,
+                "correct_alerts_in_review": 960,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 929.2417072551418,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 960,
+                  "max_correct_alerts": 960
+                }
+              },
+              "sl_support": {
+                "slots_used": 960,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41966,
+                "issued_correct_alerts": 0,
+                "correct_alerts_in_review": 960,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 945.9347264616107,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 960,
+                  "max_correct_alerts": 960
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 960,
+                "eligible_abstentions": 43321,
+                "withheld_correct_alerts": 41933,
+                "issued_correct_alerts": 33,
+                "correct_alerts_in_review": 960,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 929.2417072551418,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 960,
+                  "max_correct_alerts": 960
+                }
+              },
+              "sl_support": {
+                "slots_used": 960,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41966,
+                "issued_correct_alerts": 0,
+                "correct_alerts_in_review": 960,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 945.9347264616107,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 960,
+                  "max_correct_alerts": 960
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "model": "random_forest",
+        "evaluation": "id",
+        "test_counts": {
+          "total": 14437,
+          "benign": 1999,
+          "attacks": 12438,
+          "accepted": 14437,
+          "abstained": 0,
+          "accepted_errors": 0,
+          "false_alerts": 0,
+          "missed_attacks": 0,
+          "detected_attacks": 12438,
+          "benign_abstentions": 0,
+          "attack_abstentions": 0
+        },
+        "points": [
+          {
+            "requested_slots": 240,
+            "matched_slots_used": 97,
+            "policies": {
+              "margin": {
+                "slots_used": 97,
+                "eligible_abstentions": 97,
+                "withheld_correct_alerts": 97,
+                "issued_correct_alerts": 12341,
+                "correct_alerts_in_review": 97,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 97.0,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 97,
+                  "max_correct_alerts": 97
+                }
+              },
+              "sl_support": {
+                "slots_used": 97,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 189,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 97,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 23.118537200504413,
+                "boundary_tie": {
+                  "size": 132,
+                  "reviewed": 97,
+                  "min_correct_alerts": 97,
+                  "max_correct_alerts": 97
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 97,
+                "eligible_abstentions": 97,
+                "withheld_correct_alerts": 97,
+                "issued_correct_alerts": 12341,
+                "correct_alerts_in_review": 97,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 97.0,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 97,
+                  "max_correct_alerts": 97
+                }
+              },
+              "sl_support": {
+                "slots_used": 240,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 189,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 189,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 51,
+                "uniform_expected_correct_alerts": 57.200504413619164,
+                "boundary_tie": {
+                  "size": 29,
+                  "reviewed": 28,
+                  "min_correct_alerts": 189,
+                  "max_correct_alerts": 189
+                }
+              }
+            }
+          },
+          {
+            "requested_slots": 480,
+            "matched_slots_used": 97,
+            "policies": {
+              "margin": {
+                "slots_used": 97,
+                "eligible_abstentions": 97,
+                "withheld_correct_alerts": 97,
+                "issued_correct_alerts": 12341,
+                "correct_alerts_in_review": 97,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 97.0,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 97,
+                  "max_correct_alerts": 97
+                }
+              },
+              "sl_support": {
+                "slots_used": 97,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 189,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 97,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 23.118537200504413,
+                "boundary_tie": {
+                  "size": 132,
+                  "reviewed": 97,
+                  "min_correct_alerts": 97,
+                  "max_correct_alerts": 97
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 97,
+                "eligible_abstentions": 97,
+                "withheld_correct_alerts": 97,
+                "issued_correct_alerts": 12341,
+                "correct_alerts_in_review": 97,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 97.0,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 97,
+                  "max_correct_alerts": 97
+                }
+              },
+              "sl_support": {
+                "slots_used": 480,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 189,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 189,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 291,
+                "uniform_expected_correct_alerts": 114.40100882723833,
+                "boundary_tie": {
+                  "size": 552,
+                  "reviewed": 239,
+                  "min_correct_alerts": 189,
+                  "max_correct_alerts": 189
+                }
+              }
+            }
+          },
+          {
+            "requested_slots": 960,
+            "matched_slots_used": 97,
+            "policies": {
+              "margin": {
+                "slots_used": 97,
+                "eligible_abstentions": 97,
+                "withheld_correct_alerts": 97,
+                "issued_correct_alerts": 12341,
+                "correct_alerts_in_review": 97,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 97.0,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 97,
+                  "max_correct_alerts": 97
+                }
+              },
+              "sl_support": {
+                "slots_used": 97,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 189,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 97,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 23.118537200504413,
+                "boundary_tie": {
+                  "size": 132,
+                  "reviewed": 97,
+                  "min_correct_alerts": 97,
+                  "max_correct_alerts": 97
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 97,
+                "eligible_abstentions": 97,
+                "withheld_correct_alerts": 97,
+                "issued_correct_alerts": 12341,
+                "correct_alerts_in_review": 97,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 97.0,
+                "boundary_tie": {
+                  "size": 1,
+                  "reviewed": 1,
+                  "min_correct_alerts": 97,
+                  "max_correct_alerts": 97
+                }
+              },
+              "sl_support": {
+                "slots_used": 793,
+                "eligible_abstentions": 793,
+                "withheld_correct_alerts": 189,
+                "issued_correct_alerts": 12249,
+                "correct_alerts_in_review": 189,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 604,
+                "uniform_expected_correct_alerts": 189.0,
+                "boundary_tie": {
+                  "size": 552,
+                  "reviewed": 552,
+                  "min_correct_alerts": 189,
+                  "max_correct_alerts": 189
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "model": "random_forest",
+        "evaluation": "ood",
+        "test_counts": {
+          "total": 43999,
+          "benign": 1999,
+          "attacks": 42000,
+          "accepted": 43999,
+          "abstained": 0,
+          "accepted_errors": 3,
+          "false_alerts": 0,
+          "missed_attacks": 3,
+          "detected_attacks": 41997,
+          "benign_abstentions": 0,
+          "attack_abstentions": 0
+        },
+        "points": [
+          {
+            "requested_slots": 240,
+            "matched_slots_used": 240,
+            "policies": {
+              "margin": {
+                "slots_used": 240,
+                "eligible_abstentions": 41988,
+                "withheld_correct_alerts": 41988,
+                "issued_correct_alerts": 9,
+                "correct_alerts_in_review": 240,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 240.0,
+                "boundary_tie": {
+                  "size": 112,
+                  "reviewed": 96,
+                  "min_correct_alerts": 240,
+                  "max_correct_alerts": 240
+                }
+              },
+              "sl_support": {
+                "slots_used": 240,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41984,
+                "issued_correct_alerts": 13,
+                "correct_alerts_in_review": 240,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 236.58511387649682,
+                "boundary_tie": {
+                  "size": 112,
+                  "reviewed": 87,
+                  "min_correct_alerts": 240,
+                  "max_correct_alerts": 240
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 240,
+                "eligible_abstentions": 41988,
+                "withheld_correct_alerts": 41988,
+                "issued_correct_alerts": 9,
+                "correct_alerts_in_review": 240,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 240.0,
+                "boundary_tie": {
+                  "size": 112,
+                  "reviewed": 96,
+                  "min_correct_alerts": 240,
+                  "max_correct_alerts": 240
+                }
+              },
+              "sl_support": {
+                "slots_used": 240,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41984,
+                "issued_correct_alerts": 13,
+                "correct_alerts_in_review": 240,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 236.58511387649682,
+                "boundary_tie": {
+                  "size": 112,
+                  "reviewed": 87,
+                  "min_correct_alerts": 240,
+                  "max_correct_alerts": 240
+                }
+              }
+            }
+          },
+          {
+            "requested_slots": 480,
+            "matched_slots_used": 480,
+            "policies": {
+              "margin": {
+                "slots_used": 480,
+                "eligible_abstentions": 41988,
+                "withheld_correct_alerts": 41988,
+                "issued_correct_alerts": 9,
+                "correct_alerts_in_review": 480,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 480.0,
+                "boundary_tie": {
+                  "size": 91,
+                  "reviewed": 8,
+                  "min_correct_alerts": 480,
+                  "max_correct_alerts": 480
+                }
+              },
+              "sl_support": {
+                "slots_used": 480,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41984,
+                "issued_correct_alerts": 13,
+                "correct_alerts_in_review": 480,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 473.17022775299364,
+                "boundary_tie": {
+                  "size": 115,
+                  "reviewed": 114,
+                  "min_correct_alerts": 480,
+                  "max_correct_alerts": 480
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 480,
+                "eligible_abstentions": 41988,
+                "withheld_correct_alerts": 41988,
+                "issued_correct_alerts": 9,
+                "correct_alerts_in_review": 480,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 480.0,
+                "boundary_tie": {
+                  "size": 91,
+                  "reviewed": 8,
+                  "min_correct_alerts": 480,
+                  "max_correct_alerts": 480
+                }
+              },
+              "sl_support": {
+                "slots_used": 480,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41984,
+                "issued_correct_alerts": 13,
+                "correct_alerts_in_review": 480,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 473.17022775299364,
+                "boundary_tie": {
+                  "size": 115,
+                  "reviewed": 114,
+                  "min_correct_alerts": 480,
+                  "max_correct_alerts": 480
+                }
+              }
+            }
+          },
+          {
+            "requested_slots": 960,
+            "matched_slots_used": 960,
+            "policies": {
+              "margin": {
+                "slots_used": 960,
+                "eligible_abstentions": 41988,
+                "withheld_correct_alerts": 41988,
+                "issued_correct_alerts": 9,
+                "correct_alerts_in_review": 960,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 960.0,
+                "boundary_tie": {
+                  "size": 556,
+                  "reviewed": 248,
+                  "min_correct_alerts": 960,
+                  "max_correct_alerts": 960
+                }
+              },
+              "sl_support": {
+                "slots_used": 960,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41984,
+                "issued_correct_alerts": 13,
+                "correct_alerts_in_review": 960,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 946.3404555059873,
+                "boundary_tie": {
+                  "size": 556,
+                  "reviewed": 239,
+                  "min_correct_alerts": 960,
+                  "max_correct_alerts": 960
+                }
+              }
+            },
+            "policies_at_requested_cap": {
+              "margin": {
+                "slots_used": 960,
+                "eligible_abstentions": 41988,
+                "withheld_correct_alerts": 41988,
+                "issued_correct_alerts": 9,
+                "correct_alerts_in_review": 960,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 960.0,
+                "boundary_tie": {
+                  "size": 556,
+                  "reviewed": 248,
+                  "min_correct_alerts": 960,
+                  "max_correct_alerts": 960
+                }
+              },
+              "sl_support": {
+                "slots_used": 960,
+                "eligible_abstentions": 42590,
+                "withheld_correct_alerts": 41984,
+                "issued_correct_alerts": 13,
+                "correct_alerts_in_review": 960,
+                "other_attacks_in_review": 0,
+                "benign_in_review": 0,
+                "uniform_expected_correct_alerts": 946.3404555059873,
+                "boundary_tie": {
+                  "size": 556,
+                  "reviewed": 239,
+                  "min_correct_alerts": 960,
+                  "max_correct_alerts": 960
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

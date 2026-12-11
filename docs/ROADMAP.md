@@ -1,7 +1,6 @@
 # Follow-up experiments
 
-- Validate on documented capture sessions or an independent dataset.
-- Hold the classifier and score threshold fixed while changing the support reference. This isolates the effect of adding target examples to the reference.
-- Estimate review outcomes at a fixed workload using measured reviewer accuracy and latency.
+- Validate capture groups within CICIoT2023 and repeat external transfer with features extracted by the same pipeline on both corpora.
+- Run a timed, blinded review on grouped cases to measure correct escalations, false escalations and time to disposition at a fixed budget.
 
-The project report and its reproduction steps are available from the [documentation index](README.md).
+The [follow-up studies](experiments/final-followup/README.md) include the frozen reference ablation, the independent-corpus pilot and the retrospective review replay. See the [documentation index](README.md) for all project results.

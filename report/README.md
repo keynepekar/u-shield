@@ -4,7 +4,7 @@ The [final PDF](U-SHIELD-Final-Report.pdf) is the repository edition of the cour
 
 ## Build with XeLaTeX
 
-Run from this directory with MiKTeX. The report uses Arial when available and falls back to Latin Modern Sans.
+Run from this directory with XeLaTeX, for example from MiKTeX. The cover and headings use the bundled Poppins fonts under the [SIL Open Font License](assets/fonts/OFL-Poppins.txt). Body text uses Arial when available and falls back to Latin Modern Sans.
 
 ~~~powershell
 New-Item -ItemType Directory -Path _build -Force | Out-Null
@@ -22,3 +22,4 @@ The output is `_build/main.pdf`. The report reads `local/student-details.tex` wh
 - [Reference matrix, metrics and run register](../docs/experiments/cpu-closeout-2026-11-20/CLOSEOUT.md)
 - [Paired subtype exposure](../docs/PAIRED_SUBTYPE_RESULTS.md) and [CPU support benchmark](../docs/experiments/cpu-support-68/CPU_SUPPORT_68.md)
 - [Capture provenance](../docs/experiments/capture-provenance/PROVENANCE.md) and [retrospective review queues](../docs/ADVISORY_REVIEW.md)
+- [Frozen-forest ablation, CICIoMT2024 transfer and fixed-capacity review](../docs/experiments/final-followup/README.md)
