@@ -278,7 +278,7 @@ forest to test what rejection does to a detector already issuing
 many correct alerts.
 
 \begin{center}
-\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\begin{tabularx}{\linewidth}{Xrrr}
 \rowcolor{brand}
 \tableheading{Cohort} & \tableheading{Attack rows} & \tableheading{Logistic regression} & \tableheading{Random forest} \\
 \rowcolor{mist}
@@ -305,7 +305,7 @@ withholds 41,984 alerts that the forest alone would have issued correctly.
 
 \begin{center}
 \small
-\begin{tabularx}{\linewidth}{@{}llRrRr@{}}
+\begin{tabularx}{\linewidth}{llRrRr}
 \rowcolor{brand}
 \tableheading{Test} & \tableheading{Policy} & \tableheading{Correct alerts / attacks} & \tableheading{Recall} & \tableheading{Benign abstention} & \tableheading{Coverage} \\
 \rowcolor{mist}
@@ -334,7 +334,7 @@ are 3/43,999 without rejection, 3/2,011 with margin and 1/1,409 with support.
 The nine reference runs in Table~\ref{tab:reference_matrix} retained zero correct alerts with support rejection.
 
 {\centering\small
-\begin{tabularx}{\linewidth}{@{}lRR@{}}
+\begin{tabularx}{\linewidth}{lRR}
 \rowcolor{brand}
 \tableheading{Held out} & \tableheading{Forest recall (\%)} & \tableheading{Coverage with support (\%)} \\
 \rowcolor{mist}
@@ -361,7 +361,7 @@ support reference and operating points.
 
 \begin{center}
 \small
-\begin{tabularx}{\linewidth}{@{}lRRR@{}}
+\begin{tabularx}{\linewidth}{lRRR}
 \rowcolor{brand}
 \tableheading{Target} & \tableheading{Recall, forest alone} & \tableheading{Recall, support rejection} & \tableheading{Benign abstention} \\
 \rowcolor{mist}
@@ -394,7 +394,7 @@ per file, UDP held out).
 
 \begin{center}
 \small
-\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\begin{tabularx}{\linewidth}{Xrrr}
 \rowcolor{brand}
 \tableheading{Support backend} & \tableheading{Test CPU (s)} & \tableheading{Eval. elapsed (s)} & \tableheading{Benign abstentions} \\
 \rowcolor{mist}
@@ -431,7 +431,7 @@ forest alerts each policy had withheld and how many of those enter review.
 
 \begin{center}
 \small
-\begin{tabularx}{\linewidth}{@{}lrrRR@{}}
+\begin{tabularx}{\linewidth}{lrrRR}
 \rowcolor{brand}
 \tableheading{Time per row} & \tableheading{Slots} & \tableheading{In review\textsuperscript{a}} &
 \tableheading{Margin: total / recall} & \tableheading{Support: total / recall} \\
@@ -505,7 +505,7 @@ fingerprints and commands used to reproduce the tables.
 \subsection{Documented responsibilities}
 
 {\small
-\noindent\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X}
 \rowcolor{brand}
 \tableheading{Member} & \tableheading{Responsibility recorded in the project} \\
 \rowcolor{mist}
