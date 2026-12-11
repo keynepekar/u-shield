@@ -53,9 +53,9 @@
 
 \newcommand{\opinionfigure}{%
 \begin{center}
-\makebox[\linewidth][c]{\hspace*{12mm}%
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
-\begin{scope}[xshift=8mm]
+\path (0,0) -- (15.85,0);
+\begin{scope}[xshift=20.4mm,scale=1.10]
 \coordinate (D) at (0,0);
 \coordinate (B) at (5.15,0);
 \coordinate (U) at (2.575,4.46);
@@ -74,17 +74,18 @@
 
 \node[below=2pt,text=rust,font=\footnotesize] at ($(L)!.5!(R)$) {\(t_u\approx35.22\%\)};
 \end{scope}
-\draw[structure,semithick] (P) -- (5.80,2.26) -- (6.10,2.56);
+\coordinate (leader) at (8.25,0);
+\draw[structure,semithick] (P) -- (leader |- P) -- (8.60,2.78) -- (9.25,2.78);
 \filldraw[fill=rust,draw=white,line width=.85pt] (P) circle (3.4pt);
-\node[anchor=west,align=left,text width=67mm] at (6.2,2.78) {%
+\node[anchor=north west,align=left,text width=61mm,inner sep=0pt] (record) at (9.55,3.34) {%
   \textbf{Held-out UDP record}\\[4pt]
   \(b=49.12\%\), \(d=0.20\%\), \(u=50.68\%\)};
-\node[anchor=north west,align=left,text width=67mm] at (6.2,1.86) {%
+\node[anchor=north west,align=left,text width=61mm,inner sep=0pt] at ([yshift=-11pt]record.south west) {%
   \textbf{Proposed verdict: attack}\\[1pt]
-  \(p=99.59\%\) exceeds \(t_p=78.89\%\).\\[8pt]
+  \(p=99.59\%\) exceeds \(t_p=78.89\%\).\\[10pt]
   \textcolor{rust}{\textbf{Final decision: abstain}}\\[1pt]
   \(u=50.68\%\) exceeds \(t_u\approx35.22\%\).};
-\end{tikzpicture}}%
+\end{tikzpicture}
 \captionof{figure}{Subjective Logic opinion for a held-out UDP record selected by deterministic hash rank. The dashed line marks the rejection threshold. The point is near the belief--uncertainty edge because disbelief is only 0.20\%.}
 \label{fig:opinion}
 \end{center}}

@@ -4,7 +4,7 @@ The [final PDF](U-SHIELD-Final-Report.pdf) is the repository edition of the cour
 
 ## Build with XeLaTeX
 
-Run from this directory with XeLaTeX, for example from MiKTeX. The cover and headings use the bundled Poppins fonts under the [SIL Open Font License](assets/fonts/OFL-Poppins.txt). Body text uses Arial when available and falls back to Latin Modern Sans.
+Run from this directory with XeLaTeX, for example from MiKTeX. Text throughout the report uses the bundled Poppins fonts under the [SIL Open Font License](assets/fonts/OFL-Poppins.txt). Equations use LaTeX math fonts.
 
 ~~~powershell
 New-Item -ItemType Directory -Path _build -Force | Out-Null
