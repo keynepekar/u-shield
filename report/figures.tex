@@ -14,7 +14,7 @@
 \node[stage,text width=31mm] (forest) at (4.53,0.74) {Calibrated classifier\\attack score \(p\)};
 \node[stage,text width=31mm] (distance) at (4.53,-0.74) {Distance to fifth\\training neighbor \(D_5\)};
 \node[stage,text width=29mm] (binary) at (8.56,0.74) {Binary verdict\\using \(p\geq t_p\)};
-\node[stage,text width=29mm] (uncertainty) at (8.56,-0.74) {Uncommitted mass\\\(u(D_5)\)};
+\node[stage,text width=29mm] (uncertainty) at (8.56,-0.74) {Uncertainty mass\\\(u(D_5)\)};
 \node[stage,text width=31mm,fill=white,draw=brand,minimum height=23mm] (output) at (13.15,0)
   {\textbf{Final decision}\\[2pt]\textcolor{rust}{\(u>t_u\) \enspace Abstain}\\\(u\leq t_u\) \enspace Emit verdict};
 \draw[flow] (input.east) -- ++(.28,0) |- (forest.west);
@@ -24,7 +24,7 @@
 \draw[flow] (binary.east) -- ([yshift=5mm]output.west);
 \draw[flow] (uncertainty.east) -- ([yshift=-5mm]output.west);
 \end{tikzpicture}
-\captionof{figure}{Decision flow for support-based abstention. The recorded opinion uses \(p\) to allocate belief and disbelief. Only its uncommitted mass \(u\) enters the rejection rule.}
+\captionof{figure}{Decision flow for support-based abstention. The recorded opinion uses \(p\) to allocate belief and disbelief. Only its uncertainty mass \(u\) enters the rejection rule.}
 \label{fig:pipeline}
 \end{center}}
 
@@ -66,7 +66,7 @@
 \fill[rust!16!white] (L)--(R)--(U)--cycle;
 \draw[structure,line width=.7pt] (D)--(B)--(U)--cycle;
 \draw[rust,dashed,line width=.8pt] (L)--(R);
-\node[above=2pt] at (U) {Uncommitted mass \(u=1\)};
+\node[above=2pt] at (U) {Uncertainty \(u=1\)};
 \node[below=2pt,align=center] at (.44,0) {Disbelief \(d=1\)};
 \node[below=2pt,align=center] at (4.71,0) {Belief \(b=1\)};
 \node[font=\small\bfseries,text=rust] at (2.575,2.92) {Abstain};
