@@ -74,15 +74,15 @@
 
 \node[below=2pt,text=rust,font=\footnotesize] at ($(L)!.5!(R)$) {\(t_u\approx35.22\%\)};
 \end{scope}
-\draw[structure,semithick] (P) -- (5.65,2.26) -- (5.90,2.52);
+\draw[structure,semithick] (P) -- (5.80,2.26) -- (6.10,2.56);
 \filldraw[fill=rust,draw=white,line width=.85pt] (P) circle (3.4pt);
-\node[anchor=west,align=left,text width=69mm] at (6.0,2.65) {%
-  \textbf{Held-out UDP record}\\[3pt]
+\node[anchor=west,align=left,text width=67mm] at (6.2,2.78) {%
+  \textbf{Held-out UDP record}\\[4pt]
   \(b=49.12\%\), \(d=0.20\%\), \(u=50.68\%\)};
-\node[anchor=north west,align=left,text width=69mm] at (6.0,1.94) {%
-  \textbf{Proposed verdict: attack}\\
-  \(p=99.59\%\) exceeds \(t_p=78.89\%\).\\[5pt]
-  \textcolor{rust}{\textbf{Final decision: abstain}}\\
+\node[anchor=north west,align=left,text width=67mm] at (6.2,1.86) {%
+  \textbf{Proposed verdict: attack}\\[1pt]
+  \(p=99.59\%\) exceeds \(t_p=78.89\%\).\\[8pt]
+  \textcolor{rust}{\textbf{Final decision: abstain}}\\[1pt]
   \(u=50.68\%\) exceeds \(t_u\approx35.22\%\).};
 \end{tikzpicture}}%
 \captionof{figure}{Subjective Logic opinion for a held-out UDP record selected by deterministic hash rank. The dashed line marks the rejection threshold. The point is near the belief--uncertainty edge because disbelief is only 0.20\%.}
