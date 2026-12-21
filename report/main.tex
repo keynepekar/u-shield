@@ -122,16 +122,17 @@ random forest proposes an attack or benign verdict. A fifth-nearest-neighbor
 distance controls abstention. Subjective Logic represents the forest score
 and the amount of training support in a single opinion. We evaluate on recorded CICIoT2023 traffic.
 
-On the largest held-out UDP test, the forest issues 41,997 correct alerts
-among 42,000 attacks. Margin rejection retains nine and support rejection
+On the largest held-out UDP test, the forest flags 41,997 of 42,000
+attack rows. Margin rejection retains nine alerts and support rejection
 retains thirteen, at 4.57\% and 3.20\% overall coverage, respectively.
 Support rejection also abstains on 604 of the 1,999 benign records.
 All three policies issue zero false alerts on these benign records.
 At the operating points set on known validation traffic, rejecting
 low-support records removes almost all correct attack alerts.
 
-A controlled ablation recovers most held-out alerts by changing only
-the support reference at matched validation coverage. Transfer to
+Adding target examples to the support reference recovers most held-out alerts
+at matched validation coverage. The forest stays fixed and each reference gets
+its own rejection threshold. Transfer to
 CICIoMT2024 shows stable forest recall for ICMP and SYN but pronounced
 seed sensitivity for UDP and benign false alerts. At one minute per
 reviewed record, eight analyst-hours would recover at most 480 of the
@@ -208,7 +209,6 @@ tends to zero, \(u\) tends to one. The projection \(P_{\mathrm{SL}}\) is
 recorded for interpretation. Calibration applies to the original
 attack score on known data. Higher \(u\) reflects weaker training support under this mapping.
 
-\pipelinefigure
 
 \subsection{Rejection policies and controls}
 
@@ -235,6 +235,8 @@ scale and coverage target sets the boundary at \(D_5(x)=s\), or
 The constant-evidence control sets \(N=10\) for every record. Its \(u\) values
 tie, so it accepts every verdict under the boundary rule.
 
+\newpage
+\pipelinefigure
 \newpage
 \section{Experimental protocol}
 
@@ -271,9 +273,9 @@ benign rows receiving no verdict. We count false alerts on benign
 rows and interpret selective risk (errors among emitted verdicts)
 alongside coverage and end-to-end recall.
 
-Table~\ref{tab:models} compares the two classifiers on the same test rows within each run. The
-forest recognizes the withheld ICMP cohort more often than logistic
-regression, while the large UDP difference is small. We use the
+Table~\ref{tab:models} compares the two classifiers on the same test rows in
+two seed-42 runs. The forest flags more held-out ICMP rows in the 16-file pilot.
+The difference is small in the large UDP run. We use the
 forest to test what rejection does to a detector already issuing
 many correct alerts.
 
@@ -289,7 +291,7 @@ Large UDP run, known attacks & 12,438 & 12,438 & 12,438 \\
 Large UDP run, held-out UDP & 42,000 & 41,966 & 41,997 \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}
-\captionof{table}{Correct attack alerts before abstention. Both models issue zero false alerts in each cohort.}
+\captionof{table}{Correct attack alerts per row before abstention, seed 42. Both models issue zero false alerts in the cohorts shown.}
 \label{tab:models}
 \end{center}
 
@@ -442,7 +444,7 @@ forest alerts each policy had withheld and how many of those enter review.
 30 s & 960 & 960 & 969 / 2.31\% & 973 / 2.32\% \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}
-\captionof{table}{Eight analyst-hours on the held-out UDP batch: maximum correct alerts from the detector and review combined, assuming perfect review of the selected rows. Recall uses all 42,000 attacks.}
+\captionof{table}{Eight analyst-hours on the held-out UDP batch: maximum correct alerts from the detector and review combined, assuming perfect review of the selected rows. Recall uses all 42,000 attack rows.}
 \label{tab:review-capacity}
 \tabnote{\textsuperscript{a}Withheld correct alerts selected by either policy. Both queues fill the allotted slots. None of these counts change under other tie breaks.}
 \end{center}
