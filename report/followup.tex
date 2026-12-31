@@ -21,11 +21,12 @@ SYN & 7,999--8,000 & 0\% & 76.56--83.75\% \\
 UDP & 11,000 & 0\% & 98.71--99.58\% \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}
-\captionof{table}{Attack recall with support rejection at matched validation coverage. Ranges are the minima and maxima across three seeds.}
+\captionof{table}{Attack recall at matched validation coverage}
 \label{tab:support-ablation}
+\tabnote{Ranges span seeds 42--44. Both columns use support rejection.}
 \end{center}
 
-Both arms achieve identical validation coverage within each pair.
+Both arms achieve identical validation coverage within each pair (Table~\ref{tab:support-ablation}).
 The reference change recovers alerts in all nine comparisons. Benign
 abstention changes by at most 2.30 percentage points and remains substantial.
 
@@ -58,11 +59,12 @@ CICIoMT2024 SYN & 99.77 / 99.52 / 99.79 & 84.97 / 67.21 / 98.80 \\
 CICIoMT2024 UDP & 99.42 / 0.35 / 99.77 & 99.38 / 0.35 / 0.53 \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}
-\captionof{table}{Transfer recall, seeds 42, 43 and 44. Source UDP uses 21,000 attacks. External ICMP and UDP use 20,000 attacks each, and SYN uses 10,000.}
+\captionof{table}{Attack recall across the two datasets}
 \label{tab:transfer}
+\tabnote{Values follow seed order 42, 43, 44. Source UDP uses 21,000 attacks. External ICMP and UDP use 20,000 each, and SYN uses 10,000.}
 \end{center}
 
-The forest detects external ICMP and SYN consistently in this sample,
+Table~\ref{tab:transfer} shows stable forest recall for external ICMP and SYN,
 but UDP recall is unstable even on source data. On external UDP,
 seed 43 largely fails at the binary stage, while seed 44 detects
 19,954 of 20,000 attacks before rejection and keeps just 106 after it.

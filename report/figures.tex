@@ -8,82 +8,45 @@
 }
 
 \newcommand{\pipelinefigure}{%
-{\color{brand}\fontsize{18}{22}\selectfont\bfseries
-How U-SHIELD decides when to abstain\par}
-The classifier proposes a verdict for each traffic record. A separate check
-measures how closely that record resembles the training data.
 \begin{center}
-\begin{tikzpicture}[
-  x=1cm,y=1cm,
-  route/.style={draw=structure,line width=.85pt,-{Stealth[length=2.3mm]}},
-  title/.style={font=\bfseries\large,text=brand},
-  detail/.style={font=\small,align=center},
-  label/.style={font=\small\bfseries,text=structure}]
-\fill[brand] (0,0) rectangle (15.9,-1.65);
-\node[white,font=\large\bfseries] at (7.95,-.53) {One traffic record};
-\node[white] at (7.95,-1.12) {A row of numeric features \(\mathbf{x}=(x_1,\ldots,x_n)\) from the CSV file};
-
-\foreach \x in {3.8,12.1} {
-  \draw[route] (\x,-1.65) -- (\x,-2.36);
-}
-\fill[structure!7!white] (0,-2.4) rectangle (7.6,-6.12);
-\fill[brand!9!white] (8.3,-2.4) rectangle (15.9,-6.12);
-\draw[structure,line width=1.6pt] (0,-2.4) -- (7.6,-2.4);
-\draw[brand,line width=1.6pt] (8.3,-2.4) -- (15.9,-2.4);
-\node[title,text=structure] at (3.8,-3.04) {Attack score};
-\node[detail] at (3.8,-3.95) {The 50-tree random forest scores\\the record. Sigmoid calibration\\converts the score to \(p\).};
-\node[detail,text=structure] at (3.8,-5.43) {\textbf{Proposed verdict}\\Attack if \(p\geq t_p\), benign otherwise};
-\node[title] at (12.1,-3.04) {Training support};
-\node[detail] at (12.1,-3.95) {Standardize the features and measure\\the distance \(D_5\) to the fifth nearest\\record in the training set.};
-\node[detail,text=brand] at (12.1,-5.43) {\textbf{Uncertainty \(u\)}\\Larger distances give higher uncertainty.};
-
-\draw[route] (3.8,-6.12) -- (3.8,-7.08);
-\draw[route] (12.1,-6.12) -- (12.1,-7.08);
-\node[label,anchor=west] at (3.93,-6.59) {\(p\)};
-\node[label,anchor=west] at (12.23,-6.59) {\(u\)};
-
-\draw[ruleline,line width=.8pt] (0,-7.1) rectangle (15.9,-12.95);
-\node[title,anchor=west] at (.44,-7.82) {Subjective Logic opinion};
-\node[detail,align=left,anchor=west] at (.44,-8.92)
-  {The score \(p\) divides the remaining mass\\\(1-u\) between belief and disbelief.};
-\node[anchor=west,text=structure] at (.44,-10.07) {\textbf{Belief in an attack}};
-\node[anchor=east] at (7.67,-10.07) {\(b=(1-u)p\)};
-\node[anchor=west,text=structure] at (.44,-10.85) {\textbf{Disbelief}};
-\node[anchor=east] at (7.67,-10.85) {\(d=(1-u)(1-p)\)};
-\node[anchor=west,text=structure] at (.44,-11.63) {\textbf{Uncertainty}};
-\node[anchor=east] at (7.67,-11.63) {\(u=W/(N+W)\)};
-\draw[ruleline] (.55,-12.05) -- (7.55,-12.05);
-\node[font=\large] at (4.05,-12.48) {\(b+d+u=1\)};
-\coordinate (D) at (9.13,-11.86);
-\coordinate (B) at (14.63,-11.86);
-\coordinate (U) at (11.88,-7.95);
-\coordinate (L) at ($(D)!.3522!(U)$);
-\coordinate (R) at ($(B)!.3522!(U)$);
-\fill[brand!9!white] (D)--(B)--(U)--cycle;
-\fill[rust!13!white] (L)--(R)--(U)--cycle;
-\draw[structure,semithick] (D)--(B)--(U)--cycle;
-\draw[rust,semithick,dashed] (L)--(R);
-\node[label,above] at (U) {Uncertainty \(u\)};
-\node[label,below] at (9.75,-11.93) {Disbelief \(d\)};
-\node[label,below] at (14.02,-11.93) {Belief \(b\)};
-\node[detail,text=rust] at (11.88,-9.88) {\textbf{Abstain}};
-\node[detail,text=brand] at (11.88,-11.24) {\textbf{Keep verdict}};
-\node[detail,text=rust,anchor=west] at (13.77,-10.48) {\(t_u\)};
-
-\draw[route] (7.95,-12.95) -- (7.95,-13.75);
-\node[title] at (7.95,-14.22) {Does uncertainty exceed the rejection threshold?};
-\draw[route] (7.95,-14.66) -- (7.95,-15.10) -| (3.8,-15.91);
-\draw[route] (7.95,-14.66) -- (7.95,-15.10) -| (12.1,-15.91);
-\node[detail,fill=white,text=brand] at (5.82,-15.1) {No, \(u\leq t_u\)};
-\node[detail,fill=white,text=rust] at (10.08,-15.1) {Yes, \(u>t_u\)};
-\fill[brand!9!white] (0,-15.95) rectangle (7.6,-18.05);
-\fill[rust!10!white] (8.3,-15.95) rectangle (15.9,-18.05);
-\node[title] at (3.8,-16.52) {Keep the verdict};
-\node[detail] at (3.8,-17.35) {Issue an attack alert or\\return a benign verdict.};
-\node[title,text=rust] at (12.1,-16.52) {Abstain};
-\node[detail] at (12.1,-17.35) {Withhold the verdict, even if the\\classifier gave a high attack score.};
+\begin{tikzpicture}[x=1cm,y=1cm,
+  box/.style={rounded corners=2pt,draw=structure,fill=mist,inner sep=2pt,
+    minimum height=9.7mm,font=\footnotesize,align=center},
+  phase/.style={font=\small\bfseries,text=brand,inner sep=0pt}]
+\foreach \pos/\heading in {1.06/1. Input,4.04/2. Signals,7.92/3. Interpretation,11.47/4. Decision,14.75/5. Output}
+  \node[phase] at (\pos,2.20) {\heading};
+\foreach \pos in {2.38,6.05,10.04,13.09}
+  \draw[draw=structure!45!white,dash pattern=on 1.4pt off 1.8pt,line width=.5pt]
+    (\pos,1.91) -- (\pos,-1.87);
+\node[box,text width=19mm] (input) at (1.06,0) {\textbf{Traffic row}\\Features \(x\)};
+\node[box,text width=30mm,minimum height=12mm] (forest) at (4.04,1.21)
+  {\textbf{Attack score}\\Calibrated forest\\probability \(p\)};
+\node[box,text width=30mm,minimum height=12mm] (distance) at (4.04,-1.21)
+  {\textbf{Training support}\\Distance \(D_5(x)\)\\\(N=10\exp(-D_5/s)\)};
+\node[box,text width=33mm,minimum height=12mm] (verdict) at (7.92,1.21)
+  {\textbf{Proposed verdict}\\Attack if \(p\geq t_p\)\\Benign otherwise};
+\node[box,text width=33mm,minimum height=12mm] (support) at (7.92,-1.21)
+  {\textbf{Uncertainty}\\\(u=\dfrac{2}{2+N}\)};
+\node[box,text width=33mm,minimum height=7mm,fill=white,draw=ruleline]
+  (opinion) at (7.92,0) {\textbf{Opinion} \((b,d,u)\)};
+\node[box,text width=25mm,draw=brand,fill=white,minimum height=14mm]
+  (gate) at (11.47,0) {\textbf{Enough}\\\textbf{support?}\\\(u\leq t_u\)};
+\node[box,text width=26mm,draw=brand,fill=brand!9!white] (keep) at (14.75,1.21)
+  {\textbf{\textcolor{brand}{Emit verdict}}\\Attack or benign};
+\node[box,text width=26mm,draw=rust,fill=rust!10!white] (stop) at (14.75,-1.21)
+  {\textbf{\textcolor{rust}{Abstain}}\\Withhold verdict};
+\draw[flow] (input.east) -- ++(.20,0) |- (forest.west);
+\draw[flow] (input.east) -- ++(.20,0) |- (distance.west);
+\draw[flow] (forest) -- (verdict);
+\draw[flow] (distance) -- (support);
+\draw[flow] (forest.east) -- ++(.27,0) |- (opinion.west);
+\draw[flow] (support.north) -- (opinion.south);
+\draw[flow] (verdict.east) -- ++(.27,0) |- ([yshift=3mm]gate.west);
+\draw[flow] (support.east) -- ++(.27,0) |- ([yshift=-3mm]gate.west);
+\draw[flow,draw=brand] (gate.north) |- node[pos=.75,above,font=\footnotesize,text=brand] {Yes} (keep.west);
+\draw[flow,draw=rust] (gate.south) |- node[pos=.75,below,font=\footnotesize,text=rust] {No} (stop.west);
 \end{tikzpicture}
-\captionof{figure}{Support-based abstention in U-SHIELD. The dashed line marks the uncertainty threshold fitted on validation traffic. The example in Figure~\ref{fig:opinion} shows a UDP record above that line.}
+\captionof{figure}{U-SHIELD decision flow with support rejection}
 \label{fig:pipeline}
 \end{center}}
 
@@ -106,7 +69,7 @@ measures how closely that record resembles the training data.
 \draw[flow] (9.785,.32) -- (9.785,-.43);
 \draw[flow,draw=rust] (13.085,.32) -- (13.085,-.43);
 \end{tikzpicture}
-\captionof{figure}{The 16-file ICMP pilot (seed 42) retained 15,649 rows. The OOD test reuses 1,000 benign rows from the ID test.}
+\captionof{figure}{File partitions in the ICMP pilot (seed 42)}
 \label{fig:split}
 \end{center}}
 
@@ -128,7 +91,7 @@ measures how closely that record resembles the training data.
 \node[above=2pt] at (U) {Uncertainty \(u=1\)};
 \node[below=2pt,align=center] at (.44,0) {Disbelief \(d=1\)};
 \node[below=2pt,align=center] at (4.71,0) {Belief \(b=1\)};
-\node[font=\small\bfseries,text=rust] at (2.575,2.92) {Abstain};
+\node[font=\small\bfseries,text=rust] at (2.575,2.70) {Abstain};
 \node[font=\small\bfseries,text=brand] at (2.575,.65) {Emit verdict};
 
 \node[below=2pt,text=rust,font=\footnotesize] at ($(L)!.5!(R)$) {\(t_u\approx35.22\%\)};
@@ -145,6 +108,6 @@ measures how closely that record resembles the training data.
   \textcolor{rust}{\textbf{Final decision: abstain}}\\[1pt]
   \(u=50.68\%\) exceeds \(t_u\approx35.22\%\).};
 \end{tikzpicture}
-\captionof{figure}{Subjective Logic opinion for a held-out UDP record selected by deterministic hash rank. The dashed line marks the rejection threshold. The point is near the belief--uncertainty edge because disbelief is only 0.20\%.}
+\captionof{figure}{Abstention on a high-scoring UDP record}
 \label{fig:opinion}
 \end{center}}

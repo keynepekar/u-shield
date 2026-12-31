@@ -2,7 +2,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=23mm,
   headheight=22pt,headsep=7mm,footskip=10mm]{geometry}
-\usepackage{fontspec,microtype}
+\usepackage{fontspec,microtype,ragged2e}
 \defaultfontfeatures[Poppins-Regular.ttf]{
   Path=assets/fonts/,
   BoldFont=Poppins-SemiBold.ttf,
@@ -67,14 +67,14 @@
 \newcommand{\repo}{https://github.com/keynepekar/u-shield}
 \newcommand{\projectdoc}[2]{\href{\repo/blob/991a9190e64b0e28d81ff3e6079a7f02d2813057/#1}{#2}}
 \newcommand{\fitrevision}{ceff233283630c61716992d2dafb179a71e34144}
-\newcommand{\tabnote}[1]{\par\vspace{1mm}{\footnotesize\color{muted}\raggedright #1\par}}
+\newcommand{\tabnote}[1]{\par\vspace{1mm}{\footnotesize\color{muted}\justifying\setlength{\parindent}{0pt}#1\par}}
 
 \makeatletter
 \newcommand{\captionof}[1]{\def\@captype{#1}\caption}
 \long\def\@makecaption#1#2{%
   \vskip 5pt
-  {\small\color{muted}\raggedright\textbf{#1.} #2\par}%
-  \vskip 5pt}
+  {\small\color{muted}\justifying\setlength{\parindent}{0pt}\textbf{#1.} #2\par}%
+  \vskip 2pt}
 \makeatother
 \input{figures}
 
@@ -180,14 +180,11 @@ Adaptive evasion and live packet processing remain unmeasured.
 
 \subsection{Binary verdict and training support}
 
-We compare a 50-tree random forest \cite{breiman2001} with logistic
-regression. Logistic regression uses a standardizer fitted on training rows.
-The forest supplies the verdicts for the main policy comparisons. Each model is frozen before sigmoid
-calibration on a separate partition \cite{sklearncal}. The threshold
-\(t_p\) maximizes balanced accuracy on known validation records, giving
-equal weight to attack and benign recall. The proposed verdict is
-\emph{attack} when the calibrated score \(p\geq t_p\), and \emph{benign}
-otherwise.
+The main detector is a 50-tree random forest \cite{breiman2001}. Our logistic
+regression baseline uses a training-set standardizer. We freeze each model
+before sigmoid calibration on separate data \cite{sklearncal}. On known validation
+rows, we select \(t_p\) to maximize balanced accuracy. The classifier proposes
+an attack when \(p\geq t_p\) and a benign verdict otherwise.
 
 Let \(D_5(x)\) be the Euclidean distance to the fifth training neighbor
 after per-feature standardization fitted on training rows. Let \(s\)
@@ -203,12 +200,12 @@ With prior weight \(W=2\) and base rate \(a=0.5\), the opinion and its projectio
   u = \frac{W}{N+W},\qquad
   P_{\mathrm{SL}} = b + a\,u .
 \]
-Here \(b\) and \(d\) represent belief and disbelief in an attack. The
-uncertainty mass \(u=1-b-d\) is the share left unassigned. As evidence
-tends to zero, \(u\) tends to one. The projection \(P_{\mathrm{SL}}\) is
-recorded for interpretation. Calibration applies to the original
-attack score on known data. Higher \(u\) reflects weaker training support under this mapping.
+Belief \(b\) and disbelief \(d\) concern an attack. The uncertainty mass
+\(u=1-b-d\) grows as training support falls. In Figure~\ref{fig:pipeline},
+\(p\) sets the verdict and \(u\) controls its release. We record the opinion
+and \(P_{\mathrm{SL}}\) for interpretation.
 
+\pipelinefigure
 
 \subsection{Rejection policies and controls}
 
@@ -219,24 +216,21 @@ withholds scores with the smallest \(\lvert p-t_p\rvert\).
 Thresholds are frozen on known validation rows at a 90\% target
 coverage. All records tied at the boundary are accepted together.
 
-Direct distance rejection returns the same decisions as support rejection
-because the natural log-odds of \(u\) increase with \(D_5(x)\).
+Support and distance rejection rank records identically. For numerical
+stability, we evaluate the log-odds even when \(u\) rounds to one.
 \[
   \ln\!\left(\frac{u}{1-u}\right)
     = \ln\!\left(\frac{W}{N(x)}\right)
     = \ln\!\left(\frac{W}{10}\right) + \frac{D_5(x)}{s}.
 \]
-The evaluator computes the final expression from the distance, so the ranking
-holds even when \(u\) rounds to one. Using the same validation quantile for the
-scale and coverage target sets the boundary at \(D_5(x)=s\), or
+Using the same validation quantile for scale and coverage gives \(D_5(x)=s\)
+at the boundary, hence
 \[
   t_u = \frac{W}{W + 10\,\exp(-1)} \approx 35.22\%.
 \]
 The constant-evidence control sets \(N=10\) for every record. Its \(u\) values
 tie, so it accepts every verdict under the boundary rule.
 
-\newpage
-\pipelinefigure
 \newpage
 \section{Experimental protocol}
 
@@ -254,9 +248,9 @@ attacks to the benign reference from the ID test.
 
 \splitfigure
 
-The ICMP pilot samples 16,000 rows. It excludes 351 for feature
-collisions between files and retains 15,649 rows, corresponding to
-15,393 distinct feature vectors. The expanded reference matrix
+The ICMP pilot (Figure~\ref{fig:split}) retains 15,649 of 16,000 rows after
+351 cross-file collisions, with 15,393 distinct feature vectors. The OOD
+test reuses the 1,000 benign ID test rows. The expanded reference matrix
 covers 68 CSV files and rotates ICMP, SYN and UDP over seeds 42--44.
 In the larger UDP run (seed 42), we sample 2,000 rows per file and
 retain 105,465 of 136,000 rows. Of the exclusions, 30,534 are for
@@ -277,7 +271,7 @@ Table~\ref{tab:models} compares the two classifiers on the same test rows in
 two seed-42 runs. The forest flags more held-out ICMP rows in the 16-file pilot.
 The difference is small in the large UDP run. We use the
 forest to test what rejection does to a detector already issuing
-many correct alerts.
+many correct alerts. Neither model raises a false alert in these runs.
 
 \begin{center}
 \begin{tabularx}{\linewidth}{Xrrr}
@@ -291,7 +285,7 @@ Large UDP run, known attacks & 12,438 & 12,438 & 12,438 \\
 Large UDP run, held-out UDP & 42,000 & 41,966 & 41,997 \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}
-\captionof{table}{Correct attack alerts per row before abstention, seed 42. Both models issue zero false alerts in the cohorts shown.}
+\captionof{table}{Correct attack alerts before abstention (seed 42)}
 \label{tab:models}
 \end{center}
 
@@ -303,7 +297,8 @@ Large UDP run, held-out UDP & 42,000 & 41,966 & 41,997 \\
 In the 43,999-row held-out UDP test, support rejection abstains on
 41,986 attacks and 604 benign rows. The fourteen emitted UDP verdicts
 comprise thirteen correct alerts and one benign verdict. The support rule
-withholds 41,984 alerts that the forest alone would have issued correctly.
+withholds 41,984 correct forest alerts. All six settings in Table~\ref{tab:udp}
+produce zero false alerts on the same 1,999 benign rows.
 
 \begin{center}
 \small
@@ -323,9 +318,8 @@ OOD & No rejection & 41,997 / 42,000 & 99.993\% & 0 / 1,999 (0\%) & 100.00\% \\
     & \textbf{Support} & \textbf{13 / 42,000} & \textbf{0.031\%} & 604 / 1,999 (30.22\%) & \textbf{3.20\%} \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}
-\captionof{table}{Random forest results before and after the UDP subtype shift. The two test cohorts share the 1,999 benign rows.}
+\captionof{table}{Random forest performance with UDP held out}
 \label{tab:udp}
-\tabnote{All six rows have zero false alerts. Recall is shown to three decimals for OOD to distinguish the two small values.}
 \end{center}
 
 Margin and support cover 93.88\% and 90.00\% on known validation traffic.
@@ -333,7 +327,7 @@ Keeping ties intact, the OOD comparison finds no common coverage within
 five points of any target (25\%, 50\%, 75\%, 90\%). The OOD selective risks
 are 3/43,999 without rejection, 3/2,011 with margin and 1/1,409 with support.
 
-The nine reference runs in Table~\ref{tab:reference_matrix} retained zero correct alerts with support rejection.
+Support rejection retains zero correct alerts in all nine runs (Table~\ref{tab:reference_matrix}).
 
 {\centering\small
 \begin{tabularx}{\linewidth}{lRR}
@@ -346,10 +340,14 @@ SYN & 99.987 / 99.975 / 92.569 & 0.66 / 0.78 / 1.02 \\
 UDP & 99.995 / 99.976 / 99.995 & 2.51 / 3.26 / 0.55 \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}
-\captionof{table}{Reference matrix on 68 files with 1,000 sampled rows per file. Each cell lists seeds 42, 43 and 44 in order. Forest recall uses no rejection.}
+\captionof{table}{Forest recall and support coverage by held-out subtype}
 \label{tab:reference_matrix}
+\tabnote{Each cell lists seeds 42, 43 and 44 in order. Forest recall is measured before rejection.}
 \par}
 
+The UDP record in Figure~\ref{fig:opinion} has a 99.59\% attack score, yet its
+uncertainty exceeds the dashed threshold. We selected it by deterministic
+hash rank. Disbelief of just 0.20\% places it near the belief--uncertainty edge.
 \opinionfigure
 
 \newpage
@@ -373,12 +371,12 @@ SYN  & 95.77\% \(\to\) 100.00\% & 0\% \(\to\) 85.0\% [80.7--87.6] & 86.0\% \(\to
 UDP  & 99.99\% \(\to\) 100.00\% & 0\% \(\to\) 99.1\% [98.5--99.6] & 53.7\% \(\to\) 50.3\% \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}
-\captionof{table}{Training exposure and forest recall. Entries are means over seeds 42--44. Benign abstention uses support rejection.}
+\captionof{table}{Effect of target exposure during training}
 \label{tab:exposure}
-\tabnote{Arrows run from target absent to target represented in training. Brackets show the min--max recall with support rejection across seeds.}
+\tabnote{Arrows compare training without and with the target subtype. Values are means over seeds 42--44. Brackets give the range. Benign abstention uses support rejection.}
 \end{center}
 
-Exposure raises recall with support rejection for all three targets,
+Table~\ref{tab:exposure} shows higher recall with support rejection for all three targets,
 while benign abstention remains substantial. For SYN at seed 44,
 the forest alone goes from 6,989 to 8,000 alerts among 8,000 attacks.
 The paired results measure how the combined pipeline changes with training
@@ -407,12 +405,12 @@ MiniBatchKMeans & 0.58 & 7.25 & 519 / 999 (51.95\%) \\
 E-means & 0.59 & 7.33 & 583 / 999 (58.36\%) \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}
-\captionof{table}{Median support scoring and measured evaluation time. Benign abstentions are measured on the ID test.}
+\captionof{table}{CPU benchmark of support methods}
 \label{tab:cpu}
-\tabnote{Test CPU covers the support scoring phase. Evaluation elapsed time ends after export and verification and excludes cache reads and Python startup.}
+\tabnote{CPU time covers support scoring. Elapsed time runs from the end of cache loading through export and verification. Benign abstentions use the ID test.}
 \end{center}
 
-Compiled exact scoring is 9.55 times faster than the reference on the
+In Table~\ref{tab:cpu}, compiled exact scoring is 9.55 times faster than the reference on the
 measured scoring phase and matches its verdicts in this benchmark and
 all nine subtype-and-seed parity checks. E-means is about 84 times
 faster in that phase and about 10 times faster over the measured
@@ -429,7 +427,8 @@ compiled exact scoring for the reported CPU configuration.
 We replay the main UDP test with the original validation thresholds. Each
 policy queues its own abstentions, ranked by decreasing calibrated attack
 probability. A stable hash of the record ID breaks ties. Labels count how many correct
-forest alerts each policy had withheld and how many of those enter review.
+forest alerts enter review. Table~\ref{tab:review-capacity} assumes perfect
+review and counts all 42,000 UDP attack rows in the recall denominator.
 
 \begin{center}
 \small
@@ -444,9 +443,9 @@ forest alerts each policy had withheld and how many of those enter review.
 30 s & 960 & 960 & 969 / 2.31\% & 973 / 2.32\% \\
 \arrayrulecolor{ruleline}\bottomrule
 \end{tabularx}
-\captionof{table}{Eight analyst-hours on the held-out UDP batch: maximum correct alerts from the detector and review combined, assuming perfect review of the selected rows. Recall uses all 42,000 attack rows.}
+\captionof{table}{Upper bounds on UDP recall after eight analyst-hours}
 \label{tab:review-capacity}
-\tabnote{\textsuperscript{a}Withheld correct alerts selected by either policy. Both queues fill the allotted slots. None of these counts change under other tie breaks.}
+\tabnote{\textsuperscript{a}Correct forest alerts withheld by each policy and selected for review. Ties at the cutoff leave this count unchanged.}
 \end{center}
 
 The support queue contains 42,590 rows: 41,984 withheld correct alerts,
